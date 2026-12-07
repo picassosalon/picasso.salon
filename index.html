@@ -18,28 +18,28 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية على خلفية داكنة) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #050608;
-            --bg-secondary: #0a0c10;
-            --bg-card: #0f1218;
-            --bg-card-hover: #151922;
+            --bg-secondary: #090b0f;
+            --bg-card: #0e1117;
+            --bg-card-hover: #141821;
             --gold: #eab308;
+            --gold-bright: #facc15;
             --gold-hover: #ca8a04;
-            --gold-soft: #facc15;
-            --gold-light: rgba(234, 179, 8, 0.11);
+            --gold-light: rgba(234, 179, 8, 0.12);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-color: #1f2430;
-            --border-gold: rgba(234, 179, 8, 0.32);
+            --border-color: #1c212c;
+            --border-gold: rgba(234, 179, 8, 0.42);
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --danger: #ef4444;
@@ -56,9 +56,14 @@
 
         body {
             background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(ellipse 85% 38% at 50% 0%, rgba(234, 179, 8, 0.14), transparent 70%),
+                radial-gradient(circle at 12% 22%, rgba(234, 179, 8, 0.06), transparent 45%),
+                radial-gradient(circle at 88% 35%, rgba(202, 138, 4, 0.06), transparent 45%);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 40px;
+            padding-bottom: 105px;
+            min-height: 100vh;
         }
 
         .container {
@@ -67,16 +72,16 @@
             padding: 16px;
         }
 
-        /* Header */
+        /* Luxury Header */
         header {
-            background: linear-gradient(160deg, #0d1016 0%, #050608 100%);
+            background: linear-gradient(180deg, rgba(234, 179, 8, 0.09) 0%, rgba(9, 11, 15, 0.96) 42%, #050608 100%);
             border: 1px solid var(--border-gold);
-            border-radius: 22px;
-            padding: 26px 20px;
+            border-radius: 24px;
+            padding: 24px 18px 22px;
             text-align: center;
             position: relative;
-            margin-bottom: 20px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+            margin-bottom: 18px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(250, 204, 21, 0.25);
             overflow: hidden;
         }
 
@@ -84,52 +89,56 @@
             content: "";
             position: absolute;
             top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-soft), var(--gold), transparent);
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
         }
 
         .admin-btn {
             position: absolute;
-            top: 16px;
-            left: 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--gold);
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            top: 14px;
+            left: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1a1e28, #07080b);
+            border: 1.5px solid var(--border-gold);
+            color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.18);
             transition: 0.2s;
+            z-index: 2;
         }
 
         .admin-btn:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--gold);
+            transform: scale(1.04);
+            border-color: var(--gold-bright);
         }
 
         .install-app-btn {
             position: absolute;
-            top: 16px;
-            right: 16px;
-            background: var(--gold-light);
-            border: 1px solid var(--border-gold);
-            color: var(--gold);
+            top: 14px;
+            right: 14px;
+            height: 36px;
             padding: 0 12px;
-            height: 40px;
-            border-radius: 12px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #161922, #08090d);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
             display: none;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
+            box-shadow: 0 0 12px rgba(234, 179, 8, 0.14);
             transition: 0.2s;
+            z-index: 2;
         }
 
         .install-app-btn:hover {
@@ -138,57 +147,116 @@
         }
 
         .logo-badge {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--gold-soft), #b45309);
-            border-radius: 18px;
+            width: 78px;
+            height: 78px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #151821, #07080b);
+            border: 2px solid var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 12px;
-            box-shadow: 0 8px 22px rgba(234, 179, 8, 0.22);
+            margin: 18px auto 12px;
+            box-shadow: 0 0 26px rgba(234, 179, 8, 0.32), inset 0 0 12px rgba(234, 179, 8, 0.18);
         }
 
         .logo-badge svg {
-            width: 34px;
-            height: 34px;
-            color: #050608;
+            width: 40px;
+            height: 40px;
+            color: var(--gold-bright);
+            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
         }
 
         h1#shopNameDisplay {
-            font-size: 2rem;
-            font-weight: 800;
+            font-size: 2.2rem;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 1px;
+            background: linear-gradient(180deg, #ffffff 10%, #e2e8f0 48%, #eab308 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2px;
+        }
+
+        .brand-tagline {
+            font-size: 0.72rem;
+            letter-spacing: 3.5px;
             color: var(--gold);
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
         p#shopSubtitleDisplay {
-            color: var(--text-muted);
-            font-size: 0.95rem;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            font-weight: 600;
             margin-bottom: 14px;
         }
 
-        .hours-pill {
-            display: inline-flex;
+        .gold-diamond-divider {
+            display: flex;
             align-items: center;
-            gap: 8px;
-            background: #07080b;
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            color: var(--text-main);
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 14px;
+            max-width: 240px;
         }
 
-        .hours-pill svg {
-            width: 17px;
-            height: 17px;
-            color: var(--gold);
+        .gold-diamond-divider span.line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-gold));
+        }
+
+        .gold-diamond-divider span.line:last-child {
+            background: linear-gradient(270deg, transparent, var(--border-gold));
+        }
+
+        .gold-diamond-divider span.gem {
+            color: var(--gold-bright);
+            font-size: 0.75rem;
+        }
+
+        .hours-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(10, 12, 17, 0.95) 28%, rgba(10, 12, 17, 0.95) 78%, rgba(234, 179, 8, 0.14));
+            border: 1.5px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 11px 16px;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.12);
+        }
+
+        .hours-bolt {
+            color: var(--gold-bright);
+            font-size: 1.15rem;
             flex-shrink: 0;
         }
 
-        /* Main Mode Switcher */
+        .hours-text-wrap {
+            flex: 1;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .hours-clock-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            background: rgba(234, 179, 8, 0.12);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Main Mode Switcher (Matching reference layout) */
         .mode-switcher {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -197,47 +265,87 @@
         }
 
         .mode-btn {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            background: linear-gradient(180deg, #131720, #090b0f);
+            border: 1.5px solid var(--border-gold);
             color: var(--text-main);
-            border-radius: var(--radius);
-            padding: 15px 14px;
-            font-size: 1.05rem;
+            border-radius: 16px;
+            padding: 14px 12px;
+            font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
             transition: 0.2s;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+        }
+
+        .mode-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .mode-btn svg {
-            width: 22px;
-            height: 22px;
-            color: var(--gold);
-            transition: 0.2s;
+            width: 20px;
+            height: 20px;
+            color: var(--gold-bright);
+            flex-shrink: 0;
+        }
+
+        .mode-arrow {
+            color: var(--gold-bright);
+            font-size: 1rem;
+            font-weight: 800;
         }
 
         .mode-btn:hover {
             background: var(--bg-card-hover);
-            border-color: var(--border-gold);
+            border-color: var(--gold-bright);
         }
 
         .mode-btn.active {
-            background: linear-gradient(135deg, var(--gold), #ca8a04);
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #b45309 100%);
             color: #050608;
-            border-color: var(--gold);
-            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.22);
+            border-color: var(--gold-bright);
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3);
         }
 
-        .mode-btn.active svg {
+        .mode-btn.active svg,
+        .mode-btn.active .mode-arrow {
             color: #050608;
         }
 
         /* Sections */
         .section {
             margin-bottom: 24px;
+        }
+
+        .section-header-luxury {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .section-title-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .section-title-row .crown-icon {
+            color: var(--gold-bright);
+            font-size: 1.15rem;
+        }
+
+        .section-sub-hint {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .section-header {
@@ -249,13 +357,13 @@
         }
 
         .step-num {
-            width: 26px;
-            height: 26px;
-            background: var(--gold);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-hover));
             color: #050608;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 0.9rem;
-            border-radius: 8px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -263,7 +371,7 @@
 
         .section-title {
             font-size: 1.12rem;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .section-hint {
@@ -271,97 +379,114 @@
             color: var(--text-muted);
         }
 
-        /* Services */
+        /* Services (Gold framed cards with right icon badge & left radio circle) */
         .services-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .service-card {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 14px 16px;
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.05) 0%, #0d1016 45%, #12151e 100%);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 13px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
         }
 
         .service-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(234, 179, 8, 0.25);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.09) 0%, #121620 60%, #171c28 100%);
+            border-color: var(--gold-bright);
         }
 
         .service-card.selected {
-            border-color: var(--gold);
-            background: linear-gradient(90deg, rgba(234, 179, 8, 0.12), var(--bg-card));
+            border-color: var(--gold-bright);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.18) 0%, rgba(234, 179, 8, 0.06) 60%, #131722 100%);
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.2);
         }
 
-        .service-right {
+        .service-left-check {
             display: flex;
             align-items: center;
-            gap: 14px;
-        }
-
-        .service-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--gold-light);
-            border: 1px solid rgba(234, 179, 8, 0.2);
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .service-icon svg {
-            width: 22px;
-            height: 22px;
-        }
-
-        .service-name {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 2px;
-        }
-
-        .service-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-        }
-
-        .service-price {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .service-duration {
-            color: var(--text-muted);
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
         }
 
         .check-circle {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            border: 2px solid #334155;
+            border: 2px solid rgba(234, 179, 8, 0.65);
+            background: rgba(5, 6, 8, 0.7);
             display: flex;
             align-items: center;
             justify-content: center;
             transition: 0.2s;
             flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 900;
         }
 
         .service-card.selected .check-circle {
-            background: var(--gold);
-            border-color: var(--gold);
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
             color: #050608;
+        }
+
+        .service-info-col {
+            min-width: 0;
+        }
+
+        .service-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .service-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            flex-wrap: wrap;
+        }
+
+        .service-price {
+            color: var(--gold-bright);
+            font-weight: 800;
+        }
+
+        .service-duration {
+            color: #cbd5e1;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        .service-icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #181c26, #090b0f);
+            border: 1.5px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.16);
+        }
+
+        .service-icon-box svg {
+            width: 28px;
+            height: 28px;
         }
 
         /* Dates */
@@ -394,8 +519,8 @@
         }
 
         .date-card.selected {
-            background: var(--gold);
-            border-color: var(--gold);
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
             color: #050608;
         }
 
@@ -447,8 +572,8 @@
         }
 
         .time-slot.selected {
-            background: var(--gold);
-            border-color: var(--gold);
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
             color: #050608;
         }
 
@@ -468,7 +593,7 @@
         /* Form Inputs */
         .form-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-gold);
             border-radius: var(--radius);
             padding: 16px;
             display: flex;
@@ -500,12 +625,12 @@
         .input-group input:focus,
         .input-group textarea:focus,
         .input-group select:focus {
-            border-color: var(--gold);
+            border-color: var(--gold-bright);
         }
 
         /* Summary Box */
         .summary-box {
-            background: linear-gradient(155deg, #11141c 0%, #07080b 100%);
+            background: linear-gradient(155deg, #11151f 0%, #06070a 100%);
             border: 1.5px solid var(--border-gold);
             border-radius: var(--radius);
             padding: 18px;
@@ -513,7 +638,7 @@
         }
 
         .summary-title {
-            color: var(--gold);
+            color: var(--gold-bright);
             font-weight: 800;
             font-size: 1rem;
             margin-bottom: 12px;
@@ -549,7 +674,7 @@
         .summary-total {
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px dashed var(--border-color);
+            border-top: 1px dashed var(--border-gold);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -558,7 +683,7 @@
         .total-price {
             font-size: 1.35rem;
             font-weight: 800;
-            color: var(--gold);
+            color: var(--gold-bright);
         }
 
         /* Action Buttons */
@@ -589,9 +714,9 @@
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, var(--gold-soft), var(--gold-hover));
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-hover));
             color: #050608;
-            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.2);
+            box-shadow: 0 6px 22px rgba(234, 179, 8, 0.24);
         }
 
         .btn-gold:hover:not(:disabled) {
@@ -610,12 +735,11 @@
         .btn-secondary {
             background: var(--bg-card);
             color: var(--text-main);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-gold);
         }
 
         .btn-secondary:hover {
             background: var(--bg-card-hover);
-            border-color: var(--border-gold);
         }
 
         /* Products Store Styles */
@@ -646,8 +770,8 @@
         }
 
         .cat-pill.active {
-            background: var(--gold);
-            border-color: var(--gold);
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
             color: #050608;
         }
 
@@ -666,7 +790,7 @@
 
         .product-card {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            border: 1.5px solid var(--border-gold);
             border-radius: var(--radius);
             overflow: hidden;
             display: flex;
@@ -675,14 +799,14 @@
         }
 
         .product-card.in-cart {
-            border-color: var(--gold);
-            box-shadow: 0 6px 18px rgba(234, 179, 8, 0.12);
+            border-color: var(--gold-bright);
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.16);
         }
 
         .product-img-wrap {
             width: 100%;
             height: 165px;
-            background: #07080b;
+            background: radial-gradient(circle at 50% 45%, rgba(234, 179, 8, 0.14), #06070a 78%);
             position: relative;
             display: flex;
             align-items: center;
@@ -696,13 +820,31 @@
             object-fit: cover;
         }
 
+        .product-gold-icon-badge {
+            width: 66px;
+            height: 66px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #161a24, #080a0e);
+            border: 1.5px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
+        }
+
+        .product-gold-icon-badge svg {
+            width: 34px;
+            height: 34px;
+        }
+
         .product-cat-badge {
             position: absolute;
             top: 10px;
             right: 10px;
-            background: rgba(5, 6, 8, 0.88);
+            background: rgba(5, 6, 8, 0.9);
             border: 1px solid var(--border-gold);
-            color: var(--gold);
+            color: var(--gold-bright);
             font-size: 0.75rem;
             font-weight: 700;
             padding: 3px 10px;
@@ -725,7 +867,7 @@
         }
 
         .product-price {
-            color: var(--gold);
+            color: var(--gold-bright);
             font-size: 1.05rem;
             font-weight: 800;
         }
@@ -734,7 +876,7 @@
             width: 100%;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
-            color: var(--gold);
+            color: var(--gold-bright);
             padding: 9px;
             border-radius: 10px;
             font-weight: 700;
@@ -744,7 +886,7 @@
         }
 
         .add-cart-btn:hover {
-            background: var(--gold);
+            background: var(--gold-bright);
             color: #050608;
         }
 
@@ -753,7 +895,7 @@
             align-items: center;
             justify-content: space-between;
             background: var(--bg-primary);
-            border: 1.5px solid var(--gold);
+            border: 1.5px solid var(--gold-bright);
             border-radius: 10px;
             padding: 4px;
         }
@@ -763,7 +905,7 @@
             height: 32px;
             border: none;
             border-radius: 8px;
-            background: var(--gold);
+            background: var(--gold-bright);
             color: #050608;
             font-weight: 800;
             font-size: 1.1rem;
@@ -786,6 +928,79 @@
             margin-top: 28px;
         }
 
+        /* Bottom Navigation Bar (Matching reference) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            background: linear-gradient(180deg, rgba(11, 14, 20, 0.96), #050608 100%);
+            border-top: 1px solid var(--border-gold);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .bottom-nav-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: end;
+            padding: 6px 8px 8px;
+            position: relative;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 4px 2px;
+            transition: 0.2s;
+        }
+
+        .nav-item svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .nav-item.active-nav {
+            color: var(--gold-bright);
+        }
+
+        .nav-item.center-home {
+            transform: translateY(-10px);
+            color: var(--gold-bright);
+        }
+
+        .nav-center-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--gold-bright), var(--gold-hover));
+            color: #050608;
+            border: 3px solid #050608;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 22px rgba(234, 179, 8, 0.45);
+            margin-bottom: 2px;
+        }
+
+        .nav-center-circle svg {
+            width: 25px;
+            height: 25px;
+            color: #050608;
+        }
+
         /* Modals */
         .modal-overlay {
             position: fixed;
@@ -805,14 +1020,14 @@
 
         .modal-box {
             background: var(--bg-secondary);
-            border: 1px solid var(--border-gold);
+            border: 1.5px solid var(--border-gold);
             border-radius: 20px;
             width: 100%;
             max-width: 560px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
         }
 
         .modal-header {
@@ -827,7 +1042,23 @@
         .modal-title {
             font-size: 1.15rem;
             font-weight: 800;
-            color: var(--gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-title-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .close-btn {
@@ -844,12 +1075,12 @@
         /* Confirmation Ticket Card */
         .ticket-card {
             background: linear-gradient(155deg, #121620 0%, #06070a 100%);
-            border: 1.5px solid var(--gold);
+            border: 1.5px solid var(--gold-bright);
             border-radius: 20px;
             padding: 20px;
             position: relative;
             margin-bottom: 16px;
-            box-shadow: 0 12px 30px rgba(234, 179, 8, 0.14);
+            box-shadow: 0 12px 30px rgba(234, 179, 8, 0.16);
         }
 
         .ticket-badge {
@@ -880,7 +1111,7 @@
         .tab-btn {
             padding: 10px 4px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-gold);
             background: var(--bg-card);
             color: var(--text-muted);
             font-weight: 700;
@@ -900,9 +1131,9 @@
         }
 
         .tab-btn.active {
-            background: var(--gold);
+            background: var(--gold-bright);
             color: #050608;
-            border-color: var(--gold);
+            border-color: var(--gold-bright);
         }
 
         .stats-grid {
@@ -914,7 +1145,7 @@
 
         .stat-box {
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-gold);
             border-radius: 14px;
             padding: 10px 8px;
             text-align: center;
@@ -923,7 +1154,7 @@
         .stat-num {
             font-size: 1.15rem;
             font-weight: 800;
-            color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .stat-label {
@@ -976,6 +1207,8 @@
             border-radius: 10px;
             object-fit: cover;
             background: var(--bg-primary);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
             flex-shrink: 0;
         }
 
@@ -993,7 +1226,7 @@
 
         .edit-btn {
             background: rgba(234, 179, 8, 0.15);
-            color: var(--gold);
+            color: var(--gold-bright);
             border: 1px solid rgba(234, 179, 8, 0.35);
             border-radius: 8px;
             height: 36px;
@@ -1011,7 +1244,7 @@
             font-weight: 700;
         }
 
-        .badge-pending { background: rgba(234, 179, 8, 0.18); color: var(--gold); }
+        .badge-pending { background: rgba(234, 179, 8, 0.18); color: var(--gold-bright); }
         .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
@@ -1060,12 +1293,12 @@
         /* Toast */
         .toast {
             position: fixed;
-            bottom: 24px;
+            bottom: 84px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: #0d1016;
             color: #fff;
-            border: 1px solid var(--gold);
+            border: 1.5px solid var(--gold-bright);
             padding: 12px 22px;
             border-radius: 999px;
             font-weight: 700;
@@ -1073,7 +1306,7 @@
             z-index: 2000;
             opacity: 0;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
             text-align: center;
             max-width: 92%;
         }
@@ -1089,7 +1322,7 @@
 <div class="container">
     <header>
         <button class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="3"></circle>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
@@ -1100,46 +1333,63 @@
         </button>
 
         <div class="logo-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="6" cy="6" r="3"></circle>
-                <circle cx="6" cy="18" r="3"></circle>
-                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            <!-- أيقونة المقص والأداة المتقاطعة الذهبية -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.8"></circle>
+                <circle cx="6" cy="18" r="2.8"></circle>
+                <line x1="20" y1="4" x2="8.3" y2="15.8"></line>
+                <line x1="14.5" y1="14.5" x2="20" y2="20"></line>
+                <line x1="8.3" y1="8.2" x2="12" y2="12"></line>
             </svg>
         </div>
 
         <h1 id="shopNameDisplay">Picasso</h1>
+        <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
         <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية • احجز دورك بدون انتظار</p>
 
-        <div class="hours-pill">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span id="workingHoursDisplay">يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )</span>
+        <div class="gold-diamond-divider">
+            <span class="line"></span>
+            <span class="gem">✦</span>
+            <span class="line"></span>
+        </div>
+
+        <div class="hours-banner">
+            <span class="hours-bolt">⚡</span>
+            <div class="hours-text-wrap" id="workingHoursDisplay">يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )</div>
+            <div class="hours-clock-circle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
         </div>
     </header>
 
     <!-- Main Switcher -->
     <div class="mode-switcher">
         <button type="button" class="mode-btn active" id="modeBookingBtn" onclick="switchMainMode('booking')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>حجز موعد</span>
+            <span class="mode-btn-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>حجز موعد</span>
+            </span>
+            <span class="mode-arrow">‹</span>
         </button>
 
         <button type="button" class="mode-btn" id="modeProductsBtn" onclick="switchMainMode('products')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span>المنتجات</span>
+            <span class="mode-btn-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>المنتجات</span>
+            </span>
+            <span class="mode-arrow">‹</span>
         </button>
     </div>
 
@@ -1147,10 +1397,12 @@
     <div id="bookingView">
         <!-- Step 1: Services -->
         <section class="section">
-            <div class="section-header">
-                <span class="step-num">1</span>
-                <h2 class="section-title">اختر الخدمة المطلوبة</h2>
-                <span class="section-hint">يمكنك اختيار أكثر من خدمة</span>
+            <div class="section-header-luxury">
+                <div class="section-title-row">
+                    <span>اختر الخدمة المطلوبة</span>
+                    <span class="crown-icon">👑</span>
+                </div>
+                <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة</div>
             </div>
             <div class="services-list" id="servicesList"></div>
         </section>
@@ -1231,10 +1483,12 @@
     <!-- ==================== PRODUCTS STORE SECTION ==================== -->
     <div id="productsView" style="display: none;">
         <section class="section">
-            <div class="section-header">
-                <span class="step-num">🛍️</span>
-                <h2 class="section-title">منتجات العناية المتوفرة</h2>
-                <span class="section-hint">اختر المنتجات وأرسل طلبك</span>
+            <div class="section-header-luxury">
+                <div class="section-title-row">
+                    <span>منتجات العناية المتوفرة</span>
+                    <span class="crown-icon">✦</span>
+                </div>
+                <div class="section-sub-hint">اختر المنتجات وأرسل طلبك</div>
             </div>
 
             <!-- Category Filters: الشعر ثم اللحية ثم البشرة -->
@@ -1295,18 +1549,76 @@
     </footer>
 </div>
 
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="التنقل السفلي">
+    <div class="bottom-nav-inner">
+        <button type="button" class="nav-item" id="navMoreBtn" onclick="openPasswordModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>الإدارة</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navProductsBtn" onclick="switchMainMode('products')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>المنتجات</span>
+        </button>
+
+        <button type="button" class="nav-item center-home active-nav" id="navHomeBtn" onclick="switchMainMode('booking')">
+            <div class="nav-center-circle">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/>
+                </svg>
+            </div>
+            <span>الرئيسية</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navMyBookingsBtn" onclick="openMyBookingsModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>حجوزاتي</span>
+        </button>
+    </div>
+</nav>
+
+<!-- My Bookings Modal -->
+<div class="modal-overlay" id="myBookingsModal">
+    <div class="modal-box" style="max-width: 460px;">
+        <div class="modal-header">
+            <span class="modal-title">
+                <span class="modal-title-icon">📅</span>
+                <span>حجوزاتي في Picasso</span>
+            </span>
+            <button class="close-btn" onclick="closeMyBookingsModal()">✕</button>
+        </div>
+        <div id="myBookingsList"></div>
+    </div>
+</div>
+
 <!-- Booking Confirmation Ticket Modal -->
 <div class="modal-overlay" id="ticketModal">
     <div class="modal-box" style="max-width: 440px;">
         <div class="modal-header">
-            <span class="modal-title">🎟️ بطاقة تأكيد الموعد</span>
+            <span class="modal-title">
+                <span class="modal-title-icon">✂️</span>
+                <span>بطاقة تأكيد الموعد</span>
+            </span>
             <button class="close-btn" onclick="closeTicketModal()">✕</button>
         </div>
 
         <div class="ticket-card" id="ticketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تثبيت حجزك بنجاح</span>
-                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1319,7 +1631,7 @@
             </div>
             <div class="summary-row">
                 <span class="summary-label">الساعة:</span>
-                <span class="summary-value" style="color: var(--gold);" id="ticketTime">-</span>
+                <span class="summary-value" style="color: var(--gold-bright);" id="ticketTime">-</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label">الخدمات:</span>
@@ -1328,7 +1640,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
+                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1347,14 +1659,17 @@
 <div class="modal-overlay" id="orderTicketModal">
     <div class="modal-box" style="max-width: 440px;">
         <div class="modal-header">
-            <span class="modal-title">🛍️ بطاقة تأكيد الطلب</span>
+            <span class="modal-title">
+                <span class="modal-title-icon">📦</span>
+                <span>بطاقة تأكيد الطلب</span>
+            </span>
             <button class="close-btn" onclick="closeOrderTicketModal()">✕</button>
         </div>
 
         <div class="ticket-card" id="orderTicketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
-                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1376,7 +1691,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
+                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1395,7 +1710,10 @@
 <div class="modal-overlay" id="passwordModal">
     <div class="modal-box" style="max-width: 380px;">
         <div class="modal-header">
-            <span class="modal-title">🔒 دخول الإدارة</span>
+            <span class="modal-title">
+                <span class="modal-title-icon">✂️</span>
+                <span>دخول الإدارة</span>
+            </span>
             <button class="close-btn" onclick="closePasswordModal()">✕</button>
         </div>
         <div class="input-group" style="margin-bottom: 14px;">
@@ -1410,7 +1728,10 @@
 <div class="modal-overlay" id="settingsModal">
     <div class="modal-box">
         <div class="modal-header">
-            <span class="modal-title">⚙️ لوحة إدارة الصالون</span>
+            <span class="modal-title">
+                <span class="modal-title-icon">✂️</span>
+                <span>لوحة إدارة الصالون</span>
+            </span>
             <button class="close-btn" onclick="closeSettingsModal()">✕</button>
         </div>
 
@@ -1465,7 +1786,7 @@
         <!-- Tab 3: Products Management -->
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card" style="border-color: var(--border-gold);">
-                <h4 style="color: var(--gold); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 
                 <div class="input-group" style="margin-bottom: 10px;">
@@ -1507,7 +1828,7 @@
         <div id="adminConfigTab" style="display: none;">
             <!-- Break / Closed Hours Manager -->
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
-                <h4 style="color: var(--gold); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
+                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
                 
                 <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
                     <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold);">
@@ -1541,7 +1862,7 @@
                 </div>
             </div>
 
-            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold);">الخدمات والأسعار</h3>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold-bright);">الخدمات والأسعار</h3>
             <div id="adminServicesList"></div>
             <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()">+ إضافة خدمة جديدة</button>
 
@@ -1555,7 +1876,7 @@
 <script>
     // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
@@ -1610,7 +1931,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.1";
+    const APP_VERSION = "3.2";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -1685,6 +2006,11 @@
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
     }
 
+    function updateBottomNavActive(mode) {
+        document.getElementById("navHomeBtn")?.classList.toggle("active-nav", mode === "booking");
+        document.getElementById("navProductsBtn")?.classList.toggle("active-nav", mode === "products");
+    }
+
     // Mode Switcher
     window.switchMainMode = function(mode) {
         const bookingView = document.getElementById("bookingView");
@@ -1697,14 +2023,48 @@
             productsView.style.display = "none";
             bookingBtn.classList.add("active");
             productsBtn.classList.remove("active");
+            updateBottomNavActive("booking");
         } else {
             bookingView.style.display = "none";
             productsView.style.display = "block";
             bookingBtn.classList.remove("active");
             productsBtn.classList.add("active");
+            updateBottomNavActive("products");
             renderProducts();
             updateCartSummary();
         }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // My Bookings Modal
+    window.openMyBookingsModal = function() {
+        const container = document.getElementById("myBookingsList");
+        const savedPhones = JSON.parse(localStorage.getItem("picasso_my_phones") || "[]");
+        const mine = allBookings.filter(b => savedPhones.includes((b.customerPhone || "").trim()));
+
+        if (!mine.length) {
+            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد حجوزات محفوظة على هذا الجهاز حالياً.</p>`;
+        } else {
+            container.innerHTML = mine.map(b => {
+                const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
+                const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
+                return `
+                    <div class="admin-item-card" style="border-color:var(--border-gold);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <strong>${b.customerName}</strong>
+                            <span class="booking-badge ${badgeClass}">${statusText}</span>
+                        </div>
+                        <div style="font-size:0.86rem; color:var(--text-muted);">📅 ${b.dateLabel} • 🕒 ${b.time}</div>
+                        <div style="font-size:0.86rem; color:var(--gold-bright); margin-top:4px;">✂️ ${(b.services || []).join(" + ")} • ${Number(b.totalPrice || 0).toLocaleString()} ل.س</div>
+                    </div>
+                `;
+            }).join("");
+        }
+        document.getElementById("myBookingsModal").classList.add("active");
+    };
+
+    window.closeMyBookingsModal = function() {
+        document.getElementById("myBookingsModal").classList.remove("active");
     };
 
     // Listen to Config in Firestore + Auto-Update Check
@@ -1781,20 +2141,31 @@
         renderAdminProductsList();
     }
 
+    // Gold brand icons matching reference style
     function getServiceIconSvg(type) {
         if (type === "crown") {
             return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
         }
         if (type === "beard") {
-            return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5zm-7 11c0 4.5 3.1 8 7 8s7-3.5 7-8h-2c0 3.3-2.2 6-5 6s-5-2.7-5-6H5z"/></svg>`;
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
         }
         if (type === "child") {
-            return `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="3"/><path d="M16 11H8c-1.1 0-2 .9-2 2v4h2v5h3v-5h2v5h3v-5h2v-4c0-1.1-.9-2-2-2z"/></svg>`;
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
         }
         if (type === "steam") {
-            return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>`;
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         }
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.7"/><circle cx="6" cy="18" r="2.7"/><line x1="20" y1="4" x2="8.3" y2="15.8"/><line x1="14.5" y1="14.5" x2="20" y2="20"/><line x1="8.3" y1="8.2" x2="12" y2="12"/></svg>`;
+    }
+
+    function getProductGoldIconSvg(cat) {
+        if (cat === "beard") {
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
+        }
+        if (cat === "skin") {
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
+        }
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
 
     function renderServices() {
@@ -1806,17 +2177,17 @@
             card.className = `service-card ${isSelected ? "selected" : ""}`;
             card.onclick = () => toggleService(srv.id);
             card.innerHTML = `
-                <div class="service-right">
-                    <div class="service-icon">${getServiceIconSvg(srv.icon)}</div>
-                    <div>
+                <div class="service-left-check">
+                    <div class="check-circle">${isSelected ? "✓" : ""}</div>
+                    <div class="service-info-col">
                         <div class="service-name">${srv.name}</div>
                         <div class="service-meta">
                             <span class="service-price">${Number(srv.price).toLocaleString()} ل.س</span>
-                            <span class="service-duration">• 🕒 ${srv.duration} دقيقة</span>
+                            <span class="service-duration">🕒 ${srv.duration} دقيقة</span>
                         </div>
                     </div>
                 </div>
-                <div class="check-circle">${isSelected ? "✓" : ""}</div>
+                <div class="service-icon-box">${getServiceIconSvg(srv.icon)}</div>
             `;
             container.appendChild(card);
         });
@@ -2009,6 +2380,12 @@
                 createdAt: serverTimestamp()
             });
 
+            const savedPhones = JSON.parse(localStorage.getItem("picasso_my_phones") || "[]");
+            if (!savedPhones.includes(phone)) {
+                savedPhones.push(phone);
+                localStorage.setItem("picasso_my_phones", JSON.stringify(savedPhones));
+            }
+
             const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total);
 
             lastConfirmedTicket = {
@@ -2126,12 +2503,6 @@
         renderProducts();
     };
 
-    function getDefaultProductPlaceholder(cat) {
-        if (cat === "hair") return "💇‍♂️";
-        if (cat === "beard") return "🧔";
-        return "✨";
-    }
-
     function renderProducts() {
         const grid = document.getElementById("productsGrid");
         if (!grid) return;
@@ -2153,7 +2524,7 @@
 
             const imgHtml = prod.image
                 ? `<img src="${prod.image}" alt="${prod.name}">`
-                : `<span style="font-size: 2.8rem;">${getDefaultProductPlaceholder(prod.category)}</span>`;
+                : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
 
             const controlHtml = qty > 0
                 ? `<div class="qty-controls">
@@ -2215,7 +2586,7 @@
             total += sub;
             return `<div class="summary-row">
                 <span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span>
-                <span style="color: var(--gold); font-weight: 700;">${sub.toLocaleString()} ل.س</span>
+                <span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span>
             </div>`;
         }).join("");
 
@@ -2387,7 +2758,7 @@
                     <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
                         📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})
                     </div>
-                    <div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">
+                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">
                         ✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)
                     </div>
                     ${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}
@@ -2441,8 +2812,8 @@
                     <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
                         📱 ${o.customerPhone}
                     </div>
-                    <div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">
-                        🛍️ ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)
+                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">
+                        📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)
                     </div>
                     ${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}
                     <div class="booking-actions">
@@ -2659,7 +3030,7 @@
         container.innerHTML = list.map(p => {
             const thumb = p.image
                 ? `<img src="${p.image}" class="admin-product-thumb" alt="${p.name}">`
-                : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;">${getDefaultProductPlaceholder(p.category)}</div>`;
+                : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
 
             return `
                 <div class="admin-product-row">
@@ -2667,7 +3038,7 @@
                         ${thumb}
                         <div style="min-width:0;">
                             <div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
-                            <div style="font-size:0.8rem; color:var(--gold);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div>
+                            <div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div>
                         </div>
                     </div>
                     <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -2760,4 +3131,4 @@
     applyConfigToUI();
 </script>
 </body>
-    </html>
+</html>
