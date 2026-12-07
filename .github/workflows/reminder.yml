@@ -1,0 +1,114 @@
+name: Appointment 15-Min Reminder
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install firebase-admin
+        run: npm install --no-save firebase-admin
+
+      - name: Check bookings and send 15-min reminders
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node -e '
+          const admin = require("firebase-admin");
+
+          if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
+            throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
+          }
+
+          const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+          if (!admin.apps.length) {
+            admin.initializeApp({
+              credential: admin.credential.cert(serviceAccount)
+            });
+          }
+
+          const db = admin.firestore();
+
+          function parseBookingDate(data) {
+            if (data.appointmentAt && typeof data.appointmentAt.toDate === "function") {
+              return data.appointmentAt.toDate();
+            }
+            if (data.startTime && typeof data.startTime.toDate === "function") {
+              return data.startTime.toDate();
+            }
+            if (data.date && data.time) {
+              const dt = new Date(`${data.date}T${data.time}:00+03:00`);
+              if (!isNaN(dt.getTime())) return dt;
+            }
+            if (typeof data.dateTime === "string") {
+              const dt = new Date(data.dateTime);
+              if (!isNaN(dt.getTime())) return dt;
+            }
+            return null;
+          }
+
+          (async () => {
+            const snap = await db.collection("bookings").get();
+            const now = Date.now();
+            let sentCount = 0;
+
+            for (const doc of snap.docs) {
+              const data = doc.data();
+              if (data.reminderSent === true) continue;
+              if (data.status === "cancelled" || data.cancelled === true) continue;
+              if (!data.fcmToken) continue;
+
+              const apptDate = parseBookingDate(data);
+              if (!apptDate) continue;
+
+              const diffMinutes = (apptDate.getTime() - now) / 60000;
+
+              // إرسال التذكير عندما يصبح المتبقي بين 10 و17 دقيقة قبل الموعد
+              if (diffMinutes > 10 && diffMinutes <= 17) {
+                const customerName = data.customerName || data.name || "صديقنا";
+                const serviceName = data.serviceName || data.service || "حجزك";
+
+                await admin.messaging().send({
+                  token: data.fcmToken,
+                  notification: {
+                    title: "تذكير بموعدك في Picasso ✂️",
+                    body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
+                  },
+                  webpush: {
+                    notification: {
+                      title: "تذكير بموعدك في Picasso ✂️",
+                      body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
+                    }
+                  }
+                });
+
+                await doc.ref.update({
+                  reminderSent: true,
+                  reminderSentAt: admin.firestore.FieldValue.serverTimestamp()
+                });
+
+                sentCount++;
+                console.log("Sent reminder for booking:", doc.id);
+              }
+            }
+
+            console.log("Done. Reminders sent:", sentCount);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          '
