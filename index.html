@@ -16,11 +16,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0f1115">
+    <meta name="theme-color" content="#050608">
 
     <!-- أيقونة التطبيق المدمجة -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%230f1115' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%230f1115' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,16 +28,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0f1115;
-            --bg-secondary: #171a21;
-            --bg-card: #1e222b;
-            --bg-card-hover: #252a36;
+            --bg-primary: #050608;
+            --bg-secondary: #0a0c10;
+            --bg-card: #0f1218;
+            --bg-card-hover: #151922;
             --gold: #eab308;
             --gold-hover: #ca8a04;
-            --gold-light: rgba(234, 179, 8, 0.14);
+            --gold-soft: #facc15;
+            --gold-light: rgba(234, 179, 8, 0.11);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-color: #2e3442;
+            --border-color: #1f2430;
+            --border-gold: rgba(234, 179, 8, 0.32);
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --danger: #ef4444;
@@ -67,14 +69,14 @@
 
         /* Header */
         header {
-            background: linear-gradient(145deg, #1a1e26, #12151b);
-            border: 1px solid var(--border-color);
+            background: linear-gradient(160deg, #0d1016 0%, #050608 100%);
+            border: 1px solid var(--border-gold);
             border-radius: 22px;
             padding: 26px 20px;
             text-align: center;
             position: relative;
             margin-bottom: 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
             overflow: hidden;
         }
 
@@ -84,8 +86,8 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-soft), var(--gold), transparent);
         }
 
         .admin-btn {
@@ -115,7 +117,7 @@
             top: 16px;
             right: 16px;
             background: var(--gold-light);
-            border: 1px solid rgba(234, 179, 8, 0.45);
+            border: 1px solid var(--border-gold);
             color: var(--gold);
             padding: 0 12px;
             height: 40px;
@@ -132,25 +134,25 @@
 
         .install-app-btn:hover {
             background: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         .logo-badge {
             width: 64px;
             height: 64px;
-            background: linear-gradient(135deg, var(--gold), #b45309);
+            background: linear-gradient(135deg, var(--gold-soft), #b45309);
             border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 12px;
-            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+            box-shadow: 0 8px 22px rgba(234, 179, 8, 0.22);
         }
 
         .logo-badge svg {
             width: 34px;
             height: 34px;
-            color: #0f1115;
+            color: #050608;
         }
 
         h1#shopNameDisplay {
@@ -171,7 +173,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(15, 17, 21, 0.7);
+            background: #07080b;
             border: 1px solid var(--border-color);
             padding: 8px 16px;
             border-radius: 999px;
@@ -219,18 +221,18 @@
 
         .mode-btn:hover {
             background: var(--bg-card-hover);
-            border-color: #475569;
+            border-color: var(--border-gold);
         }
 
         .mode-btn.active {
-            background: linear-gradient(135deg, var(--gold), #d97706);
-            color: #0f1115;
+            background: linear-gradient(135deg, var(--gold), #ca8a04);
+            color: #050608;
             border-color: var(--gold);
-            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.22);
         }
 
         .mode-btn.active svg {
-            color: #0f1115;
+            color: #050608;
         }
 
         /* Sections */
@@ -250,7 +252,7 @@
             width: 26px;
             height: 26px;
             background: var(--gold);
-            color: #0f1115;
+            color: #050608;
             font-weight: 800;
             font-size: 0.9rem;
             border-radius: 8px;
@@ -290,11 +292,12 @@
 
         .service-card:hover {
             background: var(--bg-card-hover);
+            border-color: rgba(234, 179, 8, 0.25);
         }
 
         .service-card.selected {
             border-color: var(--gold);
-            background: linear-gradient(90deg, rgba(234, 179, 8, 0.1), var(--bg-card));
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.12), var(--bg-card));
         }
 
         .service-right {
@@ -308,6 +311,7 @@
             height: 44px;
             border-radius: 12px;
             background: var(--gold-light);
+            border: 1px solid rgba(234, 179, 8, 0.2);
             color: var(--gold);
             display: flex;
             align-items: center;
@@ -346,7 +350,7 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            border: 2px solid #475569;
+            border: 2px solid #334155;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -357,7 +361,7 @@
         .service-card.selected .check-circle {
             background: var(--gold);
             border-color: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         /* Dates */
@@ -385,16 +389,20 @@
             flex-shrink: 0;
         }
 
+        .date-card:hover:not(.closed-day):not(.selected) {
+            border-color: var(--border-gold);
+        }
+
         .date-card.selected {
             background: var(--gold);
             border-color: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         .date-card.closed-day {
-            opacity: 0.4;
+            opacity: 0.35;
             cursor: not-allowed;
-            background: #13161c;
+            background: #07080b;
         }
 
         .date-day {
@@ -441,14 +449,14 @@
         .time-slot.selected {
             background: var(--gold);
             border-color: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         .time-slot.booked {
-            opacity: 0.35;
+            opacity: 0.3;
             text-decoration: line-through;
             cursor: not-allowed;
-            background: #13161c;
+            background: #07080b;
         }
 
         .times-note {
@@ -497,8 +505,8 @@
 
         /* Summary Box */
         .summary-box {
-            background: linear-gradient(145deg, #1d212b, #151820);
-            border: 1.5px solid rgba(234, 179, 8, 0.35);
+            background: linear-gradient(155deg, #11141c 0%, #07080b 100%);
+            border: 1.5px solid var(--border-gold);
             border-radius: var(--radius);
             padding: 18px;
             margin-bottom: 16px;
@@ -581,13 +589,13 @@
         }
 
         .btn-gold {
-            background: var(--gold);
-            color: #0f1115;
-            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold-hover));
+            color: #050608;
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.2);
         }
 
         .btn-gold:hover:not(:disabled) {
-            background: var(--gold-hover);
+            filter: brightness(1.06);
         }
 
         .btn-whatsapp {
@@ -607,6 +615,7 @@
 
         .btn-secondary:hover {
             background: var(--bg-card-hover);
+            border-color: var(--border-gold);
         }
 
         /* Products Store Styles */
@@ -639,7 +648,7 @@
         .cat-pill.active {
             background: var(--gold);
             border-color: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         .products-grid {
@@ -673,7 +682,7 @@
         .product-img-wrap {
             width: 100%;
             height: 165px;
-            background: #13161c;
+            background: #07080b;
             position: relative;
             display: flex;
             align-items: center;
@@ -691,8 +700,8 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: rgba(15, 17, 21, 0.85);
-            border: 1px solid var(--border-color);
+            background: rgba(5, 6, 8, 0.88);
+            border: 1px solid var(--border-gold);
             color: var(--gold);
             font-size: 0.75rem;
             font-weight: 700;
@@ -724,7 +733,7 @@
         .add-cart-btn {
             width: 100%;
             background: var(--gold-light);
-            border: 1px solid rgba(234, 179, 8, 0.4);
+            border: 1px solid var(--border-gold);
             color: var(--gold);
             padding: 9px;
             border-radius: 10px;
@@ -736,7 +745,7 @@
 
         .add-cart-btn:hover {
             background: var(--gold);
-            color: #0f1115;
+            color: #050608;
         }
 
         .qty-controls {
@@ -755,7 +764,7 @@
             border: none;
             border-radius: 8px;
             background: var(--gold);
-            color: #0f1115;
+            color: #050608;
             font-weight: 800;
             font-size: 1.1rem;
             cursor: pointer;
@@ -781,8 +790,8 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -796,13 +805,14 @@
 
         .modal-box {
             background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border-gold);
             border-radius: 20px;
             width: 100%;
             max-width: 560px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
         }
 
         .modal-header {
@@ -833,20 +843,20 @@
 
         /* Confirmation Ticket Card */
         .ticket-card {
-            background: linear-gradient(145deg, #1f2430, #14171f);
-            border: 2px solid var(--gold);
+            background: linear-gradient(155deg, #121620 0%, #06070a 100%);
+            border: 1.5px solid var(--gold);
             border-radius: 20px;
             padding: 20px;
             position: relative;
             margin-bottom: 16px;
-            box-shadow: 0 12px 30px rgba(234, 179, 8, 0.18);
+            box-shadow: 0 12px 30px rgba(234, 179, 8, 0.14);
         }
 
         .ticket-badge {
             display: inline-block;
-            background: rgba(34, 197, 94, 0.18);
+            background: rgba(34, 197, 94, 0.15);
             color: var(--whatsapp);
-            border: 1px solid rgba(34, 197, 94, 0.4);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             padding: 4px 14px;
             border-radius: 999px;
             font-size: 0.85rem;
@@ -855,7 +865,7 @@
         }
 
         .ticket-divider {
-            border-top: 2px dashed var(--border-color);
+            border-top: 1.5px dashed var(--border-gold);
             margin: 14px 0;
         }
 
@@ -876,11 +886,22 @@
             font-weight: 700;
             font-size: 0.82rem;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            line-height: 1.25;
+            transition: 0.2s;
+        }
+
+        .tab-btn .tab-icon {
+            font-size: 1.05rem;
         }
 
         .tab-btn.active {
             background: var(--gold);
-            color: #0f1115;
+            color: #050608;
             border-color: var(--gold);
         }
 
@@ -1042,7 +1063,7 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: #1e293b;
+            background: #0d1016;
             color: #fff;
             border: 1px solid var(--gold);
             padding: 12px 22px;
@@ -1052,7 +1073,7 @@
             z-index: 2000;
             opacity: 0;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
             text-align: center;
             max-width: 92%;
         }
@@ -1198,11 +1219,8 @@
 
         <!-- Booking Buttons -->
         <div class="actions-stack">
-            <button type="button" class="btn btn-gold" id="bookNowBtn" onclick="handleBooking(false)">
+            <button type="button" class="btn btn-gold" id="bookNowBtn" onclick="handleBooking()">
                 <span>📅 تأكيد وحجز الموعد الآن</span>
-            </button>
-            <button type="button" class="btn btn-whatsapp" id="bookWhatsappBtn" onclick="handleBooking(true)">
-                <span>💬 حفظ الحجز وإرسال نسخة عبر واتساب</span>
             </button>
             <button type="button" class="btn btn-secondary" onclick="copyBookingText()">
                 <span>📋 نسخ تفاصيل الحجز كرسالة نصية</span>
@@ -1266,11 +1284,8 @@
         </div>
 
         <div class="actions-stack">
-            <button type="button" class="btn btn-gold" id="submitOrderOnlyBtn" onclick="submitProductOrder(false)">
+            <button type="button" class="btn btn-gold" id="submitOrderOnlyBtn" onclick="submitProductOrder()">
                 <span>🛍️ تأكيد طلب المنتجات الآن</span>
-            </button>
-            <button type="button" class="btn btn-whatsapp" id="submitOrderWaBtn" onclick="submitProductOrder(true)">
-                <span>💬 حفظ الطلب وإرساله عبر واتساب</span>
             </button>
         </div>
     </div>
@@ -1318,11 +1333,59 @@
         </div>
 
         <div class="actions-stack">
-            <button type="button" class="btn btn-gold" style="padding: 12px;" onclick="downloadCalendarEvent()">
-                <span>📆 حفظ الموعد في تقويم الجوال</span>
+            <button type="button" class="btn btn-whatsapp" style="padding: 12px;" onclick="sendBookingToWhatsapp()">
+                <span>💬 إتمام حجز الموعد عبر واتساب</span>
             </button>
             <button type="button" class="btn btn-secondary" style="padding: 12px;" onclick="copyTicketDetails()">
                 <span>📋 نسخ بطاقة الموعد</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Product Order Confirmation Ticket Modal -->
+<div class="modal-overlay" id="orderTicketModal">
+    <div class="modal-box" style="max-width: 440px;">
+        <div class="modal-header">
+            <span class="modal-title">🛍️ بطاقة تأكيد الطلب</span>
+            <button class="close-btn" onclick="closeOrderTicketModal()">✕</button>
+        </div>
+
+        <div class="ticket-card" id="orderTicketContent">
+            <div style="text-align: center;">
+                <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
+                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
+            </div>
+            <div class="ticket-divider"></div>
+            <div class="summary-row">
+                <span class="summary-label">الزبون:</span>
+                <span class="summary-value" id="orderTicketCustomerName">-</span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">الموبايل:</span>
+                <span class="summary-value" id="orderTicketPhone">-</span>
+            </div>
+            <div class="summary-row">
+                <span class="summary-label">المنتجات:</span>
+                <span class="summary-value" id="orderTicketItems">-</span>
+            </div>
+            <div class="summary-row" id="orderTicketNotesRow" style="display: none;">
+                <span class="summary-label">العنوان / ملاحظات:</span>
+                <span class="summary-value" id="orderTicketNotes">-</span>
+            </div>
+            <div class="ticket-divider"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
+                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
+            </div>
+        </div>
+
+        <div class="actions-stack">
+            <button type="button" class="btn btn-whatsapp" style="padding: 12px;" onclick="sendOrderToWhatsapp()">
+                <span>💬 إتمام طلب المنتجات عبر واتساب</span>
+            </button>
+            <button type="button" class="btn btn-secondary" style="padding: 12px;" onclick="copyOrderTicketDetails()">
+                <span>📋 نسخ بطاقة الطلب</span>
             </button>
         </div>
     </div>
@@ -1352,10 +1415,22 @@
         </div>
 
         <div class="admin-tabs">
-            <button class="tab-btn active" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">📅 الحجوزات</button>
-            <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">📦 الطلبات</button>
-            <button class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">🛍️ المنتجات</button>
-            <button class="tab-btn" id="tabConfigBtn" onclick="switchAdminTab('config')">⚙️ الإعدادات</button>
+            <button class="tab-btn active" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
+                <span class="tab-icon">📅</span>
+                <span>الحجوزات</span>
+            </button>
+            <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
+                <span class="tab-icon">📦</span>
+                <span>الطلبات</span>
+            </button>
+            <button class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
+                <span class="tab-icon">🛍️</span>
+                <span>المنتجات</span>
+            </button>
+            <button class="tab-btn" id="tabConfigBtn" onclick="switchAdminTab('config')">
+                <span class="tab-icon">⚙️</span>
+                <span>الإعدادات</span>
+            </button>
         </div>
 
         <!-- Tab 1: Bookings + Daily Stats -->
@@ -1389,7 +1464,7 @@
 
         <!-- Tab 3: Products Management -->
         <div id="adminProductsTab" style="display: none;">
-            <div class="admin-item-card" style="border-color: rgba(234, 179, 8, 0.35);">
+            <div class="admin-item-card" style="border-color: var(--border-gold);">
                 <h4 style="color: var(--gold); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 
@@ -1431,7 +1506,7 @@
         <!-- Tab 4: Config, Break Slots & Services -->
         <div id="adminConfigTab" style="display: none;">
             <!-- Break / Closed Hours Manager -->
-            <div class="admin-item-card" style="border-color: rgba(234, 179, 8, 0.35); margin-bottom: 14px;">
+            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
                 <h4 style="color: var(--gold); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
                 
                 <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
@@ -1462,7 +1537,7 @@
                 </div>
                 <div class="input-group">
                     <label>رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
-                    <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="9639xxxxxxxx">
+                    <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
                 </div>
             </div>
 
@@ -1480,14 +1555,14 @@
 <script>
     // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%230f1115' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23eab308'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23050608' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
             start_url: window.location.pathname || "./",
             display: "standalone",
-            background_color: "#0f1115",
-            theme_color: "#0f1115",
+            background_color: "#050608",
+            theme_color: "#050608",
             dir: "rtl",
             lang: "ar",
             icons: [
@@ -1535,8 +1610,8 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // غيّر هذا الرقم (مثلاً إلى "3.1") في أي تعديل مستقبلي للكود ليتحدث التطبيق تلقائياً عند الجميع
-    const APP_VERSION = "3.0";
+    const APP_VERSION = "3.1";
+    const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
         projectId: "picasso-barber"
@@ -1550,7 +1625,7 @@
         shopName: "Picasso",
         shopSubtitle: "فن الحلاقة الرجالية العصرية • احجز دورك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
-        whatsappNumber: "963900000000",
+        whatsappNumber: SALON_WHATSAPP_DEFAULT,
         closeMondays: true,
         blockedSlots: {},
         services: [
@@ -1586,6 +1661,9 @@
     if (!Array.isArray(appConfig.products)) appConfig.products = structuredClone(DEFAULT_CONFIG.products);
     if (!appConfig.blockedSlots || typeof appConfig.blockedSlots !== "object") appConfig.blockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
+    if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") {
+        appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
+    }
 
     let selectedServiceIds = [];
     let selectedDateObj = null;
@@ -1596,10 +1674,16 @@
     let productCart = {};
     let uploadedProductBase64 = "";
     let lastConfirmedTicket = null;
+    let lastConfirmedOrderTicket = null;
 
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
+
+    function getSalonWhatsappNumber() {
+        const raw = (appConfig.whatsappNumber || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "");
+        return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
+    }
 
     // Mode Switcher
     window.switchMainMode = function(mode) {
@@ -1628,7 +1712,6 @@
         if (snap.exists()) {
             const data = snap.data();
 
-            // إذا تم رفع إصدار أحدث في Firestore من قبل الإدارة، حدّث صفحة الزبون تلقائياً
             if (data.appVersion && data.appVersion !== APP_VERSION) {
                 const reloadedFor = sessionStorage.getItem("picasso_reloaded_ver");
                 if (reloadedFor !== data.appVersion) {
@@ -1639,13 +1722,17 @@
                     return;
                 }
             } else if (!data.appVersion || data.appVersion < APP_VERSION) {
-                // تحديث رقم الإصدار في قاعدة البيانات عند فتح النسخة الأحدث
                 updateDoc(configDocRef, { appVersion: APP_VERSION }).catch(() => {});
             }
+
+            const mergedWa = (!data.whatsappNumber || data.whatsappNumber === "963900000000")
+                ? SALON_WHATSAPP_DEFAULT
+                : data.whatsappNumber;
 
             appConfig = {
                 ...DEFAULT_CONFIG,
                 ...data,
+                whatsappNumber: mergedWa,
                 appVersion: APP_VERSION,
                 services: Array.isArray(data.services) && data.services.length ? data.services : DEFAULT_CONFIG.services,
                 products: Array.isArray(data.products) ? data.products : DEFAULT_CONFIG.products,
@@ -1868,7 +1955,7 @@
         return msg;
     }
 
-    window.handleBooking = async function(openWhatsapp) {
+    window.handleBooking = async function() {
         const name = document.getElementById("customerName").value.trim();
         const phone = document.getElementById("customerPhone").value.trim();
         const notes = document.getElementById("customerNotes").value.trim();
@@ -1905,9 +1992,7 @@
         const currentTime = selectedTime;
 
         const bookBtn = document.getElementById("bookNowBtn");
-        const waBtn = document.getElementById("bookWhatsappBtn");
         bookBtn.disabled = true;
-        waBtn.disabled = true;
 
         try {
             await addDoc(bookingsColRef, {
@@ -1944,17 +2029,17 @@
             document.getElementById("customerNotes").value = "";
             selectedTime = null;
             updateBookingSummary();
-
-            if (openWhatsapp) {
-                const cleanNum = (appConfig.whatsappNumber || "").replace(/\D/g, "");
-                window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(waText)}`, "_blank");
-            }
         } catch (e) {
             showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
         } finally {
             bookBtn.disabled = false;
-            waBtn.disabled = false;
         }
+    };
+
+    window.sendBookingToWhatsapp = function() {
+        if (!lastConfirmedTicket) return;
+        const cleanNum = getSalonWhatsappNumber();
+        window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(lastConfirmedTicket.text)}`, "_blank");
     };
 
     window.copyBookingText = function() {
@@ -1974,7 +2059,7 @@
         });
     };
 
-    // ==================== TICKET MODAL & CALENDAR (.ICS) ====================
+    // ==================== BOOKING TICKET MODAL ====================
     function openTicketModal(ticket) {
         document.getElementById("ticketShopName").textContent = ticket.shopName;
         document.getElementById("ticketCustomerName").textContent = ticket.customerName;
@@ -1996,40 +2081,41 @@
         });
     };
 
-    window.downloadCalendarEvent = function() {
-        if (!lastConfirmedTicket) return;
-        const [timePart, period] = lastConfirmedTicket.time.split(" ");
-        let [hours, mins] = timePart.split(":").map(Number);
-        if (period === "م" && hours !== 12) hours += 12;
-        if (period === "ص" && hours === 12) hours = 0;
+    // ==================== ORDER TICKET MODAL ====================
+    function openOrderTicketModal(orderTicket) {
+        document.getElementById("orderTicketShopName").textContent = orderTicket.shopName;
+        document.getElementById("orderTicketCustomerName").textContent = orderTicket.customerName;
+        document.getElementById("orderTicketPhone").textContent = orderTicket.customerPhone;
+        document.getElementById("orderTicketItems").textContent = orderTicket.itemsSummaryText;
+        document.getElementById("orderTicketTotal").textContent = `${Number(orderTicket.total).toLocaleString()} ل.س`;
 
-        const dateClean = lastConfirmedTicket.dateIso.replace(/-/g, "");
-        const pad = n => String(n).padStart(2, "0");
-        const startStr = `${dateClean}T${pad(hours)}${pad(mins)}00`;
+        const notesRow = document.getElementById("orderTicketNotesRow");
+        const notesVal = document.getElementById("orderTicketNotes");
+        if (orderTicket.notes) {
+            notesVal.textContent = orderTicket.notes;
+            notesRow.style.display = "flex";
+        } else {
+            notesRow.style.display = "none";
+        }
 
-        const endTotalMins = hours * 60 + mins + (lastConfirmedTicket.duration || 30);
-        const endH = Math.floor(endTotalMins / 60) % 24;
-        const endM = endTotalMins % 60;
-        const endStr = `${dateClean}T${pad(endH)}${pad(endM)}00`;
+        document.getElementById("orderTicketModal").classList.add("active");
+    }
 
-        const icsContent = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "BEGIN:VEVENT",
-            `SUMMARY:موعد حلاقة في صالون ${lastConfirmedTicket.shopName}`,
-            `DESCRIPTION:${lastConfirmedTicket.services} - المجموع: ${lastConfirmedTicket.total} ل.س`,
-            `DTSTART:${startStr}`,
-            `DTEND:${endStr}`,
-            "END:VEVENT",
-            "END:VCALENDAR"
-        ].join("\r\n");
+    window.closeOrderTicketModal = function() {
+        document.getElementById("orderTicketModal").classList.remove("active");
+    };
 
-        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `picasso-booking-${lastConfirmedTicket.dateIso}.ics`;
-        link.click();
-        showToast("📆 تم تنزيل ملف الموعد للتقويم!");
+    window.sendOrderToWhatsapp = function() {
+        if (!lastConfirmedOrderTicket) return;
+        const cleanNum = getSalonWhatsappNumber();
+        window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(lastConfirmedOrderTicket.text)}`, "_blank");
+    };
+
+    window.copyOrderTicketDetails = function() {
+        if (!lastConfirmedOrderTicket) return;
+        navigator.clipboard.writeText(lastConfirmedOrderTicket.text).then(() => {
+            showToast("📋 تم نسخ بطاقة الطلب!");
+        });
     };
 
     // ==================== PRODUCTS STORE & ORDER LOGGING ====================
@@ -2136,7 +2222,7 @@
         totalEl.textContent = `${total.toLocaleString()} ل.س`;
     }
 
-    window.submitProductOrder = async function(openWhatsapp) {
+    window.submitProductOrder = async function() {
         const name = document.getElementById("orderCustomerName").value.trim();
         const phone = document.getElementById("orderCustomerPhone").value.trim();
         const notes = document.getElementById("orderCustomerNotes").value.trim();
@@ -2170,9 +2256,7 @@
         }).join("\n");
 
         const btn1 = document.getElementById("submitOrderOnlyBtn");
-        const btn2 = document.getElementById("submitOrderWaBtn");
         btn1.disabled = true;
-        btn2.disabled = true;
 
         try {
             await addDoc(ordersColRef, {
@@ -2185,8 +2269,6 @@
                 createdAt: serverTimestamp()
             });
 
-            showToast("✅ تم تسجيل طلب المنتجات بنجاح!");
-
             let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n`;
             msg += `👤 الاسم: ${name}\n`;
             msg += `📱 الموبايل: ${phone}\n`;
@@ -2194,22 +2276,27 @@
             msg += `💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
             if (notes) msg += `\n📍 العنوان / ملاحظات: ${notes}`;
 
+            lastConfirmedOrderTicket = {
+                shopName: appConfig.shopName,
+                customerName: name,
+                customerPhone: phone,
+                itemsSummaryText: itemsSummary.join(" ، "),
+                notes: notes,
+                total: total,
+                text: msg
+            };
+            openOrderTicketModal(lastConfirmedOrderTicket);
+
             productCart = {};
             document.getElementById("orderCustomerName").value = "";
             document.getElementById("orderCustomerPhone").value = "";
             document.getElementById("orderCustomerNotes").value = "";
             renderProducts();
             updateCartSummary();
-
-            if (openWhatsapp) {
-                const cleanNum = (appConfig.whatsappNumber || "").replace(/\D/g, "");
-                window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`, "_blank");
-            }
         } catch (e) {
             showToast("❌ حدث خطأ أثناء تسجيل الطلب");
         } finally {
             btn1.disabled = false;
-            btn2.disabled = false;
         }
     };
 
@@ -2238,7 +2325,7 @@
         document.getElementById("editShopName").value = appConfig.shopName;
         document.getElementById("editShopSubtitle").value = appConfig.shopSubtitle;
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
-        document.getElementById("editWhatsappNumber").value = appConfig.whatsappNumber;
+        document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
 
         populateBreakDatesSelect();
@@ -2635,13 +2722,16 @@
             }
         });
 
+        const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
+        const finalWa = (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa;
+
         const updated = {
             ...appConfig,
             appVersion: APP_VERSION,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
-            whatsappNumber: document.getElementById("editWhatsappNumber").value.trim(),
+            whatsappNumber: finalWa,
             closeMondays: document.getElementById("closeMondaysCheck").checked
         };
 
@@ -2670,4 +2760,4 @@
     applyConfigToUI();
 </script>
 </body>
-  </html>
+</html>
