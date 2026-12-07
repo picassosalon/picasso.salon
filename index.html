@@ -18,9 +18,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية على خلفية داكنة) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق المدمجة (شعار مقص هندسي عصري فخم على خلفية سوداء داكنة) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,21 +128,33 @@
         }
 
         .logo-badge {
-            width: 78px;
-            height: 78px;
-            border-radius: 22px;
+            width: 82px;
+            height: 82px;
+            border-radius: 24px;
             background: var(--bg-card);
-            border: 2px solid var(--gold-bright);
+            border: 1.5px solid var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 18px auto 12px;
+            position: relative;
+        }
+
+        .logo-badge::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 19px;
+            border: 1px solid rgba(250, 204, 21, 0.22);
+            pointer-events: none;
         }
 
         .logo-badge svg {
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             color: var(--gold-bright);
+            position: relative;
+            z-index: 1;
         }
 
         h1#shopNameDisplay {
@@ -1270,13 +1282,13 @@
         </button>
 
         <div class="logo-badge">
-            <!-- أيقونة المقص والأداة المتقاطعة الذهبية -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="6" cy="6" r="2.8"></circle>
-                <circle cx="6" cy="18" r="2.8"></circle>
-                <line x1="20" y1="4" x2="8.3" y2="15.8"></line>
-                <line x1="14.5" y1="14.5" x2="20" y2="20"></line>
-                <line x1="8.3" y1="8.2" x2="12" y2="12"></line>
+            <!-- شعار مقص هندسي عصري فخم ومتوازن -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6.5" cy="6.5" r="2.7"></circle>
+                <circle cx="6.5" cy="17.5" r="2.7"></circle>
+                <path d="M8.6 8.6L19.5 19.5"></path>
+                <path d="M8.6 15.4L19.5 4.5"></path>
+                <circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"></circle>
             </svg>
         </div>
 
@@ -1775,7 +1787,7 @@
 <script>
     // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
@@ -1830,7 +1842,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.4";
+    const APP_VERSION = "3.5";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -2004,7 +2016,7 @@
         renderAdminProductsList();
     }
 
-    // Gold brand icons
+    // Gold brand icons (refined & balanced luxury geometry)
     function getServiceIconSvg(type) {
         if (type === "crown") {
             return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
@@ -2018,7 +2030,7 @@
         if (type === "steam") {
             return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         }
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.7"/><circle cx="6" cy="18" r="2.7"/><line x1="20" y1="4" x2="8.3" y2="15.8"/><line x1="14.5" y1="14.5" x2="20" y2="20"/><line x1="8.3" y1="8.2" x2="12" y2="12"/></svg>`;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.7"/><circle cx="6.5" cy="17.5" r="2.7"/><path d="M8.6 8.6L19.5 19.5"/><path d="M8.6 15.4L19.5 4.5"/><circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>`;
     }
 
     function getProductGoldIconSvg(cat) {
