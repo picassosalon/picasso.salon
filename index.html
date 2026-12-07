@@ -256,7 +256,7 @@
             flex-shrink: 0;
         }
 
-        /* Main Mode Switcher (Matching reference layout) */
+        /* Main Mode Switcher */
         .mode-switcher {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -379,7 +379,7 @@
             color: var(--text-muted);
         }
 
-        /* Services (Gold framed cards with right icon badge & left radio circle) */
+        /* Services */
         .services-list {
             display: flex;
             flex-direction: column;
@@ -928,7 +928,7 @@
             margin-top: 28px;
         }
 
-        /* Bottom Navigation Bar (Matching reference) */
+        /* Bottom Navigation Bar (Home button only) */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -944,41 +944,26 @@
         .bottom-nav-inner {
             max-width: 680px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            align-items: end;
-            padding: 6px 8px 8px;
-            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 16px 8px;
         }
 
-        .nav-item {
+        .nav-item.center-home {
             background: none;
             border: none;
-            color: var(--text-muted);
-            font-size: 0.78rem;
-            font-weight: 700;
+            color: var(--gold-bright);
+            font-size: 0.8rem;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
-            padding: 4px 2px;
-            transition: 0.2s;
-        }
-
-        .nav-item svg {
-            width: 21px;
-            height: 21px;
-        }
-
-        .nav-item.active-nav {
-            color: var(--gold-bright);
-        }
-
-        .nav-item.center-home {
+            gap: 2px;
             transform: translateY(-10px);
-            color: var(--gold-bright);
+            transition: 0.2s;
         }
 
         .nav-center-circle {
@@ -1491,12 +1476,13 @@
                 <div class="section-sub-hint">اختر المنتجات وأرسل طلبك</div>
             </div>
 
-            <!-- Category Filters: الشعر ثم اللحية ثم البشرة -->
+            <!-- Category Filters: الشعر ثم اللحية ثم البشرة ثم الزيوت -->
             <div class="category-tabs" id="productCategoryTabs">
                 <button type="button" class="cat-pill active" onclick="filterProducts('all', this)">الكل</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('hair', this)">منتجات للشعر</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('beard', this)">منتجات للحية</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('skin', this)">منتجات للبشرة</button>
+                <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">منتجات للزيوت</button>
             </div>
 
             <!-- Products Grid -->
@@ -1549,27 +1535,10 @@
     </footer>
 </div>
 
-<!-- Bottom Navigation Bar -->
+<!-- Bottom Navigation Bar (Home button only) -->
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
-        <button type="button" class="nav-item" id="navMoreBtn" onclick="openPasswordModal()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            <span>الإدارة</span>
-        </button>
-
-        <button type="button" class="nav-item" id="navProductsBtn" onclick="switchMainMode('products')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span>المنتجات</span>
-        </button>
-
-        <button type="button" class="nav-item center-home active-nav" id="navHomeBtn" onclick="switchMainMode('booking')">
+        <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
             <div class="nav-center-circle">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/>
@@ -1577,32 +1546,8 @@
             </div>
             <span>الرئيسية</span>
         </button>
-
-        <button type="button" class="nav-item" id="navMyBookingsBtn" onclick="openMyBookingsModal()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>حجوزاتي</span>
-        </button>
     </div>
 </nav>
-
-<!-- My Bookings Modal -->
-<div class="modal-overlay" id="myBookingsModal">
-    <div class="modal-box" style="max-width: 460px;">
-        <div class="modal-header">
-            <span class="modal-title">
-                <span class="modal-title-icon">📅</span>
-                <span>حجوزاتي في Picasso</span>
-            </span>
-            <button class="close-btn" onclick="closeMyBookingsModal()">✕</button>
-        </div>
-        <div id="myBookingsList"></div>
-    </div>
-</div>
 
 <!-- Booking Confirmation Ticket Modal -->
 <div class="modal-overlay" id="ticketModal">
@@ -1735,8 +1680,13 @@
             <button class="close-btn" onclick="closeSettingsModal()">✕</button>
         </div>
 
+        <!-- Tab Order: الإعدادات، الحجوزات، الطلبات، المنتجات -->
         <div class="admin-tabs">
-            <button class="tab-btn active" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
+            <button class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
+                <span class="tab-icon">⚙️</span>
+                <span>الإعدادات</span>
+            </button>
+            <button class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
                 <span class="tab-icon">📅</span>
                 <span>الحجوزات</span>
             </button>
@@ -1748,84 +1698,10 @@
                 <span class="tab-icon">🛍️</span>
                 <span>المنتجات</span>
             </button>
-            <button class="tab-btn" id="tabConfigBtn" onclick="switchAdminTab('config')">
-                <span class="tab-icon">⚙️</span>
-                <span>الإعدادات</span>
-            </button>
         </div>
 
-        <!-- Tab 1: Bookings + Daily Stats -->
-        <div id="adminBookingsTab">
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-num" id="statTodayCount">0</div>
-                    <div class="stat-label">حجوزات اليوم</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-num" id="statConfirmedCount">0</div>
-                    <div class="stat-label">حجوزات مؤكدة</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-num" id="statTodayRevenue">0</div>
-                    <div class="stat-label">دخل اليوم (ل.س)</div>
-                </div>
-            </div>
-
-            <div id="bookingsListContainer">
-                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل الحجوزات...</p>
-            </div>
-        </div>
-
-        <!-- Tab 2: Product Orders -->
-        <div id="adminOrdersTab" style="display: none;">
-            <div id="ordersListContainer">
-                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل طلبات المنتجات...</p>
-            </div>
-        </div>
-
-        <!-- Tab 3: Products Management -->
-        <div id="adminProductsTab" style="display: none;">
-            <div class="admin-item-card" style="border-color: var(--border-gold);">
-                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
-                <input type="hidden" id="editProductId">
-                
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label>القسم</label>
-                    <select id="prodCategoryInput">
-                        <option value="hair">منتجات للشعر</option>
-                        <option value="beard">منتجات للحية</option>
-                        <option value="skin">منتجات للبشرة</option>
-                    </select>
-                </div>
-
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label>اسم المنتج</label>
-                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت قوي / زيت لحية">
-                </div>
-
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label>السعر (ل.س)</label>
-                    <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
-                </div>
-
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label>صورة المنتج (اختر من الجوال أو ضع رابطاً)</label>
-                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
-                    <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
-                </div>
-
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" class="btn btn-gold" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()">💾 حفظ المنتج</button>
-                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()">إلغاء التعديل</button>
-                </div>
-            </div>
-
-            <h4 style="margin: 14px 0 8px; color: var(--text-main); font-size: 0.95rem;">المنتجات المضافة حالياً:</h4>
-            <div id="adminProductsList"></div>
-        </div>
-
-        <!-- Tab 4: Config, Break Slots & Services -->
-        <div id="adminConfigTab" style="display: none;">
+        <!-- Tab 1: Config, Break Slots & Services -->
+        <div id="adminConfigTab">
             <!-- Break / Closed Hours Manager -->
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
                 <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
@@ -1867,6 +1743,77 @@
             <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()">+ إضافة خدمة جديدة</button>
 
             <button type="button" class="btn btn-gold" onclick="saveAdminSettings()">💾 حفظ التغييرات</button>
+        </div>
+
+        <!-- Tab 2: Bookings + Daily Stats -->
+        <div id="adminBookingsTab" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num" id="statTodayCount">0</div>
+                    <div class="stat-label">حجوزات اليوم</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statConfirmedCount">0</div>
+                    <div class="stat-label">حجوزات مؤكدة</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statTodayRevenue">0</div>
+                    <div class="stat-label">دخل اليوم (ل.س)</div>
+                </div>
+            </div>
+
+            <div id="bookingsListContainer">
+                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل الحجوزات...</p>
+            </div>
+        </div>
+
+        <!-- Tab 3: Product Orders -->
+        <div id="adminOrdersTab" style="display: none;">
+            <div id="ordersListContainer">
+                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل طلبات المنتجات...</p>
+            </div>
+        </div>
+
+        <!-- Tab 4: Products Management -->
+        <div id="adminProductsTab" style="display: none;">
+            <div class="admin-item-card" style="border-color: var(--border-gold);">
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <input type="hidden" id="editProductId">
+                
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label>القسم</label>
+                    <select id="prodCategoryInput">
+                        <option value="hair">منتجات للشعر</option>
+                        <option value="beard">منتجات للحية</option>
+                        <option value="skin">منتجات للبشرة</option>
+                        <option value="oils">منتجات للزيوت</option>
+                    </select>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت قوي / زيت لحية">
+                </div>
+
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label>السعر (ل.س)</label>
+                    <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
+                </div>
+
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label>صورة المنتج (اختر من الجوال أو ضع رابطاً)</label>
+                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
+                    <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn btn-gold" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()">💾 حفظ المنتج</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()">إلغاء التعديل</button>
+                </div>
+            </div>
+
+            <h4 style="margin: 14px 0 8px; color: var(--text-main); font-size: 0.95rem;">المنتجات المضافة حالياً:</h4>
+            <div id="adminProductsList"></div>
         </div>
     </div>
 </div>
@@ -1931,7 +1878,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.2";
+    const APP_VERSION = "3.3";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -1959,7 +1906,8 @@
         products: [
             { id: "p1", category: "hair", name: "واكس تثبيت شعر مات قوي", price: 45000, image: "" },
             { id: "p2", category: "beard", name: "زيت مغذي ومنعّم للحية", price: 55000, image: "" },
-            { id: "p3", category: "skin", name: "غسول وسنفرة تنظيف البشرة", price: 50000, image: "" }
+            { id: "p3", category: "skin", name: "غسول وسنفرة تنظيف البشرة", price: 50000, image: "" },
+            { id: "p4", category: "oils", name: "زيت عناية فاخر للشعر واللحية", price: 50000, image: "" }
         ]
     };
 
@@ -1975,7 +1923,8 @@
     const CATEGORY_LABELS = {
         hair: "منتجات للشعر",
         beard: "منتجات للحية",
-        skin: "منتجات للبشرة"
+        skin: "منتجات للبشرة",
+        oils: "منتجات للزيوت"
     };
 
     let appConfig = JSON.parse(localStorage.getItem("picasso_config_cache")) || structuredClone(DEFAULT_CONFIG);
@@ -2006,11 +1955,6 @@
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
     }
 
-    function updateBottomNavActive(mode) {
-        document.getElementById("navHomeBtn")?.classList.toggle("active-nav", mode === "booking");
-        document.getElementById("navProductsBtn")?.classList.toggle("active-nav", mode === "products");
-    }
-
     // Mode Switcher
     window.switchMainMode = function(mode) {
         const bookingView = document.getElementById("bookingView");
@@ -2023,48 +1967,15 @@
             productsView.style.display = "none";
             bookingBtn.classList.add("active");
             productsBtn.classList.remove("active");
-            updateBottomNavActive("booking");
         } else {
             bookingView.style.display = "none";
             productsView.style.display = "block";
             bookingBtn.classList.remove("active");
             productsBtn.classList.add("active");
-            updateBottomNavActive("products");
             renderProducts();
             updateCartSummary();
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    // My Bookings Modal
-    window.openMyBookingsModal = function() {
-        const container = document.getElementById("myBookingsList");
-        const savedPhones = JSON.parse(localStorage.getItem("picasso_my_phones") || "[]");
-        const mine = allBookings.filter(b => savedPhones.includes((b.customerPhone || "").trim()));
-
-        if (!mine.length) {
-            container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد حجوزات محفوظة على هذا الجهاز حالياً.</p>`;
-        } else {
-            container.innerHTML = mine.map(b => {
-                const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
-                const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-                return `
-                    <div class="admin-item-card" style="border-color:var(--border-gold);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <strong>${b.customerName}</strong>
-                            <span class="booking-badge ${badgeClass}">${statusText}</span>
-                        </div>
-                        <div style="font-size:0.86rem; color:var(--text-muted);">📅 ${b.dateLabel} • 🕒 ${b.time}</div>
-                        <div style="font-size:0.86rem; color:var(--gold-bright); margin-top:4px;">✂️ ${(b.services || []).join(" + ")} • ${Number(b.totalPrice || 0).toLocaleString()} ل.س</div>
-                    </div>
-                `;
-            }).join("");
-        }
-        document.getElementById("myBookingsModal").classList.add("active");
-    };
-
-    window.closeMyBookingsModal = function() {
-        document.getElementById("myBookingsModal").classList.remove("active");
     };
 
     // Listen to Config in Firestore + Auto-Update Check
@@ -2159,6 +2070,9 @@
     }
 
     function getProductGoldIconSvg(cat) {
+        if (cat === "oils") {
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
+        }
         if (cat === "beard") {
             return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
         }
@@ -2379,12 +2293,6 @@
                 status: "pending",
                 createdAt: serverTimestamp()
             });
-
-            const savedPhones = JSON.parse(localStorage.getItem("picasso_my_phones") || "[]");
-            if (!savedPhones.includes(phone)) {
-                savedPhones.push(phone);
-                localStorage.setItem("picasso_my_phones", JSON.stringify(savedPhones));
-            }
 
             const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total);
 
@@ -2699,6 +2607,7 @@
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
 
+        switchAdminTab("config");
         populateBreakDatesSelect();
         renderAdminBreakSlots();
         renderAdminServicesList();
@@ -2714,15 +2623,15 @@
     };
 
     window.switchAdminTab = function(tab) {
+        document.getElementById("adminConfigTab").style.display = tab === "config" ? "block" : "none";
         document.getElementById("adminBookingsTab").style.display = tab === "bookings" ? "block" : "none";
         document.getElementById("adminOrdersTab").style.display = tab === "orders" ? "block" : "none";
         document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
-        document.getElementById("adminConfigTab").style.display = tab === "config" ? "block" : "none";
 
+        document.getElementById("tabConfigBtn").classList.toggle("active", tab === "config");
         document.getElementById("tabBookingsBtn").classList.toggle("active", tab === "bookings");
         document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
         document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
-        document.getElementById("tabConfigBtn").classList.toggle("active", tab === "config");
     };
 
     function renderAdminBookings() {
