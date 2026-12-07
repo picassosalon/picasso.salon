@@ -18,7 +18,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة (مقص وفرشاة متقاطعة ذهبية مضيئة على خلفية داكنة) -->
+    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية مضيئة على خلفية داكنة) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
@@ -30,8 +30,8 @@
         :root {
             --bg-primary: #050608;
             --bg-secondary: #090b0f;
-            --bg-card: rgba(12, 14, 19, 0.86);
-            --bg-card-hover: rgba(20, 23, 30, 0.92);
+            --bg-card: rgba(12, 14, 19, 0.88);
+            --bg-card-hover: rgba(20, 23, 30, 0.94);
             --gold: #eab308;
             --gold-bright: #facc15;
             --gold-warm: #d97706;
@@ -60,7 +60,7 @@
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 108px;
+            padding-bottom: 122px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -231,7 +231,7 @@
             text-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
         }
 
-        /* شريط المواعيد كما في الصورة */
+        /* شريط المواعيد */
         .hours-banner {
             display: flex;
             align-items: center;
@@ -951,7 +951,7 @@
             margin-top: 28px;
         }
 
-        /* Bottom Navigation Bar (Home button with golden glow) */
+        /* Bottom Navigation Bar */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -1274,8 +1274,8 @@
         /* Break / Block Slots Grid in Admin */
         .admin-slots-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
             margin-top: 10px;
         }
 
@@ -1284,8 +1284,8 @@
             border: 1px solid var(--border-color);
             color: var(--text-main);
             border-radius: 8px;
-            padding: 7px 4px;
-            font-size: 0.78rem;
+            padding: 8px 4px;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -1300,7 +1300,7 @@
         /* Toast */
         .toast {
             position: fixed;
-            bottom: 84px;
+            bottom: 88px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
@@ -1351,20 +1351,19 @@
 <div class="container">
     <header>
         <div class="top-controls-row">
-            <button class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
+            <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                 </svg>
             </button>
 
-            <button class="install-app-btn" id="installAppBtn" onclick="triggerPwaInstall()">
+            <button type="button" class="install-app-btn" id="installAppBtn" onclick="triggerPwaInstall()">
                 <span>📲 تثبيت التطبيق</span>
             </button>
         </div>
 
         <div class="logo-badge">
-            <!-- أيقونة المقص والأداة المتقاطعة الذهبية المضيئة -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="6" cy="6" r="2.8"></circle>
                 <circle cx="6" cy="18" r="2.8"></circle>
@@ -1376,7 +1375,7 @@
 
         <h1 id="shopNameDisplay">Picasso</h1>
         <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
-        <p id="shopSubtitleDisplay">من الخلفية إلى الخيال ... اجعل ذوقك بدون انتظار</p>
+        <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار</p>
 
         <div class="gold-diamond-divider">
             <span class="line"></span>
@@ -1426,7 +1425,6 @@
 
     <!-- ==================== BOOKING SECTION ==================== -->
     <div id="bookingView">
-        <!-- Step 1: Services -->
         <section class="section">
             <div class="section-header-luxury">
                 <div class="section-title-row">
@@ -1438,7 +1436,6 @@
             <div class="services-list" id="servicesList"></div>
         </section>
 
-        <!-- Step 2: Date -->
         <section class="section">
             <div class="section-header">
                 <span class="step-num">2</span>
@@ -1447,7 +1444,6 @@
             <div class="dates-scroll" id="datesList"></div>
         </section>
 
-        <!-- Step 3: Time -->
         <section class="section">
             <div class="section-header">
                 <span class="step-num">3</span>
@@ -1457,7 +1453,6 @@
             <p class="times-note">* الأوقات المقفلة (المشطوبة) محجوزة مسبقاً أو وقت استراحة.</p>
         </section>
 
-        <!-- Step 4: Customer Info -->
         <section class="section">
             <div class="section-header">
                 <span class="step-num">4</span>
@@ -1479,7 +1474,6 @@
             </div>
         </section>
 
-        <!-- Booking Summary -->
         <div class="summary-box">
             <div class="summary-title">📋 ملخص حجزك في <span id="summaryShopName">Picasso</span></div>
             <div class="summary-row">
@@ -1500,7 +1494,6 @@
             </div>
         </div>
 
-        <!-- Booking Buttons -->
         <div class="actions-stack">
             <button type="button" class="btn btn-gold" id="bookNowBtn" onclick="handleBooking()">
                 <span>📅 تأكيد وحجز الموعد الآن</span>
@@ -1522,7 +1515,6 @@
                 <div class="section-sub-hint">اختر المنتجات وأرسل طلبك</div>
             </div>
 
-            <!-- Category Filters: الشعر ثم اللحية ثم البشرة ثم الزيوت -->
             <div class="category-tabs" id="productCategoryTabs">
                 <button type="button" class="cat-pill active" onclick="filterProducts('all', this)">الكل</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('hair', this)">منتجات للشعر</button>
@@ -1531,11 +1523,9 @@
                 <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">الزيوت</button>
             </div>
 
-            <!-- Products Grid -->
             <div class="products-grid" id="productsGrid"></div>
         </section>
 
-        <!-- Customer Info for Product Order -->
         <section class="section">
             <div class="section-header">
                 <span class="step-num">👤</span>
@@ -1557,7 +1547,6 @@
             </div>
         </section>
 
-        <!-- Cart Summary -->
         <div class="summary-box">
             <div class="summary-title">🛒 ملخص طلب المنتجات</div>
             <div id="cartItemsSummary" style="font-size: 0.9rem; color: var(--text-muted); padding: 6px 0;">
@@ -1581,7 +1570,7 @@
     </footer>
 </div>
 
-<!-- Bottom Navigation Bar (Home button with golden glow) -->
+<!-- Bottom Navigation Bar -->
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
         <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
@@ -1603,7 +1592,7 @@
                 <span class="modal-title-icon">✂️</span>
                 <span>بطاقة تأكيد الموعد</span>
             </span>
-            <button class="close-btn" onclick="closeTicketModal()">✕</button>
+            <button type="button" class="close-btn" onclick="closeTicketModal()">✕</button>
         </div>
 
         <div class="ticket-card" id="ticketContent">
@@ -1654,7 +1643,7 @@
                 <span class="modal-title-icon">📦</span>
                 <span>بطاقة تأكيد الطلب</span>
             </span>
-            <button class="close-btn" onclick="closeOrderTicketModal()">✕</button>
+            <button type="button" class="close-btn" onclick="closeOrderTicketModal()">✕</button>
         </div>
 
         <div class="ticket-card" id="orderTicketContent">
@@ -1705,7 +1694,7 @@
                 <span class="modal-title-icon">✂️</span>
                 <span>دخول الإدارة</span>
             </span>
-            <button class="close-btn" onclick="closePasswordModal()">✕</button>
+            <button type="button" class="close-btn" onclick="closePasswordModal()">✕</button>
         </div>
         <div class="input-group" style="margin-bottom: 14px;">
             <label for="adminPassInput">أدخل كلمة المرور</label>
@@ -1715,7 +1704,7 @@
     </div>
 </div>
 
-<!-- Admin Settings & Bookings & Orders & Products Modal -->
+<!-- Admin Modal -->
 <div class="modal-overlay" id="settingsModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1723,32 +1712,29 @@
                 <span class="modal-title-icon">✂️</span>
                 <span>لوحة إدارة الصالون</span>
             </span>
-            <button class="close-btn" onclick="closeSettingsModal()">✕</button>
+            <button type="button" class="close-btn" onclick="closeSettingsModal()">✕</button>
         </div>
 
-        <!-- Tab Order: الإعدادات، الحجوزات، الطلبات، المنتجات -->
         <div class="admin-tabs">
-            <button class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
+            <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
                 <span class="tab-icon">⚙️</span>
                 <span>الإعدادات</span>
             </button>
-            <button class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
+            <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
                 <span class="tab-icon">📅</span>
                 <span>الحجوزات</span>
             </button>
-            <button class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
+            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
                 <span class="tab-icon">📦</span>
                 <span>الطلبات</span>
             </button>
-            <button class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
+            <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
                 <span class="tab-icon">🛍️</span>
                 <span>المنتجات</span>
             </button>
         </div>
 
-        <!-- Tab 1: Config, Break Slots & Services -->
         <div id="adminConfigTab">
-            <!-- Break / Closed Hours Manager -->
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
                 <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
                 
@@ -1758,7 +1744,7 @@
                 </label>
 
                 <div class="input-group">
-                    <label>اختر اليوم لقفل أو فتح ساعات محددة:</label>
+                    <label for="adminBreakDateSelect">اختر اليوم لقفل أو فتح ساعات محددة:</label>
                     <select id="adminBreakDateSelect" onchange="renderAdminBreakSlots()"></select>
                 </div>
                 <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">اضغط على أي ساعة لقفلها (استراحة) أو إعادة فتحها:</p>
@@ -1767,19 +1753,19 @@
 
             <div class="form-card" style="margin-bottom: 14px;">
                 <div class="input-group">
-                    <label>اسم الصالون</label>
+                    <label for="editShopName">اسم الصالون</label>
                     <input type="text" id="editShopName">
                 </div>
                 <div class="input-group">
-                    <label>الوصف المختصر</label>
+                    <label for="editShopSubtitle">الوصف المختصر</label>
                     <input type="text" id="editShopSubtitle">
                 </div>
                 <div class="input-group">
-                    <label>أوقات الدوام</label>
+                    <label for="editWorkingHours">أوقات الدوام</label>
                     <input type="text" id="editWorkingHours">
                 </div>
                 <div class="input-group">
-                    <label>رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
+                    <label for="editWhatsappNumber">رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
                     <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
                 </div>
             </div>
@@ -1791,7 +1777,6 @@
             <button type="button" class="btn btn-gold" onclick="saveAdminSettings()">💾 حفظ التغييرات</button>
         </div>
 
-        <!-- Tab 2: Bookings + Daily Stats -->
         <div id="adminBookingsTab" style="display: none;">
             <div class="stats-grid">
                 <div class="stat-box">
@@ -1813,21 +1798,19 @@
             </div>
         </div>
 
-        <!-- Tab 3: Product Orders -->
         <div id="adminOrdersTab" style="display: none;">
             <div id="ordersListContainer">
                 <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل طلبات المنتجات...</p>
             </div>
         </div>
 
-        <!-- Tab 4: Products Management -->
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card" style="border-color: var(--border-gold);">
                 <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label>القسم</label>
+                    <label for="prodCategoryInput">القسم</label>
                     <select id="prodCategoryInput">
                         <option value="hair">منتجات للشعر</option>
                         <option value="beard">منتجات للحية</option>
@@ -1837,17 +1820,17 @@
                 </div>
 
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label>اسم المنتج</label>
+                    <label for="prodNameInput">اسم المنتج</label>
                     <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت قوي / زيت لحية">
                 </div>
 
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label>السعر (ل.س)</label>
+                    <label for="prodPriceInput">السعر (ل.س)</label>
                     <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
                 </div>
 
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label>صورة المنتج (اختر من الجوال أو ضع رابطاً)</label>
+                    <label for="prodImageFile">صورة المنتج (اختر من الجوال أو ضع رابطاً)</label>
                     <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
                     <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
                 </div>
@@ -1867,7 +1850,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
         const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
@@ -1924,7 +1906,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.9";
+    const APP_VERSION = "4.0";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -1937,7 +1919,7 @@
     const DEFAULT_CONFIG = {
         appVersion: APP_VERSION,
         shopName: "Picasso",
-        shopSubtitle: "من الخلفية إلى الخيال ... اجعل ذوقك بدون انتظار",
+        shopSubtitle: "فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
         whatsappNumber: SALON_WHATSAPP_DEFAULT,
         closeMondays: true,
@@ -2013,7 +1995,6 @@
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
     }
 
-    // Mode Switcher
     window.switchMainMode = function(mode) {
         const bookingView = document.getElementById("bookingView");
         const productsView = document.getElementById("productsView");
@@ -2036,7 +2017,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    // Listen to Config in Firestore + Auto-Update Check
     onSnapshot(configDocRef, (snap) => {
         if (snap.exists()) {
             const data = snap.data();
@@ -2050,8 +2030,6 @@
                     window.location.replace(cleanUrl);
                     return;
                 }
-            } else if (!data.appVersion || data.appVersion < APP_VERSION) {
-                updateDoc(configDocRef, { appVersion: APP_VERSION }).catch(() => {});
             }
 
             const mergedWa = (!data.whatsappNumber || data.whatsappNumber === "963900000000")
@@ -2077,7 +2055,6 @@
         applyConfigToUI();
     });
 
-    // Listen to Bookings in Firestore
     const bookingsQuery = query(bookingsColRef, orderBy("createdAt", "desc"));
     onSnapshot(bookingsQuery, (snapshot) => {
         allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2087,7 +2064,6 @@
         renderTimes();
     });
 
-    // Listen to Product Orders in Firestore
     const ordersQuery = query(ordersColRef, orderBy("createdAt", "desc"));
     onSnapshot(ordersQuery, (snapshot) => {
         allProductOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2110,7 +2086,6 @@
         renderAdminProductsList();
     }
 
-    // Gold brand icons
     function getServiceIconSvg(type) {
         if (type === "crown") {
             return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
@@ -2402,7 +2377,6 @@
         });
     };
 
-    // ==================== BOOKING TICKET MODAL ====================
     function openTicketModal(ticket) {
         document.getElementById("ticketShopName").textContent = ticket.shopName;
         document.getElementById("ticketCustomerName").textContent = ticket.customerName;
@@ -2424,7 +2398,6 @@
         });
     };
 
-    // ==================== ORDER TICKET MODAL ====================
     function openOrderTicketModal(orderTicket) {
         document.getElementById("orderTicketShopName").textContent = orderTicket.shopName;
         document.getElementById("orderTicketCustomerName").textContent = orderTicket.customerName;
@@ -2461,7 +2434,6 @@
         });
     };
 
-    // ==================== PRODUCTS STORE & ORDER LOGGING ====================
     window.filterProducts = function(cat, btnEl) {
         currentProductCategory = cat;
         document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
@@ -2637,7 +2609,6 @@
         }
     };
 
-    // ==================== ADMIN MODAL & CONTROLS ====================
     window.openPasswordModal = function() {
         document.getElementById("adminPassInput").value = "";
         document.getElementById("passwordModal").classList.add("active");
@@ -2730,9 +2701,9 @@
                     </div>
                     ${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}
                     <div class="booking-actions">
-                        <button style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button>
-                        <button style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button>
-                        <button style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button>
+                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button>
+                        <button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button>
+                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button>
                     </div>
                 </div>
             `;
@@ -2757,7 +2728,6 @@
         }
     };
 
-    // ==================== ADMIN PRODUCT ORDERS ====================
     function renderAdminOrders() {
         const container = document.getElementById("ordersListContainer");
         if (!container) return;
@@ -2784,9 +2754,9 @@
                     </div>
                     ${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}
                     <div class="booking-actions">
-                        <button style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button>
-                        <button style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button>
-                        <button style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button>
+                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button>
+                        <button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button>
+                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button>
                     </div>
                 </div>
             `;
@@ -2811,7 +2781,6 @@
         }
     };
 
-    // ==================== ADMIN BREAK SLOTS & MONDAY LOCK ====================
     function populateBreakDatesSelect() {
         const sel = document.getElementById("adminBreakDateSelect");
         if (!sel) return;
@@ -2866,7 +2835,6 @@
         } catch (e) {}
     };
 
-    // ==================== ADMIN PRODUCTS MANAGEMENT ====================
     window.handleProductImageUpload = function(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -3017,7 +2985,6 @@
         }).join("");
     }
 
-    // ==================== ADMIN CONFIG & SERVICES ====================
     function renderAdminServicesList() {
         const list = document.getElementById("adminServicesList");
         list.innerHTML = "";
