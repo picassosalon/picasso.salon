@@ -77,7 +77,6 @@ jobs:
 
               const diffMinutes = (apptDate.getTime() - now) / 60000;
 
-              // إرسال التذكير عندما يصبح المتبقي بين 10 و17 دقيقة قبل الموعد
               if (diffMinutes > 10 && diffMinutes <= 17) {
                 const customerName = data.customerName || data.name || "صديقنا";
                 const serviceName = data.serviceName || data.service || "حجزك";
@@ -85,12 +84,12 @@ jobs:
                 await admin.messaging().send({
                   token: data.fcmToken,
                   notification: {
-                    title: "تذكير بموعدك في Picasso ✂️",
+                    title: "تذكير بموعدك في Picasso",
                     body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
                   },
                   webpush: {
                     notification: {
-                      title: "تذكير بموعدك في Picasso ✂️",
+                      title: "تذكير بموعدك في Picasso",
                       body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
                     }
                   }
