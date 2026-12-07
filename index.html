@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <!-- منع التخزين المؤقت القديم لضمان وصول التحديثات فوراً -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
-    <!-- هوية التطبيق PWA -->
     <title>Picasso | حجز موعد ومتجر المنتجات</title>
     <meta name="application-name" content="Picasso">
     <meta name="apple-mobile-web-app-title" content="Picasso">
@@ -18,7 +16,6 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية مضيئة على خلفية داكنة) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
@@ -66,7 +63,6 @@
             overflow-x: hidden;
         }
 
-        /* الخلفية الداكنة والخطوط الذهبية المتوهجة */
         .ambient-gold-bg {
             position: fixed;
             inset: 0;
@@ -116,7 +112,48 @@
             z-index: 1;
         }
 
-        /* Header بدون إطار محيط */
+        .push-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(16, 18, 24, 0.96);
+            border: 1.5px solid var(--gold-bright);
+            box-shadow: var(--gold-glow);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 14px;
+        }
+
+        .push-banner.show {
+            display: flex;
+        }
+
+        .push-banner-text {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .push-banner-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .push-enable-btn {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #050608;
+            border: none;
+            border-radius: 11px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         header {
             padding: 6px 8px 18px;
             text-align: center;
@@ -144,11 +181,6 @@
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
-        }
-
-        .admin-btn:hover {
-            border-color: var(--gold-bright);
-            box-shadow: var(--gold-glow);
         }
 
         .install-app-btn {
@@ -198,7 +230,6 @@
             filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.55));
         }
 
-        /* كلمة Picasso بدون إطار وبنفس الطابع المائل الذهبي الفضي */
         h1#shopNameDisplay {
             font-size: 2.35rem;
             font-weight: 900;
@@ -250,7 +281,6 @@
             text-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
         }
 
-        /* شريط المواعيد */
         .hours-banner {
             display: flex;
             align-items: center;
@@ -292,7 +322,6 @@
             flex-shrink: 0;
         }
 
-        /* Main Mode Switcher */
         .mode-switcher {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -335,12 +364,6 @@
             font-weight: 800;
         }
 
-        .mode-btn:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
-        }
-
         .mode-btn.active {
             background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
             color: #050608;
@@ -353,7 +376,6 @@
             color: #050608;
         }
 
-        /* Sections */
         .section {
             margin-bottom: 22px;
         }
@@ -412,7 +434,6 @@
             font-weight: 800;
         }
 
-        /* Services */
         .services-list {
             display: flex;
             flex-direction: column;
@@ -430,12 +451,6 @@
             gap: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
-        }
-
-        .service-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.2);
         }
 
         .service-card.selected {
@@ -524,7 +539,6 @@
             filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
         }
 
-        /* Dates */
         .dates-scroll {
             display: flex;
             gap: 10px;
@@ -549,10 +563,6 @@
             flex-shrink: 0;
         }
 
-        .date-card:hover:not(.closed-day):not(.selected) {
-            border-color: var(--border-gold);
-        }
-
         .date-card.selected {
             background: var(--gold-bright);
             border-color: var(--gold-bright);
@@ -566,24 +576,10 @@
             background: #07080b;
         }
 
-        .date-day {
-            font-size: 0.8rem;
-            font-weight: 600;
-            opacity: 0.85;
-        }
+        .date-day { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
+        .date-num { font-size: 1.25rem; font-weight: 800; margin: 2px 0; }
+        .date-month { font-size: 0.78rem; opacity: 0.85; }
 
-        .date-num {
-            font-size: 1.25rem;
-            font-weight: 800;
-            margin: 2px 0;
-        }
-
-        .date-month {
-            font-size: 0.78rem;
-            opacity: 0.85;
-        }
-
-        /* Times */
         .times-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -601,10 +597,6 @@
             cursor: pointer;
             transition: 0.2s;
             color: var(--text-main);
-        }
-
-        .time-slot:hover:not(.booked) {
-            border-color: var(--gold);
         }
 
         .time-slot.selected {
@@ -627,7 +619,6 @@
             margin-top: 8px;
         }
 
-        /* Form Inputs */
         .form-card {
             background: var(--bg-card);
             border: 1px solid var(--border-gold);
@@ -659,14 +650,6 @@
             transition: 0.2s;
         }
 
-        .input-group input:focus,
-        .input-group textarea:focus,
-        .input-group select:focus {
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 10px rgba(250, 204, 21, 0.2);
-        }
-
-        /* Summary Box */
         .summary-box {
             background: var(--bg-card);
             border: 1.5px solid var(--border-gold);
@@ -696,19 +679,9 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .summary-row:last-of-type {
-            border-bottom: none;
-        }
-
-        .summary-label {
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
-
-        .summary-value {
-            font-weight: 700;
-            text-align: left;
-        }
+        .summary-row:last-of-type { border-bottom: none; }
+        .summary-label { color: var(--text-muted); flex-shrink: 0; }
+        .summary-value { font-weight: 700; text-align: left; }
 
         .summary-total {
             margin-top: 12px;
@@ -726,12 +699,7 @@
             text-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
         }
 
-        /* Action Buttons */
-        .actions-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .actions-stack { display: flex; flex-direction: column; gap: 10px; }
 
         .btn {
             width: 100%;
@@ -748,41 +716,11 @@
             transition: 0.2s;
         }
 
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #050608; box-shadow: var(--gold-glow); }
+        .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
+        .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-gold); }
 
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #050608;
-            box-shadow: var(--gold-glow);
-        }
-
-        .btn-gold:hover:not(:disabled) {
-            box-shadow: var(--gold-glow-strong);
-        }
-
-        .btn-whatsapp {
-            background: var(--whatsapp);
-            color: #ffffff;
-        }
-
-        .btn-whatsapp:hover:not(:disabled) {
-            background: var(--whatsapp-hover);
-        }
-
-        .btn-secondary {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-gold);
-        }
-
-        .btn-secondary:hover {
-            background: var(--bg-card-hover);
-        }
-
-        /* Products Store Styles */
         .category-tabs {
             display: flex;
             gap: 8px;
@@ -790,10 +728,6 @@
             padding-bottom: 6px;
             margin-bottom: 16px;
             scrollbar-width: none;
-        }
-
-        .category-tabs::-webkit-scrollbar {
-            display: none;
         }
 
         .cat-pill {
@@ -806,13 +740,11 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: 0.2s;
         }
 
         .cat-pill.active {
             background: var(--gold-bright);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
             color: #050608;
         }
 
@@ -823,12 +755,6 @@
             margin-bottom: 22px;
         }
 
-        @media (max-width: 420px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .product-card {
             background: var(--bg-card);
             border: 1.5px solid var(--border-gold);
@@ -836,12 +762,6 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: 0.2s;
-        }
-
-        .product-card.in-cart {
-            border-color: var(--gold-bright);
-            box-shadow: var(--gold-glow);
         }
 
         .product-img-wrap {
@@ -852,14 +772,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
         }
 
-        .product-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
         .product-gold-icon-badge {
             width: 66px;
@@ -867,17 +782,10 @@
             border-radius: 18px;
             background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.18), var(--bg-secondary) 75%);
             border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.25);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .product-gold-icon-badge svg {
-            width: 34px;
-            height: 34px;
-            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.4));
         }
 
         .product-cat-badge {
@@ -902,17 +810,8 @@
             gap: 10px;
         }
 
-        .product-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .product-price {
-            color: var(--gold-bright);
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
+        .product-title { font-size: 0.98rem; font-weight: 700; line-height: 1.4; }
+        .product-price { color: var(--gold-bright); font-size: 1.05rem; font-weight: 800; }
 
         .add-cart-btn {
             width: 100%;
@@ -924,12 +823,6 @@
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .add-cart-btn:hover {
-            background: var(--gold-bright);
-            color: #050608;
         }
 
         .qty-controls {
@@ -952,16 +845,9 @@
             font-weight: 800;
             font-size: 1.1rem;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
-        .qty-val {
-            font-weight: 800;
-            font-size: 1rem;
-            color: var(--text-main);
-        }
+        .qty-val { font-weight: 800; font-size: 1rem; }
 
         footer {
             text-align: center;
@@ -970,7 +856,6 @@
             margin-top: 28px;
         }
 
-        /* Bottom Navigation Bar */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -980,7 +865,6 @@
             background: rgba(7, 8, 12, 0.95);
             backdrop-filter: blur(12px);
             border-top: 1px solid rgba(250, 204, 21, 0.35);
-            box-shadow: 0 -6px 24px rgba(250, 204, 21, 0.14);
         }
 
         .bottom-nav-inner {
@@ -1005,7 +889,6 @@
             justify-content: center;
             gap: 2px;
             transform: translateY(-10px);
-            transition: 0.2s;
         }
 
         .nav-center-circle {
@@ -1022,13 +905,8 @@
             margin-bottom: 2px;
         }
 
-        .nav-center-circle svg {
-            width: 25px;
-            height: 25px;
-            color: #050608;
-        }
+        .nav-center-circle svg { width: 25px; height: 25px; color: #050608; }
 
-        /* Modals */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -1040,9 +918,7 @@
             padding: 16px;
         }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
 
         .modal-box {
             background: var(--bg-secondary);
@@ -1084,7 +960,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
 
         .close-btn {
@@ -1098,14 +973,12 @@
             font-size: 1.1rem;
         }
 
-        /* Confirmation Ticket Card */
         .ticket-card {
             background: var(--bg-card);
             border: 1.5px solid var(--gold-bright);
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             padding: 20px;
-            position: relative;
             margin-bottom: 16px;
         }
 
@@ -1121,19 +994,9 @@
             margin-bottom: 10px;
         }
 
-        .ticket-divider {
-            border-top: 1.5px dashed var(--border-gold);
-            margin: 14px 0;
-        }
+        .ticket-divider { border-top: 1.5px dashed var(--border-gold); margin: 14px 0; }
 
-        /* Admin Tabs & Stats */
-        .admin-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-
+        .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
         .tab-btn {
             padding: 10px 4px;
             border-radius: 12px;
@@ -1146,177 +1009,36 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             gap: 3px;
-            line-height: 1.25;
-            transition: 0.2s;
         }
 
-        .tab-btn .tab-icon {
-            font-size: 1.05rem;
-        }
+        .tab-btn.active { background: var(--gold-bright); color: #050608; border-color: var(--gold-bright); }
 
-        .tab-btn.active {
-            background: var(--gold-bright);
-            color: #050608;
-            border-color: var(--gold-bright);
-        }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 10px 8px; text-align: center; }
+        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
-        }
+        .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+        .admin-service-row { display: grid; grid-template-columns: 1fr 100px 80px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); font-size: 0.85rem; width: 100%; }
+        .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+        .admin-product-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
+        .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+        .edit-btn { background: rgba(234, 179, 8, 0.15); color: var(--gold-bright); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
 
-        .stat-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 10px 8px;
-            text-align: center;
-        }
-
-        .stat-num {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--gold-bright);
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .admin-item-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 10px;
-        }
-
-        .admin-service-row {
-            display: grid;
-            grid-template-columns: 1fr 100px 80px 36px;
-            gap: 8px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .admin-service-row input {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 8px;
-            color: var(--text-main);
-            font-size: 0.85rem;
-            width: 100%;
-        }
-
-        .admin-product-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 10px;
-            margin-bottom: 8px;
-        }
-
-        .admin-product-thumb {
-            width: 52px;
-            height: 52px;
-            border-radius: 10px;
-            object-fit: cover;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            flex-shrink: 0;
-        }
-
-        .del-btn {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 8px;
-            height: 36px;
-            padding: 0 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.82rem;
-        }
-
-        .edit-btn {
-            background: rgba(234, 179, 8, 0.15);
-            color: var(--gold-bright);
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            border-radius: 8px;
-            height: 36px;
-            padding: 0 10px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.82rem;
-        }
-
-        .booking-badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
+        .booking-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
         .badge-pending { background: rgba(234, 179, 8, 0.18); color: var(--gold-bright); }
         .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
-        .booking-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
+        .booking-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .booking-actions button { flex: 1; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
-        .booking-actions button {
-            flex: 1;
-            padding: 7px;
-            border-radius: 8px;
-            border: none;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-        }
+        .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+        .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 8px 4px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .admin-slot-btn.blocked { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; text-decoration: line-through; }
 
-        /* Break / Block Slots Grid in Admin */
-        .admin-slots-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
-            margin-top: 10px;
-        }
-
-        .admin-slot-btn {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-radius: 8px;
-            padding: 8px 4px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .admin-slot-btn.blocked {
-            background: rgba(239, 68, 68, 0.2);
-            border-color: var(--danger);
-            color: #fca5a5;
-            text-decoration: line-through;
-        }
-
-        /* Toast */
         .toast {
             position: fixed;
             bottom: 88px;
@@ -1337,10 +1059,7 @@
             max-width: 92%;
         }
 
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     </style>
 </head>
 <body>
@@ -1368,6 +1087,14 @@
 </svg>
 
 <div class="container">
+    <div class="push-banner" id="pushPermissionBanner">
+        <div>
+            <div class="push-banner-text">🔔 فعّل إشعارات التذكير بمواعيدك</div>
+            <div class="push-banner-sub">ليصلك تنبيه تلقائي قبل موعدك بـ 15 دقيقة</div>
+        </div>
+        <button type="button" class="push-enable-btn" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
+    </div>
+
     <header>
         <div class="top-controls-row">
             <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
@@ -1414,7 +1141,6 @@
         </div>
     </header>
 
-    <!-- Main Switcher -->
     <div class="mode-switcher">
         <button type="button" class="mode-btn active" id="modeBookingBtn" onclick="switchMainMode('booking')">
             <span class="mode-btn-left">
@@ -1442,7 +1168,6 @@
         </button>
     </div>
 
-    <!-- ==================== BOOKING SECTION ==================== -->
     <div id="bookingView">
         <section class="section">
             <div class="section-header-luxury">
@@ -1523,7 +1248,6 @@
         </div>
     </div>
 
-    <!-- ==================== PRODUCTS STORE SECTION ==================== -->
     <div id="productsView" style="display: none;">
         <section class="section">
             <div class="section-header-luxury">
@@ -1589,7 +1313,6 @@
     </footer>
 </div>
 
-<!-- Bottom Navigation Bar -->
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
         <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
@@ -1603,7 +1326,6 @@
     </div>
 </nav>
 
-<!-- Booking Confirmation Ticket Modal -->
 <div class="modal-overlay" id="ticketModal">
     <div class="modal-box" style="max-width: 440px;">
         <div class="modal-header">
@@ -1654,7 +1376,6 @@
     </div>
 </div>
 
-<!-- Product Order Confirmation Ticket Modal -->
 <div class="modal-overlay" id="orderTicketModal">
     <div class="modal-box" style="max-width: 440px;">
         <div class="modal-header">
@@ -1705,7 +1426,6 @@
     </div>
 </div>
 
-<!-- Password Modal -->
 <div class="modal-overlay" id="passwordModal">
     <div class="modal-box" style="max-width: 380px;">
         <div class="modal-header">
@@ -1723,7 +1443,6 @@
     </div>
 </div>
 
-<!-- Admin Modal -->
 <div class="modal-overlay" id="settingsModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1736,19 +1455,19 @@
 
         <div class="admin-tabs">
             <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
-                <span class="tab-icon">⚙️</span>
+                <span>⚙️</span>
                 <span>الإعدادات</span>
             </button>
             <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
-                <span class="tab-icon">📅</span>
+                <span>📅</span>
                 <span>الحجوزات</span>
             </button>
             <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
-                <span class="tab-icon">📦</span>
+                <span>📦</span>
                 <span>الطلبات</span>
             </button>
             <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
-                <span class="tab-icon">🛍️</span>
+                <span>🛍️</span>
                 <span>المنتجات</span>
             </button>
         </div>
@@ -1756,17 +1475,14 @@
         <div id="adminConfigTab">
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
                 <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
-                
                 <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
                     <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold);">
                     <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
                 </label>
-
                 <div class="input-group">
                     <label for="adminBreakDateSelect">اختر اليوم لقفل أو فتح ساعات محددة:</label>
                     <select id="adminBreakDateSelect" onchange="renderAdminBreakSlots()"></select>
                 </div>
-                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">اضغط على أي ساعة لقفلها (استراحة) أو إعادة فتحها:</p>
                 <div class="admin-slots-grid" id="adminBreakSlotsGrid"></div>
             </div>
 
@@ -1792,42 +1508,26 @@
             <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold-bright);">الخدمات والأسعار</h3>
             <div id="adminServicesList"></div>
             <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()">+ إضافة خدمة جديدة</button>
-
             <button type="button" class="btn btn-gold" onclick="saveAdminSettings()">💾 حفظ التغييرات</button>
         </div>
 
         <div id="adminBookingsTab" style="display: none;">
             <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-num" id="statTodayCount">0</div>
-                    <div class="stat-label">حجوزات اليوم</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-num" id="statConfirmedCount">0</div>
-                    <div class="stat-label">حجوزات مؤكدة</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-num" id="statTodayRevenue">0</div>
-                    <div class="stat-label">دخل اليوم (ل.س)</div>
-                </div>
+                <div class="stat-box"><div class="stat-num" id="statTodayCount">0</div><div class="stat-label">حجوزات اليوم</div></div>
+                <div class="stat-box"><div class="stat-num" id="statConfirmedCount">0</div><div class="stat-label">حجوزات مؤكدة</div></div>
+                <div class="stat-box"><div class="stat-num" id="statTodayRevenue">0</div><div class="stat-label">دخل اليوم (ل.س)</div></div>
             </div>
-
-            <div id="bookingsListContainer">
-                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل الحجوزات...</p>
-            </div>
+            <div id="bookingsListContainer"></div>
         </div>
 
         <div id="adminOrdersTab" style="display: none;">
-            <div id="ordersListContainer">
-                <p style="text-align:center; color: var(--text-muted); padding: 20px;">جاري تحميل طلبات المنتجات...</p>
-            </div>
+            <div id="ordersListContainer"></div>
         </div>
 
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card" style="border-color: var(--border-gold);">
                 <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
-                
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodCategoryInput">القسم</label>
                     <select id="prodCategoryInput">
@@ -1837,29 +1537,24 @@
                         <option value="oils">الزيوت</option>
                     </select>
                 </div>
-
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodNameInput">اسم المنتج</label>
                     <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت قوي / زيت لحية">
                 </div>
-
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodPriceInput">السعر (ل.س)</label>
                     <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
                 </div>
-
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodImageFile">صورة المنتج (اختر من الجوال أو ضع رابطاً)</label>
+                    <label for="prodImageFile">صورة المنتج</label>
                     <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
                     <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
                 </div>
-
                 <div style="display: flex; gap: 8px;">
                     <button type="button" class="btn btn-gold" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()">💾 حفظ المنتج</button>
                     <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()">إلغاء التعديل</button>
                 </div>
             </div>
-
             <h4 style="margin: 14px 0 8px; color: var(--text-main); font-size: 0.95rem;">المنتجات المضافة حالياً:</h4>
             <div id="adminProductsList"></div>
         </div>
@@ -1924,16 +1619,99 @@
         orderBy,
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+        getMessaging,
+        getToken,
+        onMessage
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-    const APP_VERSION = "4.0";
+    const APP_VERSION = "4.1";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
+    const VAPID_PUBLIC_KEY = "BHfHURS7prziJ-nspEc_KUOh5ANHefCx8yAalNoVtHY6TENft-MobeIgATDRKWP3yJffzZBettmfZNaPVSTE8eE";
 
     const firebaseConfig = {
-        projectId: "picasso-barber"
+        apiKey: "AIzaSyAPhKwKFVw_6ds1W_unCCrrZ1DHUiXdmhY",
+        authDomain: "picasso-barber.firebaseapp.com",
+        projectId: "picasso-barber",
+        storageBucket: "picasso-barber.firebasestorage.app",
+        messagingSenderId: "555057160819",
+        appId: "1:555057160819:web:53c06606d2cd0e82880006",
+        measurementId: "G-BSRJZ1Q2TG"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    let messaging = null;
+    let currentFcmToken = localStorage.getItem("picasso_fcm_token") || "";
+
+    async function initMessagingAndBanner() {
+        const banner = document.getElementById("pushPermissionBanner");
+        if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+
+        try {
+            messaging = getMessaging(app);
+            const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+
+            if (Notification.permission === "granted") {
+                if (banner) banner.classList.remove("show");
+                const token = await getToken(messaging, {
+                    vapidKey: VAPID_PUBLIC_KEY,
+                    serviceWorkerRegistration: swReg
+                });
+                if (token) {
+                    currentFcmToken = token;
+                    localStorage.setItem("picasso_fcm_token", token);
+                }
+            } else if (Notification.permission === "default") {
+                if (banner) banner.classList.add("show");
+            }
+
+            onMessage(messaging, (payload) => {
+                const title = payload?.notification?.title || "Picasso — تذكير بموعدك ✂️";
+                const body = payload?.notification?.body || "موعدك بعد 15 دقيقة تقريباً";
+                showToast(`🔔 ${title}: ${body}`);
+            });
+        } catch (err) {
+            if (Notification.permission === "default" && banner) {
+                banner.classList.add("show");
+            }
+        }
+    }
+
+    window.requestPushNotificationsNow = async function() {
+        const btn = document.getElementById("enablePushBtn");
+        const banner = document.getElementById("pushPermissionBanner");
+        if (!("Notification" in window)) {
+            showToast("⚠️ متصفحك لا يدعم إشعارات الويب");
+            return;
+        }
+        if (btn) btn.disabled = true;
+        try {
+            const permission = await Notification.requestPermission();
+            if (permission === "granted") {
+                if (banner) banner.classList.remove("show");
+                const swReg = await navigator.serviceWorker.ready;
+                if (!messaging) messaging = getMessaging(app);
+                const token = await getToken(messaging, {
+                    vapidKey: VAPID_PUBLIC_KEY,
+                    serviceWorkerRegistration: swReg
+                });
+                if (token) {
+                    currentFcmToken = token;
+                    localStorage.setItem("picasso_fcm_token", token);
+                }
+                showToast("✅ تم تفعيل إشعارات التذكير بنجاح!");
+            } else if (permission === "denied") {
+                if (banner) banner.classList.remove("show");
+                showToast("⚠️ تم حظر الإشعارات، يمكنك تفعيلها من إعدادات المتصفح");
+            }
+        } catch (e) {
+            showToast("⚠️ تعذر تفعيل الإشعارات حالياً");
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    };
 
     const DEFAULT_CONFIG = {
         appVersion: APP_VERSION,
@@ -1974,9 +1752,7 @@
         oils: "الزيوت"
     };
 
-    function cloneConfig(obj) {
-        return JSON.parse(JSON.stringify(obj));
-    }
+    function cloneConfig(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     function getLocalIsoDate(dateObj = new Date()) {
         const y = dateObj.getFullYear();
@@ -1990,9 +1766,7 @@
     if (!Array.isArray(appConfig.services) || !appConfig.services.length) appConfig.services = cloneConfig(DEFAULT_CONFIG.services);
     if (!appConfig.blockedSlots || typeof appConfig.blockedSlots !== "object") appConfig.blockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
-    if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") {
-        appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
-    }
+    if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
 
     let selectedServiceIds = [];
     let selectedDateObj = null;
@@ -2039,18 +1813,6 @@
     onSnapshot(configDocRef, (snap) => {
         if (snap.exists()) {
             const data = snap.data();
-
-            if (data.appVersion && data.appVersion !== APP_VERSION) {
-                const reloadedFor = sessionStorage.getItem("picasso_reloaded_ver");
-                if (reloadedFor !== data.appVersion) {
-                    sessionStorage.setItem("picasso_reloaded_ver", data.appVersion);
-                    localStorage.removeItem("picasso_config_cache");
-                    const cleanUrl = window.location.origin + window.location.pathname + "?v=" + encodeURIComponent(data.appVersion);
-                    window.location.replace(cleanUrl);
-                    return;
-                }
-            }
-
             const mergedWa = (!data.whatsappNumber || data.whatsappNumber === "963900000000")
                 ? SALON_WHATSAPP_DEFAULT
                 : data.whatsappNumber;
@@ -2070,21 +1832,15 @@
             setDoc(configDocRef, appConfig, { merge: true }).catch(() => {});
         }
         applyConfigToUI();
-    }, () => {
-        applyConfigToUI();
-    });
+    }, () => applyConfigToUI());
 
-    const bookingsQuery = query(bookingsColRef, orderBy("createdAt", "desc"));
-    onSnapshot(bookingsQuery, (snapshot) => {
+    onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderTimes();
         renderAdminBookings();
-    }, () => {
-        renderTimes();
-    });
+    }, () => renderTimes());
 
-    const ordersQuery = query(ordersColRef, orderBy("createdAt", "desc"));
-    onSnapshot(ordersQuery, (snapshot) => {
+    onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allProductOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAdminOrders();
     }, () => {});
@@ -2106,31 +1862,17 @@
     }
 
     function getServiceIconSvg(type) {
-        if (type === "crown") {
-            return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
-        }
-        if (type === "beard") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
-        }
-        if (type === "child") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
-        }
-        if (type === "steam") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
-        }
+        if (type === "crown") return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
+        if (type === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
+        if (type === "child") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
+        if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.8"></circle><circle cx="6" cy="18" r="2.8"></circle><line x1="20" y1="4" x2="8.3" y2="15.8"></line><line x1="14.5" y1="14.5" x2="20" y2="20"></line><line x1="8.3" y1="8.2" x2="12" y2="12"></line></svg>`;
     }
 
     function getProductGoldIconSvg(cat) {
-        if (cat === "oils") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
-        }
-        if (cat === "beard") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
-        }
-        if (cat === "skin") {
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
-        }
+        if (cat === "oils") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
+        if (cat === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
+        if (cat === "skin") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
         return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
 
@@ -2173,25 +1915,20 @@
         const daysAr = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
         const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
         const list = [];
-
         for (let i = 0; i < 14; i++) {
             const d = new Date();
             d.setDate(d.getDate() + i);
             const iso = getLocalIsoDate(d);
             const dayIndex = d.getDay();
-            const dayName = daysAr[dayIndex];
-            const dayNum = d.getDate();
-            const monthName = monthsAr[d.getMonth()];
-            const isMonday = dayIndex === 1;
-            const isClosed = appConfig.closeMondays && isMonday;
+            const isClosed = appConfig.closeMondays && dayIndex === 1;
             list.push({
                 iso,
-                dayName,
-                dayNum,
-                monthName,
+                dayName: daysAr[dayIndex],
+                dayNum: d.getDate(),
+                monthName: monthsAr[d.getMonth()],
                 isToday: i === 0,
                 isClosed,
-                label: `${dayName} ${dayNum} ${monthName}`
+                label: `${daysAr[dayIndex]} ${d.getDate()} ${monthsAr[d.getMonth()]}`
             });
         }
         return list;
@@ -2201,12 +1938,10 @@
         const container = document.getElementById("datesList");
         container.innerHTML = "";
         const days = getUpcomingDaysList();
-
         if (!selectedDateObj || days.find(d => d.iso === selectedDateObj.iso)?.isClosed) {
             const firstOpen = days.find(d => !d.isClosed) || days[0];
             selectedDateObj = { iso: firstOpen.iso, label: firstOpen.label };
         }
-
         days.forEach(d => {
             const isSelected = selectedDateObj && selectedDateObj.iso === d.iso;
             const card = document.createElement("div");
@@ -2235,11 +1970,7 @@
         const grid = document.getElementById("timesGrid");
         grid.innerHTML = "";
         const dateIso = selectedDateObj?.iso || "";
-
-        const bookedForDay = allBookings
-            .filter(b => b.dateIso === dateIso && b.status !== "cancelled")
-            .map(b => b.time);
-
+        const bookedForDay = allBookings.filter(b => b.dateIso === dateIso && b.status !== "cancelled").map(b => b.time);
         const adminBlockedForDay = (appConfig.blockedSlots && appConfig.blockedSlots[dateIso]) || [];
 
         TIME_SLOTS.forEach(slot => {
@@ -2268,26 +1999,15 @@
         const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
 
-        document.getElementById("summaryServices").textContent = chosen.length
-            ? chosen.map(s => s.name).join(" + ")
-            : "لم يتم اختيار خدمة";
-
-        document.getElementById("summaryDateTime").textContent = (selectedDateObj && selectedTime)
-            ? `${selectedDateObj.label} • الساعة ${selectedTime}`
-            : "يرجى اختيار اليوم والوقت";
-
+        document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(s => s.name).join(" + ") : "لم يتم اختيار خدمة";
+        document.getElementById("summaryDateTime").textContent = (selectedDateObj && selectedTime) ? `${selectedDateObj.label} • الساعة ${selectedTime}` : "يرجى اختيار اليوم والوقت";
         document.getElementById("summaryDuration").textContent = `${duration} دقيقة تقريباً`;
         document.getElementById("summaryTotal").textContent = `${total.toLocaleString()} ل.س`;
     }
 
     function buildBookingMessage(name, phone, notes, dateLabel, time, servicesNames, total) {
         let msg = `حجز موعد جديد في صالون ${appConfig.shopName}\n`;
-        msg += `👤 الاسم: ${name}\n`;
-        msg += `📱 الموبايل: ${phone}\n`;
-        msg += `📅 اليوم: ${dateLabel}\n`;
-        msg += `🕒 الوقت: ${time}\n`;
-        msg += `✂️ الخدمات: ${servicesNames.join(" + ")}\n`;
-        msg += `💰 المجموع: ${total.toLocaleString()} ل.س`;
+        msg += `👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${dateLabel}\n🕒 الوقت: ${time}\n✂️ الخدمات: ${servicesNames.join(" + ")}\n💰 المجموع: ${total.toLocaleString()} ل.س`;
         if (notes) msg += `\n📝 ملاحظات: ${notes}`;
         return msg;
     }
@@ -2297,24 +2017,12 @@
         const phone = document.getElementById("customerPhone").value.trim();
         const notes = document.getElementById("customerNotes").value.trim();
 
-        if (!selectedServiceIds.length) {
-            showToast("⚠️ يرجى اختيار خدمة واحدة على الأقل");
-            return;
-        }
-        if (!selectedDateObj || !selectedTime) {
-            showToast("⚠️ يرجى اختيار اليوم والساعة المناسبة");
-            return;
-        }
-        if (!name || !phone) {
-            showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
-            return;
-        }
+        if (!selectedServiceIds.length) return showToast("⚠️ يرجى اختيار خدمة واحدة على الأقل");
+        if (!selectedDateObj || !selectedTime) return showToast("⚠️ يرجى اختيار اليوم والساعة المناسبة");
+        if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
         const adminBlockedForDay = (appConfig.blockedSlots && appConfig.blockedSlots[selectedDateObj.iso]) || [];
-        const alreadyBooked = allBookings.some(
-            b => b.dateIso === selectedDateObj.iso && b.time === selectedTime && b.status !== "cancelled"
-        ) || adminBlockedForDay.includes(selectedTime);
-
+        const alreadyBooked = allBookings.some(b => b.dateIso === selectedDateObj.iso && b.time === selectedTime && b.status !== "cancelled") || adminBlockedForDay.includes(selectedTime);
         if (alreadyBooked) {
             showToast("⚠️ عذراً، هذا الوقت غير متاح الآن، اختر وقتاً آخر");
             renderTimes();
@@ -2335,19 +2043,20 @@
             await addDoc(bookingsColRef, {
                 customerName: name,
                 customerPhone: phone,
-                notes: notes,
+                notes,
                 dateIso: currentDateObj.iso,
                 dateLabel: currentDateObj.label,
                 time: currentTime,
                 services: servicesNames,
                 totalPrice: total,
                 totalDuration: duration,
+                fcmToken: currentFcmToken || "",
+                reminderSent: false,
                 status: "pending",
                 createdAt: serverTimestamp()
             });
 
             const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total);
-
             lastConfirmedTicket = {
                 shopName: appConfig.shopName,
                 customerName: name,
@@ -2355,8 +2064,8 @@
                 dateLabel: currentDateObj.label,
                 time: currentTime,
                 services: servicesNames.join(" + "),
-                total: total,
-                duration: duration,
+                total,
+                duration,
                 text: waText
             };
             openTicketModal(lastConfirmedTicket);
@@ -2375,25 +2084,18 @@
 
     window.sendBookingToWhatsapp = function() {
         if (!lastConfirmedTicket) return;
-        const cleanNum = getSalonWhatsappNumber();
-        window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(lastConfirmedTicket.text)}`, "_blank");
+        window.open(`https://wa.me/${getSalonWhatsappNumber()}?text=${encodeURIComponent(lastConfirmedTicket.text)}`, "_blank");
     };
 
     window.copyBookingText = function() {
         const name = document.getElementById("customerName").value.trim() || "غير محدد";
         const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
         const notes = document.getElementById("customerNotes").value.trim();
-
-        if (!selectedServiceIds.length || !selectedDateObj || !selectedTime) {
-            showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
-            return;
-        }
+        if (!selectedServiceIds.length || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
         const chosen = appConfig.services.filter(s => selectedServiceIds.includes(s.id));
         const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
         const text = buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(s => s.name), total);
-        navigator.clipboard.writeText(text).then(() => {
-            showToast("📋 تم نسخ تفاصيل الحجز!");
-        });
+        navigator.clipboard.writeText(text).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
     };
 
     function openTicketModal(ticket) {
@@ -2406,16 +2108,8 @@
         document.getElementById("ticketModal").classList.add("active");
     }
 
-    window.closeTicketModal = function() {
-        document.getElementById("ticketModal").classList.remove("active");
-    };
-
-    window.copyTicketDetails = function() {
-        if (!lastConfirmedTicket) return;
-        navigator.clipboard.writeText(lastConfirmedTicket.text).then(() => {
-            showToast("📋 تم نسخ بطاقة الموعد!");
-        });
-    };
+    window.closeTicketModal = function() { document.getElementById("ticketModal").classList.remove("active"); };
+    window.copyTicketDetails = function() { if (lastConfirmedTicket) navigator.clipboard.writeText(lastConfirmedTicket.text).then(() => showToast("📋 تم نسخ بطاقة الموعد!")); };
 
     function openOrderTicketModal(orderTicket) {
         document.getElementById("orderTicketShopName").textContent = orderTicket.shopName;
@@ -2423,35 +2117,19 @@
         document.getElementById("orderTicketPhone").textContent = orderTicket.customerPhone;
         document.getElementById("orderTicketItems").textContent = orderTicket.itemsSummaryText;
         document.getElementById("orderTicketTotal").textContent = `${Number(orderTicket.total).toLocaleString()} ل.س`;
-
         const notesRow = document.getElementById("orderTicketNotesRow");
-        const notesVal = document.getElementById("orderTicketNotes");
         if (orderTicket.notes) {
-            notesVal.textContent = orderTicket.notes;
+            document.getElementById("orderTicketNotes").textContent = orderTicket.notes;
             notesRow.style.display = "flex";
         } else {
             notesRow.style.display = "none";
         }
-
         document.getElementById("orderTicketModal").classList.add("active");
     }
 
-    window.closeOrderTicketModal = function() {
-        document.getElementById("orderTicketModal").classList.remove("active");
-    };
-
-    window.sendOrderToWhatsapp = function() {
-        if (!lastConfirmedOrderTicket) return;
-        const cleanNum = getSalonWhatsappNumber();
-        window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(lastConfirmedOrderTicket.text)}`, "_blank");
-    };
-
-    window.copyOrderTicketDetails = function() {
-        if (!lastConfirmedOrderTicket) return;
-        navigator.clipboard.writeText(lastConfirmedOrderTicket.text).then(() => {
-            showToast("📋 تم نسخ بطاقة الطلب!");
-        });
-    };
+    window.closeOrderTicketModal = function() { document.getElementById("orderTicketModal").classList.remove("active"); };
+    window.sendOrderToWhatsapp = function() { if (lastConfirmedOrderTicket) window.open(`https://wa.me/${getSalonWhatsappNumber()}?text=${encodeURIComponent(lastConfirmedOrderTicket.text)}`, "_blank"); };
+    window.copyOrderTicketDetails = function() { if (lastConfirmedOrderTicket) navigator.clipboard.writeText(lastConfirmedOrderTicket.text).then(() => showToast("📋 تم نسخ بطاقة الطلب!")); };
 
     window.filterProducts = function(cat, btnEl) {
         currentProductCategory = cat;
@@ -2464,57 +2142,28 @@
         const grid = document.getElementById("productsGrid");
         if (!grid) return;
         grid.innerHTML = "";
-
-        const filtered = (appConfig.products || []).filter(p =>
-            currentProductCategory === "all" ? true : p.category === currentProductCategory
-        );
-
+        const filtered = (appConfig.products || []).filter(p => currentProductCategory === "all" ? true : p.category === currentProductCategory);
         if (!filtered.length) {
             grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 24px;">لا توجد منتجات في هذا القسم حالياً.</p>`;
             return;
         }
-
         filtered.forEach(prod => {
             const qty = productCart[prod.id] || 0;
             const card = document.createElement("div");
             card.className = `product-card ${qty > 0 ? "in-cart" : ""}`;
-
-            const imgHtml = prod.image
-                ? `<img src="${prod.image}" alt="${prod.name}">`
-                : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
-
+            const imgHtml = prod.image ? `<img src="${prod.image}" alt="${prod.name}">` : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
             const controlHtml = qty > 0
-                ? `<div class="qty-controls">
-                        <button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', -1)">−</button>
-                        <span class="qty-val">${qty}</span>
-                        <button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', 1)">+</button>
-                   </div>`
+                ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', -1)">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', 1)">+</button></div>`
                 : `<button type="button" class="add-cart-btn" onclick="changeProductQty('${prod.id}', 1)">+ إضافة للطلب</button>`;
-
-            card.innerHTML = `
-                <div class="product-img-wrap">
-                    ${imgHtml}
-                    <span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span>
-                </div>
-                <div class="product-body">
-                    <div>
-                        <div class="product-title">${prod.name}</div>
-                        <div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div>
-                    </div>
-                    ${controlHtml}
-                </div>
-            `;
+            card.innerHTML = `<div class="product-img-wrap">${imgHtml}<span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span></div><div class="product-body"><div><div class="product-title">${prod.name}</div><div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div></div>${controlHtml}</div>`;
             grid.appendChild(card);
         });
     }
 
     window.changeProductQty = function(prodId, delta) {
         const next = (productCart[prodId] || 0) + delta;
-        if (next <= 0) {
-            delete productCart[prodId];
-        } else {
-            productCart[prodId] = next;
-        }
+        if (next <= 0) delete productCart[prodId];
+        else productCart[prodId] = next;
         renderProducts();
         updateCartSummary();
     };
@@ -2523,30 +2172,21 @@
         const summaryEl = document.getElementById("cartItemsSummary");
         const totalEl = document.getElementById("cartTotalPrice");
         if (!summaryEl || !totalEl) return;
-
-        const entries = Object.entries(productCart)
-            .map(([id, qty]) => {
-                const prod = (appConfig.products || []).find(p => p.id === id);
-                return prod ? { prod, qty } : null;
-            })
-            .filter(Boolean);
-
+        const entries = Object.entries(productCart).map(([id, qty]) => {
+            const prod = (appConfig.products || []).find(p => p.id === id);
+            return prod ? { prod, qty } : null;
+        }).filter(Boolean);
         if (!entries.length) {
             summaryEl.innerHTML = "لم تقم بإضافة أي منتج بعد";
             totalEl.textContent = "0 ل.س";
             return;
         }
-
         let total = 0;
         summaryEl.innerHTML = entries.map(({ prod, qty }) => {
             const sub = Number(prod.price) * qty;
             total += sub;
-            return `<div class="summary-row">
-                <span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span>
-                <span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span>
-            </div>`;
+            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span><span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
         }).join("");
-
         totalEl.textContent = `${total.toLocaleString()} ل.س`;
     }
 
@@ -2554,67 +2194,28 @@
         const name = document.getElementById("orderCustomerName").value.trim();
         const phone = document.getElementById("orderCustomerPhone").value.trim();
         const notes = document.getElementById("orderCustomerNotes").value.trim();
-
-        const entries = Object.entries(productCart)
-            .map(([id, qty]) => {
-                const prod = (appConfig.products || []).find(p => p.id === id);
-                return prod ? { prod, qty } : null;
-            })
-            .filter(Boolean);
-
-        if (!entries.length) {
-            showToast("⚠️ يرجى إضافة منتج واحد على الأقل للطلب");
-            return;
-        }
-        if (!name || !phone) {
-            showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
-            return;
-        }
+        const entries = Object.entries(productCart).map(([id, qty]) => {
+            const prod = (appConfig.products || []).find(p => p.id === id);
+            return prod ? { prod, qty } : null;
+        }).filter(Boolean);
+        if (!entries.length) return showToast("⚠️ يرجى إضافة منتج واحد على الأقل للطلب");
+        if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
         let total = 0;
         const itemsSummary = entries.map(({ prod, qty }) => {
-            const sub = Number(prod.price) * qty;
-            total += sub;
+            total += Number(prod.price) * qty;
             return `${prod.name} × ${qty}`;
         });
-
-        const lines = entries.map(({ prod, qty }) => {
-            const sub = Number(prod.price) * qty;
-            return `• ${prod.name} (الكمية: ${qty}) = ${sub.toLocaleString()} ل.س`;
-        }).join("\n");
+        const lines = entries.map(({ prod, qty }) => `• ${prod.name} (الكمية: ${qty}) = ${(Number(prod.price) * qty).toLocaleString()} ل.س`).join("\n");
 
         const btn1 = document.getElementById("submitOrderOnlyBtn");
         btn1.disabled = true;
-
         try {
-            await addDoc(ordersColRef, {
-                customerName: name,
-                customerPhone: phone,
-                notes: notes,
-                items: itemsSummary,
-                totalPrice: total,
-                status: "pending",
-                createdAt: serverTimestamp()
-            });
-
-            let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n`;
-            msg += `👤 الاسم: ${name}\n`;
-            msg += `📱 الموبايل: ${phone}\n`;
-            msg += `🛍️ المنتجات المطلوبة:\n${lines}\n`;
-            msg += `💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
+            await addDoc(ordersColRef, { customerName: name, customerPhone: phone, notes, items: itemsSummary, totalPrice: total, status: "pending", createdAt: serverTimestamp() });
+            let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n🛍️ المنتجات المطلوبة:\n${lines}\n💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
             if (notes) msg += `\n📍 العنوان / ملاحظات: ${notes}`;
-
-            lastConfirmedOrderTicket = {
-                shopName: appConfig.shopName,
-                customerName: name,
-                customerPhone: phone,
-                itemsSummaryText: itemsSummary.join(" ، "),
-                notes: notes,
-                total: total,
-                text: msg
-            };
+            lastConfirmedOrderTicket = { shopName: appConfig.shopName, customerName: name, customerPhone: phone, itemsSummaryText: itemsSummary.join(" ، "), notes, total, text: msg };
             openOrderTicketModal(lastConfirmedOrderTicket);
-
             productCart = {};
             document.getElementById("orderCustomerName").value = "";
             document.getElementById("orderCustomerPhone").value = "";
@@ -2634,13 +2235,10 @@
         setTimeout(() => document.getElementById("adminPassInput").focus(), 100);
     };
 
-    window.closePasswordModal = function() {
-        document.getElementById("passwordModal").classList.remove("active");
-    };
+    window.closePasswordModal = function() { document.getElementById("passwordModal").classList.remove("active"); };
 
     window.verifyAdminPassword = function() {
-        const val = document.getElementById("adminPassInput").value;
-        if (val === "picasso1996") {
+        if (document.getElementById("adminPassInput").value === "picasso1996") {
             closePasswordModal();
             openSettingsModal();
         } else {
@@ -2654,7 +2252,6 @@
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
-
         switchAdminTab("config");
         populateBreakDatesSelect();
         renderAdminBreakSlots();
@@ -2666,181 +2263,89 @@
         document.getElementById("settingsModal").classList.add("active");
     }
 
-    window.closeSettingsModal = function() {
-        document.getElementById("settingsModal").classList.remove("active");
-    };
+    window.closeSettingsModal = function() { document.getElementById("settingsModal").classList.remove("active"); };
 
     window.switchAdminTab = function(tab) {
-        document.getElementById("adminConfigTab").style.display = tab === "config" ? "block" : "none";
-        document.getElementById("adminBookingsTab").style.display = tab === "bookings" ? "block" : "none";
-        document.getElementById("adminOrdersTab").style.display = tab === "orders" ? "block" : "none";
-        document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
-
-        document.getElementById("tabConfigBtn").classList.toggle("active", tab === "config");
-        document.getElementById("tabBookingsBtn").classList.toggle("active", tab === "bookings");
-        document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
-        document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+        ["config", "bookings", "orders", "products"].forEach(t => {
+            document.getElementById(`admin${t[0].toUpperCase() + t.slice(1)}Tab`).style.display = tab === t ? "block" : "none";
+            document.getElementById(`tab${t[0].toUpperCase() + t.slice(1)}Btn`).classList.toggle("active", tab === t);
+        });
     };
 
     function renderAdminBookings() {
         const container = document.getElementById("bookingsListContainer");
         if (!container) return;
-
         const todayIso = getLocalIsoDate(new Date());
         const todayActive = allBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
         const confirmedAll = allBookings.filter(b => b.status === "confirmed");
         const todayRev = todayActive.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
-
-        const c1 = document.getElementById("statTodayCount");
-        const c2 = document.getElementById("statConfirmedCount");
-        const c3 = document.getElementById("statTodayRevenue");
-        if (c1) c1.textContent = todayActive.length;
-        if (c2) c2.textContent = confirmedAll.length;
-        if (c3) c3.textContent = todayRev.toLocaleString();
+        document.getElementById("statTodayCount").textContent = todayActive.length;
+        document.getElementById("statConfirmedCount").textContent = confirmedAll.length;
+        document.getElementById("statTodayRevenue").textContent = todayRev.toLocaleString();
 
         if (!allBookings.length) {
             container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات مسجلة حالياً.</p>`;
             return;
         }
-
         container.innerHTML = allBookings.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `
-                <div class="admin-item-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <strong style="font-size:1rem;">${b.customerName}</strong>
-                        <span class="booking-badge ${badgeClass}">${statusText}</span>
-                    </div>
-                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
-                        📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})
-                    </div>
-                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">
-                        ✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)
-                    </div>
-                    ${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}
-                    <div class="booking-actions">
-                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button>
-                        <button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button>
-                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button>
-                    </div>
-                </div>
-            `;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${b.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
     window.updateBookingStatus = async function(id, status) {
-        try {
-            await updateDoc(doc(db, "bookings", id), { status });
-            showToast("✅ تم تحديث حالة الحجز");
-        } catch (e) {
-            showToast("❌ تعذر تحديث الحجز");
-        }
+        try { await updateDoc(doc(db, "bookings", id), { status }); showToast("✅ تم تحديث حالة الحجز"); } catch (e) { showToast("❌ تعذر تحديث الحجز"); }
     };
 
     window.deleteBookingItem = async function(id) {
-        try {
-            await deleteDoc(doc(db, "bookings", id));
-            showToast("🗑️ تم حذف الحجز");
-        } catch (e) {
-            showToast("❌ تعذر حذف الحجز");
-        }
+        try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر حذف الحجز"); }
     };
 
     function renderAdminOrders() {
         const container = document.getElementById("ordersListContainer");
         if (!container) return;
-
         if (!allProductOrders.length) {
             container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات مسجلة حالياً.</p>`;
             return;
         }
-
         container.innerHTML = allProductOrders.map(o => {
             const statusText = o.status === "delivered" ? "تم التسليم" : o.status === "cancelled" ? "ملغي" : "قيد التجهيز";
             const badgeClass = o.status === "delivered" ? "badge-confirmed" : o.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `
-                <div class="admin-item-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <strong style="font-size:1rem;">${o.customerName}</strong>
-                        <span class="booking-badge ${badgeClass}">${statusText}</span>
-                    </div>
-                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
-                        📱 ${o.customerPhone}
-                    </div>
-                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">
-                        📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)
-                    </div>
-                    ${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}
-                    <div class="booking-actions">
-                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button>
-                        <button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button>
-                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button>
-                    </div>
-                </div>
-            `;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${o.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${o.customerPhone}</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
     window.updateOrderStatus = async function(id, status) {
-        try {
-            await updateDoc(doc(db, "product_orders", id), { status });
-            showToast("✅ تم تحديث حالة الطلب");
-        } catch (e) {
-            showToast("❌ تعذر تحديث الطلب");
-        }
+        try { await updateDoc(doc(db, "product_orders", id), { status }); showToast("✅ تم تحديث حالة الطلب"); } catch (e) { showToast("❌ تعذر تحديث الطلب"); }
     };
 
     window.deleteOrderItem = async function(id) {
-        try {
-            await deleteDoc(doc(db, "product_orders", id));
-            showToast("🗑️ تم حذف الطلب");
-        } catch (e) {
-            showToast("❌ تعذر حذف الطلب");
-        }
+        try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر حذف الطلب"); }
     };
 
     function populateBreakDatesSelect() {
         const sel = document.getElementById("adminBreakDateSelect");
         if (!sel) return;
-        const days = getUpcomingDaysList();
-        sel.innerHTML = days.map(d => `<option value="${d.iso}">${d.label} ${d.isToday ? "(اليوم)" : ""}</option>`).join("");
+        sel.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label} ${d.isToday ? "(اليوم)" : ""}</option>`).join("");
     }
 
     window.renderAdminBreakSlots = function() {
         const sel = document.getElementById("adminBreakDateSelect");
         const grid = document.getElementById("adminBreakSlotsGrid");
         if (!sel || !grid) return;
-
-        const dateIso = sel.value;
-        const blocked = (appConfig.blockedSlots && appConfig.blockedSlots[dateIso]) || [];
-
-        grid.innerHTML = TIME_SLOTS.map(slot => {
-            const isBlocked = blocked.includes(slot);
-            return `<button type="button" class="admin-slot-btn ${isBlocked ? "blocked" : ""}" onclick="toggleBreakSlot('${dateIso}', '${slot}')">${slot}</button>`;
-        }).join("");
+        const blocked = (appConfig.blockedSlots && appConfig.blockedSlots[sel.value]) || [];
+        grid.innerHTML = TIME_SLOTS.map(slot => `<button type="button" class="admin-slot-btn ${blocked.includes(slot) ? "blocked" : ""}" onclick="toggleBreakSlot('${sel.value}', '${slot}')">${slot}</button>`).join("");
     };
 
     window.toggleBreakSlot = async function(dateIso, slot) {
         if (!appConfig.blockedSlots) appConfig.blockedSlots = {};
         const current = appConfig.blockedSlots[dateIso] || [];
-
-        if (current.includes(slot)) {
-            appConfig.blockedSlots[dateIso] = current.filter(s => s !== slot);
-        } else {
-            appConfig.blockedSlots[dateIso] = [...current, slot];
-        }
-
+        appConfig.blockedSlots[dateIso] = current.includes(slot) ? current.filter(s => s !== slot) : [...current, slot];
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         renderAdminBreakSlots();
         renderTimes();
-
-        try {
-            await setDoc(configDocRef, { blockedSlots: appConfig.blockedSlots, appVersion: APP_VERSION }, { merge: true });
-            showToast("⏸️ تم تحديث حالة الوقت بنجاح");
-        } catch (e) {
-            showToast("⚠️ تم التحديث محلياً");
-        }
+        try { await setDoc(configDocRef, { blockedSlots: appConfig.blockedSlots, appVersion: APP_VERSION }, { merge: true }); showToast("⏸️ تم تحديث حالة الوقت بنجاح"); } catch (e) {}
     };
 
     window.toggleMondayClosed = async function() {
@@ -2848,29 +2353,23 @@
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         initDates();
         renderTimes();
-        try {
-            await setDoc(configDocRef, { closeMondays: appConfig.closeMondays, appVersion: APP_VERSION }, { merge: true });
-            showToast("✅ تم تحديث إعداد عطلة يوم الإثنين");
-        } catch (e) {}
+        try { await setDoc(configDocRef, { closeMondays: appConfig.closeMondays, appVersion: APP_VERSION }, { merge: true }); showToast("✅ تم تحديث إعداد عطلة يوم الإثنين"); } catch (e) {}
     };
 
     window.handleProductImageUpload = function(event) {
         const file = event.target.files[0];
         if (!file) return;
-
         const reader = new FileReader();
         reader.onload = function(e) {
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement("canvas");
-                const MAX_WIDTH = 420;
-                const scale = Math.min(1, MAX_WIDTH / img.width);
+                const scale = Math.min(1, 420 / img.width);
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
-                const ctx = canvas.getContext("2d");
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
                 uploadedProductBase64 = canvas.toDataURL("image/jpeg", 0.72);
-                showToast("🖼️ تم تجهيز وضغط الصورة بنجاح");
+                showToast("🖼️ تم تجهيز الصورة بنجاح");
             };
             img.src = e.target.result;
         };
@@ -2883,36 +2382,14 @@
         const name = document.getElementById("prodNameInput").value.trim();
         const price = Number(document.getElementById("prodPriceInput").value) || 0;
         const urlInput = document.getElementById("prodImageUrl").value.trim();
+        if (!name || price <= 0) return showToast("⚠️ أدخل اسم المنتج وسعره بشكل صحيح");
 
-        if (!name || price <= 0) {
-            showToast("⚠️ أدخل اسم المنتج وسعره بشكل صحيح");
-            return;
-        }
-
-        let finalImage = uploadedProductBase64 || urlInput;
+        const finalImage = uploadedProductBase64 || urlInput;
         let updatedProducts = [...(appConfig.products || [])];
-
         if (editId) {
-            updatedProducts = updatedProducts.map(p => {
-                if (p.id === editId) {
-                    return {
-                        ...p,
-                        category,
-                        name,
-                        price,
-                        image: finalImage || p.image || ""
-                    };
-                }
-                return p;
-            });
+            updatedProducts = updatedProducts.map(p => p.id === editId ? { ...p, category, name, price, image: finalImage || p.image || "" } : p);
         } else {
-            updatedProducts.push({
-                id: "prod_" + Date.now(),
-                category,
-                name,
-                price,
-                image: finalImage
-            });
+            updatedProducts.push({ id: "prod_" + Date.now(), category, name, price, image: finalImage });
         }
 
         appConfig.products = updatedProducts;
@@ -2920,19 +2397,12 @@
         renderProducts();
         renderAdminProductsList();
         resetProductForm();
-
-        try {
-            await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true });
-            showToast("✅ تم حفظ المنتج ومزامنته بنجاح!");
-        } catch (e) {
-            showToast("⚠️ تم الحفظ محلياً وسيتم مزامنته عند توفر الاتصال");
-        }
+        try { await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true }); showToast("✅ تم حفظ المنتج بنجاح!"); } catch (e) {}
     };
 
     window.editProductItem = function(id) {
         const prod = (appConfig.products || []).find(p => p.id === id);
         if (!prod) return;
-
         document.getElementById("productFormTitle").textContent = "✏️ تعديل المنتج";
         document.getElementById("editProductId").value = prod.id;
         document.getElementById("prodCategoryInput").value = prod.category;
@@ -2962,45 +2432,20 @@
         renderProducts();
         updateCartSummary();
         renderAdminProductsList();
-
-        try {
-            await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true });
-            showToast("🗑️ تم حذف المنتج");
-        } catch (e) {
-            showToast("⚠️ تم الحذف محلياً");
-        }
+        try { await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true }); showToast("🗑️ تم حذف المنتج"); } catch (e) {}
     };
 
     function renderAdminProductsList() {
         const container = document.getElementById("adminProductsList");
         if (!container) return;
-
         const list = appConfig.products || [];
         if (!list.length) {
             container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
             return;
         }
-
         container.innerHTML = list.map(p => {
-            const thumb = p.image
-                ? `<img src="${p.image}" class="admin-product-thumb" alt="${p.name}">`
-                : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-
-            return `
-                <div class="admin-product-row">
-                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                        ${thumb}
-                        <div style="min-width:0;">
-                            <div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
-                            <div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div>
-                        </div>
-                    </div>
-                    <div style="display:flex; gap:6px; flex-shrink:0;">
-                        <button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button>
-                        <button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button>
-                    </div>
-                </div>
-            `;
+            const thumb = p.image ? `<img src="${p.image}" class="admin-product-thumb" alt="${p.name}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
+            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div><div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
         }).join("");
     }
 
@@ -3010,24 +2455,13 @@
         appConfig.services.forEach((srv, idx) => {
             const row = document.createElement("div");
             row.className = "admin-service-row";
-            row.innerHTML = `
-                <input type="text" value="${srv.name}" data-idx="${idx}" data-field="name" placeholder="اسم الخدمة">
-                <input type="number" value="${srv.price}" data-idx="${idx}" data-field="price" placeholder="السعر">
-                <input type="number" value="${srv.duration}" data-idx="${idx}" data-field="duration" placeholder="الدقائق">
-                <button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>
-            `;
+            row.innerHTML = `<input type="text" value="${srv.name}" data-idx="${idx}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" data-idx="${idx}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" data-idx="${idx}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>`;
             list.appendChild(row);
         });
     }
 
     window.addAdminServiceRow = function() {
-        appConfig.services.push({
-            id: "s_" + Date.now(),
-            name: "خدمة جديدة",
-            price: 30000,
-            duration: 20,
-            icon: "scissors"
-        });
+        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" });
         renderAdminServicesList();
     };
 
@@ -3037,40 +2471,25 @@
     };
 
     window.saveAdminSettings = async function() {
-        const inputs = document.querySelectorAll("#adminServicesList input");
-        inputs.forEach(inp => {
+        document.querySelectorAll("#adminServicesList input").forEach(inp => {
             const idx = Number(inp.dataset.idx);
             const field = inp.dataset.field;
-            if (appConfig.services[idx]) {
-                appConfig.services[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
-            }
+            if (appConfig.services[idx]) appConfig.services[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
         });
-
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
-        const finalWa = (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa;
-
         const updated = {
             ...appConfig,
             appVersion: APP_VERSION,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
-            whatsappNumber: finalWa,
+            whatsappNumber: (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa,
             closeMondays: document.getElementById("closeMondaysCheck").checked
         };
-
         appConfig = updated;
         localStorage.setItem("picasso_config_cache", JSON.stringify(updated));
         applyConfigToUI();
-
-        try {
-            await setDoc(configDocRef, updated, { merge: true });
-            closeSettingsModal();
-            showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!");
-        } catch (err) {
-            closeSettingsModal();
-            showToast("⚠️ تم الحفظ محلياً وسيتم مزامنته عند توفر الاتصال");
-        }
+        try { await setDoc(configDocRef, updated, { merge: true }); closeSettingsModal(); showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!"); } catch (err) { closeSettingsModal(); }
     };
 
     function showToast(msg) {
@@ -3082,6 +2501,7 @@
 
     initDates();
     applyConfigToUI();
+    initMessagingAndBanner();
 </script>
 </body>
 </html>
