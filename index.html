@@ -18,9 +18,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية مضيئة على خلفية داكنة) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق المدمجة (مقص وفرشاة متقاطعة ذهبية مضيئة على خلفية داكنة) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,22 +30,22 @@
         :root {
             --bg-primary: #050608;
             --bg-secondary: #090b0f;
-            --bg-card: #0b0d12;
-            --bg-card-hover: #10131a;
+            --bg-card: rgba(12, 14, 19, 0.86);
+            --bg-card-hover: rgba(20, 23, 30, 0.92);
             --gold: #eab308;
             --gold-bright: #facc15;
-            --gold-hover: #ca8a04;
+            --gold-warm: #d97706;
             --gold-light: rgba(234, 179, 8, 0.14);
-            --gold-glow: 0 0 24px rgba(250, 204, 21, 0.28);
-            --gold-glow-strong: 0 0 32px rgba(250, 204, 21, 0.42);
+            --gold-glow: 0 0 22px rgba(250, 204, 21, 0.24);
+            --gold-glow-strong: 0 0 34px rgba(250, 204, 21, 0.42);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-color: #181c24;
-            --border-gold: rgba(234, 179, 8, 0.45);
+            --border-color: rgba(148, 163, 184, 0.16);
+            --border-gold: rgba(250, 204, 21, 0.48);
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --danger: #ef4444;
-            --radius: 16px;
+            --radius: 18px;
         }
 
         * {
@@ -58,48 +58,73 @@
 
         body {
             background-color: var(--bg-primary);
-            background-image: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.08), transparent 45%);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 105px;
+            padding-bottom: 108px;
             min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* الخلفية الداكنة والخطوط الذهبية المتوهجة */
+        .ambient-gold-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 42% at 50% 4%, rgba(250, 204, 21, 0.18), transparent 72%),
+                radial-gradient(circle at 85% 32%, rgba(217, 119, 6, 0.11), transparent 45%),
+                radial-gradient(circle at 15% 68%, rgba(250, 204, 21, 0.08), transparent 45%),
+                linear-gradient(180deg, #06070a 0%, #050608 55%, #070709 100%);
+        }
+
+        .ambient-gold-lines {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.72;
         }
 
         .container {
             max-width: 680px;
             margin: 0 auto;
             padding: 16px;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Header with Golden Glow */
+        /* Header بدون إطار محيط */
         header {
-            background: radial-gradient(circle at 50% 15%, rgba(250, 204, 21, 0.12), var(--bg-secondary) 70%);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: var(--gold-glow);
-            border-radius: 24px;
-            padding: 24px 18px 22px;
+            padding: 6px 8px 18px;
             text-align: center;
             position: relative;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
+        }
+
+        .top-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
         }
 
         .admin-btn {
-            position: absolute;
-            top: 14px;
-            left: 14px;
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: var(--bg-card);
+            background: rgba(14, 16, 22, 0.85);
             border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
-            z-index: 2;
         }
 
         .admin-btn:hover {
@@ -108,15 +133,12 @@
         }
 
         .install-app-btn {
-            position: absolute;
-            top: 14px;
-            right: 14px;
             height: 36px;
-            padding: 0 12px;
+            padding: 0 14px;
             border-radius: 999px;
-            background: var(--bg-card);
+            background: rgba(14, 16, 22, 0.85);
             border: 1px solid var(--border-gold);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.18);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
             color: var(--gold-bright);
             display: none;
             align-items: center;
@@ -126,7 +148,10 @@
             font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
-            z-index: 2;
+        }
+
+        .install-app-btn.visible-badge {
+            display: inline-flex;
         }
 
         .install-app-btn:hover {
@@ -135,49 +160,54 @@
         }
 
         .logo-badge {
-            width: 82px;
-            height: 82px;
-            border-radius: 22px;
-            background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.18), var(--bg-card) 75%);
+            width: 86px;
+            height: 86px;
+            border-radius: 24px;
+            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.16), rgba(8, 10, 14, 0.95) 75%);
             border: 2px solid var(--gold-bright);
-            box-shadow: var(--gold-glow-strong);
+            box-shadow: var(--gold-glow-strong), inset 0 0 14px rgba(250, 204, 21, 0.16);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 18px auto 12px;
+            margin: 4px auto 12px;
         }
 
         .logo-badge svg {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             color: var(--gold-bright);
-            filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.55));
         }
 
+        /* كلمة Picasso بدون إطار وبنفس الطابع المائل الذهبي الفضي */
         h1#shopNameDisplay {
-            font-size: 2.2rem;
+            font-size: 2.35rem;
             font-weight: 900;
             font-style: italic;
             letter-spacing: 1px;
-            color: var(--gold-bright);
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
-            margin-bottom: 2px;
+            line-height: 1.15;
+            background: linear-gradient(180deg, #fffbeb 0%, #f5d061 48%, #b48228 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.22));
+            margin-bottom: 4px;
         }
 
         .brand-tagline {
             font-size: 0.72rem;
-            letter-spacing: 3.5px;
-            color: var(--gold);
+            letter-spacing: 3.2px;
+            color: #eab308;
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 8px;
         }
 
         p#shopSubtitleDisplay {
-            color: #cbd5e1;
-            font-size: 0.92rem;
+            color: #e2e8f0;
+            font-size: 0.94rem;
             font-weight: 600;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .gold-diamond-divider {
@@ -186,45 +216,46 @@
             justify-content: center;
             gap: 10px;
             margin: 0 auto 14px;
-            max-width: 240px;
+            max-width: 280px;
         }
 
         .gold-diamond-divider span.line {
             flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.7), transparent);
         }
 
         .gold-diamond-divider span.gem {
             color: var(--gold-bright);
-            font-size: 0.8rem;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+            font-size: 0.85rem;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
         }
 
+        /* شريط المواعيد كما في الصورة */
         .hours-banner {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.14);
-            border-radius: 18px;
-            padding: 11px 16px;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(12, 14, 20, 0.92) 32%, rgba(12, 14, 20, 0.92) 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.22), inset 0 0 12px rgba(250, 204, 21, 0.08);
+            border-radius: 20px;
+            padding: 12px 16px;
         }
 
         .hours-bolt {
             color: var(--gold-bright);
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             flex-shrink: 0;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+            text-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
         }
 
         .hours-text-wrap {
             flex: 1;
             font-size: 0.88rem;
             font-weight: 700;
-            color: var(--text-main);
+            color: #f8fafc;
             text-align: center;
         }
 
@@ -232,9 +263,9 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1.5px solid var(--gold);
-            background: var(--gold-light);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+            border: 1.5px solid var(--gold-bright);
+            background: rgba(250, 204, 21, 0.12);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.28);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
@@ -247,15 +278,15 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .mode-btn {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-gold);
+            background: rgba(12, 14, 19, 0.9);
+            border: 1.5px solid rgba(250, 204, 21, 0.35);
             color: var(--text-main);
-            border-radius: 16px;
-            padding: 14px 12px;
+            border-radius: 18px;
+            padding: 14px 14px;
             font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
@@ -269,33 +300,33 @@
         .mode-btn-left {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
         }
 
         .mode-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 21px;
+            height: 21px;
             color: var(--gold-bright);
             flex-shrink: 0;
         }
 
         .mode-arrow {
             color: var(--gold-bright);
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 800;
         }
 
         .mode-btn:hover {
             background: var(--bg-card-hover);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.2);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
         }
 
         .mode-btn.active {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
             color: #050608;
             border-color: var(--gold-bright);
-            box-shadow: var(--gold-glow);
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.38);
         }
 
         .mode-btn.active svg,
@@ -305,7 +336,7 @@
 
         /* Sections */
         .section {
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .section-header-luxury {
@@ -326,7 +357,7 @@
         .section-title-row .crown-icon {
             color: var(--gold-bright);
             font-size: 1.15rem;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
         }
 
         .section-sub-hint {
@@ -346,7 +377,7 @@
         .step-num {
             width: 28px;
             height: 28px;
-            background: var(--gold-bright);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
             color: #050608;
             font-weight: 900;
             font-size: 0.9rem;
@@ -370,9 +401,9 @@
         }
 
         .service-card {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-gold);
-            border-radius: 18px;
+            background: linear-gradient(90deg, rgba(12, 14, 19, 0.92), rgba(22, 20, 14, 0.88));
+            border: 1.5px solid rgba(250, 204, 21, 0.38);
+            border-radius: 20px;
             padding: 13px 14px;
             display: flex;
             align-items: center;
@@ -385,12 +416,12 @@
         .service-card:hover {
             background: var(--bg-card-hover);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.16);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.2);
         }
 
         .service-card.selected {
             border-color: var(--gold-bright);
-            background: radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.12), #12151d 70%);
+            background: linear-gradient(90deg, rgba(20, 22, 28, 0.96), rgba(45, 34, 10, 0.55));
             box-shadow: var(--gold-glow);
         }
 
@@ -406,8 +437,8 @@
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            border: 2px solid rgba(234, 179, 8, 0.7);
-            background: var(--bg-primary);
+            border: 2px solid rgba(148, 163, 184, 0.55);
+            background: rgba(5, 6, 8, 0.7);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -420,7 +451,7 @@
         .service-card.selected .check-circle {
             background: var(--gold-bright);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
             color: #050608;
         }
 
@@ -455,12 +486,12 @@
         }
 
         .service-icon-box {
-            width: 54px;
-            height: 54px;
-            border-radius: 15px;
-            background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.16), var(--bg-secondary) 75%);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.18), rgba(10, 12, 16, 0.96) 75%);
+            border: 1.5px solid rgba(250, 204, 21, 0.7);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
@@ -471,7 +502,7 @@
         .service-icon-box svg {
             width: 28px;
             height: 28px;
-            filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.35));
+            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
         }
 
         /* Dates */
@@ -927,10 +958,10 @@
             left: 0;
             right: 0;
             z-index: 900;
-            background: rgba(5, 6, 8, 0.95);
-            backdrop-filter: blur(10px);
-            border-top: 1px solid var(--border-gold);
-            box-shadow: 0 -4px 20px rgba(250, 204, 21, 0.12);
+            background: rgba(7, 8, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(250, 204, 21, 0.35);
+            box-shadow: 0 -6px 24px rgba(250, 204, 21, 0.14);
         }
 
         .bottom-nav-inner {
@@ -1295,18 +1326,42 @@
 </head>
 <body>
 
+<div class="ambient-gold-bg"></div>
+<svg class="ambient-gold-lines" viewBox="0 0 800 1400" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="goldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#eab308" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#facc15" stop-opacity="0.45"/>
+            <stop offset="70%" stop-color="#d97706" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="goldWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#facc15" stop-opacity="0.32"/>
+            <stop offset="60%" stop-color="#eab308" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+        </linearGradient>
+    </defs>
+    <path d="M-40 160 C 160 70, 320 260, 560 130 C 680 65, 760 110, 840 85" fill="none" stroke="url(#goldWave1)" stroke-width="2"/>
+    <path d="M-60 220 C 180 140, 360 310, 600 175 C 710 115, 770 155, 840 140" fill="none" stroke="url(#goldWave1)" stroke-width="1.2"/>
+    <path d="M840 360 C 620 430, 440 290, 210 430 C 90 500, 20 450, -40 480" fill="none" stroke="url(#goldWave2)" stroke-width="1.6"/>
+    <path d="M-40 980 C 180 910, 380 1090, 620 940 C 720 880, 780 920, 840 900" fill="none" stroke="url(#goldWave1)" stroke-width="1.8"/>
+    <path d="M840 1180 C 600 1250, 390 1120, 150 1240 C 40 1290, -10 1250, -50 1270" fill="none" stroke="url(#goldWave2)" stroke-width="1.5"/>
+</svg>
+
 <div class="container">
     <header>
-        <button class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-        </button>
+        <div class="top-controls-row">
+            <button class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
 
-        <button class="install-app-btn" id="installAppBtn" onclick="triggerPwaInstall()">
-            <span>📲 تثبيت التطبيق</span>
-        </button>
+            <button class="install-app-btn" id="installAppBtn" onclick="triggerPwaInstall()">
+                <span>📲 تثبيت التطبيق</span>
+            </button>
+        </div>
 
         <div class="logo-badge">
             <!-- أيقونة المقص والأداة المتقاطعة الذهبية المضيئة -->
@@ -1321,7 +1376,7 @@
 
         <h1 id="shopNameDisplay">Picasso</h1>
         <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
-        <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية • احجز دورك بدون انتظار</p>
+        <p id="shopSubtitleDisplay">من الخلفية إلى الخيال ... اجعل ذوقك بدون انتظار</p>
 
         <div class="gold-diamond-divider">
             <span class="line"></span>
@@ -1526,7 +1581,7 @@
     </footer>
 </div>
 
-<!-- Bottom Navigation Bar (Home button only) -->
+<!-- Bottom Navigation Bar (Home button with golden glow) -->
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
         <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
@@ -1814,7 +1869,7 @@
 <script>
     // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
@@ -1839,7 +1894,7 @@
         e.preventDefault();
         deferredInstallPrompt = e;
         const btn = document.getElementById("installAppBtn");
-        if (btn) btn.style.display = "flex";
+        if (btn) btn.classList.add("visible-badge");
     });
 
     window.triggerPwaInstall = async function() {
@@ -1847,7 +1902,7 @@
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
         if (outcome === "accepted") {
-            document.getElementById("installAppBtn").style.display = "none";
+            document.getElementById("installAppBtn").classList.remove("visible-badge");
         }
         deferredInstallPrompt = null;
     };
@@ -1869,7 +1924,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.8";
+    const APP_VERSION = "3.9";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -1882,7 +1937,7 @@
     const DEFAULT_CONFIG = {
         appVersion: APP_VERSION,
         shopName: "Picasso",
-        shopSubtitle: "فن الحلاقة الرجالية العصرية • احجز دورك بدون انتظار",
+        shopSubtitle: "من الخلفية إلى الخيال ... اجعل ذوقك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
         whatsappNumber: SALON_WHATSAPP_DEFAULT,
         closeMondays: true,
