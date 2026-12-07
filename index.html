@@ -18,9 +18,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#050608">
 
-    <!-- أيقونة التطبيق المدمجة (شعار مقص هندسي عصري فخم على خلفية سوداء داكنة) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق المدمجة (مقص وأداة متقاطعة ذهبية على خلفية داكنة) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,16 +30,16 @@
         :root {
             --bg-primary: #050608;
             --bg-secondary: #090b0f;
-            --bg-card: #0b0d12;
-            --bg-card-hover: #10131a;
+            --bg-card: #0e1117;
+            --bg-card-hover: #141821;
             --gold: #eab308;
             --gold-bright: #facc15;
             --gold-hover: #ca8a04;
-            --gold-light: rgba(234, 179, 8, 0.08);
+            --gold-light: rgba(234, 179, 8, 0.12);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-color: #181c24;
-            --border-gold: rgba(234, 179, 8, 0.35);
+            --border-color: #1c212c;
+            --border-gold: rgba(234, 179, 8, 0.42);
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --danger: #ef4444;
@@ -56,6 +56,10 @@
 
         body {
             background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(ellipse 85% 38% at 50% 0%, rgba(234, 179, 8, 0.14), transparent 70%),
+                radial-gradient(circle at 12% 22%, rgba(234, 179, 8, 0.06), transparent 45%),
+                radial-gradient(circle at 88% 35%, rgba(202, 138, 4, 0.06), transparent 45%);
             color: var(--text-main);
             line-height: 1.6;
             padding-bottom: 105px;
@@ -68,15 +72,27 @@
             padding: 16px;
         }
 
-        /* Dark Header without gold glow */
+        /* Luxury Header */
         header {
-            background: var(--bg-secondary);
+            background: linear-gradient(180deg, rgba(234, 179, 8, 0.09) 0%, rgba(9, 11, 15, 0.96) 42%, #050608 100%);
             border: 1px solid var(--border-gold);
             border-radius: 24px;
             padding: 24px 18px 22px;
             text-align: center;
             position: relative;
             margin-bottom: 18px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(250, 204, 21, 0.25);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
         }
 
         .admin-btn {
@@ -86,18 +102,20 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: var(--bg-card);
+            background: radial-gradient(circle at 30% 30%, #1a1e28, #07080b);
             border: 1.5px solid var(--border-gold);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.18);
             transition: 0.2s;
             z-index: 2;
         }
 
         .admin-btn:hover {
+            transform: scale(1.04);
             border-color: var(--gold-bright);
         }
 
@@ -108,7 +126,7 @@
             height: 36px;
             padding: 0 12px;
             border-radius: 999px;
-            background: var(--bg-card);
+            background: linear-gradient(180deg, #161922, #08090d);
             border: 1px solid var(--border-gold);
             color: var(--gold-bright);
             display: none;
@@ -118,6 +136,7 @@
             font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
+            box-shadow: 0 0 12px rgba(234, 179, 8, 0.14);
             transition: 0.2s;
             z-index: 2;
         }
@@ -128,33 +147,23 @@
         }
 
         .logo-badge {
-            width: 82px;
-            height: 82px;
-            border-radius: 24px;
-            background: var(--bg-card);
-            border: 1.5px solid var(--gold-bright);
+            width: 78px;
+            height: 78px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #151821, #07080b);
+            border: 2px solid var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 18px auto 12px;
-            position: relative;
-        }
-
-        .logo-badge::after {
-            content: "";
-            position: absolute;
-            inset: 5px;
-            border-radius: 19px;
-            border: 1px solid rgba(250, 204, 21, 0.22);
-            pointer-events: none;
+            box-shadow: 0 0 26px rgba(234, 179, 8, 0.32), inset 0 0 12px rgba(234, 179, 8, 0.18);
         }
 
         .logo-badge svg {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             color: var(--gold-bright);
-            position: relative;
-            z-index: 1;
+            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
         }
 
         h1#shopNameDisplay {
@@ -162,7 +171,9 @@
             font-weight: 900;
             font-style: italic;
             letter-spacing: 1px;
-            color: var(--gold-bright);
+            background: linear-gradient(180deg, #ffffff 10%, #e2e8f0 48%, #eab308 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 2px;
         }
 
@@ -194,7 +205,11 @@
         .gold-diamond-divider span.line {
             flex: 1;
             height: 1px;
-            background: var(--border-gold);
+            background: linear-gradient(90deg, transparent, var(--border-gold));
+        }
+
+        .gold-diamond-divider span.line:last-child {
+            background: linear-gradient(270deg, transparent, var(--border-gold));
         }
 
         .gold-diamond-divider span.gem {
@@ -207,10 +222,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: var(--bg-card);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(10, 12, 17, 0.95) 28%, rgba(10, 12, 17, 0.95) 78%, rgba(234, 179, 8, 0.14));
             border: 1.5px solid var(--border-gold);
             border-radius: 18px;
             padding: 11px 16px;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.12);
         }
 
         .hours-bolt {
@@ -232,7 +248,7 @@
             height: 34px;
             border-radius: 50%;
             border: 1.5px solid var(--gold);
-            background: var(--gold-light);
+            background: rgba(234, 179, 8, 0.12);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
@@ -249,7 +265,7 @@
         }
 
         .mode-btn {
-            background: var(--bg-card);
+            background: linear-gradient(180deg, #131720, #090b0f);
             border: 1.5px solid var(--border-gold);
             color: var(--text-main);
             border-radius: 16px;
@@ -262,6 +278,7 @@
             justify-content: space-between;
             gap: 8px;
             transition: 0.2s;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
         }
 
         .mode-btn-left {
@@ -289,9 +306,10 @@
         }
 
         .mode-btn.active {
-            background: var(--gold-bright);
+            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #b45309 100%);
             color: #050608;
             border-color: var(--gold-bright);
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3);
         }
 
         .mode-btn.active svg,
@@ -341,7 +359,7 @@
         .step-num {
             width: 28px;
             height: 28px;
-            background: var(--gold-bright);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-hover));
             color: #050608;
             font-weight: 900;
             font-size: 0.9rem;
@@ -356,6 +374,11 @@
             font-weight: 800;
         }
 
+        .section-hint {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
         /* Services */
         .services-list {
             display: flex;
@@ -364,7 +387,7 @@
         }
 
         .service-card {
-            background: var(--bg-card);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.05) 0%, #0d1016 45%, #12151e 100%);
             border: 1.5px solid var(--border-gold);
             border-radius: 18px;
             padding: 13px 14px;
@@ -374,16 +397,18 @@
             gap: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
         }
 
         .service-card:hover {
-            background: var(--bg-card-hover);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.09) 0%, #121620 60%, #171c28 100%);
             border-color: var(--gold-bright);
         }
 
         .service-card.selected {
             border-color: var(--gold-bright);
-            background: #12151d;
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.18) 0%, rgba(234, 179, 8, 0.06) 60%, #131722 100%);
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.2);
         }
 
         .service-left-check {
@@ -399,7 +424,7 @@
             height: 24px;
             border-radius: 50%;
             border: 2px solid rgba(234, 179, 8, 0.65);
-            background: var(--bg-primary);
+            background: rgba(5, 6, 8, 0.7);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -449,13 +474,14 @@
             width: 54px;
             height: 54px;
             border-radius: 15px;
-            background: var(--bg-secondary);
+            background: linear-gradient(145deg, #181c26, #090b0f);
             border: 1.5px solid var(--border-gold);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.16);
         }
 
         .service-icon-box svg {
@@ -604,7 +630,7 @@
 
         /* Summary Box */
         .summary-box {
-            background: var(--bg-card);
+            background: linear-gradient(155deg, #11151f 0%, #06070a 100%);
             border: 1.5px solid var(--border-gold);
             border-radius: var(--radius);
             padding: 18px;
@@ -688,12 +714,13 @@
         }
 
         .btn-gold {
-            background: var(--gold-bright);
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-hover));
             color: #050608;
+            box-shadow: 0 6px 22px rgba(234, 179, 8, 0.24);
         }
 
         .btn-gold:hover:not(:disabled) {
-            background: var(--gold);
+            filter: brightness(1.06);
         }
 
         .btn-whatsapp {
@@ -773,12 +800,13 @@
 
         .product-card.in-cart {
             border-color: var(--gold-bright);
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.16);
         }
 
         .product-img-wrap {
             width: 100%;
             height: 165px;
-            background: var(--bg-primary);
+            background: radial-gradient(circle at 50% 45%, rgba(234, 179, 8, 0.14), #06070a 78%);
             position: relative;
             display: flex;
             align-items: center;
@@ -796,12 +824,13 @@
             width: 66px;
             height: 66px;
             border-radius: 18px;
-            background: var(--bg-secondary);
+            background: linear-gradient(145deg, #161a24, #080a0e);
             border: 1.5px solid var(--border-gold);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
         }
 
         .product-gold-icon-badge svg {
@@ -813,7 +842,7 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: var(--bg-secondary);
+            background: rgba(5, 6, 8, 0.9);
             border: 1px solid var(--border-gold);
             color: var(--gold-bright);
             font-size: 0.75rem;
@@ -899,15 +928,17 @@
             margin-top: 28px;
         }
 
-        /* Bottom Navigation Bar (Home button only, clean dark without glow) */
+        /* Bottom Navigation Bar (Home button only) */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             z-index: 900;
-            background: var(--bg-primary);
+            background: linear-gradient(180deg, rgba(11, 14, 20, 0.96), #050608 100%);
             border-top: 1px solid var(--border-gold);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
         }
 
         .bottom-nav-inner {
@@ -939,12 +970,13 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: var(--gold-bright);
+            background: linear-gradient(145deg, var(--gold-bright), var(--gold-hover));
             color: #050608;
-            border: 3px solid var(--bg-primary);
+            border: 3px solid #050608;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 0 22px rgba(234, 179, 8, 0.45);
             margin-bottom: 2px;
         }
 
@@ -959,6 +991,7 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(6px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -979,6 +1012,7 @@
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9);
         }
 
         .modal-header {
@@ -1025,12 +1059,13 @@
 
         /* Confirmation Ticket Card */
         .ticket-card {
-            background: var(--bg-card);
+            background: linear-gradient(155deg, #121620 0%, #06070a 100%);
             border: 1.5px solid var(--gold-bright);
             border-radius: 20px;
             padding: 20px;
             position: relative;
             margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(234, 179, 8, 0.16);
         }
 
         .ticket-badge {
@@ -1246,7 +1281,7 @@
             bottom: 84px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: var(--bg-card);
+            background: #0d1016;
             color: #fff;
             border: 1.5px solid var(--gold-bright);
             padding: 12px 22px;
@@ -1256,6 +1291,7 @@
             z-index: 2000;
             opacity: 0;
             transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
             text-align: center;
             max-width: 92%;
         }
@@ -1282,13 +1318,13 @@
         </button>
 
         <div class="logo-badge">
-            <!-- شعار مقص هندسي عصري فخم ومتوازن -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="6.5" cy="6.5" r="2.7"></circle>
-                <circle cx="6.5" cy="17.5" r="2.7"></circle>
-                <path d="M8.6 8.6L19.5 19.5"></path>
-                <path d="M8.6 15.4L19.5 4.5"></path>
-                <circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"></circle>
+            <!-- أيقونة المقص والأداة المتقاطعة الذهبية -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="2.8"></circle>
+                <circle cx="6" cy="18" r="2.8"></circle>
+                <line x1="20" y1="4" x2="8.3" y2="15.8"></line>
+                <line x1="14.5" y1="14.5" x2="20" y2="20"></line>
+                <line x1="8.3" y1="8.2" x2="12" y2="12"></line>
             </svg>
         </div>
 
@@ -1446,7 +1482,7 @@
                 <button type="button" class="cat-pill" onclick="filterProducts('hair', this)">منتجات للشعر</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('beard', this)">منتجات للحية</button>
                 <button type="button" class="cat-pill" onclick="filterProducts('skin', this)">منتجات للبشرة</button>
-                <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">الزيوت</button>
+                <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">منتجات للزيوت</button>
             </div>
 
             <!-- Products Grid -->
@@ -1750,7 +1786,7 @@
                         <option value="hair">منتجات للشعر</option>
                         <option value="beard">منتجات للحية</option>
                         <option value="skin">منتجات للبشرة</option>
-                        <option value="oils">الزيوت</option>
+                        <option value="oils">منتجات للزيوت</option>
                     </select>
                 </div>
 
@@ -1787,7 +1823,7 @@
 <script>
     // ==================== PWA MANIFEST SETUP ====================
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23080a0e' stroke='%23eab308' stroke-width='4.5'/%3E%3Crect x='14' y='14' width='100' height='100' rx='22' fill='none' stroke='rgba(250,204,21,0.25)' stroke-width='1.5'/%3E%3Cg transform='translate(28,28) scale(3)' fill='none' stroke='%23facc15' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='6.5' r='2.7'/%3E%3Ccircle cx='6.5' cy='17.5' r='2.7'/%3E%3Cpath d='M8.6 8.6L19.5 19.5'/%3E%3Cpath d='M8.6 15.4L19.5 4.5'/%3E%3Ccircle cx='14' cy='12' r='1.3' fill='%23eab308' stroke='none'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090b0f' stroke='%23eab308' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
@@ -1842,7 +1878,7 @@
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const APP_VERSION = "3.5";
+    const APP_VERSION = "3.3";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
 
     const firebaseConfig = {
@@ -1888,7 +1924,7 @@
         hair: "منتجات للشعر",
         beard: "منتجات للحية",
         skin: "منتجات للبشرة",
-        oils: "الزيوت"
+        oils: "منتجات للزيوت"
     };
 
     let appConfig = JSON.parse(localStorage.getItem("picasso_config_cache")) || structuredClone(DEFAULT_CONFIG);
@@ -2016,7 +2052,7 @@
         renderAdminProductsList();
     }
 
-    // Gold brand icons (refined & balanced luxury geometry)
+    // Gold brand icons matching reference style
     function getServiceIconSvg(type) {
         if (type === "crown") {
             return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
@@ -2030,7 +2066,7 @@
         if (type === "steam") {
             return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         }
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.7"/><circle cx="6.5" cy="17.5" r="2.7"/><path d="M8.6 8.6L19.5 19.5"/><path d="M8.6 15.4L19.5 4.5"/><circle cx="14" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>`;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.7"/><circle cx="6" cy="18" r="2.7"/><line x1="20" y1="4" x2="8.3" y2="15.8"/><line x1="14.5" y1="14.5" x2="20" y2="20"/><line x1="8.3" y1="8.2" x2="12" y2="12"/></svg>`;
     }
 
     function getProductGoldIconSvg(cat) {
