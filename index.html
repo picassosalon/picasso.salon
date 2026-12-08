@@ -27,18 +27,18 @@
         :root {
             --bg-primary: #050608;
             --bg-secondary: #090b0f;
-            --bg-card: rgba(12, 14, 19, 0.88);
-            --bg-card-hover: rgba(20, 23, 30, 0.94);
-            --gold: #eab308;
-            --gold-bright: #facc15;
-            --gold-warm: #d97706;
-            --gold-light: rgba(234, 179, 8, 0.14);
-            --gold-glow: 0 0 22px rgba(250, 204, 21, 0.24);
-            --gold-glow-strong: 0 0 34px rgba(250, 204, 21, 0.42);
+            --bg-card: rgba(12, 14, 19, 0.9);
+            --bg-card-hover: rgba(20, 23, 30, 0.95);
+            --gold: #facc15;
+            --gold-bright: #fde047;
+            --gold-warm: #eab308;
+            --gold-light: rgba(250, 204, 21, 0.16);
+            --gold-glow: 0 0 24px rgba(250, 204, 21, 0.28);
+            --gold-glow-strong: 0 0 36px rgba(250, 204, 21, 0.45);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border-color: rgba(148, 163, 184, 0.16);
-            --border-gold: rgba(250, 204, 21, 0.48);
+            --border-gold: rgba(250, 204, 21, 0.6);
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --danger: #ef4444;
@@ -69,20 +69,20 @@
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(ellipse 80% 42% at 50% 4%, rgba(250, 204, 21, 0.18), transparent 72%),
-                radial-gradient(circle at 85% 32%, rgba(217, 119, 6, 0.11), transparent 45%),
-                radial-gradient(circle at 15% 68%, rgba(250, 204, 21, 0.08), transparent 45%),
+                radial-gradient(ellipse 80% 42% at 50% 4%, rgba(250, 204, 21, 0.2), transparent 72%),
+                radial-gradient(circle at 85% 32%, rgba(250, 204, 21, 0.11), transparent 45%),
+                radial-gradient(circle at 15% 68%, rgba(253, 224, 71, 0.09), transparent 45%),
                 linear-gradient(180deg, #06070a 0%, #050608 55%, #070709 100%);
         }
 
         @keyframes calmGoldWave {
             0%, 100% {
                 transform: translate3d(0, 0, 0) scale(1);
-                opacity: 0.66;
+                opacity: 0.68;
             }
             50% {
                 transform: translate3d(-8px, -6px, 0) scale(1.015);
-                opacity: 0.84;
+                opacity: 0.86;
             }
         }
 
@@ -93,7 +93,7 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.72;
+            opacity: 0.74;
             animation: calmGoldWave 13s ease-in-out infinite;
             will-change: transform, opacity;
         }
@@ -118,7 +118,7 @@
             justify-content: space-between;
             gap: 10px;
             background: rgba(16, 18, 24, 0.96);
-            border: 1.5px solid var(--gold-bright);
+            border: 1.5px solid var(--gold);
             box-shadow: var(--gold-glow);
             border-radius: 16px;
             padding: 11px 14px;
@@ -172,10 +172,10 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: rgba(14, 16, 22, 0.85);
+            background: rgba(14, 16, 22, 0.88);
             border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
-            color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.24);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -187,10 +187,10 @@
             height: 36px;
             padding: 0 14px;
             border-radius: 999px;
-            background: rgba(14, 16, 22, 0.85);
+            background: rgba(14, 16, 22, 0.88);
             border: 1px solid var(--border-gold);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.18);
-            color: var(--gold-bright);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+            color: var(--gold);
             display: none;
             align-items: center;
             justify-content: center;
@@ -206,7 +206,7 @@
         }
 
         .install-app-btn:hover {
-            background: var(--gold-bright);
+            background: var(--gold);
             color: #050608;
         }
 
@@ -214,9 +214,9 @@
             width: 86px;
             height: 86px;
             border-radius: 24px;
-            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.16), rgba(8, 10, 14, 0.95) 75%);
-            border: 2px solid var(--gold-bright);
-            box-shadow: var(--gold-glow-strong), inset 0 0 14px rgba(250, 204, 21, 0.16);
+            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.18), rgba(8, 10, 14, 0.96) 75%);
+            border: 2px solid var(--gold);
+            box-shadow: var(--gold-glow-strong), inset 0 0 14px rgba(250, 204, 21, 0.18);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -226,8 +226,8 @@
         .logo-badge svg {
             width: 44px;
             height: 44px;
-            color: var(--gold-bright);
-            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.55));
+            color: var(--gold);
+            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.6));
         }
 
         h1#shopNameDisplay {
@@ -236,18 +236,18 @@
             font-style: italic;
             letter-spacing: 1px;
             line-height: 1.15;
-            background: linear-gradient(180deg, #fffbeb 0%, #f5d061 48%, #b48228 100%);
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #facc15 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.22));
+            filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.28));
             margin-bottom: 4px;
         }
 
         .brand-tagline {
             font-size: 0.72rem;
             letter-spacing: 3.2px;
-            color: #eab308;
+            color: var(--gold);
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 8px;
@@ -272,13 +272,13 @@
         .gold-diamond-divider span.line {
             flex: 1;
             height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.7), transparent);
+            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.75), transparent);
         }
 
         .gold-diamond-divider span.gem {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 0.85rem;
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
         }
 
         .hours-banner {
@@ -286,15 +286,15 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(12, 14, 20, 0.92) 32%, rgba(12, 14, 20, 0.92) 100%);
-            border: 1.5px solid rgba(250, 204, 21, 0.65);
-            box-shadow: 0 0 22px rgba(250, 204, 21, 0.22), inset 0 0 12px rgba(250, 204, 21, 0.08);
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(12, 14, 20, 0.94) 32%, rgba(12, 14, 20, 0.94) 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.72);
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.24), inset 0 0 12px rgba(250, 204, 21, 0.08);
             border-radius: 20px;
             padding: 12px 16px;
         }
 
         .hours-bolt {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 1.2rem;
             flex-shrink: 0;
             text-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
@@ -312,10 +312,10 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1.5px solid var(--gold-bright);
-            background: rgba(250, 204, 21, 0.12);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.28);
-            color: var(--gold-bright);
+            border: 1.5px solid var(--gold);
+            background: rgba(250, 204, 21, 0.14);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -330,8 +330,8 @@
         }
 
         .mode-btn {
-            background: rgba(12, 14, 19, 0.9);
-            border: 1.5px solid rgba(250, 204, 21, 0.35);
+            background: rgba(12, 14, 19, 0.92);
+            border: 1.5px solid rgba(250, 204, 21, 0.48);
             color: var(--text-main);
             border-radius: 18px;
             padding: 14px 14px;
@@ -354,21 +354,21 @@
         .mode-btn svg {
             width: 21px;
             height: 21px;
-            color: var(--gold-bright);
+            color: var(--gold);
             flex-shrink: 0;
         }
 
         .mode-arrow {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 1.05rem;
             font-weight: 800;
         }
 
         .mode-btn.active {
-            background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 65%, #eab308 100%);
             color: #050608;
             border-color: var(--gold-bright);
-            box-shadow: 0 0 24px rgba(250, 204, 21, 0.38);
+            box-shadow: 0 0 24px rgba(250, 204, 21, 0.4);
         }
 
         .mode-btn.active svg,
@@ -396,9 +396,9 @@
         }
 
         .section-title-row .crown-icon {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 1.15rem;
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
         }
 
         .section-sub-hint {
@@ -423,7 +423,7 @@
             font-weight: 900;
             font-size: 0.9rem;
             border-radius: 9px;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -441,8 +441,8 @@
         }
 
         .service-card {
-            background: linear-gradient(90deg, rgba(12, 14, 19, 0.92), rgba(22, 20, 14, 0.88));
-            border: 1.5px solid rgba(250, 204, 21, 0.38);
+            background: linear-gradient(90deg, rgba(12, 14, 19, 0.94), rgba(26, 23, 14, 0.9));
+            border: 1.5px solid rgba(250, 204, 21, 0.48);
             border-radius: 20px;
             padding: 13px 14px;
             display: flex;
@@ -455,7 +455,7 @@
 
         .service-card.selected {
             border-color: var(--gold-bright);
-            background: linear-gradient(90deg, rgba(20, 22, 28, 0.96), rgba(45, 34, 10, 0.55));
+            background: linear-gradient(90deg, rgba(20, 22, 28, 0.96), rgba(50, 41, 10, 0.6));
             box-shadow: var(--gold-glow);
         }
 
@@ -483,9 +483,9 @@
         }
 
         .service-card.selected .check-circle {
-            background: var(--gold-bright);
+            background: var(--gold);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
             color: #050608;
         }
 
@@ -509,7 +509,7 @@
         }
 
         .service-price {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-weight: 800;
         }
 
@@ -523,10 +523,10 @@
             width: 56px;
             height: 56px;
             border-radius: 16px;
-            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.18), rgba(10, 12, 16, 0.96) 75%);
-            border: 1.5px solid rgba(250, 204, 21, 0.7);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
-            color: var(--gold-bright);
+            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2), rgba(10, 12, 16, 0.96) 75%);
+            border: 1.5px solid rgba(250, 204, 21, 0.78);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -536,7 +536,7 @@
         .service-icon-box svg {
             width: 28px;
             height: 28px;
-            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
+            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5));
         }
 
         .dates-scroll {
@@ -564,7 +564,7 @@
         }
 
         .date-card.selected {
-            background: var(--gold-bright);
+            background: var(--gold);
             border-color: var(--gold-bright);
             box-shadow: var(--gold-glow);
             color: #050608;
@@ -600,9 +600,9 @@
         }
 
         .time-slot.selected {
-            background: var(--gold-bright);
+            background: var(--gold);
             border-color: var(--gold-bright);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.38);
             color: #050608;
         }
 
@@ -653,14 +653,14 @@
         .summary-box {
             background: var(--bg-card);
             border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.14);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
             border-radius: var(--radius);
             padding: 18px;
             margin-bottom: 16px;
         }
 
         .summary-title {
-            color: var(--gold-bright);
+            color: var(--gold);
             font-weight: 800;
             font-size: 1rem;
             margin-bottom: 12px;
@@ -695,8 +695,8 @@
         .total-price {
             font-size: 1.35rem;
             font-weight: 800;
-            color: var(--gold-bright);
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+            color: var(--gold);
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
         }
 
         .actions-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -743,7 +743,7 @@
         }
 
         .cat-pill.active {
-            background: var(--gold-bright);
+            background: var(--gold);
             border-color: var(--gold-bright);
             color: #050608;
         }
@@ -767,7 +767,7 @@
         .product-img-wrap {
             width: 100%;
             height: 165px;
-            background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.1), var(--bg-primary) 75%);
+            background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.12), var(--bg-primary) 75%);
             position: relative;
             display: flex;
             align-items: center;
@@ -780,9 +780,9 @@
             width: 66px;
             height: 66px;
             border-radius: 18px;
-            background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.18), var(--bg-secondary) 75%);
+            background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.2), var(--bg-secondary) 75%);
             border: 1.5px solid var(--border-gold);
-            color: var(--gold-bright);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -794,7 +794,7 @@
             right: 10px;
             background: var(--bg-secondary);
             border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 0.75rem;
             font-weight: 700;
             padding: 3px 10px;
@@ -811,13 +811,13 @@
         }
 
         .product-title { font-size: 0.98rem; font-weight: 700; line-height: 1.4; }
-        .product-price { color: var(--gold-bright); font-size: 1.05rem; font-weight: 800; }
+        .product-price { color: var(--gold); font-size: 1.05rem; font-weight: 800; }
 
         .add-cart-btn {
             width: 100%;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            color: var(--gold);
             padding: 9px;
             border-radius: 10px;
             font-weight: 700;
@@ -830,7 +830,7 @@
             align-items: center;
             justify-content: space-between;
             background: var(--bg-primary);
-            border: 1.5px solid var(--gold-bright);
+            border: 1.5px solid var(--gold);
             border-radius: 10px;
             padding: 4px;
         }
@@ -840,7 +840,7 @@
             height: 32px;
             border: none;
             border-radius: 8px;
-            background: var(--gold-bright);
+            background: var(--gold);
             color: #050608;
             font-weight: 800;
             font-size: 1.1rem;
@@ -864,7 +864,7 @@
             z-index: 900;
             background: rgba(7, 8, 12, 0.95);
             backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(250, 204, 21, 0.35);
+            border-top: 1px solid rgba(250, 204, 21, 0.45);
         }
 
         .bottom-nav-inner {
@@ -879,7 +879,7 @@
         .nav-item.center-home {
             background: none;
             border: none;
-            color: var(--gold-bright);
+            color: var(--gold);
             font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
@@ -944,7 +944,7 @@
         .modal-title {
             font-size: 1.15rem;
             font-weight: 800;
-            color: var(--gold-bright);
+            color: var(--gold);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -956,7 +956,7 @@
             border-radius: 9px;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            color: var(--gold);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -975,7 +975,7 @@
 
         .ticket-card {
             background: var(--bg-card);
-            border: 1.5px solid var(--gold-bright);
+            border: 1.5px solid var(--gold);
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             padding: 20px;
@@ -1012,23 +1012,23 @@
             gap: 3px;
         }
 
-        .tab-btn.active { background: var(--gold-bright); color: #050608; border-color: var(--gold-bright); }
+        .tab-btn.active { background: var(--gold); color: #050608; border-color: var(--gold-bright); }
 
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
         .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 10px 8px; text-align: center; }
-        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); }
+        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
         .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
         .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
         .admin-service-row { display: grid; grid-template-columns: 1fr 100px 80px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
         .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); font-size: 0.85rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-        .admin-product-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
+        .admin-product-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold); flex-shrink: 0; }
         .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
-        .edit-btn { background: rgba(234, 179, 8, 0.15); color: var(--gold-bright); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+        .edit-btn { background: rgba(250, 204, 21, 0.16); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
 
         .booking-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-        .badge-pending { background: rgba(234, 179, 8, 0.18); color: var(--gold-bright); }
+        .badge-pending { background: rgba(250, 204, 21, 0.18); color: var(--gold); }
         .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
@@ -1046,7 +1046,7 @@
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
             color: #fff;
-            border: 1.5px solid var(--gold-bright);
+            border: 1.5px solid var(--gold);
             box-shadow: var(--gold-glow);
             padding: 12px 22px;
             border-radius: 999px;
@@ -1068,14 +1068,14 @@
 <svg class="ambient-gold-lines" viewBox="0 0 800 1400" preserveAspectRatio="none">
     <defs>
         <linearGradient id="goldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#eab308" stop-opacity="0"/>
-            <stop offset="35%" stop-color="#facc15" stop-opacity="0.45"/>
-            <stop offset="70%" stop-color="#d97706" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#facc15" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#fde047" stop-opacity="0.48"/>
+            <stop offset="70%" stop-color="#facc15" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="goldWave2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#facc15" stop-opacity="0.32"/>
-            <stop offset="60%" stop-color="#eab308" stop-opacity="0.12"/>
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.34"/>
+            <stop offset="60%" stop-color="#facc15" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
         </linearGradient>
     </defs>
@@ -1339,7 +1339,7 @@
         <div class="ticket-card" id="ticketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تثبيت حجزك بنجاح</span>
-                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
+                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1352,7 +1352,7 @@
             </div>
             <div class="summary-row">
                 <span class="summary-label">الساعة:</span>
-                <span class="summary-value" style="color: var(--gold-bright);" id="ticketTime">-</span>
+                <span class="summary-value" style="color: var(--gold);" id="ticketTime">-</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label">الخدمات:</span>
@@ -1361,7 +1361,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
+                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1389,7 +1389,7 @@
         <div class="ticket-card" id="orderTicketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
-                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
+                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1411,7 +1411,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
+                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1474,7 +1474,7 @@
 
         <div id="adminConfigTab">
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
-                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
+                <h4 style="color: var(--gold); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
                 <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
                     <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold);">
                     <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
@@ -1505,7 +1505,7 @@
                 </div>
             </div>
 
-            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold-bright);">الخدمات والأسعار</h3>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold);">الخدمات والأسعار</h3>
             <div id="adminServicesList"></div>
             <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()">+ إضافة خدمة جديدة</button>
             <button type="button" class="btn btn-gold" onclick="saveAdminSettings()">💾 حفظ التغييرات</button>
@@ -1526,7 +1526,7 @@
 
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card" style="border-color: var(--border-gold);">
-                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <h4 style="color: var(--gold); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodCategoryInput">القسم</label>
@@ -1539,7 +1539,7 @@
                 </div>
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodNameInput">اسم المنتج</label>
-                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت قوي / زيت لحية">
+                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت شعر مات قوي / زيت لحية">
                 </div>
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodPriceInput">السعر (ل.س)</label>
@@ -1625,7 +1625,7 @@
         onMessage
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-    const APP_VERSION = "4.1";
+    const APP_VERSION = "4.3";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
     const VAPID_PUBLIC_KEY = "BHfHURS7prziJ-nspEc_KUOh5ANHefCx8yAalNoVtHY6TENft-MobeIgATDRKWP3yJffzZBettmfZNaPVSTE8eE";
 
@@ -1643,7 +1643,46 @@
     const db = getFirestore(app);
 
     let messaging = null;
+    let swRegistration = null;
     let currentFcmToken = localStorage.getItem("picasso_fcm_token") || "";
+
+    async function ensureServiceWorker() {
+        if (!("serviceWorker" in navigator)) return null;
+        if (swRegistration) return swRegistration;
+        swRegistration = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+        await navigator.serviceWorker.ready;
+        return swRegistration;
+    }
+
+    async function fetchAndStoreFcmToken(showErrorToast = false) {
+        if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+            if (showErrorToast) showToast("⚠️ متصفحك لا يدعم إشعارات الويب");
+            return "";
+        }
+        if (Notification.permission === "denied") {
+            if (showErrorToast) showToast("⚠️ الإشعارات محظورة من إعدادات المتصفح، فعّلها للسماح بالتذكير");
+            return "";
+        }
+        try {
+            if (!messaging) messaging = getMessaging(app);
+            const swReg = await ensureServiceWorker();
+            const token = await getToken(messaging, {
+                vapidKey: VAPID_PUBLIC_KEY,
+                serviceWorkerRegistration: swReg
+            });
+            if (token) {
+                currentFcmToken = token;
+                localStorage.setItem("picasso_fcm_token", token);
+                return token;
+            }
+            if (showErrorToast) showToast("⚠️ لم يتم إرجاع رمز الإشعار من المتصفح");
+            return "";
+        } catch (err) {
+            console.error("FCM getToken error:", err);
+            if (showErrorToast) showToast("⚠️ تعذر توليد رمز الإشعار، تأكد من صلاحية الإشعارات والـ Service Worker");
+            return "";
+        }
+    }
 
     async function initMessagingAndBanner() {
         const banner = document.getElementById("pushPermissionBanner");
@@ -1651,20 +1690,15 @@
 
         try {
             messaging = getMessaging(app);
-            const swReg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+            await ensureServiceWorker();
 
             if (Notification.permission === "granted") {
                 if (banner) banner.classList.remove("show");
-                const token = await getToken(messaging, {
-                    vapidKey: VAPID_PUBLIC_KEY,
-                    serviceWorkerRegistration: swReg
-                });
-                if (token) {
-                    currentFcmToken = token;
-                    localStorage.setItem("picasso_fcm_token", token);
-                }
+                await fetchAndStoreFcmToken(false);
             } else if (Notification.permission === "default") {
                 if (banner) banner.classList.add("show");
+            } else {
+                if (banner) banner.classList.remove("show");
             }
 
             onMessage(messaging, (payload) => {
@@ -1673,6 +1707,7 @@
                 showToast(`🔔 ${title}: ${body}`);
             });
         } catch (err) {
+            console.error("initMessagingAndBanner error:", err);
             if (Notification.permission === "default" && banner) {
                 banner.classList.add("show");
             }
@@ -1691,17 +1726,10 @@
             const permission = await Notification.requestPermission();
             if (permission === "granted") {
                 if (banner) banner.classList.remove("show");
-                const swReg = await navigator.serviceWorker.ready;
-                if (!messaging) messaging = getMessaging(app);
-                const token = await getToken(messaging, {
-                    vapidKey: VAPID_PUBLIC_KEY,
-                    serviceWorkerRegistration: swReg
-                });
+                const token = await fetchAndStoreFcmToken(true);
                 if (token) {
-                    currentFcmToken = token;
-                    localStorage.setItem("picasso_fcm_token", token);
+                    showToast("✅ تم تفعيل إشعارات التذكير بنجاح!");
                 }
-                showToast("✅ تم تفعيل إشعارات التذكير بنجاح!");
             } else if (permission === "denied") {
                 if (banner) banner.classList.remove("show");
                 showToast("⚠️ تم حظر الإشعارات، يمكنك تفعيلها من إعدادات المتصفح");
@@ -2040,6 +2068,18 @@
         bookBtn.disabled = true;
 
         try {
+            let tokenToSave = currentFcmToken || localStorage.getItem("picasso_fcm_token") || "";
+            if (!tokenToSave && "Notification" in window && Notification.permission !== "denied") {
+                if (Notification.permission === "default") {
+                    await Notification.requestPermission();
+                }
+                if (Notification.permission === "granted") {
+                    const banner = document.getElementById("pushPermissionBanner");
+                    if (banner) banner.classList.remove("show");
+                    tokenToSave = await fetchAndStoreFcmToken(false);
+                }
+            }
+
             await addDoc(bookingsColRef, {
                 customerName: name,
                 customerPhone: phone,
@@ -2050,11 +2090,15 @@
                 services: servicesNames,
                 totalPrice: total,
                 totalDuration: duration,
-                fcmToken: currentFcmToken || "",
+                fcmToken: tokenToSave || "",
                 reminderSent: false,
                 status: "pending",
                 createdAt: serverTimestamp()
             });
+
+            if (!tokenToSave) {
+                showToast("ℹ️ تم حفظ الحجز، لكن رمز الإشعار غير مفعّل على هذا الجهاز");
+            }
 
             const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total);
             lastConfirmedTicket = {
@@ -2185,7 +2229,7 @@
         summaryEl.innerHTML = entries.map(({ prod, qty }) => {
             const sub = Number(prod.price) * qty;
             total += sub;
-            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span><span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
+            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span><span style="color: var(--gold); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
         }).join("");
         totalEl.textContent = `${total.toLocaleString()} ل.س`;
     }
@@ -2290,7 +2334,7 @@
         container.innerHTML = allBookings.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${b.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${b.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2312,7 +2356,7 @@
         container.innerHTML = allProductOrders.map(o => {
             const statusText = o.status === "delivered" ? "تم التسليم" : o.status === "cancelled" ? "ملغي" : "قيد التجهيز";
             const badgeClass = o.status === "delivered" ? "badge-confirmed" : o.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${o.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${o.customerPhone}</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(234,179,8,0.2); color:#eab308;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${o.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${o.customerPhone}</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2445,7 +2489,7 @@
         }
         container.innerHTML = list.map(p => {
             const thumb = p.image ? `<img src="${p.image}" class="admin-product-thumb" alt="${p.name}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div><div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
+            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div><div style="font-size:0.8rem; color:var(--gold);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
         }).join("");
     }
 
