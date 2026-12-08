@@ -69,18 +69,32 @@ jobs:
             if (data.appointmentAt && typeof data.appointmentAt.toDate === "function") {
               return data.appointmentAt.toDate();
             }
-            if (data.startTime && typeof data.startTime.toDate === "function") {
-              return data.startTime.toDate();
+            const dateStr = (data.dateIso || data.date || "").toString().trim();
+            const timeStr = (data.time || "").toString().trim();
+
+            if (dateStr && timeStr) {
+              // دعم صيغة 24 ساعة مثل 11:30 أو 14:00 مع توقيت دمشق +03:00
+              const match24 = timeStr.match(/^(\d{1,2}):(\d{2})/);
+              if (match24) {
+                const hh = match24[1].padStart(2, "0");
+                const mm = match24[2];
+                const dt = new Date(`${dateStr}T${hh}:${mm}:00+03:00`);
+                if (!isNaN(dt.getTime())) return dt;
+              }
             }
-            if (data.date && data.time) {
-              const dt = new Date(`${data.date}T${data.time}:00+03:00`);
-              if (!isNaN(dt.getTime())) return dt;
-            }
+
             if (typeof data.dateTime === "string") {
               const dt = new Date(data.dateTime);
               if (!isNaN(dt.getTime())) return dt;
             }
             return null;
+          }
+
+          function getServiceLabel(data) {
+            if (Array.isArray(data.services) && data.services.length > 0) {
+              return data.services.join(" + ");
+            }
+            return data.serviceName || data.service || "حجزك";
           }
 
           (async () => {
@@ -92,7 +106,9 @@ jobs:
               const data = doc.data();
               if (data.reminderSent === true) continue;
               if (data.status === "cancelled" || data.cancelled === true) continue;
-              if (!data.fcmToken) continue;
+
+              const token = typeof data.fcmToken === "string" ? data.fcmToken.trim() : "";
+              if (!token) continue;
 
               const apptDate = parseBookingDate(data);
               if (!apptDate) continue;
@@ -101,10 +117,10 @@ jobs:
 
               if (diffMinutes > 10 && diffMinutes <= 17) {
                 const customerName = data.customerName || data.name || "صديقنا";
-                const serviceName = data.serviceName || data.service || "حجزك";
+                const serviceName = getServiceLabel(data);
 
                 await admin.messaging().send({
-                  token: data.fcmToken,
+                  token,
                   notification: {
                     title: "تذكير بموعدك في Picasso ✂️",
                     body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
