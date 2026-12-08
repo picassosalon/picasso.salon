@@ -30,18 +30,29 @@ jobs:
           node -e '
           const admin = require("firebase-admin");
 
-          if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
-            throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
+          function loadServiceAccount(rawValue) {
+            if (!rawValue) {
+              throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
+            }
+            const trimmed = rawValue.trim();
+
+            try {
+              return JSON.parse(trimmed);
+            } catch (_) {}
+
+            try {
+              return JSON.parse(trimmed.replace(/\r?\n/g, "\\n"));
+            } catch (_) {}
+
+            try {
+              const decoded = Buffer.from(trimmed.replace(/\s+/g, ""), "base64").toString("utf8").trim();
+              return JSON.parse(decoded);
+            } catch (_) {}
+
+            throw new Error("Invalid FIREBASE_SERVICE_ACCOUNT format");
           }
 
-          const rawSecret = process.env.FIREBASE_SERVICE_ACCOUNT.trim();
-          let serviceAccount;
-          try {
-            serviceAccount = JSON.parse(rawSecret);
-          } catch (e) {
-            const normalized = rawSecret.replace(/\r?\n/g, "\\n");
-            serviceAccount = JSON.parse(normalized);
-          }
+          const serviceAccount = loadServiceAccount(process.env.FIREBASE_SERVICE_ACCOUNT);
           if (serviceAccount.private_key) {
             serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, "\n");
           }
