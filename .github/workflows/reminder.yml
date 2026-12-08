@@ -70,7 +70,8 @@ jobs:
               return data.appointmentAt.toDate();
             }
 
-            const dateStr = (data.dateIso || data.date || "").toString().trim();
+            const rawDate = (data.dateIso || data.date || "").toString().trim();
+            const dateStr = rawDate.includes("T") ? rawDate.split("T")[0] : rawDate;
             const timeStr = (data.time || "").toString().trim();
 
             if (dateStr && timeStr) {
@@ -128,27 +129,31 @@ jobs:
                 const customerName = data.customerName || data.name || "صديقنا";
                 const serviceName = getServiceLabel(data);
 
-                await admin.messaging().send({
-                  token,
-                  notification: {
-                    title: "تذكير بموعدك في Picasso ✂️",
-                    body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
-                  },
-                  webpush: {
+                try {
+                  await admin.messaging().send({
+                    token,
                     notification: {
                       title: "تذكير بموعدك في Picasso ✂️",
                       body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
+                    },
+                    webpush: {
+                      notification: {
+                        title: "تذكير بموعدك في Picasso ✂️",
+                        body: `أهلاً ${customerName}، باقي حوالي 15 دقيقة على موعد ${serviceName}.`
+                      }
                     }
-                  }
-                });
+                  });
 
-                await doc.ref.update({
-                  reminderSent: true,
-                  reminderSentAt: admin.firestore.FieldValue.serverTimestamp()
-                });
+                  await doc.ref.update({
+                    reminderSent: true,
+                    reminderSentAt: admin.firestore.FieldValue.serverTimestamp()
+                  });
 
-                sentCount++;
-                console.log("Sent reminder for booking:", doc.id);
+                  sentCount++;
+                  console.log("Sent reminder for booking:", doc.id);
+                } catch (sendErr) {
+                  console.error("Failed sending reminder for booking:", doc.id, sendErr.message || sendErr);
+                }
               }
             }
 
