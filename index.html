@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
+
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -28,10 +28,8 @@
             --bg-primary: #050608;
             --bg-secondary: #090b0f;
             --bg-card: rgba(12, 14, 19, 0.9);
-            --bg-card-hover: rgba(20, 23, 30, 0.95);
             --gold: #facc15;
             --gold-bright: #fde047;
-            --gold-warm: #eab308;
             --gold-light: rgba(250, 204, 21, 0.16);
             --gold-glow: 0 0 24px rgba(250, 204, 21, 0.28);
             --gold-glow-strong: 0 0 36px rgba(250, 204, 21, 0.45);
@@ -40,7 +38,6 @@
             --border-color: rgba(148, 163, 184, 0.16);
             --border-gold: rgba(250, 204, 21, 0.6);
             --whatsapp: #22c55e;
-            --whatsapp-hover: #16a34a;
             --danger: #ef4444;
             --radius: 18px;
         }
@@ -125,21 +122,10 @@
             margin-bottom: 14px;
         }
 
-        .push-banner.show {
-            display: flex;
-        }
+        .push-banner.show { display: flex; }
 
-        .push-banner-text {
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: #f8fafc;
-        }
-
-        .push-banner-sub {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
+        .push-banner-text { font-size: 0.84rem; font-weight: 700; color: #f8fafc; }
+        .push-banner-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
 
         .push-enable-btn {
             background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -201,9 +187,7 @@
             transition: 0.2s;
         }
 
-        .install-app-btn.visible-badge {
-            display: inline-flex;
-        }
+        .install-app-btn.visible-badge { display: inline-flex; }
 
         .install-app-btn:hover {
             background: var(--gold);
@@ -294,20 +278,8 @@
             padding: 12px 16px;
         }
 
-        .hours-bolt {
-            color: var(--gold);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            text-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
-        }
-
-        .hours-text-wrap {
-            flex: 1;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #f8fafc;
-            text-align: center;
-        }
+        .hours-bolt { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; text-shadow: 0 0 14px rgba(250, 204, 21, 0.85); }
+        .hours-text-wrap { flex: 1; font-size: 0.88rem; font-weight: 700; color: #f8fafc; text-align: center; }
 
         .hours-clock-circle {
             width: 34px;
@@ -335,7 +307,7 @@
             border: 1.5px solid rgba(250, 204, 21, 0.48);
             color: var(--text-main);
             border-radius: 18px;
-            padding: 14px 14px;
+            padding: 14px;
             font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
@@ -346,24 +318,9 @@
             transition: 0.2s;
         }
 
-        .mode-btn-left {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .mode-btn svg {
-            width: 21px;
-            height: 21px;
-            color: var(--gold);
-            flex-shrink: 0;
-        }
-
-        .mode-arrow {
-            color: var(--gold);
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
+        .mode-btn-left { display: flex; align-items: center; gap: 9px; }
+        .mode-btn svg { width: 21px; height: 21px; color: var(--gold); flex-shrink: 0; }
+        .mode-arrow { color: var(--gold); font-size: 1.05rem; font-weight: 800; }
 
         .mode-btn.active {
             background: linear-gradient(135deg, #fef08a 0%, #facc15 65%, #eab308 100%);
@@ -373,18 +330,10 @@
         }
 
         .mode-btn.active svg,
-        .mode-btn.active .mode-arrow {
-            color: #050608;
-        }
+        .mode-btn.active .mode-arrow { color: #050608; }
 
-        .section {
-            margin-bottom: 22px;
-        }
-
-        .section-header-luxury {
-            text-align: center;
-            margin-bottom: 14px;
-        }
+        .section { margin-bottom: 22px; }
+        .section-header-luxury { text-align: center; margin-bottom: 14px; }
 
         .section-title-row {
             display: inline-flex;
@@ -396,17 +345,8 @@
             color: var(--text-main);
         }
 
-        .section-title-row .crown-icon {
-            color: var(--gold);
-            font-size: 1.15rem;
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
-        }
-
-        .section-sub-hint {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
+        .section-title-row .crown-icon { color: var(--gold); font-size: 1.15rem; text-shadow: 0 0 12px rgba(250, 204, 21, 0.6); }
+        .section-sub-hint { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
 
         .section-header {
             display: flex;
@@ -430,16 +370,9 @@
             justify-content: center;
         }
 
-        .section-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-        }
+        .section-title { font-size: 1.12rem; font-weight: 800; }
 
-        .services-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .services-list { display: flex; flex-direction: column; gap: 12px; }
 
         .service-card {
             background: linear-gradient(90deg, rgba(12, 14, 19, 0.94), rgba(26, 23, 14, 0.9));
@@ -460,13 +393,7 @@
             box-shadow: var(--gold-glow);
         }
 
-        .service-left-check {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-            flex: 1;
-        }
+        .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
 
         .check-circle {
             width: 24px;
@@ -490,35 +417,11 @@
             color: #050608;
         }
 
-        .service-info-col {
-            min-width: 0;
-        }
-
-        .service-name {
-            font-weight: 800;
-            font-size: 1.05rem;
-            color: var(--text-main);
-            margin-bottom: 3px;
-        }
-
-        .service-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.88rem;
-            flex-wrap: wrap;
-        }
-
-        .service-price {
-            color: var(--gold);
-            font-weight: 800;
-        }
-
-        .service-duration {
-            color: #cbd5e1;
-            font-weight: 600;
-            font-size: 0.82rem;
-        }
+        .service-info-col { min-width: 0; }
+        .service-name { font-weight: 800; font-size: 1.05rem; color: var(--text-main); margin-bottom: 3px; }
+        .service-meta { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; flex-wrap: wrap; }
+        .service-price { color: var(--gold); font-weight: 800; }
+        .service-duration { color: #cbd5e1; font-weight: 600; font-size: 0.82rem; }
 
         .service-icon-box {
             width: 56px;
@@ -534,23 +437,10 @@
             flex-shrink: 0;
         }
 
-        .service-icon-box svg {
-            width: 28px;
-            height: 28px;
-            filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5));
-        }
+        .service-icon-box svg { width: 28px; height: 28px; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5)); }
 
-        .dates-scroll {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            scrollbar-width: none;
-        }
-
-        .dates-scroll::-webkit-scrollbar {
-            display: none;
-        }
+        .dates-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+        .dates-scroll::-webkit-scrollbar { display: none; }
 
         .date-card {
             min-width: 82px;
@@ -571,21 +461,12 @@
             color: #050608;
         }
 
-        .date-card.closed-day {
-            opacity: 0.35;
-            cursor: not-allowed;
-            background: #07080b;
-        }
-
+        .date-card.closed-day { opacity: 0.35; cursor: not-allowed; background: #07080b; }
         .date-day { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
         .date-num { font-size: 1.25rem; font-weight: 800; margin: 2px 0; }
         .date-month { font-size: 0.78rem; opacity: 0.85; }
 
-        .times-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 9px;
-        }
+        .times-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
 
         .time-slot {
             background: var(--bg-card);
@@ -607,18 +488,8 @@
             color: #050608;
         }
 
-        .time-slot.booked {
-            opacity: 0.3;
-            text-decoration: line-through;
-            cursor: not-allowed;
-            background: #07080b;
-        }
-
-        .times-note {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
+        .time-slot.booked { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; background: #07080b; }
+        .times-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
 
         .form-card {
             background: var(--bg-card);
@@ -630,12 +501,7 @@
             gap: 14px;
         }
 
-        .input-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
+        .input-group label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
 
         .input-group input,
         .input-group textarea,
@@ -660,15 +526,7 @@
             margin-bottom: 16px;
         }
 
-        .summary-title {
-            color: var(--gold);
-            font-weight: 800;
-            font-size: 1rem;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .summary-title { color: var(--gold); font-weight: 800; font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
         .summary-row {
             display: flex;
@@ -693,13 +551,7 @@
             align-items: center;
         }
 
-        .total-price {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--gold);
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
-        }
-
+        .total-price { font-size: 1.35rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
         .actions-stack { display: flex; flex-direction: column; gap: 10px; }
 
         .btn {
@@ -722,14 +574,8 @@
         .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
         .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-gold); }
 
-        .category-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 16px;
-            scrollbar-width: none;
-        }
+        .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+        .category-tabs::-webkit-scrollbar { display: none; }
 
         .cat-pill {
             background: var(--bg-card);
@@ -743,18 +589,9 @@
             white-space: nowrap;
         }
 
-        .cat-pill.active {
-            background: var(--gold);
-            border-color: var(--gold-bright);
-            color: #050608;
-        }
+        .cat-pill.active { background: var(--gold); border-color: var(--gold-bright); color: #050608; }
 
-        .products-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
+        .products-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
 
         .product-card {
             background: var(--bg-card);
@@ -763,6 +600,11 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+        }
+
+        .product-card.in-cart {
+            border-color: var(--gold-bright);
+            box-shadow: var(--gold-glow);
         }
 
         .product-img-wrap {
@@ -803,15 +645,7 @@
             border-radius: 999px;
         }
 
-        .product-body {
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
+        .product-body { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
         .product-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
         .product-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
         .product-price { color: var(--gold); font-size: 1.1rem; font-weight: 800; }
@@ -852,12 +686,7 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: 28px;
-        }
+        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 28px; }
 
         .bottom-nav {
             position: fixed;
@@ -870,14 +699,7 @@
             border-top: 1px solid rgba(250, 204, 21, 0.45);
         }
 
-        .bottom-nav-inner {
-            max-width: 680px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px 16px 8px;
-        }
+        .bottom-nav-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 6px 16px 8px; }
 
         .nav-item.center-home {
             background: none;
@@ -944,14 +766,7 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        .modal-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px; }
 
         .modal-title-icon {
             width: 30px;
@@ -1596,8 +1411,7 @@
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        const btn = document.getElementById("installAppBtn");
-        if (btn) btn.classList.add("visible-badge");
+        document.getElementById("installAppBtn")?.classList.add("visible-badge");
     });
 
     window.triggerPwaInstall = async function() {
@@ -1605,7 +1419,7 @@
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
         if (outcome === "accepted") {
-            document.getElementById("installAppBtn").classList.remove("visible-badge");
+            document.getElementById("installAppBtn")?.classList.remove("visible-badge");
         }
         deferredInstallPrompt = null;
     };
@@ -1632,7 +1446,6 @@
         onMessage
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-    const APP_VERSION = "4.4";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
     const VAPID_PUBLIC_KEY = "BHfHURS7prziJ-nspEc_KUOh5ANHefCx8yAalNoVtHY6TENft-MobeIgATDRKWP3yJffzZBettmfZNaPVSTE8eE";
 
@@ -1700,12 +1513,12 @@
             await ensureServiceWorker();
 
             if (Notification.permission === "granted") {
-                if (banner) banner.classList.remove("show");
+                banner?.classList.remove("show");
                 await fetchAndStoreFcmToken(false);
             } else if (Notification.permission === "default") {
-                if (banner) banner.classList.add("show");
+                banner?.classList.add("show");
             } else {
-                if (banner) banner.classList.remove("show");
+                banner?.classList.remove("show");
             }
 
             onMessage(messaging, (payload) => {
@@ -1715,9 +1528,7 @@
             });
         } catch (err) {
             console.error("initMessagingAndBanner error:", err);
-            if (Notification.permission === "default" && banner) {
-                banner.classList.add("show");
-            }
+            if (Notification.permission === "default") banner?.classList.add("show");
         }
     }
 
@@ -1732,13 +1543,11 @@
         try {
             const permission = await Notification.requestPermission();
             if (permission === "granted") {
-                if (banner) banner.classList.remove("show");
+                banner?.classList.remove("show");
                 const token = await fetchAndStoreFcmToken(true);
-                if (token) {
-                    showToast("✅ تم تفعيل إشعارات التذكير بنجاح!");
-                }
+                if (token) showToast("✅ تم تفعيل إشعارات التذكير بنجاح!");
             } else if (permission === "denied") {
-                if (banner) banner.classList.remove("show");
+                banner?.classList.remove("show");
                 showToast("⚠️ تم حظر الإشعارات، يمكنك تفعيلها من إعدادات المتصفح");
             }
         } catch (e) {
@@ -1749,7 +1558,6 @@
     };
 
     const DEFAULT_CONFIG = {
-        appVersion: APP_VERSION,
         shopName: "Picasso",
         shopSubtitle: "فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
@@ -1832,21 +1640,12 @@
     }
 
     window.switchMainMode = function(mode) {
-        const bookingView = document.getElementById("bookingView");
-        const productsView = document.getElementById("productsView");
-        const bookingBtn = document.getElementById("modeBookingBtn");
-        const productsBtn = document.getElementById("modeProductsBtn");
-
-        if (mode === "booking") {
-            bookingView.style.display = "block";
-            productsView.style.display = "none";
-            bookingBtn.classList.add("active");
-            productsBtn.classList.remove("active");
-        } else {
-            bookingView.style.display = "none";
-            productsView.style.display = "block";
-            bookingBtn.classList.remove("active");
-            productsBtn.classList.add("active");
+        const isBooking = mode === "booking";
+        document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
+        document.getElementById("productsView").style.display = isBooking ? "none" : "block";
+        document.getElementById("modeBookingBtn").classList.toggle("active", isBooking);
+        document.getElementById("modeProductsBtn").classList.toggle("active", !isBooking);
+        if (!isBooking) {
             renderProducts();
             updateCartSummary();
         }
@@ -1864,7 +1663,6 @@
                 ...cloneConfig(DEFAULT_CONFIG),
                 ...data,
                 whatsappNumber: mergedWa,
-                appVersion: APP_VERSION,
                 services: Array.isArray(data.services) && data.services.length ? data.services : cloneConfig(DEFAULT_CONFIG.services),
                 products: Array.isArray(data.products) ? data.products : cloneConfig(DEFAULT_CONFIG.products),
                 blockedSlots: data.blockedSlots && typeof data.blockedSlots === "object" ? data.blockedSlots : {},
@@ -1931,10 +1729,10 @@
                 <div class="service-left-check">
                     <div class="check-circle">${isSelected ? "✓" : ""}</div>
                     <div class="service-info-col">
-                        <div class="service-name">${srv.name}</div>
+                        <div class="service-name">${escapeAttr(srv.name)}</div>
                         <div class="service-meta">
                             <span class="service-price">${Number(srv.price).toLocaleString()} ل.س</span>
-                            <span class="service-duration">🕒 ${srv.duration} دقيقة</span>
+                            <span class="service-duration">🕒 ${Number(srv.duration)} دقيقة</span>
                         </div>
                     </div>
                 </div>
@@ -1945,11 +1743,9 @@
     }
 
     function toggleService(id) {
-        if (selectedServiceIds.includes(id)) {
-            selectedServiceIds = selectedServiceIds.filter(item => item !== id);
-        } else {
-            selectedServiceIds.push(id);
-        }
+        selectedServiceIds = selectedServiceIds.includes(id)
+            ? selectedServiceIds.filter(item => item !== id)
+            : [...selectedServiceIds, id];
         renderServices();
         updateBookingSummary();
     }
@@ -2049,8 +1845,7 @@
     }
 
     function buildBookingMessage(name, phone, notes, dateLabel, time, servicesNames, total) {
-        let msg = `حجز موعد جديد في صالون ${appConfig.shopName}\n`;
-        msg += `👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${dateLabel}\n🕒 الوقت: ${time}\n✂️ الخدمات: ${servicesNames.join(" + ")}\n💰 المجموع: ${total.toLocaleString()} ل.س`;
+        let msg = `حجز موعد جديد في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${dateLabel}\n🕒 الوقت: ${time}\n✂️ الخدمات: ${servicesNames.join(" + ")}\n💰 المجموع: ${total.toLocaleString()} ل.س`;
         if (notes) msg += `\n📝 ملاحظات: ${notes}`;
         return msg;
     }
@@ -2085,12 +1880,9 @@
         try {
             let tokenToSave = currentFcmToken || localStorage.getItem("picasso_fcm_token") || "";
             if (!tokenToSave && "Notification" in window && Notification.permission !== "denied") {
-                if (Notification.permission === "default") {
-                    await Notification.requestPermission();
-                }
+                if (Notification.permission === "default") await Notification.requestPermission();
                 if (Notification.permission === "granted") {
-                    const banner = document.getElementById("pushPermissionBanner");
-                    if (banner) banner.classList.remove("show");
+                    document.getElementById("pushPermissionBanner")?.classList.remove("show");
                     tokenToSave = await fetchAndStoreFcmToken(false);
                 }
             }
@@ -2111,9 +1903,7 @@
                 createdAt: serverTimestamp()
             });
 
-            if (!tokenToSave) {
-                showToast("ℹ️ تم حفظ الحجز، لكن رمز الإشعار غير مفعّل على هذا الجهاز");
-            }
+            if (!tokenToSave) showToast("ℹ️ تم حفظ الحجز، لكن رمز الإشعار غير مفعّل على هذا الجهاز");
 
             const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total);
             lastConfirmedTicket = {
@@ -2124,7 +1914,6 @@
                 time: currentTime,
                 services: servicesNames.join(" + "),
                 total,
-                duration,
                 text: waText
             };
             openTicketModal(lastConfirmedTicket);
@@ -2194,7 +1983,7 @@
     window.filterProducts = function(cat, btnEl) {
         currentProductCategory = cat;
         document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
-        if (btnEl) btnEl.classList.add("active");
+        btnEl?.classList.add("active");
         renderProducts();
     };
 
@@ -2202,7 +1991,7 @@
         const grid = document.getElementById("productsGrid");
         if (!grid) return;
         grid.innerHTML = "";
-        const filtered = (appConfig.products || []).filter(p => currentProductCategory === "all" ? true : p.category === currentProductCategory);
+        const filtered = (appConfig.products || []).filter(p => currentProductCategory === "all" || p.category === currentProductCategory);
         if (!filtered.length) {
             grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 24px;">لا توجد منتجات في هذا القسم حالياً.</p>`;
             return;
@@ -2214,9 +2003,7 @@
             const imgHtml = prod.image
                 ? `<img src="${escapeAttr(prod.image)}" alt="${escapeAttr(prod.name)}">`
                 : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
-            const descHtml = prod.description
-                ? `<div class="product-desc">${escapeAttr(prod.description)}</div>`
-                : "";
+            const descHtml = prod.description ? `<div class="product-desc">${escapeAttr(prod.description)}</div>` : "";
             const controlHtml = qty > 0
                 ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', -1)">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', 1)">+</button></div>`
                 : `<button type="button" class="add-cart-btn" onclick="changeProductQty('${prod.id}', 1)">+ إضافة للطلب</button>`;
@@ -2233,14 +2020,20 @@
         updateCartSummary();
     };
 
+    function getCartEntries() {
+        return Object.entries(productCart)
+            .map(([id, qty]) => {
+                const prod = (appConfig.products || []).find(p => p.id === id);
+                return prod ? { prod, qty } : null;
+            })
+            .filter(Boolean);
+    }
+
     function updateCartSummary() {
         const summaryEl = document.getElementById("cartItemsSummary");
         const totalEl = document.getElementById("cartTotalPrice");
         if (!summaryEl || !totalEl) return;
-        const entries = Object.entries(productCart).map(([id, qty]) => {
-            const prod = (appConfig.products || []).find(p => p.id === id);
-            return prod ? { prod, qty } : null;
-        }).filter(Boolean);
+        const entries = getCartEntries();
         if (!entries.length) {
             summaryEl.innerHTML = "لم تقم بإضافة أي منتج بعد";
             totalEl.textContent = "0 ل.س";
@@ -2259,10 +2052,7 @@
         const name = document.getElementById("orderCustomerName").value.trim();
         const phone = document.getElementById("orderCustomerPhone").value.trim();
         const notes = document.getElementById("orderCustomerNotes").value.trim();
-        const entries = Object.entries(productCart).map(([id, qty]) => {
-            const prod = (appConfig.products || []).find(p => p.id === id);
-            return prod ? { prod, qty } : null;
-        }).filter(Boolean);
+        const entries = getCartEntries();
         if (!entries.length) return showToast("⚠️ يرجى إضافة منتج واحد على الأقل للطلب");
         if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
@@ -2273,8 +2063,8 @@
         });
         const lines = entries.map(({ prod, qty }) => `• ${prod.name} (الكمية: ${qty}) = ${(Number(prod.price) * qty).toLocaleString()} ل.س`).join("\n");
 
-        const btn1 = document.getElementById("submitOrderOnlyBtn");
-        btn1.disabled = true;
+        const btn = document.getElementById("submitOrderOnlyBtn");
+        btn.disabled = true;
         try {
             await addDoc(ordersColRef, { customerName: name, customerPhone: phone, notes, items: itemsSummary, totalPrice: total, status: "pending", createdAt: serverTimestamp() });
             let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n🛍️ المنتجات المطلوبة:\n${lines}\n💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
@@ -2290,7 +2080,7 @@
         } catch (e) {
             showToast("❌ حدث خطأ أثناء تسجيل الطلب");
         } finally {
-            btn1.disabled = false;
+            btn.disabled = false;
         }
     };
 
@@ -2410,7 +2200,10 @@
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         renderAdminBreakSlots();
         renderTimes();
-        try { await setDoc(configDocRef, { blockedSlots: appConfig.blockedSlots, appVersion: APP_VERSION }, { merge: true }); showToast("⏸️ تم تحديث حالة الوقت بنجاح"); } catch (e) {}
+        try {
+            await setDoc(configDocRef, { blockedSlots: appConfig.blockedSlots }, { merge: true });
+            showToast("⏸️ تم تحديث حالة الوقت بنجاح");
+        } catch (e) {}
     };
 
     window.toggleMondayClosed = async function() {
@@ -2418,7 +2211,10 @@
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         initDates();
         renderTimes();
-        try { await setDoc(configDocRef, { closeMondays: appConfig.closeMondays, appVersion: APP_VERSION }, { merge: true }); showToast("✅ تم تحديث إعداد عطلة يوم الإثنين"); } catch (e) {}
+        try {
+            await setDoc(configDocRef, { closeMondays: appConfig.closeMondays }, { merge: true });
+            showToast("✅ تم تحديث إعداد عطلة يوم الإثنين");
+        } catch (e) {}
     };
 
     window.handleProductImageUpload = function(event) {
@@ -2463,7 +2259,10 @@
         renderProducts();
         renderAdminProductsList();
         resetProductForm();
-        try { await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true }); showToast("✅ تم حفظ المنتج بنجاح!"); } catch (e) {}
+        try {
+            await setDoc(configDocRef, { products: appConfig.products }, { merge: true });
+            showToast("✅ تم حفظ المنتج بنجاح!");
+        } catch (e) {}
     };
 
     window.editProductItem = function(id) {
@@ -2500,7 +2299,10 @@
         renderProducts();
         updateCartSummary();
         renderAdminProductsList();
-        try { await setDoc(configDocRef, { products: appConfig.products, appVersion: APP_VERSION }, { merge: true }); showToast("🗑️ تم حذف المنتج"); } catch (e) {}
+        try {
+            await setDoc(configDocRef, { products: appConfig.products }, { merge: true });
+            showToast("🗑️ تم حذف المنتج");
+        } catch (e) {}
     };
 
     function renderAdminProductsList() {
@@ -2547,7 +2349,6 @@
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
         const updated = {
             ...appConfig,
-            appVersion: APP_VERSION,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
@@ -2557,7 +2358,13 @@
         appConfig = updated;
         localStorage.setItem("picasso_config_cache", JSON.stringify(updated));
         applyConfigToUI();
-        try { await setDoc(configDocRef, updated, { merge: true }); closeSettingsModal(); showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!"); } catch (err) { closeSettingsModal(); }
+        try {
+            await setDoc(configDocRef, updated, { merge: true });
+            closeSettingsModal();
+            showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!");
+        } catch (err) {
+            closeSettingsModal();
+        }
     };
 
     function showToast(msg) {
