@@ -240,6 +240,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.28));
             margin-bottom: 4px;
         }
@@ -750,8 +751,8 @@
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 14px;
             margin-bottom: 22px;
         }
 
@@ -766,19 +767,20 @@
 
         .product-img-wrap {
             width: 100%;
-            height: 165px;
-            background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.12), var(--bg-primary) 75%);
+            aspect-ratio: 16 / 10;
+            background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.14), var(--bg-primary) 75%);
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
 
-        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .product-gold-icon-badge {
-            width: 66px;
-            height: 66px;
+            width: 72px;
+            height: 72px;
             border-radius: 18px;
             background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.2), var(--bg-secondary) 75%);
             border: 1.5px solid var(--border-gold);
@@ -792,36 +794,37 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: var(--bg-secondary);
+            background: rgba(9, 11, 15, 0.9);
             border: 1px solid var(--border-gold);
             color: var(--gold);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            padding: 3px 10px;
+            padding: 3px 11px;
             border-radius: 999px;
         }
 
         .product-body {
-            padding: 14px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             flex: 1;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .product-title { font-size: 0.98rem; font-weight: 700; line-height: 1.4; }
-        .product-price { color: var(--gold); font-size: 1.05rem; font-weight: 800; }
+        .product-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
+        .product-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
+        .product-price { color: var(--gold); font-size: 1.1rem; font-weight: 800; }
 
         .add-cart-btn {
             width: 100%;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
             color: var(--gold);
-            padding: 9px;
+            padding: 10px;
             border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 800;
+            font-size: 0.92rem;
             cursor: pointer;
         }
 
@@ -1023,7 +1026,7 @@
         .admin-service-row { display: grid; grid-template-columns: 1fr 100px 80px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
         .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); font-size: 0.85rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-        .admin-product-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold); flex-shrink: 0; }
+        .admin-product-thumb { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold); flex-shrink: 0; }
         .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
         .edit-btn { background: rgba(250, 204, 21, 0.16); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
 
@@ -1542,11 +1545,15 @@
                     <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت شعر مات قوي / زيت لحية">
                 </div>
                 <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="prodDescInput">وصف المنتج (شرح مختصر عن المنتج واستخدامه)</label>
+                    <textarea id="prodDescInput" rows="2" placeholder="مثال: يثبت الشعر بلمسة مطفية طبيعية طوال اليوم دون تكتل أو لمعان زائد..."></textarea>
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodPriceInput">السعر (ل.س)</label>
                     <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
                 </div>
                 <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodImageFile">صورة المنتج</label>
+                    <label for="prodImageFile">صورة المنتج (يفضل تصويرها بالعرض)</label>
                     <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
                     <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
                 </div>
@@ -1625,7 +1632,7 @@
         onMessage
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-    const APP_VERSION = "4.3";
+    const APP_VERSION = "4.4";
     const SALON_WHATSAPP_DEFAULT = "963947374842";
     const VAPID_PUBLIC_KEY = "BHfHURS7prziJ-nspEc_KUOh5ANHefCx8yAalNoVtHY6TENft-MobeIgATDRKWP3yJffzZBettmfZNaPVSTE8eE";
 
@@ -1757,10 +1764,10 @@
             { id: "s5", name: "بخار سنفرة للبشرة", price: 50000, duration: 30, icon: "steam" }
         ],
         products: [
-            { id: "p1", category: "hair", name: "واكس تثبيت شعر مات قوي", price: 45000, image: "" },
-            { id: "p2", category: "beard", name: "زيت مغذي ومنعّم للحية", price: 55000, image: "" },
-            { id: "p3", category: "skin", name: "غسول وسنفرة تنظيف البشرة", price: 50000, image: "" },
-            { id: "p4", category: "oils", name: "زيت عناية فاخر للشعر واللحية", price: 50000, image: "" }
+            { id: "p1", category: "hair", name: "واكس تثبيت شعر مات قوي", description: "تثبيت قوي بلمسة مطفية طبيعية وسهل الغسل.", price: 45000, image: "" },
+            { id: "p2", category: "beard", name: "زيت مغذي ومنعّم للحية", description: "يرطب اللحية والجلد أسفلها ويمنحها نعومة ورائحة مميزة.", price: 55000, image: "" },
+            { id: "p3", category: "skin", name: "غسول وسنفرة تنظيف البشرة", description: "يزيل الشوائب والخلايا الميتة ويترك البشرة منتعشة.", price: 50000, image: "" },
+            { id: "p4", category: "oils", name: "زيت عناية فاخر للشعر واللحية", description: "تركيبة مغذية لتقليل الجفاف ومنح لمعان صحي.", price: 50000, image: "" }
         ]
     };
 
@@ -1781,6 +1788,14 @@
     };
 
     function cloneConfig(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function escapeAttr(str = "") {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
 
     function getLocalIsoDate(dateObj = new Date()) {
         const y = dateObj.getFullYear();
@@ -1898,10 +1913,10 @@
     }
 
     function getProductGoldIconSvg(cat) {
-        if (cat === "oils") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
-        if (cat === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
-        if (cat === "skin") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
+        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
+        if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
+        if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
+        return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
 
     function renderServices() {
@@ -2118,6 +2133,7 @@
             document.getElementById("customerPhone").value = "";
             document.getElementById("customerNotes").value = "";
             selectedTime = null;
+            renderTimes();
             updateBookingSummary();
         } catch (e) {
             showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
@@ -2195,11 +2211,16 @@
             const qty = productCart[prod.id] || 0;
             const card = document.createElement("div");
             card.className = `product-card ${qty > 0 ? "in-cart" : ""}`;
-            const imgHtml = prod.image ? `<img src="${prod.image}" alt="${prod.name}">` : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
+            const imgHtml = prod.image
+                ? `<img src="${escapeAttr(prod.image)}" alt="${escapeAttr(prod.name)}">`
+                : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
+            const descHtml = prod.description
+                ? `<div class="product-desc">${escapeAttr(prod.description)}</div>`
+                : "";
             const controlHtml = qty > 0
                 ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', -1)">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="changeProductQty('${prod.id}', 1)">+</button></div>`
                 : `<button type="button" class="add-cart-btn" onclick="changeProductQty('${prod.id}', 1)">+ إضافة للطلب</button>`;
-            card.innerHTML = `<div class="product-img-wrap">${imgHtml}<span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span></div><div class="product-body"><div><div class="product-title">${prod.name}</div><div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div></div>${controlHtml}</div>`;
+            card.innerHTML = `<div class="product-img-wrap">${imgHtml}<span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span></div><div class="product-body"><div><div class="product-title">${escapeAttr(prod.name)}</div>${descHtml}<div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div></div>${controlHtml}</div>`;
             grid.appendChild(card);
         });
     }
@@ -2229,7 +2250,7 @@
         summaryEl.innerHTML = entries.map(({ prod, qty }) => {
             const sub = Number(prod.price) * qty;
             total += sub;
-            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${prod.name} × ${qty}</span><span style="color: var(--gold); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
+            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${escapeAttr(prod.name)} × ${qty}</span><span style="color: var(--gold); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
         }).join("");
         totalEl.textContent = `${total.toLocaleString()} ل.س`;
     }
@@ -2334,7 +2355,7 @@
         container.innerHTML = allBookings.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${b.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${b.customerPhone} • 📅 ${b.dateLabel} (${b.time})</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">✂️ ${(b.services || []).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${b.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)})</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2356,7 +2377,7 @@
         container.innerHTML = allProductOrders.map(o => {
             const statusText = o.status === "delivered" ? "تم التسليم" : o.status === "cancelled" ? "ملغي" : "قيد التجهيز";
             const badgeClass = o.status === "delivered" ? "badge-confirmed" : o.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${o.customerName}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${o.customerPhone}</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">📦 ${(o.items || []).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${o.notes}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">📦 ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2408,11 +2429,11 @@
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement("canvas");
-                const scale = Math.min(1, 420 / img.width);
+                const scale = Math.min(1, 640 / img.width);
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
                 canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                uploadedProductBase64 = canvas.toDataURL("image/jpeg", 0.72);
+                uploadedProductBase64 = canvas.toDataURL("image/jpeg", 0.76);
                 showToast("🖼️ تم تجهيز الصورة بنجاح");
             };
             img.src = e.target.result;
@@ -2424,6 +2445,7 @@
         const editId = document.getElementById("editProductId").value;
         const category = document.getElementById("prodCategoryInput").value;
         const name = document.getElementById("prodNameInput").value.trim();
+        const description = document.getElementById("prodDescInput").value.trim();
         const price = Number(document.getElementById("prodPriceInput").value) || 0;
         const urlInput = document.getElementById("prodImageUrl").value.trim();
         if (!name || price <= 0) return showToast("⚠️ أدخل اسم المنتج وسعره بشكل صحيح");
@@ -2431,9 +2453,9 @@
         const finalImage = uploadedProductBase64 || urlInput;
         let updatedProducts = [...(appConfig.products || [])];
         if (editId) {
-            updatedProducts = updatedProducts.map(p => p.id === editId ? { ...p, category, name, price, image: finalImage || p.image || "" } : p);
+            updatedProducts = updatedProducts.map(p => p.id === editId ? { ...p, category, name, description, price, image: finalImage || p.image || "" } : p);
         } else {
-            updatedProducts.push({ id: "prod_" + Date.now(), category, name, price, image: finalImage });
+            updatedProducts.push({ id: "prod_" + Date.now(), category, name, description, price, image: finalImage });
         }
 
         appConfig.products = updatedProducts;
@@ -2451,6 +2473,7 @@
         document.getElementById("editProductId").value = prod.id;
         document.getElementById("prodCategoryInput").value = prod.category;
         document.getElementById("prodNameInput").value = prod.name;
+        document.getElementById("prodDescInput").value = prod.description || "";
         document.getElementById("prodPriceInput").value = prod.price;
         document.getElementById("prodImageUrl").value = prod.image && prod.image.startsWith("http") ? prod.image : "";
         uploadedProductBase64 = "";
@@ -2462,6 +2485,7 @@
         document.getElementById("editProductId").value = "";
         document.getElementById("prodCategoryInput").value = "hair";
         document.getElementById("prodNameInput").value = "";
+        document.getElementById("prodDescInput").value = "";
         document.getElementById("prodPriceInput").value = "";
         document.getElementById("prodImageFile").value = "";
         document.getElementById("prodImageUrl").value = "";
@@ -2488,8 +2512,8 @@
             return;
         }
         container.innerHTML = list.map(p => {
-            const thumb = p.image ? `<img src="${p.image}" class="admin-product-thumb" alt="${p.name}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div><div style="font-size:0.8rem; color:var(--gold);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
+            const thumb = p.image ? `<img src="${escapeAttr(p.image)}" class="admin-product-thumb" alt="${escapeAttr(p.name)}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
+            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.name)}</div>${p.description ? `<div style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.description)}</div>` : ""}<div style="font-size:0.8rem; color:var(--gold);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2499,7 +2523,7 @@
         appConfig.services.forEach((srv, idx) => {
             const row = document.createElement("div");
             row.className = "admin-service-row";
-            row.innerHTML = `<input type="text" value="${srv.name}" data-idx="${idx}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" data-idx="${idx}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" data-idx="${idx}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>`;
+            row.innerHTML = `<input type="text" value="${escapeAttr(srv.name)}" data-idx="${idx}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" data-idx="${idx}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" data-idx="${idx}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>`;
             list.appendChild(row);
         });
     }
