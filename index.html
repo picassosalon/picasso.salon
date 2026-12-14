@@ -14,10 +14,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#050608">
+    <meta name="theme-color" content="#030406">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,18 +25,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #050608;
-            --bg-secondary: #090b0f;
-            --bg-card: rgba(12, 14, 19, 0.9);
-            --gold: #facc15;
-            --gold-bright: #fde047;
-            --gold-light: rgba(250, 204, 21, 0.16);
-            --gold-glow: 0 0 24px rgba(250, 204, 21, 0.28);
-            --gold-glow-strong: 0 0 36px rgba(250, 204, 21, 0.45);
+            --bg-primary: #030406;
+            --bg-secondary: #07090d;
+            --bg-card: rgba(10, 12, 17, 0.94);
+            --gold: #eab308;
+            --gold-bright: #facc15;
+            --gold-royal: #fde047;
+            --gold-light: rgba(234, 179, 8, 0.14);
+            --gold-glow: 0 0 10px rgba(234, 179, 8, 0.14);
+            --gold-glow-strong: 0 0 15px rgba(250, 204, 21, 0.2);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --border-color: rgba(148, 163, 184, 0.16);
-            --border-gold: rgba(250, 204, 21, 0.6);
+            --border-color: rgba(148, 163, 184, 0.14);
+            --border-gold: rgba(234, 179, 8, 0.42);
             --whatsapp: #22c55e;
             --danger: #ef4444;
             --radius: 18px;
@@ -66,20 +67,20 @@
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(ellipse 80% 42% at 50% 4%, rgba(250, 204, 21, 0.2), transparent 72%),
-                radial-gradient(circle at 85% 32%, rgba(250, 204, 21, 0.11), transparent 45%),
-                radial-gradient(circle at 15% 68%, rgba(253, 224, 71, 0.09), transparent 45%),
-                linear-gradient(180deg, #06070a 0%, #050608 55%, #070709 100%);
+                radial-gradient(ellipse 75% 38% at 50% 4%, rgba(234, 179, 8, 0.09), transparent 72%),
+                radial-gradient(circle at 85% 32%, rgba(234, 179, 8, 0.05), transparent 45%),
+                radial-gradient(circle at 15% 68%, rgba(250, 204, 21, 0.04), transparent 45%),
+                linear-gradient(180deg, #040507 0%, #030406 55%, #040507 100%);
         }
 
-        @keyframes calmGoldWave {
+        @keyframes briskGoldWave {
             0%, 100% {
                 transform: translate3d(0, 0, 0) scale(1);
                 opacity: 0.68;
             }
             50% {
-                transform: translate3d(-8px, -6px, 0) scale(1.015);
-                opacity: 0.86;
+                transform: translate3d(-14px, -9px, 0) scale(1.022);
+                opacity: 0.9;
             }
         }
 
@@ -90,13 +91,104 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.74;
-            animation: calmGoldWave 13s ease-in-out infinite;
+            opacity: 0.78;
+            animation: briskGoldWave 6.5s ease-in-out infinite;
             will-change: transform, opacity;
         }
 
+        @keyframes royalSparkleSweep {
+            0% {
+                transform: translateX(-140%) skewX(-22deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.75;
+            }
+            48% {
+                transform: translateX(240%) skewX(-22deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(240%) skewX(-22deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle-host {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sparkle-host::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -45%;
+            width: 38%;
+            height: 140%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 251, 235, 0.14) 30%,
+                rgba(253, 224, 71, 0.52) 50%,
+                rgba(255, 251, 235, 0.14) 70%,
+                transparent
+            );
+            pointer-events: none;
+            animation: royalSparkleSweep 4.6s ease-in-out infinite;
+        }
+
+        @keyframes doubleSnipBladeA {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            7% {
+                transform: rotate(15deg);
+            }
+            14% {
+                transform: rotate(0deg);
+            }
+            21% {
+                transform: rotate(15deg);
+            }
+            28% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes doubleSnipBladeB {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            7% {
+                transform: rotate(-15deg);
+            }
+            14% {
+                transform: rotate(0deg);
+            }
+            21% {
+                transform: rotate(-15deg);
+            }
+            28% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .sharp-scissor-svg .blade-upper {
+            transform-origin: 12.2px 11.8px;
+            animation: doubleSnipBladeA 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .sharp-scissor-svg .blade-lower {
+            transform-origin: 12.2px 11.8px;
+            animation: doubleSnipBladeB 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .ambient-gold-lines {
+            .ambient-gold-lines,
+            .sparkle-host::after,
+            .sharp-scissor-svg .blade-upper,
+            .sharp-scissor-svg .blade-lower {
                 animation: none;
             }
         }
@@ -114,8 +206,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: rgba(16, 18, 24, 0.96);
-            border: 1.5px solid var(--gold);
+            background: rgba(11, 13, 19, 0.96);
+            border: 1px solid var(--border-gold);
             box-shadow: var(--gold-glow);
             border-radius: 16px;
             padding: 11px 14px;
@@ -128,8 +220,8 @@
         .push-banner-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
 
         .push-enable-btn {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #050608;
+            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 52%, var(--gold) 100%);
+            color: #030406;
             border: none;
             border-radius: 11px;
             padding: 8px 12px;
@@ -151,56 +243,69 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             margin-bottom: 10px;
         }
 
         .admin-btn {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: rgba(14, 16, 22, 0.88);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.24);
-            color: var(--gold);
+            background: rgba(10, 12, 18, 0.92);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--gold-glow);
+            color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .admin-btn:hover {
+            border-color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.12);
         }
 
         .install-app-btn {
-            height: 36px;
-            padding: 0 14px;
+            height: 38px;
+            padding: 0 15px;
             border-radius: 999px;
-            background: rgba(14, 16, 22, 0.88);
-            border: 1px solid var(--border-gold);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
-            color: var(--gold);
-            display: none;
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            border: 1px solid rgba(254, 240, 138, 0.85);
+            box-shadow: 0 2px 12px rgba(234, 179, 8, 0.24);
+            color: #030406;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 800;
+            font-size: 0.8rem;
+            font-weight: 900;
             cursor: pointer;
-            transition: 0.2s;
+            transition: transform 0.18s ease, filter 0.18s ease;
+            flex-shrink: 0;
         }
 
-        .install-app-btn.visible-badge { display: inline-flex; }
-
         .install-app-btn:hover {
-            background: var(--gold);
-            color: #050608;
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .install-app-btn.installed {
+            background: rgba(12, 15, 22, 0.94);
+            color: var(--gold-bright);
+            border-color: var(--border-gold);
+            box-shadow: none;
         }
 
         .logo-badge {
             width: 86px;
             height: 86px;
             border-radius: 24px;
-            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.18), rgba(8, 10, 14, 0.96) 75%);
-            border: 2px solid var(--gold);
-            box-shadow: var(--gold-glow-strong), inset 0 0 14px rgba(250, 204, 21, 0.18);
+            background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(6, 7, 10, 0.98) 76%);
+            border: 1.5px solid var(--border-gold);
+            box-shadow: var(--gold-glow-strong), inset 0 0 10px rgba(234, 179, 8, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -208,10 +313,9 @@
         }
 
         .logo-badge svg {
-            width: 44px;
-            height: 44px;
-            color: var(--gold);
-            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.6));
+            width: 46px;
+            height: 46px;
+            color: var(--gold-bright);
         }
 
         h1#shopNameDisplay {
@@ -220,19 +324,18 @@
             font-style: italic;
             letter-spacing: 1px;
             line-height: 1.15;
-            background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #facc15 100%);
+            background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #eab308 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.28));
             margin-bottom: 4px;
         }
 
         .brand-tagline {
             font-size: 0.72rem;
             letter-spacing: 3.2px;
-            color: var(--gold);
+            color: var(--gold-bright);
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 8px;
@@ -257,13 +360,12 @@
         .gold-diamond-divider span.line {
             flex: 1;
             height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.75), transparent);
+            background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.65), transparent);
         }
 
         .gold-diamond-divider span.gem {
-            color: var(--gold);
+            color: var(--gold-bright);
             font-size: 0.85rem;
-            text-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
         }
 
         .hours-banner {
@@ -271,24 +373,23 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(12, 14, 20, 0.94) 32%, rgba(12, 14, 20, 0.94) 100%);
-            border: 1.5px solid rgba(250, 204, 21, 0.72);
-            box-shadow: 0 0 22px rgba(250, 204, 21, 0.24), inset 0 0 12px rgba(250, 204, 21, 0.08);
+            background: linear-gradient(90deg, rgba(234, 179, 8, 0.09), rgba(9, 11, 16, 0.96) 35%, rgba(9, 11, 16, 0.96) 100%);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--gold-glow);
             border-radius: 20px;
             padding: 12px 16px;
         }
 
-        .hours-bolt { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; text-shadow: 0 0 14px rgba(250, 204, 21, 0.85); }
+        .hours-bolt { color: var(--gold-bright); font-size: 1.15rem; flex-shrink: 0; }
         .hours-text-wrap { flex: 1; font-size: 0.88rem; font-weight: 700; color: #f8fafc; text-align: center; }
 
         .hours-clock-circle {
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            border: 1.5px solid var(--gold);
-            background: rgba(250, 204, 21, 0.14);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
-            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            background: rgba(234, 179, 8, 0.1);
+            color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -303,8 +404,8 @@
         }
 
         .mode-btn {
-            background: rgba(12, 14, 19, 0.92);
-            border: 1.5px solid rgba(250, 204, 21, 0.48);
+            background: rgba(9, 11, 16, 0.95);
+            border: 1px solid var(--border-gold);
             color: var(--text-main);
             border-radius: 18px;
             padding: 14px;
@@ -318,19 +419,19 @@
             transition: 0.2s;
         }
 
-        .mode-btn-left { display: flex; align-items: center; gap: 9px; }
-        .mode-btn svg { width: 21px; height: 21px; color: var(--gold); flex-shrink: 0; }
-        .mode-arrow { color: var(--gold); font-size: 1.05rem; font-weight: 800; }
+        .mode-btn-left { display: flex; align-items: center; gap: 9px; position: relative; z-index: 1; }
+        .mode-btn svg { width: 21px; height: 21px; color: var(--gold-bright); flex-shrink: 0; }
+        .mode-arrow { color: var(--gold-bright); font-size: 1.05rem; font-weight: 800; position: relative; z-index: 1; }
 
         .mode-btn.active {
-            background: linear-gradient(135deg, #fef08a 0%, #facc15 65%, #eab308 100%);
-            color: #050608;
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 24px rgba(250, 204, 21, 0.4);
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #030406;
+            border-color: rgba(254, 240, 138, 0.9);
+            box-shadow: var(--gold-glow);
         }
 
         .mode-btn.active svg,
-        .mode-btn.active .mode-arrow { color: #050608; }
+        .mode-btn.active .mode-arrow { color: #030406; }
 
         .section { margin-bottom: 22px; }
         .section-header-luxury { text-align: center; margin-bottom: 14px; }
@@ -345,7 +446,7 @@
             color: var(--text-main);
         }
 
-        .section-title-row .crown-icon { color: var(--gold); font-size: 1.15rem; text-shadow: 0 0 12px rgba(250, 204, 21, 0.6); }
+        .section-title-row .crown-icon { color: var(--gold-bright); font-size: 1.15rem; }
         .section-sub-hint { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
 
         .section-header {
@@ -359,12 +460,11 @@
         .step-num {
             width: 28px;
             height: 28px;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #050608;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #030406;
             font-weight: 900;
             font-size: 0.9rem;
             border-radius: 9px;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -375,8 +475,8 @@
         .services-list { display: flex; flex-direction: column; gap: 12px; }
 
         .service-card {
-            background: linear-gradient(90deg, rgba(12, 14, 19, 0.94), rgba(26, 23, 14, 0.9));
-            border: 1.5px solid rgba(250, 204, 21, 0.48);
+            background: linear-gradient(90deg, rgba(9, 11, 16, 0.96), rgba(20, 17, 10, 0.9));
+            border: 1px solid var(--border-gold);
             border-radius: 20px;
             padding: 13px 14px;
             display: flex;
@@ -389,18 +489,18 @@
 
         .service-card.selected {
             border-color: var(--gold-bright);
-            background: linear-gradient(90deg, rgba(20, 22, 28, 0.96), rgba(50, 41, 10, 0.6));
+            background: linear-gradient(90deg, rgba(16, 19, 25, 0.98), rgba(38, 31, 9, 0.65));
             box-shadow: var(--gold-glow);
         }
 
-        .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+        .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; position: relative; z-index: 1; }
 
         .check-circle {
             width: 24px;
             height: 24px;
             border-radius: 50%;
-            border: 2px solid rgba(148, 163, 184, 0.55);
-            background: rgba(5, 6, 8, 0.7);
+            border: 2px solid rgba(148, 163, 184, 0.5);
+            background: rgba(3, 4, 6, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -411,33 +511,33 @@
         }
 
         .service-card.selected .check-circle {
-            background: var(--gold);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
-            color: #050608;
+            background: var(--gold-bright);
+            border-color: var(--gold-royal);
+            color: #030406;
         }
 
         .service-info-col { min-width: 0; }
         .service-name { font-weight: 800; font-size: 1.05rem; color: var(--text-main); margin-bottom: 3px; }
         .service-meta { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; flex-wrap: wrap; }
-        .service-price { color: var(--gold); font-weight: 800; }
+        .service-price { color: var(--gold-bright); font-weight: 800; }
         .service-duration { color: #cbd5e1; font-weight: 600; font-size: 0.82rem; }
 
         .service-icon-box {
             width: 56px;
             height: 56px;
             border-radius: 16px;
-            background: radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2), rgba(10, 12, 16, 0.96) 75%);
-            border: 1.5px solid rgba(250, 204, 21, 0.78);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
-            color: var(--gold);
+            background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(7, 8, 12, 0.98) 76%);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            position: relative;
+            z-index: 1;
         }
 
-        .service-icon-box svg { width: 28px; height: 28px; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5)); }
+        .service-icon-box svg { width: 28px; height: 28px; }
 
         .dates-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
         .dates-scroll::-webkit-scrollbar { display: none; }
@@ -445,7 +545,7 @@
         .date-card {
             min-width: 82px;
             background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 12px 10px;
             text-align: center;
@@ -455,13 +555,12 @@
         }
 
         .date-card.selected {
-            background: var(--gold);
-            border-color: var(--gold-bright);
-            box-shadow: var(--gold-glow);
-            color: #050608;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #030406;
         }
 
-        .date-card.closed-day { opacity: 0.35; cursor: not-allowed; background: #07080b; }
+        .date-card.closed-day { opacity: 0.35; cursor: not-allowed; background: #050608; }
         .date-day { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
         .date-num { font-size: 1.25rem; font-weight: 800; margin: 2px 0; }
         .date-month { font-size: 0.78rem; opacity: 0.85; }
@@ -470,7 +569,7 @@
 
         .time-slot {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 11px 6px;
             text-align: center;
@@ -482,13 +581,12 @@
         }
 
         .time-slot.selected {
-            background: var(--gold);
-            border-color: var(--gold-bright);
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.38);
-            color: #050608;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #030406;
         }
 
-        .time-slot.booked { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; background: #07080b; }
+        .time-slot.booked { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; background: #050608; }
         .times-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
 
         .form-card {
@@ -508,7 +606,7 @@
         .input-group select {
             width: 100%;
             background: var(--bg-primary);
-            border: 1.5px solid var(--border-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 12px 14px;
             color: var(--text-main);
@@ -517,16 +615,22 @@
             transition: 0.2s;
         }
 
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            border-color: var(--gold-bright);
+        }
+
         .summary-box {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: 0 0 18px rgba(250, 204, 21, 0.16);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--gold-glow);
             border-radius: var(--radius);
             padding: 18px;
             margin-bottom: 16px;
         }
 
-        .summary-title { color: var(--gold); font-weight: 800; font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .summary-title { color: var(--gold-bright); font-weight: 800; font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
         .summary-row {
             display: flex;
@@ -551,7 +655,7 @@
             align-items: center;
         }
 
-        .total-price { font-size: 1.35rem; font-weight: 800; color: var(--gold); text-shadow: 0 0 12px rgba(250, 204, 21, 0.35); }
+        .total-price { font-size: 1.35rem; font-weight: 800; color: var(--gold-bright); }
         .actions-stack { display: flex; flex-direction: column; gap: 10px; }
 
         .btn {
@@ -569,8 +673,14 @@
             transition: 0.2s;
         }
 
+        .btn span { position: relative; z-index: 1; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #050608; box-shadow: var(--gold-glow); }
+        .btn-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 52%, #eab308 100%);
+            color: #030406;
+            border: 1px solid rgba(254, 240, 138, 0.8);
+            box-shadow: var(--gold-glow);
+        }
         .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
         .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-gold); }
 
@@ -579,7 +689,7 @@
 
         .cat-pill {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            border: 1px solid var(--border-color);
             color: var(--text-muted);
             padding: 9px 16px;
             border-radius: 999px;
@@ -589,13 +699,13 @@
             white-space: nowrap;
         }
 
-        .cat-pill.active { background: var(--gold); border-color: var(--gold-bright); color: #050608; }
+        .cat-pill.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
 
         .products-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
 
         .product-card {
             background: var(--bg-card);
-            border: 1.5px solid var(--border-gold);
+            border: 1px solid var(--border-gold);
             border-radius: var(--radius);
             overflow: hidden;
             display: flex;
@@ -610,7 +720,7 @@
         .product-img-wrap {
             width: 100%;
             aspect-ratio: 16 / 10;
-            background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.14), var(--bg-primary) 75%);
+            background: radial-gradient(circle at 50% 50%, rgba(234, 179, 8, 0.09), var(--bg-primary) 76%);
             position: relative;
             display: flex;
             align-items: center;
@@ -624,9 +734,9 @@
             width: 72px;
             height: 72px;
             border-radius: 18px;
-            background: radial-gradient(circle at 30% 30%, rgba(250, 204, 21, 0.2), var(--bg-secondary) 75%);
-            border: 1.5px solid var(--border-gold);
-            color: var(--gold);
+            background: radial-gradient(circle at 30% 30%, rgba(234, 179, 8, 0.14), var(--bg-secondary) 76%);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -636,9 +746,9 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: rgba(9, 11, 15, 0.9);
+            background: rgba(7, 9, 13, 0.92);
             border: 1px solid var(--border-gold);
-            color: var(--gold);
+            color: var(--gold-bright);
             font-size: 0.78rem;
             font-weight: 700;
             padding: 3px 11px;
@@ -648,13 +758,13 @@
         .product-body { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
         .product-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
         .product-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
-        .product-price { color: var(--gold); font-size: 1.1rem; font-weight: 800; }
+        .product-price { color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; }
 
         .add-cart-btn {
             width: 100%;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
-            color: var(--gold);
+            color: var(--gold-bright);
             padding: 10px;
             border-radius: 10px;
             font-weight: 800;
@@ -667,7 +777,7 @@
             align-items: center;
             justify-content: space-between;
             background: var(--bg-primary);
-            border: 1.5px solid var(--gold);
+            border: 1px solid var(--gold-bright);
             border-radius: 10px;
             padding: 4px;
         }
@@ -677,8 +787,8 @@
             height: 32px;
             border: none;
             border-radius: 8px;
-            background: var(--gold);
-            color: #050608;
+            background: var(--gold-bright);
+            color: #030406;
             font-weight: 800;
             font-size: 1.1rem;
             cursor: pointer;
@@ -694,9 +804,9 @@
             left: 0;
             right: 0;
             z-index: 900;
-            background: rgba(7, 8, 12, 0.95);
+            background: rgba(5, 6, 9, 0.96);
             backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(250, 204, 21, 0.45);
+            border-top: 1px solid var(--border-gold);
         }
 
         .bottom-nav-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 6px 16px 8px; }
@@ -704,7 +814,7 @@
         .nav-item.center-home {
             background: none;
             border: none;
-            color: var(--gold);
+            color: var(--gold-bright);
             font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
@@ -720,8 +830,8 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: #050608;
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #030406;
             border: 3px solid var(--bg-primary);
             box-shadow: var(--gold-glow-strong);
             display: flex;
@@ -730,7 +840,7 @@
             margin-bottom: 2px;
         }
 
-        .nav-center-circle svg { width: 25px; height: 25px; color: #050608; }
+        .nav-center-circle svg { width: 24px; height: 24px; color: #030406; position: relative; z-index: 1; }
 
         .modal-overlay {
             position: fixed;
@@ -747,7 +857,7 @@
 
         .modal-box {
             background: var(--bg-secondary);
-            border: 1.5px solid var(--border-gold);
+            border: 1px solid var(--border-gold);
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             width: 100%;
@@ -766,7 +876,7 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+        .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); display: flex; align-items: center; gap: 8px; }
 
         .modal-title-icon {
             width: 30px;
@@ -774,7 +884,7 @@
             border-radius: 9px;
             background: var(--gold-light);
             border: 1px solid var(--border-gold);
-            color: var(--gold);
+            color: var(--gold-bright);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -793,7 +903,7 @@
 
         .ticket-card {
             background: var(--bg-card);
-            border: 1.5px solid var(--gold);
+            border: 1px solid var(--border-gold);
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             padding: 20px;
@@ -830,23 +940,23 @@
             gap: 3px;
         }
 
-        .tab-btn.active { background: var(--gold); color: #050608; border-color: var(--gold-bright); }
+        .tab-btn.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #030406; border-color: var(--gold-royal); }
 
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
         .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 10px 8px; text-align: center; }
-        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); }
         .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 
         .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
         .admin-service-row { display: grid; grid-template-columns: 1fr 100px 80px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
         .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); font-size: 0.85rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-        .admin-product-thumb { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold); flex-shrink: 0; }
+        .admin-product-thumb { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
         .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
-        .edit-btn { background: rgba(250, 204, 21, 0.16); color: var(--gold); border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+        .edit-btn { background: rgba(234, 179, 8, 0.14); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
 
         .booking-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-        .badge-pending { background: rgba(250, 204, 21, 0.18); color: var(--gold); }
+        .badge-pending { background: rgba(234, 179, 8, 0.16); color: var(--gold-bright); }
         .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
@@ -864,7 +974,7 @@
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
             color: #fff;
-            border: 1.5px solid var(--gold);
+            border: 1px solid var(--border-gold);
             box-shadow: var(--gold-glow);
             padding: 12px 22px;
             border-radius: 999px;
@@ -886,22 +996,22 @@
 <svg class="ambient-gold-lines" viewBox="0 0 800 1400" preserveAspectRatio="none">
     <defs>
         <linearGradient id="goldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#facc15" stop-opacity="0"/>
-            <stop offset="35%" stop-color="#fde047" stop-opacity="0.48"/>
-            <stop offset="70%" stop-color="#facc15" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#eab308" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#facc15" stop-opacity="0.34"/>
+            <stop offset="70%" stop-color="#eab308" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="goldWave2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fde047" stop-opacity="0.34"/>
-            <stop offset="60%" stop-color="#facc15" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#facc15" stop-opacity="0.24"/>
+            <stop offset="60%" stop-color="#eab308" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#030406" stop-opacity="0"/>
         </linearGradient>
     </defs>
-    <path d="M-40 160 C 160 70, 320 260, 560 130 C 680 65, 760 110, 840 85" fill="none" stroke="url(#goldWave1)" stroke-width="2"/>
-    <path d="M-60 220 C 180 140, 360 310, 600 175 C 710 115, 770 155, 840 140" fill="none" stroke="url(#goldWave1)" stroke-width="1.2"/>
-    <path d="M840 360 C 620 430, 440 290, 210 430 C 90 500, 20 450, -40 480" fill="none" stroke="url(#goldWave2)" stroke-width="1.6"/>
-    <path d="M-40 980 C 180 910, 380 1090, 620 940 C 720 880, 780 920, 840 900" fill="none" stroke="url(#goldWave1)" stroke-width="1.8"/>
-    <path d="M840 1180 C 600 1250, 390 1120, 150 1240 C 40 1290, -10 1250, -50 1270" fill="none" stroke="url(#goldWave2)" stroke-width="1.5"/>
+    <path d="M-40 160 C 160 70, 320 260, 560 130 C 680 65, 760 110, 840 85" fill="none" stroke="url(#goldWave1)" stroke-width="1.8"/>
+    <path d="M-60 220 C 180 140, 360 310, 600 175 C 710 115, 770 155, 840 140" fill="none" stroke="url(#goldWave1)" stroke-width="1.1"/>
+    <path d="M840 360 C 620 430, 440 290, 210 430 C 90 500, 20 450, -40 480" fill="none" stroke="url(#goldWave2)" stroke-width="1.4"/>
+    <path d="M-40 980 C 180 910, 380 1090, 620 940 C 720 880, 780 920, 840 900" fill="none" stroke="url(#goldWave1)" stroke-width="1.6"/>
+    <path d="M840 1180 C 600 1250, 390 1120, 150 1240 C 40 1290, -10 1250, -50 1270" fill="none" stroke="url(#goldWave2)" stroke-width="1.3"/>
 </svg>
 
 <div class="container">
@@ -910,30 +1020,34 @@
             <div class="push-banner-text">🔔 فعّل إشعارات التذكير بمواعيدك</div>
             <div class="push-banner-sub">ليصلك تنبيه تلقائي قبل موعدك بـ 15 دقيقة</div>
         </div>
-        <button type="button" class="push-enable-btn" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
+        <button type="button" class="push-enable-btn sparkle-host" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
     </div>
 
     <header>
         <div class="top-controls-row">
             <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                 </svg>
             </button>
 
-            <button type="button" class="install-app-btn" id="installAppBtn" onclick="triggerPwaInstall()">
+            <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
                 <span>📲 تثبيت التطبيق</span>
             </button>
         </div>
 
-        <div class="logo-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="6" cy="6" r="2.8"></circle>
-                <circle cx="6" cy="18" r="2.8"></circle>
-                <line x1="20" y1="4" x2="8.3" y2="15.8"></line>
-                <line x1="14.5" y1="14.5" x2="20" y2="20"></line>
-                <line x1="8.3" y1="8.2" x2="12" y2="12"></line>
+        <div class="logo-badge sparkle-host">
+            <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+                <g class="blade-upper">
+                    <circle cx="6" cy="5.5" r="2.5"></circle>
+                    <path d="M21.5 2.5L8.2 16"></path>
+                </g>
+                <g class="blade-lower">
+                    <circle cx="6" cy="18.5" r="2.5"></circle>
+                    <path d="M13.5 13.5L21.5 21.5"></path>
+                    <path d="M8.2 7.5L11.5 11"></path>
+                </g>
             </svg>
         </div>
 
@@ -960,7 +1074,7 @@
     </header>
 
     <div class="mode-switcher">
-        <button type="button" class="mode-btn active" id="modeBookingBtn" onclick="switchMainMode('booking')">
+        <button type="button" class="mode-btn active sparkle-host" id="modeBookingBtn" onclick="switchMainMode('booking')">
             <span class="mode-btn-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -973,7 +1087,7 @@
             <span class="mode-arrow">‹</span>
         </button>
 
-        <button type="button" class="mode-btn" id="modeProductsBtn" onclick="switchMainMode('products')">
+        <button type="button" class="mode-btn sparkle-host" id="modeProductsBtn" onclick="switchMainMode('products')">
             <span class="mode-btn-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -1057,7 +1171,7 @@
         </div>
 
         <div class="actions-stack">
-            <button type="button" class="btn btn-gold" id="bookNowBtn" onclick="handleBooking()">
+            <button type="button" class="btn btn-gold sparkle-host" id="bookNowBtn" onclick="handleBooking()">
                 <span>📅 تأكيد وحجز الموعد الآن</span>
             </button>
             <button type="button" class="btn btn-secondary" onclick="copyBookingText()">
@@ -1120,7 +1234,7 @@
         </div>
 
         <div class="actions-stack">
-            <button type="button" class="btn btn-gold" id="submitOrderOnlyBtn" onclick="submitProductOrder()">
+            <button type="button" class="btn btn-gold sparkle-host" id="submitOrderOnlyBtn" onclick="submitProductOrder()">
                 <span>🛍️ تأكيد طلب المنتجات الآن</span>
             </button>
         </div>
@@ -1134,7 +1248,7 @@
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
         <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
-            <div class="nav-center-circle">
+            <div class="nav-center-circle sparkle-host">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/>
                 </svg>
@@ -1157,7 +1271,7 @@
         <div class="ticket-card" id="ticketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تثبيت حجزك بنجاح</span>
-                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1170,7 +1284,7 @@
             </div>
             <div class="summary-row">
                 <span class="summary-label">الساعة:</span>
-                <span class="summary-value" style="color: var(--gold);" id="ticketTime">-</span>
+                <span class="summary-value" style="color: var(--gold-bright);" id="ticketTime">-</span>
             </div>
             <div class="summary-row">
                 <span class="summary-label">الخدمات:</span>
@@ -1179,7 +1293,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
+                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1207,7 +1321,7 @@
         <div class="ticket-card" id="orderTicketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
-                <h3 style="color: var(--gold); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row">
@@ -1229,7 +1343,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
+                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1257,7 +1371,7 @@
             <label for="adminPassInput">أدخل كلمة المرور</label>
             <input type="password" id="adminPassInput" placeholder="••••••••" onkeyup="if(event.key==='Enter') verifyAdminPassword()">
         </div>
-        <button type="button" class="btn btn-gold" onclick="verifyAdminPassword()">دخول</button>
+        <button type="button" class="btn btn-gold sparkle-host" onclick="verifyAdminPassword()"><span>دخول</span></button>
     </div>
 </div>
 
@@ -1292,9 +1406,9 @@
 
         <div id="adminConfigTab">
             <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
-                <h4 style="color: var(--gold); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
+                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
                 <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
-                    <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold);">
+                    <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold-bright);">
                     <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
                 </label>
                 <div class="input-group">
@@ -1323,10 +1437,10 @@
                 </div>
             </div>
 
-            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold);">الخدمات والأسعار</h3>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold-bright);">الخدمات والأسعار</h3>
             <div id="adminServicesList"></div>
-            <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()">+ إضافة خدمة جديدة</button>
-            <button type="button" class="btn btn-gold" onclick="saveAdminSettings()">💾 حفظ التغييرات</button>
+            <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
+            <button type="button" class="btn btn-gold sparkle-host" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
         </div>
 
         <div id="adminBookingsTab" style="display: none;">
@@ -1344,7 +1458,7 @@
 
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card" style="border-color: var(--border-gold);">
-                <h4 style="color: var(--gold); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodCategoryInput">القسم</label>
@@ -1373,8 +1487,8 @@
                     <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <button type="button" class="btn btn-gold" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()">💾 حفظ المنتج</button>
-                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()">إلغاء التعديل</button>
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()"><span>💾 حفظ المنتج</span></button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()"><span>إلغاء التعديل</span></button>
                 </div>
             </div>
             <h4 style="margin: 14px 0 8px; color: var(--text-main); font-size: 0.95rem;">المنتجات المضافة حالياً:</h4>
@@ -1387,14 +1501,14 @@
 
 <script>
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23facc15' stroke-width='5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.8'/%3E%3Ccircle cx='6' cy='18' r='2.8'/%3E%3Cline x1='20' y1='4' x2='8.3' y2='15.8'/%3E%3Cline x1='14.5' y1='14.5' x2='20' y2='20'/%3E%3Cline x1='8.3' y1='8.2' x2='12' y2='12'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
             start_url: window.location.pathname || "./",
             display: "standalone",
-            background_color: "#050608",
-            theme_color: "#050608",
+            background_color: "#030406",
+            theme_color: "#030406",
             dir: "rtl",
             lang: "ar",
             icons: [
@@ -1408,21 +1522,74 @@
     })();
 
     let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function refreshInstallButtonState() {
+        const btn = document.getElementById("installAppBtn");
+        if (!btn) return;
+        if (isStandaloneApp()) {
+            btn.classList.add("installed");
+            btn.innerHTML = "<span>✓ مثبت</span>";
+        } else {
+            btn.classList.remove("installed");
+            btn.innerHTML = "<span>📲 تثبيت التطبيق</span>";
+        }
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        document.getElementById("installAppBtn")?.classList.add("visible-badge");
+        refreshInstallButtonState();
+    });
+
+    window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        refreshInstallButtonState();
+        const toastEl = document.getElementById("toast");
+        if (toastEl) {
+            toastEl.textContent = "✅ تم تثبيت تطبيق Picasso بنجاح!";
+            toastEl.classList.add("show");
+            setTimeout(() => toastEl.classList.remove("show"), 3200);
+        }
     });
 
     window.triggerPwaInstall = async function() {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === "accepted") {
-            document.getElementById("installAppBtn")?.classList.remove("visible-badge");
+        const toastEl = document.getElementById("toast");
+        const notify = (msg) => {
+            if (!toastEl) return;
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            setTimeout(() => toastEl.classList.remove("show"), 3600);
+        };
+
+        if (isStandaloneApp()) {
+            notify("✓ التطبيق مثبت مسبقاً على جهازك");
+            return;
         }
-        deferredInstallPrompt = null;
+
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === "accepted") {
+                notify("✅ جاري تثبيت التطبيق...");
+            }
+            deferredInstallPrompt = null;
+            refreshInstallButtonState();
+            return;
+        }
+
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        if (isIos) {
+            notify("📲 في Safari اضغط زر المشاركة (⬆️) ثم اختر «إضافة إلى الشاشة الرئيسية»");
+        } else {
+            notify("📲 افتح قائمة المتصفح (⋮) واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»");
+        }
     };
+
+    refreshInstallButtonState();
 </script>
 
 <script type="module">
@@ -1707,7 +1874,7 @@
         if (type === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
         if (type === "child") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
         if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.8"></circle><circle cx="6" cy="18" r="2.8"></circle><line x1="20" y1="4" x2="8.3" y2="15.8"></line><line x1="14.5" y1="14.5" x2="20" y2="20"></line><line x1="8.3" y1="8.2" x2="12" y2="12"></line></svg>`;
+        return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
     function getProductGoldIconSvg(cat) {
@@ -1723,7 +1890,7 @@
         appConfig.services.forEach(srv => {
             const isSelected = selectedServiceIds.includes(srv.id);
             const card = document.createElement("div");
-            card.className = `service-card ${isSelected ? "selected" : ""}`;
+            card.className = `service-card sparkle-host ${isSelected ? "selected" : ""}`;
             card.onclick = () => toggleService(srv.id);
             card.innerHTML = `
                 <div class="service-left-check">
@@ -2043,7 +2210,7 @@
         summaryEl.innerHTML = entries.map(({ prod, qty }) => {
             const sub = Number(prod.price) * qty;
             total += sub;
-            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${escapeAttr(prod.name)} × ${qty}</span><span style="color: var(--gold); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
+            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${escapeAttr(prod.name)} × ${qty}</span><span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
         }).join("");
         totalEl.textContent = `${total.toLocaleString()} ل.س`;
     }
@@ -2145,7 +2312,7 @@
         container.innerHTML = allBookings.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)})</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2167,7 +2334,7 @@
         container.innerHTML = allProductOrders.map(o => {
             const statusText = o.status === "delivered" ? "تم التسليم" : o.status === "cancelled" ? "ملغي" : "قيد التجهيز";
             const badgeClass = o.status === "delivered" ? "badge-confirmed" : o.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:var(--gold); margin-bottom:4px;">📦 ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(250,204,21,0.2); color:#facc15;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">📦 ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${o.id}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateOrderStatus('${o.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${o.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2315,7 +2482,7 @@
         }
         container.innerHTML = list.map(p => {
             const thumb = p.image ? `<img src="${escapeAttr(p.image)}" class="admin-product-thumb" alt="${escapeAttr(p.name)}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.name)}</div>${p.description ? `<div style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.description)}</div>` : ""}<div style="font-size:0.8rem; color:var(--gold);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
+            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.name)}</div>${p.description ? `<div style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.description)}</div>` : ""}<div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${p.id}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${p.id}')">حذف</button></div></div>`;
         }).join("");
     }
 
