@@ -256,6 +256,7 @@
         }
 
         .admin-btn {
+            position: relative;
             width: 42px;
             height: 42px;
             border-radius: 50%;
@@ -274,6 +275,23 @@
         .admin-btn:hover {
             border-color: var(--gold-bright);
             background: rgba(234, 179, 8, 0.12);
+        }
+
+        .admin-alert-dot {
+            display: none;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 1.5px solid #0a0c12;
+            box-shadow: 0 0 6px rgba(239, 68, 68, 0.75);
+        }
+
+        .admin-alert-dot.show {
+            display: block;
         }
 
         .install-app-btn {
@@ -1091,12 +1109,30 @@
             padding: 9px 6px;
             cursor: pointer;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
             transition: color 0.18s ease, border-color 0.18s ease;
         }
 
         .tab-btn.active {
             color: var(--gold-bright);
             border-bottom-color: var(--gold-bright);
+        }
+
+        .tab-alert-dot {
+            display: none;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+            flex-shrink: 0;
+        }
+
+        .tab-alert-dot.show {
+            display: inline-block;
         }
 
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -1351,11 +1387,12 @@
     <div id="publicStorefrontView">
         <header id="mainStoreHeader">
             <div class="top-controls-row">
-                <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
+                <button type="button" class="admin-btn" id="openAdminBtn" onclick="openPasswordModal()" title="إعدادات الصالون">
                     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
+                    <span class="admin-alert-dot" id="adminGearAlertDot"></span>
                 </button>
 
                 <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
@@ -1647,9 +1684,12 @@
         <div class="admin-tabs">
             <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">الإعدادات</button>
             <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">الحجوزات</button>
-            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">الطلبات</button>
             <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">المنتجات</button>
-            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">الأختام</button>
+            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">الطلبات</button>
+            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">
+                <span>الأختام</span>
+                <span class="tab-alert-dot" id="loyaltyTabAlertDot"></span>
+            </button>
         </div>
 
         <div id="adminConfigTab">
@@ -1709,10 +1749,6 @@
             <div id="bookingsListContainer"></div>
         </div>
 
-        <div id="adminOrdersTab" style="display: none;">
-            <div id="ordersListContainer"></div>
-        </div>
-
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card">
                 <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 1rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
@@ -1750,6 +1786,10 @@
             </div>
             <h4 style="margin: 16px 0 10px; color: var(--text-main); font-size: 1rem;">المنتجات المضافة حالياً:</h4>
             <div id="adminProductsList"></div>
+        </div>
+
+        <div id="adminOrdersTab" style="display: none;">
+            <div id="ordersListContainer"></div>
         </div>
 
         <div id="adminLoyaltyTab" style="display: none;">
@@ -2258,7 +2298,6 @@
     }
 
     function getClosingMinutesForPool(isSkincareMode) {
-        // نهاية الدوام العام 11:00 مساءً (23:00 = 1380 دقيقة)، وتنظيف البشرة ينتهي 09:00 م / 09:30 م بعد آخر فترة
         return isSkincareMode ? (21 * 60 + 30) : (23 * 60);
     }
 
@@ -2392,6 +2431,8 @@
     let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
     let currentCustomerPhone = normalizePhoneKey(localStorage.getItem("picasso_loyalty_phone") || "");
     let hasVisitedCardSection = localStorage.getItem("picasso_visited_card") === "1";
+    let seenAdminItemsCount = Number(localStorage.getItem("picasso_seen_admin_items") || "0");
+    let pendingStampPhones = JSON.parse(localStorage.getItem("picasso_pending_stamp_phones") || "[]");
     let incomingReferrerPhone = "";
 
     const configDocRef = doc(db, "settings", "picasso_config");
@@ -2426,10 +2467,47 @@
         return `${baseUrl}?ref=${encodeURIComponent(code)}`;
     }
 
+    function syncAdminGearAlertDot() {
+        const dotEl = document.getElementById("adminGearAlertDot");
+        if (!dotEl) return;
+        const totalIncomingItems = allBookings.length + allProductOrders.length;
+        const hasNewItems = !isAdminFullOpen && totalIncomingItems > seenAdminItemsCount;
+        dotEl.classList.toggle("show", hasNewItems);
+    }
+
+    function markAdminItemsAsSeen() {
+        seenAdminItemsCount = allBookings.length + allProductOrders.length;
+        localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+        syncAdminGearAlertDot();
+    }
+
+    function syncLoyaltyTabAlertDot() {
+        const dotEl = document.getElementById("loyaltyTabAlertDot");
+        if (!dotEl) return;
+        dotEl.classList.toggle("show", Array.isArray(pendingStampPhones) && pendingStampPhones.length > 0);
+    }
+
+    function addPendingStampPhone(phoneRaw) {
+        const key = normalizePhoneKey(phoneRaw);
+        if (!key) return;
+        if (!pendingStampPhones.includes(key)) {
+            pendingStampPhones.push(key);
+            localStorage.setItem("picasso_pending_stamp_phones", JSON.stringify(pendingStampPhones));
+        }
+        syncLoyaltyTabAlertDot();
+    }
+
+    function clearPendingStampPhone(phoneRaw) {
+        const key = normalizePhoneKey(phoneRaw);
+        if (!key) return;
+        pendingStampPhones = pendingStampPhones.filter(p => p !== key);
+        localStorage.setItem("picasso_pending_stamp_phones", JSON.stringify(pendingStampPhones));
+        syncLoyaltyTabAlertDot();
+    }
+
     function syncCardAlertDotVisibility() {
         const dotEl = document.getElementById("myCardAlertDot");
         if (!dotEl) return;
-        // النقطة الحمراء تبقى ظاهرة حتى يدخل الزبون فعلياً قسم «بطاقتي»
         const shouldShow = !hasVisitedCardSection && activeBottomTab !== "card";
         dotEl.classList.toggle("show", shouldShow);
     }
@@ -2448,6 +2526,7 @@
         document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
+        syncAdminGearAlertDot();
 
         activeBottomTab = section === "card" ? "card" : "home";
         if (activeBottomTab === "card") {
@@ -2481,6 +2560,7 @@
         document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
+        syncAdminGearAlertDot();
 
         activeBottomTab = "home";
         document.getElementById("navHomeCleanBtn").classList.add("active");
@@ -2502,6 +2582,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
+    // Firestore هو المرجع الأساسي لضمان بقاء تعديلاتك من داخل التطبيق بعد أي تحديث للكود
     onSnapshot(configDocRef, (snap) => {
         if (snap.exists()) {
             const data = snap.data();
@@ -2531,12 +2612,16 @@
 
     onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (isAdminFullOpen) markAdminItemsAsSeen();
+        else syncAdminGearAlertDot();
         renderTimes();
         renderAdminBookings();
     }, () => renderTimes());
 
     onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allProductOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (isAdminFullOpen) markAdminItemsAsSeen();
+        else syncAdminGearAlertDot();
         renderAdminOrders();
     }, () => {});
 
@@ -2560,6 +2645,8 @@
         document.getElementById("footerShopName").textContent = appConfig.shopName;
         syncHoursBannerVisibility();
         syncCardAlertDotVisibility();
+        syncAdminGearAlertDot();
+        syncLoyaltyTabAlertDot();
 
         initDates();
         renderServices();
@@ -2918,7 +3005,6 @@
                     updatedAt: serverTimestamp()
                 }, { merge: true });
 
-                // احتساب الصديق بمجرد حجزه موعداً من رقمه وجهازه (بشرط اختلاف الرقم عن رقم الداعي وعدم التكرار)
                 if (incomingReferrerPhone && incomingReferrerPhone !== normPhone) {
                     const alreadyCounted = allReferrals.some(
                         r => normalizePhoneKey(r.referrerPhone) === incomingReferrerPhone && normalizePhoneKey(r.invitedPhone) === normPhone
@@ -2952,6 +3038,10 @@
                 status: "pending",
                 createdAt: serverTimestamp()
             });
+
+            seenAdminItemsCount = Math.max(0, seenAdminItemsCount - 1);
+            localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+            syncAdminGearAlertDot();
 
             if (!tokenToSave) showToast("ℹ️ تم حفظ الحجز، لكن رمز الإشعار غير مفعّل على هذا الجهاز");
 
@@ -3124,6 +3214,10 @@
         btn.disabled = true;
         try {
             await addDoc(ordersColRef, { customerName: name, customerPhone: phone, notes, items: itemsSummary, totalPrice: total, status: "pending", createdAt: serverTimestamp() });
+            seenAdminItemsCount = Math.max(0, seenAdminItemsCount - 1);
+            localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+            syncAdminGearAlertDot();
+
             let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n🛍️ المنتجات المطلوبة:\n${lines}\n💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
             if (notes) msg += `\n📍 العنوان / ملاحظات: ${notes}`;
             lastConfirmedOrderTicket = { shopName: appConfig.shopName, customerName: name, customerPhone: phone, itemsSummaryText: itemsSummary.join(" ، "), notes, total, text: msg };
@@ -3161,6 +3255,8 @@
     function openAdminFullView(initialTab = "config") {
         isAdminFullOpen = true;
         sessionStorage.setItem("picasso_admin_open", "1");
+        markAdminItemsAsSeen();
+        syncLoyaltyTabAlertDot();
         document.body.classList.add("admin-mode-active");
         document.getElementById("publicStorefrontView").style.display = "none";
         document.getElementById("adminFullView").style.display = "block";
@@ -3189,6 +3285,7 @@
     window.closeAdminFullView = function() {
         isAdminFullOpen = false;
         sessionStorage.setItem("picasso_admin_open", "0");
+        markAdminItemsAsSeen();
         document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
@@ -3196,7 +3293,7 @@
     };
 
     window.switchAdminTab = function(tab) {
-        const validTabs = ["config", "bookings", "orders", "products", "loyalty"];
+        const validTabs = ["config", "bookings", "products", "orders", "loyalty"];
         const activeTab = validTabs.includes(tab) ? tab : "config";
         savedAdminTab = activeTab;
         sessionStorage.setItem("picasso_admin_tab", activeTab);
@@ -3244,8 +3341,11 @@
                 updatedAt: serverTimestamp()
             }, { merge: true });
 
-            if (delta > 0 && currentStamps === 0 && nextStamps >= 1) {
-                await completeReferralsForInvitedPhone(phoneKey);
+            if (delta > 0) {
+                clearPendingStampPhone(phoneKey);
+                if (currentStamps === 0 && nextStamps >= 1) {
+                    await completeReferralsForInvitedPhone(phoneKey);
+                }
             }
 
             showToast(`🎟️ أصبحت أختام ${phoneKey}: ${nextStamps} / 10`);
@@ -3280,6 +3380,7 @@
     window.deleteLoyaltyCard = async function(docId, phoneKey) {
         try {
             await deleteDoc(doc(db, "loyalty_cards", docId));
+            clearPendingStampPhone(phoneKey || docId);
             const currentInputKey = normalizePhoneKey(document.getElementById("adminLoyaltyPhoneInput").value.trim());
             if (currentInputKey === normalizePhoneKey(phoneKey || docId)) {
                 document.getElementById("adminLoyaltyPhoneInput").value = "";
@@ -3363,6 +3464,7 @@
         try {
             await updateDoc(doc(db, "bookings", id), { status });
             if (status === "confirmed" && customerPhone) {
+                addPendingStampPhone(customerPhone);
                 await completeReferralsForInvitedPhone(customerPhone);
             }
             showToast("✅ تم تحديث حالة الحجز");
@@ -3372,7 +3474,14 @@
     };
 
     window.deleteBookingItem = async function(id) {
-        try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر حذف الحجز"); }
+        try {
+            await deleteDoc(doc(db, "bookings", id));
+            seenAdminItemsCount = Math.max(0, seenAdminItemsCount - 1);
+            localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+            showToast("🗑️ تم حذف الحجز");
+        } catch (e) {
+            showToast("❌ تعذر حذف الحجز");
+        }
     };
 
     function renderAdminOrders() {
@@ -3394,7 +3503,14 @@
     };
 
     window.deleteOrderItem = async function(id) {
-        try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر حذف الطلب"); }
+        try {
+            await deleteDoc(doc(db, "product_orders", id));
+            seenAdminItemsCount = Math.max(0, seenAdminItemsCount - 1);
+            localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+            showToast("🗑️ تم حذف الطلب");
+        } catch (e) {
+            showToast("❌ تعذر حذف الطلب");
+        }
     };
 
     function populateBreakDatesSelect() {
