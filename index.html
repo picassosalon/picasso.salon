@@ -55,7 +55,7 @@
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 122px;
+            padding-bottom: 108px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -139,39 +139,19 @@
         }
 
         @keyframes doubleSnipBladeA {
-            0%, 100% {
-                transform: rotate(0deg);
-            }
-            7% {
-                transform: rotate(15deg);
-            }
-            14% {
-                transform: rotate(0deg);
-            }
-            21% {
-                transform: rotate(15deg);
-            }
-            28% {
-                transform: rotate(0deg);
-            }
+            0%, 100% { transform: rotate(0deg); }
+            7% { transform: rotate(15deg); }
+            14% { transform: rotate(0deg); }
+            21% { transform: rotate(15deg); }
+            28% { transform: rotate(0deg); }
         }
 
         @keyframes doubleSnipBladeB {
-            0%, 100% {
-                transform: rotate(0deg);
-            }
-            7% {
-                transform: rotate(-15deg);
-            }
-            14% {
-                transform: rotate(0deg);
-            }
-            21% {
-                transform: rotate(-15deg);
-            }
-            28% {
-                transform: rotate(0deg);
-            }
+            0%, 100% { transform: rotate(0deg); }
+            7% { transform: rotate(-15deg); }
+            14% { transform: rotate(0deg); }
+            21% { transform: rotate(-15deg); }
+            28% { transform: rotate(0deg); }
         }
 
         .sharp-scissor-svg .blade-upper {
@@ -200,6 +180,24 @@
             position: relative;
             z-index: 1;
         }
+
+        .referral-banner {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(26, 21, 9, 0.92);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            text-align: center;
+        }
+
+        .referral-banner.show { display: flex; }
 
         .push-banner {
             display: none;
@@ -243,14 +241,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 10px;
-        }
-
-        .top-right-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .admin-btn {
@@ -270,30 +262,6 @@
         }
 
         .admin-btn:hover {
-            border-color: var(--gold-bright);
-            background: rgba(234, 179, 8, 0.12);
-        }
-
-        .loyalty-open-btn {
-            height: 38px;
-            padding: 0 13px;
-            border-radius: 999px;
-            background: rgba(10, 12, 18, 0.94);
-            border: 1px solid var(--border-gold);
-            box-shadow: var(--gold-glow);
-            color: var(--gold-bright);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.2s;
-            flex-shrink: 0;
-        }
-
-        .loyalty-open-btn:hover {
             border-color: var(--gold-bright);
             background: rgba(234, 179, 8, 0.12);
         }
@@ -411,7 +379,9 @@
         }
 
         .hours-bolt { color: var(--gold-bright); font-size: 1.15rem; flex-shrink: 0; }
-        .hours-text-wrap { flex: 1; font-size: 0.88rem; font-weight: 700; color: #f8fafc; text-align: center; }
+        .hours-text-wrap { flex: 1; font-size: 0.88rem; font-weight: 700; color: #f8fafc; text-align: center; line-height: 1.55; }
+        .hours-main-line { display: block; }
+        .hours-sub-line { display: block; color: #e2e8f0; font-size: 0.84rem; margin-top: 2px; }
 
         .hours-clock-circle {
             width: 34px;
@@ -826,8 +796,265 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
+        /* قسم بطاقتي الكامل والمريح */
+        .loyalty-full-card {
+            background: linear-gradient(160deg, rgba(16, 17, 22, 0.98), rgba(26, 21, 9, 0.94));
+            border: 1.5px solid var(--border-gold);
+            box-shadow: var(--gold-glow-strong);
+            border-radius: 24px;
+            padding: 22px 18px;
+            margin-bottom: 18px;
+        }
+
+        .loyalty-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .loyalty-counter-pill {
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.92rem;
+            font-weight: 800;
+            padding: 7px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .loyalty-brand-block {
+            text-align: left;
+        }
+
+        .loyalty-brand-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--gold-bright);
+            line-height: 1.15;
+        }
+
+        .loyalty-brand-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .stamps-grid-10 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px 10px;
+            margin: 12px 0 22px;
+        }
+
+        .stamp-slot-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stamp-circle {
+            width: 100%;
+            max-width: 64px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(148, 163, 184, 0.45);
+            background: rgba(6, 8, 12, 0.9);
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .stamp-circle svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .stamp-circle.stamped {
+            border: 1.5px solid #fef08a;
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #030406;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+        }
+
+        .stamp-slot-meta {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .stamp-slot-meta.highlight {
+            color: var(--gold-bright);
+        }
+
+        .loyalty-rewards-box {
+            border-top: 1px dashed var(--border-gold);
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .loyalty-reward-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f8fafc;
+        }
+
+        .referral-box-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 20px 18px;
+            margin-bottom: 16px;
+        }
+
+        .referral-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .referral-friends-pill {
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .referral-link-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 14px;
+            margin: 14px 0;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            direction: ltr;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .referral-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* لوحة الإدارة صفحة كاملة */
+        #adminFullView {
+            display: none;
+        }
+
+        .fullpage-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .fullpage-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+
+        .back-home-btn {
+            background: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .admin-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            padding: 11px 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border-gold);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #030406;
+            border-color: var(--gold-royal);
+        }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 14px 10px; text-align: center; }
+        .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+        .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+        .admin-service-row { display: grid; grid-template-columns: 1fr 105px 85px 38px; gap: 8px; align-items: center; margin-bottom: 10px; }
+        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.88rem; width: 100%; }
+        .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+        .admin-product-thumb { width: 68px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
+        .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; height: 38px; padding: 0 11px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
+        .edit-btn { background: rgba(234, 179, 8, 0.14); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 10px; height: 38px; padding: 0 11px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
+
+        .booking-badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+        .badge-pending { background: rgba(234, 179, 8, 0.16); color: var(--gold-bright); }
+        .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
+        .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+
+        .booking-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .booking-actions button { flex: 1; min-width: 80px; padding: 8px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+
+        .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+        .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 9px 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+        .admin-slot-btn.blocked { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; text-decoration: line-through; }
+
         footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 28px; }
 
+        /* الشريط السفلي: أزرار موزعة بالتساوي، أيقونة وتحتها الاسم بدون أي إطار */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -839,38 +1066,44 @@
             border-top: 1px solid var(--border-gold);
         }
 
-        .bottom-nav-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: center; padding: 6px 16px 8px; }
+        .bottom-nav-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8px 12px;
+        }
 
-        .nav-item.center-home {
-            background: none;
+        .nav-clean-btn {
+            background: transparent;
             border: none;
-            color: var(--gold-bright);
-            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.86rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            transform: translateY(-10px);
+            gap: 4px;
+            padding: 4px 8px;
+            transition: color 0.18s ease, transform 0.18s ease;
         }
 
-        .nav-center-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-            color: #030406;
-            border: 3px solid var(--bg-primary);
-            box-shadow: var(--gold-glow-strong);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 2px;
+        .nav-clean-btn svg {
+            width: 23px;
+            height: 23px;
+            display: block;
         }
 
-        .nav-center-circle svg { width: 24px; height: 24px; color: #030406; position: relative; z-index: 1; }
+        .nav-clean-btn.active {
+            color: var(--gold-bright);
+        }
+
+        .nav-clean-btn.active svg {
+            filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.35));
+        }
 
         .modal-overlay {
             position: fixed;
@@ -891,7 +1124,7 @@
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             width: 100%;
-            max-width: 560px;
+            max-width: 440px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
@@ -954,200 +1187,9 @@
 
         .ticket-divider { border-top: 1.5px dashed var(--border-gold); margin: 14px 0; }
 
-        /* Loyalty Stamp Card & Invite Styles */
-        .loyalty-physical-card {
-            background: linear-gradient(145deg, rgba(16, 18, 25, 0.98) 0%, rgba(30, 24, 9, 0.92) 55%, rgba(9, 11, 16, 0.98) 100%);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: var(--gold-glow-strong), inset 0 0 18px rgba(234, 179, 8, 0.08);
-            border-radius: 22px;
-            padding: 18px 16px;
-            margin-bottom: 14px;
-        }
-
-        .loyalty-card-head {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .loyalty-brand-name {
-            font-size: 1.35rem;
-            font-weight: 900;
-            font-style: italic;
-            color: var(--gold-bright);
-            line-height: 1.2;
-        }
-
-        .loyalty-brand-sub {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .loyalty-count-pill {
-            background: var(--gold-light);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            font-size: 0.82rem;
-            font-weight: 800;
-            padding: 4px 11px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .stamps-grid-10 {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            margin: 12px 0 14px;
-        }
-
-        .stamp-circle {
-            aspect-ratio: 1 / 1;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(234, 179, 8, 0.42);
-            background: rgba(3, 4, 6, 0.75);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            color: rgba(148, 163, 184, 0.45);
-            transition: 0.2s;
-        }
-
-        .stamp-circle.stamped {
-            border-style: solid;
-            border-color: #fef08a;
-            background: radial-gradient(circle at 35% 30%, #fef08a 0%, #facc15 55%, #ca8a04 100%);
-            color: #030406;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.32);
-        }
-
-        .stamp-circle.milestone:not(.stamped) {
-            border-style: solid;
-            border-color: rgba(250, 204, 21, 0.72);
-            color: var(--gold-bright);
-        }
-
-        .stamp-circle svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .stamp-num-tag {
-            position: absolute;
-            bottom: -5px;
-            background: #07090d;
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            font-size: 0.62rem;
-            font-weight: 900;
-            padding: 0 5px;
-            border-radius: 999px;
-            line-height: 1.35;
-        }
-
-        .loyalty-card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(234, 179, 8, 0.35);
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #e2e8f0;
-            flex-wrap: wrap;
-        }
-
-        .invite-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 15px;
-            margin-bottom: 12px;
-        }
-
-        .invite-link-field {
-            width: 100%;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 11px;
-            padding: 10px 12px;
-            color: var(--gold-bright);
-            font-size: 0.82rem;
-            font-weight: 700;
-            direction: ltr;
-            text-align: left;
-            margin: 10px 0;
-        }
-
-        .referral-banner {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: rgba(234, 179, 8, 0.12);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 10px 14px;
-            margin-bottom: 14px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--gold-royal);
-        }
-
-        .referral-banner.show { display: flex; }
-
-        .admin-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 16px; }
-        .tab-btn {
-            padding: 10px 3px;
-            border-radius: 12px;
-            border: 1px solid var(--border-gold);
-            background: var(--bg-card);
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 0.78rem;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .tab-btn.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #030406; border-color: var(--gold-royal); }
-
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-        .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 10px 8px; text-align: center; }
-        .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); }
-        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
-
-        .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-        .admin-service-row { display: grid; grid-template-columns: 1fr 100px 80px 36px; gap: 8px; align-items: center; margin-bottom: 8px; }
-        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); font-size: 0.85rem; width: 100%; }
-        .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-        .admin-product-thumb { width: 64px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
-        .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
-        .edit-btn { background: rgba(234, 179, 8, 0.14); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 8px; height: 36px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
-
-        .booking-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-        .badge-pending { background: rgba(234, 179, 8, 0.16); color: var(--gold-bright); }
-        .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
-        .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
-
-        .booking-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-        .booking-actions button { flex: 1; min-width: 72px; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-
-        .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
-        .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 8px 4px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-        .admin-slot-btn.blocked { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; text-decoration: line-through; }
-
         .toast {
             position: fixed;
-            bottom: 88px;
+            bottom: 84px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
@@ -1193,6 +1235,11 @@
 </svg>
 
 <div class="container">
+    <div class="referral-banner" id="referralIncomingBanner">
+        <span>🎁</span>
+        <span id="referralIncomingText">أنت مدعو عبر صديق — عند إتمام حلاقتك الأولى تحصلان على مكافأة!</span>
+    </div>
+
     <div class="push-banner" id="pushPermissionBanner">
         <div>
             <div class="push-banner-text">🔔 فعّل إشعارات التذكير بمواعيدك</div>
@@ -1201,230 +1248,468 @@
         <button type="button" class="push-enable-btn sparkle-host" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
     </div>
 
-    <div class="referral-banner" id="referralActiveBanner">
-        <span>🎁 أنت مدعو عبر صديق — عند إتمام حلاقتك الأولى تحصلان على مكافأة!</span>
-    </div>
-
-    <header>
-        <div class="top-controls-row">
-            <div class="top-right-group">
+    <div id="publicStorefrontView">
+        <header>
+            <div class="top-controls-row">
                 <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
                     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
                 </button>
 
-                <button type="button" class="loyalty-open-btn sparkle-host" onclick="openLoyaltyModal()" title="بطاقة الأختام والهدايا">
-                    <span>🎫 بطاقتي</span>
+                <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
+                    <span>📲 تثبيت التطبيق</span>
                 </button>
             </div>
 
-            <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
-                <span>📲 تثبيت التطبيق</span>
+            <div class="logo-badge sparkle-host">
+                <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="blade-upper">
+                        <circle cx="6" cy="5.5" r="2.5"></circle>
+                        <path d="M21.5 2.5L8.2 16"></path>
+                    </g>
+                    <g class="blade-lower">
+                        <circle cx="6" cy="18.5" r="2.5"></circle>
+                        <path d="M13.5 13.5L21.5 21.5"></path>
+                        <path d="M8.2 7.5L11.5 11"></path>
+                    </g>
+                </svg>
+            </div>
+
+            <h1 id="shopNameDisplay">Picasso</h1>
+            <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
+            <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار</p>
+
+            <div class="gold-diamond-divider">
+                <span class="line"></span>
+                <span class="gem">✦</span>
+                <span class="line"></span>
+            </div>
+
+            <div class="hours-banner">
+                <span class="hours-bolt">⚡</span>
+                <div class="hours-text-wrap" id="workingHoursDisplay">
+                    <span class="hours-main-line">يومياً: 11:00 صباحاً - 11:00 مساءً</span>
+                    <span class="hours-sub-line">( عدا يوم الاثنين )</span>
+                </div>
+                <div class="hours-clock-circle">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <div class="mode-switcher" id="homeModeSwitcher">
+            <button type="button" class="mode-btn active sparkle-host" id="modeBookingBtn" onclick="switchMainMode('booking')">
+                <span class="mode-btn-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>حجز موعد</span>
+                </span>
+                <span class="mode-arrow">‹</span>
+            </button>
+
+            <button type="button" class="mode-btn sparkle-host" id="modeProductsBtn" onclick="switchMainMode('products')">
+                <span class="mode-btn-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span>المنتجات</span>
+                </span>
+                <span class="mode-arrow">‹</span>
             </button>
         </div>
 
-        <div class="logo-badge sparkle-host">
-            <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
-                <g class="blade-upper">
-                    <circle cx="6" cy="5.5" r="2.5"></circle>
-                    <path d="M21.5 2.5L8.2 16"></path>
-                </g>
-                <g class="blade-lower">
-                    <circle cx="6" cy="18.5" r="2.5"></circle>
-                    <path d="M13.5 13.5L21.5 21.5"></path>
-                    <path d="M8.2 7.5L11.5 11"></path>
-                </g>
-            </svg>
-        </div>
+        <div id="bookingView">
+            <section class="section">
+                <div class="section-header-luxury">
+                    <div class="section-title-row">
+                        <span>اختر الخدمة المطلوبة</span>
+                        <span class="crown-icon">👑</span>
+                    </div>
+                    <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة</div>
+                </div>
+                <div class="services-list" id="servicesList"></div>
+            </section>
 
-        <h1 id="shopNameDisplay">Picasso</h1>
-        <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
-        <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار</p>
+            <section class="section">
+                <div class="section-header">
+                    <span class="step-num">2</span>
+                    <h2 class="section-title">اختر اليوم المناسب</h2>
+                </div>
+                <div class="dates-scroll" id="datesList"></div>
+            </section>
 
-        <div class="gold-diamond-divider">
-            <span class="line"></span>
-            <span class="gem">✦</span>
-            <span class="line"></span>
-        </div>
+            <section class="section">
+                <div class="section-header">
+                    <span class="step-num">3</span>
+                    <h2 class="section-title" id="timesSectionTitle">اختر الوقت</h2>
+                </div>
+                <div class="times-grid" id="timesGrid"></div>
+                <p class="times-note" id="timesHelperNote">* الأوقات المقفلة (المشطوبة) محجوزة مسبقاً أو وقت استراحة.</p>
+            </section>
 
-        <div class="hours-banner">
-            <span class="hours-bolt">⚡</span>
-            <div class="hours-text-wrap" id="workingHoursDisplay">يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )</div>
-            <div class="hours-clock-circle">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
+            <section class="section">
+                <div class="section-header">
+                    <span class="step-num">4</span>
+                    <h2 class="section-title">بيانات الزبون</h2>
+                </div>
+                <div class="form-card">
+                    <div class="input-group">
+                        <label for="customerName">الاسم الكامل *</label>
+                        <input type="text" id="customerName" placeholder="أدخل اسمك الكريم">
+                    </div>
+                    <div class="input-group">
+                        <label for="customerPhone">رقم الموبايل *</label>
+                        <input type="tel" id="customerPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                    </div>
+                    <div class="input-group">
+                        <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="customerNotes" rows="2" placeholder="أي طلب خاص أو ملاحظة للحلاق..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div class="summary-box">
+                <div class="summary-title">📋 ملخص حجزك في <span id="summaryShopName">Picasso</span></div>
+                <div class="summary-row">
+                    <span class="summary-label">الخدمات:</span>
+                    <span class="summary-value" id="summaryServices">لم يتم اختيار خدمة</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">الموعد:</span>
+                    <span class="summary-value" id="summaryDateTime">يرجى اختيار اليوم والوقت</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">المدة الكلية:</span>
+                    <span class="summary-value" id="summaryDuration">0 دقيقة تقريباً</span>
+                </div>
+                <div class="summary-total">
+                    <span style="font-weight: 700;">المجموع الإجمالي:</span>
+                    <span class="total-price" id="summaryTotal">0 ل.س</span>
+                </div>
+            </div>
+
+            <div class="actions-stack">
+                <button type="button" class="btn btn-gold sparkle-host" id="bookNowBtn" onclick="handleBooking()">
+                    <span>📅 تأكيد وحجز الموعد الآن</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="copyBookingText()">
+                    <span>📋 نسخ تفاصيل الحجز كرسالة نصية</span>
+                </button>
             </div>
         </div>
-    </header>
 
-    <div class="mode-switcher">
-        <button type="button" class="mode-btn active sparkle-host" id="modeBookingBtn" onclick="switchMainMode('booking')">
-            <span class="mode-btn-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                <span>حجز موعد</span>
-            </span>
-            <span class="mode-arrow">‹</span>
-        </button>
+        <div id="productsView" style="display: none;">
+            <section class="section">
+                <div class="section-header-luxury">
+                    <div class="section-title-row">
+                        <span>منتجات العناية المتوفرة</span>
+                        <span class="crown-icon">✦</span>
+                    </div>
+                    <div class="section-sub-hint">اختر المنتجات وأرسل طلبك</div>
+                </div>
 
-        <button type="button" class="mode-btn sparkle-host" id="modeProductsBtn" onclick="switchMainMode('products')">
-            <span class="mode-btn-left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <path d="M16 10a4 4 0 0 1-8 0"></path>
-                </svg>
-                <span>المنتجات</span>
-            </span>
-            <span class="mode-arrow">‹</span>
-        </button>
-    </div>
+                <div class="category-tabs" id="productCategoryTabs">
+                    <button type="button" class="cat-pill active" onclick="filterProducts('all', this)">الكل</button>
+                    <button type="button" class="cat-pill" onclick="filterProducts('hair', this)">منتجات للشعر</button>
+                    <button type="button" class="cat-pill" onclick="filterProducts('beard', this)">منتجات للحية</button>
+                    <button type="button" class="cat-pill" onclick="filterProducts('skin', this)">منتجات للبشرة</button>
+                    <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">الزيوت</button>
+                </div>
 
-    <div id="bookingView">
-        <section class="section">
+                <div class="products-grid" id="productsGrid"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <span class="step-num">👤</span>
+                    <h2 class="section-title">بيانات استلام الطلب</h2>
+                </div>
+                <div class="form-card">
+                    <div class="input-group">
+                        <label for="orderCustomerName">الاسم الكامل *</label>
+                        <input type="text" id="orderCustomerName" placeholder="أدخل اسمك الكريم">
+                    </div>
+                    <div class="input-group">
+                        <label for="orderCustomerPhone">رقم الموبايل *</label>
+                        <input type="tel" id="orderCustomerPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                    </div>
+                    <div class="input-group">
+                        <label for="orderCustomerNotes">طريقة الاستلام أو العنوان (اختياري)</label>
+                        <textarea id="orderCustomerNotes" rows="2" placeholder="استلام من الصالون أو عنوان التوصيل..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div class="summary-box">
+                <div class="summary-title">🛒 ملخص طلب المنتجات</div>
+                <div id="cartItemsSummary" style="font-size: 0.9rem; color: var(--text-muted); padding: 6px 0;">
+                    لم تقم بإضافة أي منتج بعد
+                </div>
+                <div class="summary-total">
+                    <span style="font-weight: 700;">المجموع الإجمالي:</span>
+                    <span class="total-price" id="cartTotalPrice">0 ل.س</span>
+                </div>
+            </div>
+
+            <div class="actions-stack">
+                <button type="button" class="btn btn-gold sparkle-host" id="submitOrderOnlyBtn" onclick="submitProductOrder()">
+                    <span>🛍️ تأكيد طلب المنتجات الآن</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="myCardView" style="display: none;">
             <div class="section-header-luxury">
                 <div class="section-title-row">
-                    <span>اختر الخدمة المطلوبة</span>
+                    <span>بطاقة الأختام والهدايا</span>
                     <span class="crown-icon">👑</span>
                 </div>
-                <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة</div>
+                <div class="section-sub-hint" id="loyaltyCustomerSubtitle">رقم البطاقة: غير محدد</div>
             </div>
-            <div class="services-list" id="servicesList"></div>
-        </section>
 
-        <section class="section">
-            <div class="section-header">
-                <span class="step-num">2</span>
-                <h2 class="section-title">اختر اليوم المناسب</h2>
-            </div>
-            <div class="dates-scroll" id="datesList"></div>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <span class="step-num">3</span>
-                <h2 class="section-title" id="timesSectionTitle">اختر الوقت</h2>
-            </div>
-            <div class="times-grid" id="timesGrid"></div>
-            <p class="times-note" id="timesHelperNote">* الأوقات المقفلة (المشطوبة) محجوزة مسبقاً أو وقت استراحة.</p>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <span class="step-num">4</span>
-                <h2 class="section-title">بيانات الزبون</h2>
-            </div>
-            <div class="form-card">
-                <div class="input-group">
-                    <label for="customerName">الاسم الكامل *</label>
-                    <input type="text" id="customerName" placeholder="أدخل اسمك الكريم">
+            <div class="loyalty-full-card">
+                <div class="loyalty-top-row">
+                    <span class="loyalty-counter-pill" id="loyaltyProgressBadge">0 / 10 حلاقات</span>
+                    <div class="loyalty-brand-block">
+                        <div class="loyalty-brand-title" id="loyaltyCardShopName">Picasso</div>
+                        <div class="loyalty-brand-sub">صالون حلاقة</div>
+                    </div>
                 </div>
-                <div class="input-group">
-                    <label for="customerPhone">رقم الموبايل *</label>
-                    <input type="tel" id="customerPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
-                </div>
-                <div class="input-group">
-                    <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
-                    <textarea id="customerNotes" rows="2" placeholder="أي طلب خاص أو ملاحظة للحلاق..."></textarea>
+
+                <div class="stamps-grid-10" id="stampsGrid10"></div>
+
+                <div class="loyalty-rewards-box">
+                    <div class="loyalty-reward-line">
+                        <span>🎁</span>
+                        <span id="reward5TextDisplay">الخامسة: اللحية هدية</span>
+                    </div>
+                    <div class="loyalty-reward-line">
+                        <span>👑</span>
+                        <span id="reward10TextDisplay">العاشرة: الحلاقة علي</span>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <div class="summary-box">
-            <div class="summary-title">📋 ملخص حجزك في <span id="summaryShopName">Picasso</span></div>
-            <div class="summary-row">
-                <span class="summary-label">الخدمات:</span>
-                <span class="summary-value" id="summaryServices">لم يتم اختيار خدمة</span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label">الموعد:</span>
-                <span class="summary-value" id="summaryDateTime">يرجى اختيار اليوم والوقت</span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label">المدة الكلية:</span>
-                <span class="summary-value" id="summaryDuration">0 دقيقة تقريباً</span>
-            </div>
-            <div class="summary-total">
-                <span style="font-weight: 700;">المجموع الإجمالي:</span>
-                <span class="total-price" id="summaryTotal">0 ل.س</span>
-            </div>
-        </div>
+            <div class="referral-box-card">
+                <div class="referral-header">
+                    <strong style="font-size: 1.08rem; color: var(--text-main);">🤝 اعزم خويك</strong>
+                    <span class="referral-friends-pill" id="referralFriendsCount">0 أصدقاء</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;" id="referralDescDisplay">
+                    لما يحلق أول مرة الاثنين تاخذون هدية 🎁
+                </p>
 
-        <div class="actions-stack">
-            <button type="button" class="btn btn-gold sparkle-host" id="bookNowBtn" onclick="handleBooking()">
-                <span>📅 تأكيد وحجز الموعد الآن</span>
-            </button>
-            <button type="button" class="btn btn-secondary" onclick="copyBookingText()">
-                <span>📋 نسخ تفاصيل الحجز كرسالة نصية</span>
-            </button>
+                <div class="referral-link-box" id="myReferralLinkBox">...</div>
+
+                <div class="referral-actions-row">
+                    <button type="button" class="btn btn-secondary" style="padding: 12px; font-size: 0.92rem;" onclick="copyReferralLink()">
+                        <span>📋 نسخ الرابط</span>
+                    </button>
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px; font-size: 0.92rem;" onclick="shareReferralLink()">
+                        <span>💬 شارك الرابط</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-card" style="margin-bottom: 16px;">
+                <div class="input-group">
+                    <label for="loyaltyPhoneInput">رقم موبايل البطاقة</label>
+                    <input type="tel" id="loyaltyPhoneInput" placeholder="أدخل رقم موبايلك لعرض أو تغيير البطاقة" dir="ltr" style="text-align: right;">
+                </div>
+                <button type="button" class="btn btn-secondary" style="padding: 12px;" onclick="saveLoyaltyPhoneFromInput()">
+                    <span>🔄 تحديث / تغيير رقم الموبايل</span>
+                </button>
+            </div>
         </div>
     </div>
 
-    <div id="productsView" style="display: none;">
-        <section class="section">
-            <div class="section-header-luxury">
-                <div class="section-title-row">
-                    <span>منتجات العناية المتوفرة</span>
-                    <span class="crown-icon">✦</span>
-                </div>
-                <div class="section-sub-hint">اختر المنتجات وأرسل طلبك</div>
+    <div id="adminFullView">
+        <div class="fullpage-top-bar">
+            <div class="fullpage-title-wrap">
+                <span>✂️</span>
+                <span>لوحة إدارة الصالون</span>
             </div>
+            <button type="button" class="back-home-btn" onclick="closeAdminFullView()">← الرئيسية</button>
+        </div>
 
-            <div class="category-tabs" id="productCategoryTabs">
-                <button type="button" class="cat-pill active" onclick="filterProducts('all', this)">الكل</button>
-                <button type="button" class="cat-pill" onclick="filterProducts('hair', this)">منتجات للشعر</button>
-                <button type="button" class="cat-pill" onclick="filterProducts('beard', this)">منتجات للحية</button>
-                <button type="button" class="cat-pill" onclick="filterProducts('skin', this)">منتجات للبشرة</button>
-                <button type="button" class="cat-pill" onclick="filterProducts('oils', this)">الزيوت</button>
-            </div>
+        <div class="admin-tabs">
+            <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
+                <span>⚙️</span>
+                <span>الإعدادات</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
+                <span>📅</span>
+                <span>الحجوزات</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
+                <span>📦</span>
+                <span>الطلبات</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
+                <span>🛍️</span>
+                <span>المنتجات</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">
+                <span>🎟️</span>
+                <span>الأختام</span>
+            </button>
+        </div>
 
-            <div class="products-grid" id="productsGrid"></div>
-        </section>
-
-        <section class="section">
-            <div class="section-header">
-                <span class="step-num">👤</span>
-                <h2 class="section-title">بيانات استلام الطلب</h2>
-            </div>
-            <div class="form-card">
+        <div id="adminConfigTab">
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 1rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:12px; cursor:pointer;">
+                    <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold-bright);">
+                    <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
+                </label>
                 <div class="input-group">
-                    <label for="orderCustomerName">الاسم الكامل *</label>
-                    <input type="text" id="orderCustomerName" placeholder="أدخل اسمك الكريم">
+                    <label for="adminBreakDateSelect">اختر اليوم لقفل أو فتح ساعات محددة:</label>
+                    <select id="adminBreakDateSelect" onchange="renderAdminBreakSlots()"></select>
                 </div>
-                <div class="input-group">
-                    <label for="orderCustomerPhone">رقم الموبايل *</label>
-                    <input type="tel" id="orderCustomerPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                <div class="input-group" style="margin-top: 12px;">
+                    <label for="adminBreakPoolSelect">نوع جدول المواعيد:</label>
+                    <select id="adminBreakPoolSelect" onchange="renderAdminBreakSlots()">
+                        <option value="haircut">أوقات الحلاقة والخدمات العامة</option>
+                        <option value="skincare">أوقات تنظيف البشرة (12:00 م - 09:00 م)</option>
+                    </select>
                 </div>
-                <div class="input-group">
-                    <label for="orderCustomerNotes">طريقة الاستلام أو العنوان (اختياري)</label>
-                    <textarea id="orderCustomerNotes" rows="2" placeholder="استلام من الصالون أو عنوان التوصيل..."></textarea>
-                </div>
+                <div class="admin-slots-grid" id="adminBreakSlotsGrid"></div>
             </div>
-        </section>
 
-        <div class="summary-box">
-            <div class="summary-title">🛒 ملخص طلب المنتجات</div>
-            <div id="cartItemsSummary" style="font-size: 0.9rem; color: var(--text-muted); padding: 6px 0;">
-                لم تقم بإضافة أي منتج بعد
+            <div class="form-card" style="margin-bottom: 16px;">
+                <div class="input-group">
+                    <label for="editShopName">اسم الصالون</label>
+                    <input type="text" id="editShopName">
+                </div>
+                <div class="input-group">
+                    <label for="editShopSubtitle">الوصف المختصر</label>
+                    <input type="text" id="editShopSubtitle">
+                </div>
+                <div class="input-group">
+                    <label for="editWorkingHours">أوقات الدوام (تظهر عدا يوم الاثنين تلقائياً تحتها)</label>
+                    <input type="text" id="editWorkingHours">
+                </div>
+                <div class="input-group">
+                    <label for="editWhatsappNumber">رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
+                    <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
+                </div>
             </div>
-            <div class="summary-total">
-                <span style="font-weight: 700;">المجموع الإجمالي:</span>
-                <span class="total-price" id="cartTotalPrice">0 ل.س</span>
+
+            <div class="admin-item-card">
+                <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--gold-bright);">الخدمات والأسعار والمدد</h3>
+                <div id="adminServicesList"></div>
+                <button type="button" class="btn btn-secondary" style="margin: 12px 0 16px; padding: 11px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
+                <button type="button" class="btn btn-gold sparkle-host" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
             </div>
         </div>
 
-        <div class="actions-stack">
-            <button type="button" class="btn btn-gold sparkle-host" id="submitOrderOnlyBtn" onclick="submitProductOrder()">
-                <span>🛍️ تأكيد طلب المنتجات الآن</span>
-            </button>
+        <div id="adminBookingsTab" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-num" id="statTodayCount">0</div><div class="stat-label">حجوزات اليوم</div></div>
+                <div class="stat-box"><div class="stat-num" id="statConfirmedCount">0</div><div class="stat-label">حجوزات مؤكدة</div></div>
+                <div class="stat-box"><div class="stat-num" id="statTodayRevenue">0</div><div class="stat-label">دخل اليوم (ل.س)</div></div>
+            </div>
+            <div id="bookingsListContainer"></div>
+        </div>
+
+        <div id="adminOrdersTab" style="display: none;">
+            <div id="ordersListContainer"></div>
+        </div>
+
+        <div id="adminProductsTab" style="display: none;">
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 1rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <input type="hidden" id="editProductId">
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="prodCategoryInput">القسم</label>
+                    <select id="prodCategoryInput">
+                        <option value="hair">منتجات للشعر</option>
+                        <option value="beard">منتجات للحية</option>
+                        <option value="skin">منتجات للبشرة</option>
+                        <option value="oils">الزيوت</option>
+                    </select>
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="prodNameInput">اسم المنتج</label>
+                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت شعر مات قوي / زيت لحية">
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="prodDescInput">وصف المنتج (شرح مختصر عن المنتج واستخدامه)</label>
+                    <textarea id="prodDescInput" rows="2" placeholder="مثال: يثبت الشعر بلمسة مطفية طبيعية طوال اليوم دون تكتل أو لمعان زائد..."></textarea>
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="prodPriceInput">السعر (ل.س)</label>
+                    <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
+                </div>
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="prodImageFile">صورة المنتج (يفضل تصويرها بالعرض)</label>
+                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
+                    <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px; font-size: 0.95rem;" onclick="saveProductItem()"><span>💾 حفظ المنتج</span></button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 12px; font-size: 0.95rem; display: none;" onclick="resetProductForm()"><span>إلغاء التعديل</span></button>
+                </div>
+            </div>
+            <h4 style="margin: 16px 0 10px; color: var(--text-main); font-size: 1rem;">المنتجات المضافة حالياً:</h4>
+            <div id="adminProductsList"></div>
+        </div>
+
+        <div id="adminLoyaltyTab" style="display: none;">
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 1rem;">🎁 إعدادات بطاقة الأختام والدعوات</h4>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="editReward5Text">مكافأة الختم الخامس</label>
+                    <input type="text" id="editReward5Text" placeholder="الخامسة: اللحية هدية">
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="editReward10Text">مكافأة الختم العاشر</label>
+                    <input type="text" id="editReward10Text" placeholder="العاشرة: الحلاقة علي">
+                </div>
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="editReferralDesc">وصف دعوة الأصدقاء (اعزم خويك)</label>
+                    <input type="text" id="editReferralDesc" placeholder="لما يحلق أول مرة الاثنين تاخذون هدية 🎁">
+                </div>
+                <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px;" onclick="saveLoyaltyConfigFromAdmin()"><span>💾 حفظ نصوص البطاقة</span></button>
+            </div>
+
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 1rem;">🎟️ ختم أو تعديل أختام زبون</h4>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="adminLoyaltyPhoneInput">رقم موبايل الزبون</label>
+                    <input type="tel" id="adminLoyaltyPhoneInput" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                </div>
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="adminLoyaltyNameInput">اسم الزبون (اختياري)</label>
+                    <input type="text" id="adminLoyaltyNameInput" placeholder="اسم الزبون">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.9rem;" onclick="adminAdjustStamp(+1)"><span>+ ختم</span></button>
+                    <button type="button" class="btn btn-secondary" style="padding: 11px; font-size: 0.9rem;" onclick="adminAdjustStamp(-1)"><span>− ختم</span></button>
+                    <button type="button" class="btn btn-secondary" style="padding: 11px; font-size: 0.9rem;" onclick="adminResetStamps()"><span>↺ تصفير</span></button>
+                </div>
+            </div>
+
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 1rem;">📋 سجل بطاقات الزبائن</h4>
+                <div id="adminLoyaltyCardsList"></div>
+            </div>
+
+            <div class="admin-item-card">
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 1rem;">🤝 دعوات الأصدقاء الواردة</h4>
+                <div id="adminReferralsList"></div>
+            </div>
         </div>
     </div>
 
@@ -1435,87 +1720,26 @@
 
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
-        <button type="button" class="nav-item center-home" id="navHomeBtn" onclick="switchMainMode('booking')">
-            <div class="nav-center-circle sparkle-host">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/>
-                </svg>
-            </div>
+        <button type="button" class="nav-clean-btn active" id="navHomeCleanBtn" onclick="navigateBottomSection('home')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
             <span>الرئيسية</span>
+        </button>
+
+        <button type="button" class="nav-clean-btn" id="navMyCardCleanBtn" onclick="navigateBottomSection('card')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+                <circle cx="16.5" cy="14.5" r="1.5"/>
+            </svg>
+            <span>بطاقتي</span>
         </button>
     </div>
 </nav>
 
-<div class="modal-overlay" id="loyaltyModal">
-    <div class="modal-box" style="max-width: 470px;">
-        <div class="modal-header">
-            <span class="modal-title">
-                <span class="modal-title-icon">🎫</span>
-                <span>بطاقة الأختام والهدايا</span>
-            </span>
-            <button type="button" class="close-btn" onclick="closeLoyaltyModal()">✕</button>
-        </div>
-
-        <div class="form-card" style="margin-bottom: 14px;" id="loyaltyLookupBox">
-            <div class="input-group">
-                <label for="loyaltyPhoneInput">رقم موبايلك لعرض بطاقتك ورابط الدعوة</label>
-                <input type="tel" id="loyaltyPhoneInput" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;" onkeyup="if(event.key==='Enter') lookupCustomerLoyalty()">
-            </div>
-            <div class="input-group" id="loyaltyNameOptionalGroup">
-                <label for="loyaltyNameInput">الاسم (إذا كانت أول مرة تفتح البطاقة)</label>
-                <input type="text" id="loyaltyNameInput" placeholder="أدخل اسمك">
-            </div>
-            <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px;" onclick="lookupCustomerLoyalty()">
-                <span>🔍 عرض بطاقتي</span>
-            </button>
-        </div>
-
-        <div id="loyaltyCardView" style="display: none;">
-            <div class="loyalty-physical-card">
-                <div class="loyalty-card-head">
-                    <div>
-                        <div class="loyalty-brand-name" id="loyaltyCardShopTitle">Picasso</div>
-                        <div class="loyalty-brand-sub" id="loyaltyCustomerDisplay">صالون حلاقة • 09xxxxxxxx</div>
-                    </div>
-                    <span class="loyalty-count-pill" id="loyaltyProgressBadge">0 / 10 حلاقات</span>
-                </div>
-
-                <div class="stamps-grid-10" id="loyaltyStampsGrid"></div>
-
-                <div class="loyalty-card-footer">
-                    <span id="loyaltyReward5Text">🎁 الخامسة: اللحية هدية</span>
-                    <span style="color: var(--gold-bright);" id="loyaltyReward10Text">👑 العاشرة: الحلاقة علي</span>
-                </div>
-            </div>
-
-            <div class="invite-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <strong style="font-size: 1rem; color: var(--gold-bright);">🤝 اعزم خويك</strong>
-                    <span class="booking-badge badge-pending" id="loyaltyInviteCountBadge">0 أصدقاء</span>
-                </div>
-                <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 3px;" id="loyaltyInviteSubText">
-                    لما يحلق أول مرة الاثنين تاخذون هدية 🎁
-                </p>
-                <input type="text" class="invite-link-field" id="loyaltyInviteLinkInput" readonly onclick="this.select()">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.88rem;" onclick="shareCustomerInviteWhatsapp()">
-                        <span>💬 شارك الرابط</span>
-                    </button>
-                    <button type="button" class="btn btn-secondary" style="padding: 11px; font-size: 0.88rem;" onclick="copyCustomerInviteLink()">
-                        <span>📋 نسخ الرابط</span>
-                    </button>
-                </div>
-            </div>
-
-            <button type="button" class="btn btn-secondary" style="padding: 10px; font-size: 0.84rem;" onclick="switchLoyaltyAccount()">
-                <span>🔄 تغيير رقم الموبايل</span>
-            </button>
-        </div>
-    </div>
-</div>
-
 <div class="modal-overlay" id="ticketModal">
-    <div class="modal-box" style="max-width: 440px;">
+    <div class="modal-box">
         <div class="modal-header">
             <span class="modal-title">
                 <span class="modal-title-icon">✂️</span>
@@ -1565,7 +1789,7 @@
 </div>
 
 <div class="modal-overlay" id="orderTicketModal">
-    <div class="modal-box" style="max-width: 440px;">
+    <div class="modal-box">
         <div class="modal-header">
             <span class="modal-title">
                 <span class="modal-title-icon">📦</span>
@@ -1628,172 +1852,6 @@
             <input type="password" id="adminPassInput" placeholder="••••••••" onkeyup="if(event.key==='Enter') verifyAdminPassword()">
         </div>
         <button type="button" class="btn btn-gold sparkle-host" onclick="verifyAdminPassword()"><span>دخول</span></button>
-    </div>
-</div>
-
-<div class="modal-overlay" id="settingsModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <span class="modal-title">
-                <span class="modal-title-icon">✂️</span>
-                <span>لوحة إدارة الصالون</span>
-            </span>
-            <button type="button" class="close-btn" onclick="closeSettingsModal()">✕</button>
-        </div>
-
-        <div class="admin-tabs">
-            <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
-                <span>⚙️</span>
-                <span>الإعدادات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
-                <span>📅</span>
-                <span>الحجوزات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">
-                <span>🎫</span>
-                <span>الأختام</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
-                <span>📦</span>
-                <span>الطلبات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
-                <span>🛍️</span>
-                <span>المنتجات</span>
-            </button>
-        </div>
-
-        <div id="adminConfigTab">
-            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 14px;">
-                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer;">
-                    <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold-bright);">
-                    <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
-                </label>
-                <div class="input-group">
-                    <label for="adminBreakDateSelect">اختر اليوم لقفل أو فتح ساعات محددة:</label>
-                    <select id="adminBreakDateSelect" onchange="renderAdminBreakSlots()"></select>
-                </div>
-                <div class="input-group" style="margin-top: 10px;">
-                    <label for="adminBreakPoolSelect">نوع جدول المواعيد:</label>
-                    <select id="adminBreakPoolSelect" onchange="renderAdminBreakSlots()">
-                        <option value="haircut">أوقات الحلاقة والخدمات العامة</option>
-                        <option value="skincare">أوقات تنظيف البشرة (12:00 م - 09:00 م)</option>
-                    </select>
-                </div>
-                <div class="admin-slots-grid" id="adminBreakSlotsGrid"></div>
-            </div>
-
-            <div class="form-card" style="margin-bottom: 14px;">
-                <div class="input-group">
-                    <label for="editShopName">اسم الصالون</label>
-                    <input type="text" id="editShopName">
-                </div>
-                <div class="input-group">
-                    <label for="editShopSubtitle">الوصف المختصر</label>
-                    <input type="text" id="editShopSubtitle">
-                </div>
-                <div class="input-group">
-                    <label for="editWorkingHours">أوقات الدوام</label>
-                    <input type="text" id="editWorkingHours">
-                </div>
-                <div class="input-group">
-                    <label for="editWhatsappNumber">رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
-                    <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
-                </div>
-            </div>
-
-            <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--gold-bright);">الخدمات والأسعار</h3>
-            <div id="adminServicesList"></div>
-            <button type="button" class="btn btn-secondary" style="margin: 10px 0 16px; padding: 10px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
-            <button type="button" class="btn btn-gold sparkle-host" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
-        </div>
-
-        <div id="adminBookingsTab" style="display: none;">
-            <div class="stats-grid">
-                <div class="stat-box"><div class="stat-num" id="statTodayCount">0</div><div class="stat-label">حجوزات اليوم</div></div>
-                <div class="stat-box"><div class="stat-num" id="statConfirmedCount">0</div><div class="stat-label">حجوزات مؤكدة</div></div>
-                <div class="stat-box"><div class="stat-num" id="statTodayRevenue">0</div><div class="stat-label">دخل اليوم (ل.س)</div></div>
-            </div>
-            <div id="bookingsListContainer"></div>
-        </div>
-
-        <div id="adminLoyaltyTab" style="display: none;">
-            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 12px;">
-                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">🎁 إعدادات نصوص الهدايا والدعوات</h4>
-                <div class="input-group" style="margin-bottom: 8px;">
-                    <label for="editReward5Text">مكافأة الختم الخامس (5)</label>
-                    <input type="text" id="editReward5Text" placeholder="الخامسة: اللحية هدية">
-                </div>
-                <div class="input-group" style="margin-bottom: 8px;">
-                    <label for="editReward10Text">مكافأة الختم العاشر (10)</label>
-                    <input type="text" id="editReward10Text" placeholder="العاشرة: الحلاقة علي">
-                </div>
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="editInviteSubText">نص دعوة الصديق (اعزم خويك)</label>
-                    <input type="text" id="editInviteSubText" placeholder="لما يحلق أول مرة الاثنين تاخذون هدية">
-                </div>
-                <button type="button" class="btn btn-secondary" style="padding: 9px; font-size: 0.86rem;" onclick="saveLoyaltyTexts()"><span>💾 حفظ نصوص الهدايا</span></button>
-            </div>
-
-            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 12px;">
-                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">✂️ ختم بطاقة زبون يدوياً</h4>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-                    <input type="tel" id="adminStampPhoneInput" placeholder="رقم موبايل الزبون 09..." dir="ltr" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--text-main); text-align:right;">
-                    <input type="text" id="adminStampNameInput" placeholder="اسم الزبون (اختياري)" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--text-main);">
-                </div>
-                <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.9rem;" onclick="adminAddStampByPhone()"><span>+ إضافة ختم للزبون</span></button>
-            </div>
-
-            <div class="input-group" style="margin-bottom: 10px;">
-                <input type="text" id="adminLoyaltySearchInput" placeholder="🔍 ابحث بالاسم أو رقم الموبايل..." oninput="renderAdminLoyaltyList()">
-            </div>
-            <div id="adminLoyaltyListContainer"></div>
-        </div>
-
-        <div id="adminOrdersTab" style="display: none;">
-            <div id="ordersListContainer"></div>
-        </div>
-
-        <div id="adminProductsTab" style="display: none;">
-            <div class="admin-item-card" style="border-color: var(--border-gold);">
-                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
-                <input type="hidden" id="editProductId">
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodCategoryInput">القسم</label>
-                    <select id="prodCategoryInput">
-                        <option value="hair">منتجات للشعر</option>
-                        <option value="beard">منتجات للحية</option>
-                        <option value="skin">منتجات للبشرة</option>
-                        <option value="oils">الزيوت</option>
-                    </select>
-                </div>
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodNameInput">اسم المنتج</label>
-                    <input type="text" id="prodNameInput" placeholder="مثال: واكس تثبيت شعر مات قوي / زيت لحية">
-                </div>
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodDescInput">وصف المنتج (شرح مختصر عن المنتج واستخدامه)</label>
-                    <textarea id="prodDescInput" rows="2" placeholder="مثال: يثبت الشعر بلمسة مطفية طبيعية طوال اليوم دون تكتل أو لمعان زائد..."></textarea>
-                </div>
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodPriceInput">السعر (ل.س)</label>
-                    <input type="number" id="prodPriceInput" placeholder="مثال: 45000">
-                </div>
-                <div class="input-group" style="margin-bottom: 10px;">
-                    <label for="prodImageFile">صورة المنتج (يفضل تصويرها بالعرض)</label>
-                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleProductImageUpload(event)" style="padding: 8px; margin-bottom: 6px;">
-                    <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.92rem;" onclick="saveProductItem()"><span>💾 حفظ المنتج</span></button>
-                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 11px; font-size: 0.92rem; display: none;" onclick="resetProductForm()"><span>إلغاء التعديل</span></button>
-                </div>
-            </div>
-            <h4 style="margin: 14px 0 8px; color: var(--text-main); font-size: 0.95rem;">المنتجات المضافة حالياً:</h4>
-            <div id="adminProductsList"></div>
-        </div>
     </div>
 </div>
 
@@ -1898,7 +1956,6 @@
         getFirestore,
         collection,
         doc,
-        getDoc,
         setDoc,
         addDoc,
         updateDoc,
@@ -1906,7 +1963,6 @@
         onSnapshot,
         query,
         orderBy,
-        increment,
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
@@ -2034,9 +2090,9 @@
         closeMondays: true,
         blockedSlots: {},
         skincareBlockedSlots: {},
-        loyaltyReward5: "🎁 الخامسة: اللحية هدية",
-        loyaltyReward10: "👑 العاشرة: الحلاقة علي",
-        loyaltyInviteSub: "لما يحلق أول مرة الاثنين تاخذون هدية 🎁",
+        reward5Text: "الخامسة: اللحية هدية",
+        reward10Text: "العاشرة: الحلاقة علي",
+        referralDesc: "لما يحلق أول مرة الاثنين تاخذون هدية 🎁",
         services: [
             { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
             { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
@@ -2092,13 +2148,19 @@
             .replace(/>/g, "&gt;");
     }
 
-    function normalizePhoneKey(raw = "") {
-        const arabicNums = "٠١٢٣٤٥٦٧٨٩";
-        const converted = String(raw).replace(/[٠-٩]/g, d => arabicNums.indexOf(d));
-        const digits = converted.replace(/\D/g, "");
-        if (!digits) return "";
-        if (digits.startsWith("963") && digits.length >= 12) return "0" + digits.slice(3);
-        return digits;
+    function normalizePhoneKey(phone = "") {
+        return String(phone).replace(/\D/g, "");
+    }
+
+    function formatWorkingHoursHtml(rawText = "") {
+        const clean = String(rawText || DEFAULT_CONFIG.workingHours).trim();
+        const match = clean.match(/^(.*?)(\(\s*عدا\s+يوم\s+الاثنين\s*\))(.*)$/i);
+        if (match) {
+            const firstLine = `${match[1]} ${match[3]}`.trim();
+            const secondLine = match[2].trim();
+            return `<span class="hours-main-line">${escapeAttr(firstLine)}</span><span class="hours-sub-line">${escapeAttr(secondLine)}</span>`;
+        }
+        return `<span class="hours-main-line">${escapeAttr(clean)}</span>`;
     }
 
     function getLocalIsoDate(dateObj = new Date()) {
@@ -2186,10 +2248,10 @@
     if (!appConfig.blockedSlots || typeof appConfig.blockedSlots !== "object") appConfig.blockedSlots = {};
     if (!appConfig.skincareBlockedSlots || typeof appConfig.skincareBlockedSlots !== "object") appConfig.skincareBlockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
+    if (!appConfig.reward5Text) appConfig.reward5Text = DEFAULT_CONFIG.reward5Text;
+    if (!appConfig.reward10Text) appConfig.reward10Text = DEFAULT_CONFIG.reward10Text;
+    if (!appConfig.referralDesc) appConfig.referralDesc = DEFAULT_CONFIG.referralDesc;
     if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
-    if (!appConfig.loyaltyReward5) appConfig.loyaltyReward5 = DEFAULT_CONFIG.loyaltyReward5;
-    if (!appConfig.loyaltyReward10) appConfig.loyaltyReward10 = DEFAULT_CONFIG.loyaltyReward10;
-    if (!appConfig.loyaltyInviteSub) appConfig.loyaltyInviteSub = DEFAULT_CONFIG.loyaltyInviteSub;
 
     let selectedServiceIds = [];
     let selectedDateObj = null;
@@ -2197,31 +2259,35 @@
     let allBookings = [];
     let allProductOrders = [];
     let allLoyaltyCards = [];
-    let currentCustomerPhoneKey = localStorage.getItem("picasso_customer_phone") || "";
-    let activeCustomerLoyalty = null;
-    let incomingRefCode = "";
+    let allReferrals = [];
     let currentProductCategory = "all";
     let productCart = {};
     let uploadedProductBase64 = "";
     let lastConfirmedTicket = null;
     let lastConfirmedOrderTicket = null;
+    let activeBottomTab = "home";
+    let isAdminFullOpen = false;
+    let currentCustomerPhone = normalizePhoneKey(localStorage.getItem("picasso_loyalty_phone") || "");
+    let incomingReferrerPhone = "";
 
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
     const loyaltyColRef = collection(db, "loyalty_cards");
+    const referralsColRef = collection(db, "referrals");
 
-    (function checkReferralParam() {
+    (function parseIncomingReferralFromUrl() {
         const params = new URLSearchParams(window.location.search);
-        const ref = normalizePhoneKey(params.get("ref") || "");
-        if (ref) {
-            incomingRefCode = ref;
-            localStorage.setItem("picasso_incoming_ref", ref);
+        const refParam = normalizePhoneKey(params.get("ref") || "");
+        if (refParam) {
+            incomingReferrerPhone = refParam;
+            localStorage.setItem("picasso_incoming_ref", refParam);
         } else {
-            incomingRefCode = localStorage.getItem("picasso_incoming_ref") || "";
+            incomingReferrerPhone = normalizePhoneKey(localStorage.getItem("picasso_incoming_ref") || "");
         }
-        if (incomingRefCode) {
-            document.getElementById("referralActiveBanner")?.classList.add("show");
+        const banner = document.getElementById("referralIncomingBanner");
+        if (incomingReferrerPhone && incomingReferrerPhone !== currentCustomerPhone && banner) {
+            banner.classList.add("show");
         }
     })();
 
@@ -2230,7 +2296,47 @@
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
     }
 
+    function buildReferralShareUrl() {
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        const code = currentCustomerPhone || "guest";
+        return `${baseUrl}?ref=${encodeURIComponent(code)}`;
+    }
+
+    window.navigateBottomSection = function(section) {
+        isAdminFullOpen = false;
+        document.getElementById("adminFullView").style.display = "none";
+        document.getElementById("publicStorefrontView").style.display = "block";
+
+        activeBottomTab = section === "card" ? "card" : "home";
+        document.getElementById("navHomeCleanBtn").classList.toggle("active", activeBottomTab === "home");
+        document.getElementById("navMyCardCleanBtn").classList.toggle("active", activeBottomTab === "card");
+
+        document.getElementById("homeModeSwitcher").style.display = activeBottomTab === "home" ? "grid" : "none";
+        document.getElementById("myCardView").style.display = activeBottomTab === "card" ? "block" : "none";
+
+        if (activeBottomTab === "home") {
+            const isBooking = document.getElementById("modeBookingBtn").classList.contains("active");
+            document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
+            document.getElementById("productsView").style.display = isBooking ? "none" : "block";
+        } else {
+            document.getElementById("bookingView").style.display = "none";
+            document.getElementById("productsView").style.display = "none";
+            renderMyLoyaltyCard();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     window.switchMainMode = function(mode) {
+        isAdminFullOpen = false;
+        document.getElementById("adminFullView").style.display = "none";
+        document.getElementById("publicStorefrontView").style.display = "block";
+
+        activeBottomTab = "home";
+        document.getElementById("navHomeCleanBtn").classList.add("active");
+        document.getElementById("navMyCardCleanBtn").classList.remove("active");
+        document.getElementById("homeModeSwitcher").style.display = "grid";
+        document.getElementById("myCardView").style.display = "none";
+
         const isBooking = mode === "booking";
         document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
         document.getElementById("productsView").style.display = isBooking ? "none" : "block";
@@ -2259,9 +2365,9 @@
                 blockedSlots: data.blockedSlots && typeof data.blockedSlots === "object" ? data.blockedSlots : {},
                 skincareBlockedSlots: data.skincareBlockedSlots && typeof data.skincareBlockedSlots === "object" ? data.skincareBlockedSlots : {},
                 closeMondays: typeof data.closeMondays === "boolean" ? data.closeMondays : true,
-                loyaltyReward5: data.loyaltyReward5 || DEFAULT_CONFIG.loyaltyReward5,
-                loyaltyReward10: data.loyaltyReward10 || DEFAULT_CONFIG.loyaltyReward10,
-                loyaltyInviteSub: data.loyaltyInviteSub || DEFAULT_CONFIG.loyaltyInviteSub
+                reward5Text: data.reward5Text || DEFAULT_CONFIG.reward5Text,
+                reward10Text: data.reward10Text || DEFAULT_CONFIG.reward10Text,
+                referralDesc: data.referralDesc || DEFAULT_CONFIG.referralDesc
             };
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         } else {
@@ -2283,26 +2389,22 @@
 
     onSnapshot(loyaltyColRef, (snapshot) => {
         allLoyaltyCards = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (currentCustomerPhoneKey) {
-            const matched = allLoyaltyCards.find(c => c.id === currentCustomerPhoneKey);
-            if (matched) {
-                activeCustomerLoyalty = matched;
-                renderLoyaltyCardUI(matched);
-            }
-        }
-        renderAdminLoyaltyList();
+        renderMyLoyaltyCard();
+        renderAdminLoyaltyView();
+    }, () => renderMyLoyaltyCard());
+
+    onSnapshot(query(referralsColRef, orderBy("createdAt", "desc")), (snapshot) => {
+        allReferrals = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMyLoyaltyCard();
+        renderAdminLoyaltyView();
     }, () => {});
 
     function applyConfigToUI() {
         document.getElementById("shopNameDisplay").textContent = appConfig.shopName;
         document.getElementById("shopSubtitleDisplay").textContent = appConfig.shopSubtitle;
-        document.getElementById("workingHoursDisplay").textContent = appConfig.workingHours;
+        document.getElementById("workingHoursDisplay").innerHTML = formatWorkingHoursHtml(appConfig.workingHours);
         document.getElementById("summaryShopName").textContent = appConfig.shopName;
         document.getElementById("footerShopName").textContent = appConfig.shopName;
-        document.getElementById("loyaltyCardShopTitle").textContent = appConfig.shopName;
-        document.getElementById("loyaltyReward5Text").textContent = appConfig.loyaltyReward5;
-        document.getElementById("loyaltyReward10Text").textContent = appConfig.loyaltyReward10;
-        document.getElementById("loyaltyInviteSubText").textContent = appConfig.loyaltyInviteSub;
 
         initDates();
         renderServices();
@@ -2310,8 +2412,101 @@
         updateBookingSummary();
         renderProducts();
         updateCartSummary();
+        renderMyLoyaltyCard();
         renderAdminProductsList();
     }
+
+    function getMyLoyaltyRecord() {
+        if (!currentCustomerPhone) return null;
+        return allLoyaltyCards.find(c => normalizePhoneKey(c.phone || c.id) === currentCustomerPhone) || null;
+    }
+
+    function renderMyLoyaltyCard() {
+        const badgeEl = document.getElementById("loyaltyProgressBadge");
+        const subEl = document.getElementById("loyaltyCustomerSubtitle");
+        const shopEl = document.getElementById("loyaltyCardShopName");
+        const r5El = document.getElementById("reward5TextDisplay");
+        const r10El = document.getElementById("reward10TextDisplay");
+        const refDescEl = document.getElementById("referralDescDisplay");
+        const friendsPillEl = document.getElementById("referralFriendsCount");
+        const linkBoxEl = document.getElementById("myReferralLinkBox");
+        const phoneInputEl = document.getElementById("loyaltyPhoneInput");
+        const gridEl = document.getElementById("stampsGrid10");
+        if (!gridEl) return;
+
+        const record = getMyLoyaltyRecord();
+        const stampsCount = Math.max(0, Math.min(10, Number(record?.stamps || 0)));
+        const friendsCount = currentCustomerPhone
+            ? allReferrals.filter(r => normalizePhoneKey(r.referrerPhone) === currentCustomerPhone).length
+            : 0;
+
+        if (shopEl) shopEl.textContent = appConfig.shopName;
+        if (badgeEl) badgeEl.textContent = `${stampsCount} / 10 حلاقات`;
+        if (subEl) subEl.textContent = currentCustomerPhone ? `رقم البطاقة: ${currentCustomerPhone}` : "أدخل رقم موبايلك لتفعيل وحفظ بطاقتك";
+        if (r5El) r5El.textContent = appConfig.reward5Text || DEFAULT_CONFIG.reward5Text;
+        if (r10El) r10El.textContent = appConfig.reward10Text || DEFAULT_CONFIG.reward10Text;
+        if (refDescEl) refDescEl.textContent = appConfig.referralDesc || DEFAULT_CONFIG.referralDesc;
+        if (friendsPillEl) friendsPillEl.textContent = `${friendsCount} أصدقاء`;
+        if (linkBoxEl) linkBoxEl.textContent = buildReferralShareUrl();
+        if (phoneInputEl && document.activeElement !== phoneInputEl && currentCustomerPhone) {
+            phoneInputEl.value = currentCustomerPhone;
+        }
+
+        const miniScissor = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><path d="M21 3L8.2 16"/><path d="M13.5 13.5L21 21"/><path d="M8.2 7.5L11.5 11"/></svg>`;
+        let html = "";
+        for (let i = 1; i <= 10; i++) {
+            const isStamped = i <= stampsCount;
+            const markIcon = i === 5 ? "🎁" : i === 10 ? "👑" : "";
+            const isSpecial = i === 5 || i === 10;
+            html += `
+                <div class="stamp-slot-wrap">
+                    <div class="stamp-circle ${isStamped ? "stamped" : ""}">${miniScissor}</div>
+                    <div class="stamp-slot-meta ${isSpecial ? "highlight" : ""}">
+                        <span>${i}</span>
+                        ${markIcon ? `<span>${markIcon}</span>` : ""}
+                    </div>
+                </div>
+            `;
+        }
+        gridEl.innerHTML = html;
+    }
+
+    window.saveLoyaltyPhoneFromInput = async function() {
+        const raw = document.getElementById("loyaltyPhoneInput").value.trim();
+        const norm = normalizePhoneKey(raw);
+        if (!norm || norm.length < 6) {
+            return showToast("⚠️ يرجى إدخال رقم موبايل صحيح");
+        }
+        currentCustomerPhone = norm;
+        localStorage.setItem("picasso_loyalty_phone", norm);
+        renderMyLoyaltyCard();
+        try {
+            await setDoc(doc(db, "loyalty_cards", norm), {
+                phone: norm,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            showToast("✅ تم ربط بطاقتك برقم الموبايل");
+        } catch (e) {
+            showToast("✅ تم حفظ رقم البطاقة محلياً");
+        }
+    };
+
+    window.copyReferralLink = function() {
+        const link = buildReferralShareUrl();
+        navigator.clipboard.writeText(link).then(() => showToast("📋 تم نسخ رابط الدعوة الخاص بك!"));
+    };
+
+    window.shareReferralLink = async function() {
+        const link = buildReferralShareUrl();
+        const shareText = `اعزمك على صالون ${appConfig.shopName} — احجز عبر رابطي واستفد من العرض:\n${link}`;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: appConfig.shopName, text: shareText, url: link });
+                return;
+            } catch (e) {}
+        }
+        navigator.clipboard.writeText(shareText).then(() => showToast("📋 تم نسخ رسالة الدعوة والرابط للمشاركة!"));
+    };
 
     function getServiceIconSvg(type) {
         if (type === "crown") return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
@@ -2321,138 +2516,12 @@
         return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
-    function getStampScissorSvg() {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"></circle><circle cx="6" cy="18.5" r="2.5"></circle><path d="M21 3L8.2 16.5"></path><path d="M13.5 13.5L21 21"></path><path d="M8.2 7.5L11.5 11"></path></svg>`;
-    }
-
     function getProductGoldIconSvg(cat) {
         if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
         if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
         if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
         return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
-
-    async function ensureCustomerLoyaltyDoc(phoneKey, name = "", invitedBy = "") {
-        if (!phoneKey) return null;
-        const cardRef = doc(db, "loyalty_cards", phoneKey);
-        const snap = await getDoc(cardRef);
-        if (snap.exists()) {
-            const existing = { id: snap.id, ...snap.data() };
-            if (name && (!existing.customerName || existing.customerName === "زبون Picasso")) {
-                await updateDoc(cardRef, { customerName: name }).catch(() => {});
-                existing.customerName = name;
-            }
-            return existing;
-        }
-        const newCard = {
-            phone: phoneKey,
-            customerName: name || "زبون Picasso",
-            stamps: 0,
-            totalCompletedCards: 0,
-            invitedFriendsCount: 0,
-            referredBy: invitedBy && invitedBy !== phoneKey ? invitedBy : "",
-            referralRewarded: false,
-            updatedAt: serverTimestamp()
-        };
-        await setDoc(cardRef, newCard);
-        return { id: phoneKey, ...newCard };
-    }
-
-    function buildInviteUrlForPhone(phoneKey) {
-        const base = window.location.origin + window.location.pathname;
-        return `${base}?ref=${encodeURIComponent(phoneKey)}`;
-    }
-
-    function renderLoyaltyCardUI(card) {
-        if (!card) return;
-        document.getElementById("loyaltyLookupBox").style.display = "none";
-        document.getElementById("loyaltyCardView").style.display = "block";
-        document.getElementById("loyaltyCardShopTitle").textContent = appConfig.shopName;
-        document.getElementById("loyaltyCustomerDisplay").textContent = `${card.customerName || "زبون Picasso"} • ${card.phone}`;
-
-        const stamps = Math.max(0, Math.min(10, Number(card.stamps || 0)));
-        document.getElementById("loyaltyProgressBadge").textContent = `${stamps} / 10 حلاقات`;
-        document.getElementById("loyaltyInviteCountBadge").textContent = `${Number(card.invitedFriendsCount || 0)} أصدقاء`;
-        document.getElementById("loyaltyInviteLinkInput").value = buildInviteUrlForPhone(card.phone);
-
-        const grid = document.getElementById("loyaltyStampsGrid");
-        let html = "";
-        for (let i = 1; i <= 10; i++) {
-            const isStamped = i <= stamps;
-            const isMilestone = i === 5 || i === 10;
-            const badgeText = i === 5 ? "🎁 5" : i === 10 ? "👑 10" : `${i}`;
-            html += `
-                <div class="stamp-circle ${isStamped ? "stamped" : ""} ${isMilestone ? "milestone" : ""}">
-                    ${getStampScissorSvg()}
-                    <span class="stamp-num-tag">${badgeText}</span>
-                </div>
-            `;
-        }
-        grid.innerHTML = html;
-    }
-
-    window.openLoyaltyModal = async function() {
-        document.getElementById("loyaltyModal").classList.add("active");
-        if (currentCustomerPhoneKey) {
-            document.getElementById("loyaltyPhoneInput").value = currentCustomerPhoneKey;
-            const cached = allLoyaltyCards.find(c => c.id === currentCustomerPhoneKey) || activeCustomerLoyalty;
-            if (cached) {
-                renderLoyaltyCardUI(cached);
-                return;
-            }
-            try {
-                const card = await ensureCustomerLoyaltyDoc(currentCustomerPhoneKey);
-                if (card) {
-                    activeCustomerLoyalty = card;
-                    renderLoyaltyCardUI(card);
-                }
-            } catch (e) {}
-        } else {
-            document.getElementById("loyaltyLookupBox").style.display = "flex";
-            document.getElementById("loyaltyCardView").style.display = "none";
-        }
-    };
-
-    window.closeLoyaltyModal = function() {
-        document.getElementById("loyaltyModal").classList.remove("active");
-    };
-
-    window.switchLoyaltyAccount = function() {
-        document.getElementById("loyaltyLookupBox").style.display = "flex";
-        document.getElementById("loyaltyCardView").style.display = "none";
-    };
-
-    window.lookupCustomerLoyalty = async function() {
-        const phoneKey = normalizePhoneKey(document.getElementById("loyaltyPhoneInput").value);
-        const name = document.getElementById("loyaltyNameInput").value.trim();
-        if (!phoneKey || phoneKey.length < 8) {
-            showToast("⚠️ يرجى إدخال رقم موبايل صحيح");
-            return;
-        }
-        try {
-            const card = await ensureCustomerLoyaltyDoc(phoneKey, name, incomingRefCode);
-            currentCustomerPhoneKey = phoneKey;
-            localStorage.setItem("picasso_customer_phone", phoneKey);
-            activeCustomerLoyalty = card;
-            renderLoyaltyCardUI(card);
-            showToast("🎫 تم فتح بطاقة الأختام الخاصة بك");
-        } catch (e) {
-            showToast("❌ تعذر تحميل البطاقة، تحقق من الاتصال");
-        }
-    };
-
-    window.copyCustomerInviteLink = function() {
-        const link = document.getElementById("loyaltyInviteLinkInput").value;
-        if (!link) return;
-        navigator.clipboard.writeText(link).then(() => showToast("📋 تم نسخ رابط الدعوة!"));
-    };
-
-    window.shareCustomerInviteWhatsapp = function() {
-        const link = document.getElementById("loyaltyInviteLinkInput").value;
-        if (!link) return;
-        const msg = `احجز موعدك في صالون ${appConfig.shopName} من خلال رابط الدعوة الخاص بي حتى نحصل على هديتنا ✂️🎁:\n${link}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-    };
 
     function renderServices() {
         const container = document.getElementById("servicesList");
@@ -2648,7 +2717,6 @@
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
         const currentDateObj = { ...selectedDateObj };
         const currentTime = selectedTime;
-        const normalizedPhone = normalizePhoneKey(phone);
 
         const bookBtn = document.getElementById("bookNowBtn");
         bookBtn.disabled = true;
@@ -2663,17 +2731,30 @@
                 }
             }
 
-            if (normalizedPhone) {
-                currentCustomerPhoneKey = normalizedPhone;
-                localStorage.setItem("picasso_customer_phone", normalizedPhone);
-                ensureCustomerLoyaltyDoc(normalizedPhone, name, incomingRefCode).catch(() => {});
+            const normPhone = normalizePhoneKey(phone);
+            if (normPhone) {
+                currentCustomerPhone = normPhone;
+                localStorage.setItem("picasso_loyalty_phone", normPhone);
+                await setDoc(doc(db, "loyalty_cards", normPhone), {
+                    phone: normPhone,
+                    customerName: name,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                if (incomingReferrerPhone && incomingReferrerPhone !== normPhone) {
+                    await addDoc(referralsColRef, {
+                        referrerPhone: incomingReferrerPhone,
+                        invitedPhone: normPhone,
+                        invitedName: name,
+                        status: "pending",
+                        createdAt: serverTimestamp()
+                    });
+                }
             }
 
             await addDoc(bookingsColRef, {
                 customerName: name,
                 customerPhone: phone,
-                normalizedPhone,
-                referredBy: incomingRefCode && incomingRefCode !== normalizedPhone ? incomingRefCode : "",
                 notes,
                 dateIso: currentDateObj.iso,
                 dateLabel: currentDateObj.label,
@@ -2713,6 +2794,7 @@
             selectedTime = null;
             renderTimes();
             updateBookingSummary();
+            renderMyLoyaltyCard();
         } catch (e) {
             showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
         } finally {
@@ -2886,41 +2968,152 @@
     window.verifyAdminPassword = function() {
         if (document.getElementById("adminPassInput").value === "picasso1996") {
             closePasswordModal();
-            openSettingsModal();
+            openAdminFullView();
         } else {
             showToast("❌ كلمة المرور غير صحيحة");
         }
     };
 
-    function openSettingsModal() {
+    function openAdminFullView() {
+        isAdminFullOpen = true;
+        document.getElementById("publicStorefrontView").style.display = "none";
+        document.getElementById("adminFullView").style.display = "block";
+
         document.getElementById("editShopName").value = appConfig.shopName;
         document.getElementById("editShopSubtitle").value = appConfig.shopSubtitle;
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
-        document.getElementById("editReward5Text").value = appConfig.loyaltyReward5 || DEFAULT_CONFIG.loyaltyReward5;
-        document.getElementById("editReward10Text").value = appConfig.loyaltyReward10 || DEFAULT_CONFIG.loyaltyReward10;
-        document.getElementById("editInviteSubText").value = appConfig.loyaltyInviteSub || DEFAULT_CONFIG.loyaltyInviteSub;
+        document.getElementById("editReward5Text").value = appConfig.reward5Text || DEFAULT_CONFIG.reward5Text;
+        document.getElementById("editReward10Text").value = appConfig.reward10Text || DEFAULT_CONFIG.reward10Text;
+        document.getElementById("editReferralDesc").value = appConfig.referralDesc || DEFAULT_CONFIG.referralDesc;
+
         switchAdminTab("config");
         populateBreakDatesSelect();
         renderAdminBreakSlots();
         renderAdminServicesList();
         renderAdminBookings();
-        renderAdminLoyaltyList();
         renderAdminOrders();
         renderAdminProductsList();
+        renderAdminLoyaltyView();
         resetProductForm();
-        document.getElementById("settingsModal").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    window.closeSettingsModal = function() { document.getElementById("settingsModal").classList.remove("active"); };
+    window.closeAdminFullView = function() {
+        isAdminFullOpen = false;
+        document.getElementById("adminFullView").style.display = "none";
+        document.getElementById("publicStorefrontView").style.display = "block";
+        navigateBottomSection("home");
+    };
 
     window.switchAdminTab = function(tab) {
-        ["config", "bookings", "loyalty", "orders", "products"].forEach(t => {
-            document.getElementById(`admin${t[0].toUpperCase() + t.slice(1)}Tab`).style.display = tab === t ? "block" : "none";
-            document.getElementById(`tab${t[0].toUpperCase() + t.slice(1)}Btn`).classList.toggle("active", tab === t);
+        ["config", "bookings", "orders", "products", "loyalty"].forEach(t => {
+            const cap = t[0].toUpperCase() + t.slice(1);
+            document.getElementById(`admin${cap}Tab`).style.display = tab === t ? "block" : "none";
+            document.getElementById(`tab${cap}Btn`).classList.toggle("active", tab === t);
         });
     };
+
+    window.saveLoyaltyConfigFromAdmin = async function() {
+        const r5 = document.getElementById("editReward5Text").value.trim() || DEFAULT_CONFIG.reward5Text;
+        const r10 = document.getElementById("editReward10Text").value.trim() || DEFAULT_CONFIG.reward10Text;
+        const refDesc = document.getElementById("editReferralDesc").value.trim() || DEFAULT_CONFIG.referralDesc;
+
+        appConfig.reward5Text = r5;
+        appConfig.reward10Text = r10;
+        appConfig.referralDesc = refDesc;
+        localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+        renderMyLoyaltyCard();
+        try {
+            await setDoc(configDocRef, { reward5Text: r5, reward10Text: r10, referralDesc: refDesc }, { merge: true });
+            showToast("✅ تم حفظ نصوص بطاقة الأختام والدعوات");
+        } catch (e) {
+            showToast("⚠️ تعذر الحفظ السحابي، تم الحفظ محلياً");
+        }
+    };
+
+    window.adminAdjustStamp = async function(delta) {
+        const phoneKey = normalizePhoneKey(document.getElementById("adminLoyaltyPhoneInput").value.trim());
+        const cname = document.getElementById("adminLoyaltyNameInput").value.trim();
+        if (!phoneKey || phoneKey.length < 6) {
+            return showToast("⚠️ يرجى إدخال رقم موبايل صحيح");
+        }
+        const existing = allLoyaltyCards.find(c => normalizePhoneKey(c.phone || c.id) === phoneKey);
+        const currentStamps = Number(existing?.stamps || 0);
+        const nextStamps = Math.max(0, Math.min(10, currentStamps + delta));
+
+        try {
+            await setDoc(doc(db, "loyalty_cards", phoneKey), {
+                phone: phoneKey,
+                customerName: cname || existing?.customerName || "",
+                stamps: nextStamps,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            showToast(`🎟️ أصبحت أختام ${phoneKey}: ${nextStamps} / 10`);
+        } catch (e) {
+            showToast("❌ تعذر تحديث الأختام");
+        }
+    };
+
+    window.adminResetStamps = async function() {
+        const phoneKey = normalizePhoneKey(document.getElementById("adminLoyaltyPhoneInput").value.trim());
+        if (!phoneKey || phoneKey.length < 6) {
+            return showToast("⚠️ يرجى إدخال رقم موبايل صحيح");
+        }
+        try {
+            await setDoc(doc(db, "loyalty_cards", phoneKey), {
+                phone: phoneKey,
+                stamps: 0,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            showToast("↺ تم تصفير أختام البطاقة");
+        } catch (e) {
+            showToast("❌ تعذر التصفير");
+        }
+    };
+
+    window.selectCustomerForLoyalty = function(phoneKey, cname = "") {
+        document.getElementById("adminLoyaltyPhoneInput").value = phoneKey;
+        document.getElementById("adminLoyaltyNameInput").value = cname;
+        showToast(`تم تحديد ${phoneKey}`);
+    };
+
+    function renderAdminLoyaltyView() {
+        const cardsListEl = document.getElementById("adminLoyaltyCardsList");
+        const refsListEl = document.getElementById("adminReferralsList");
+        if (cardsListEl) {
+            if (!allLoyaltyCards.length) {
+                cardsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">لا توجد بطاقات مسجلة بعد.</p>`;
+            } else {
+                cardsListEl.innerHTML = allLoyaltyCards.map(c => {
+                    const pKey = normalizePhoneKey(c.phone || c.id);
+                    const sCount = Number(c.stamps || 0);
+                    return `
+                        <div class="admin-product-row">
+                            <div style="min-width:0;">
+                                <div style="font-weight:800; font-size:0.92rem;">${escapeAttr(pKey)} ${c.customerName ? `• <span style="color:#cbd5e1;">${escapeAttr(c.customerName)}</span>` : ""}</div>
+                                <div style="font-size:0.84rem; color:var(--gold-bright); font-weight:800;">الأختام: ${sCount} / 10</div>
+                            </div>
+                            <button type="button" class="edit-btn" onclick="selectCustomerForLoyalty('${escapeAttr(pKey)}', '${escapeAttr(c.customerName || "")}')">اختيار</button>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+        if (refsListEl) {
+            if (!allReferrals.length) {
+                refsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">لا توجد دعوات واردة بعد.</p>`;
+            } else {
+                refsListEl.innerHTML = allReferrals.map(r => `
+                    <div class="admin-item-card" style="padding:12px; margin-bottom:8px;">
+                        <div style="font-weight:800; font-size:0.9rem;">الداعي: <span style="color:var(--gold-bright);">${escapeAttr(r.referrerPhone || "-")}</span></div>
+                        <div style="font-size:0.85rem; color:#cbd5e1;">المدعو: ${escapeAttr(r.invitedName || "")} (${escapeAttr(r.invitedPhone || "-")})</div>
+                    </div>
+                `).join("");
+            }
+        }
+    }
 
     function renderAdminBookings() {
         const container = document.getElementById("bookingsListContainer");
@@ -2941,9 +3134,7 @@
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
-            const refTag = b.referredBy ? `<div style="font-size:0.78rem; color:#4ade80;">🤝 مدعو من: ${escapeAttr(b.referredBy)}</div>` : "";
-            const phoneKey = normalizePhoneKey(b.customerPhone || "");
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${refTag}${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.22); color:#fde047;" onclick="adjustCustomerStamp('${phoneKey}', 1, '${escapeAttr(b.customerName)}')">🎫 +ختم</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2954,130 +3145,6 @@
     window.deleteBookingItem = async function(id) {
         try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر حذف الحجز"); }
     };
-
-    window.adjustCustomerStamp = async function(rawPhone, delta, customerName = "") {
-        const phoneKey = normalizePhoneKey(rawPhone);
-        if (!phoneKey) {
-            showToast("⚠️ رقم موبايل غير صالح");
-            return;
-        }
-        try {
-            const card = await ensureCustomerLoyaltyDoc(phoneKey, customerName);
-            const cardRef = doc(db, "loyalty_cards", phoneKey);
-            const current = Number(card.stamps || 0);
-            const next = Math.max(0, Math.min(10, current + delta));
-            const updates = {
-                stamps: next,
-                updatedAt: serverTimestamp()
-            };
-            if (customerName) updates.customerName = customerName;
-            await updateDoc(cardRef, updates);
-
-            if (delta > 0 && current === 0 && card.referredBy && !card.referralRewarded) {
-                const inviterRef = doc(db, "loyalty_cards", card.referredBy);
-                const inviterSnap = await getDoc(inviterRef);
-                if (inviterSnap.exists()) {
-                    await updateDoc(inviterRef, {
-                        invitedFriendsCount: increment(1),
-                        updatedAt: serverTimestamp()
-                    }).catch(() => {});
-                }
-                await updateDoc(cardRef, { referralRewarded: true }).catch(() => {});
-            }
-
-            if (next === 5) showToast("🎁 الزبون وصل للختم الخامس (المكافأة الأولى)!");
-            else if (next === 10) showToast("👑 الزبون أكمل 10 أختام — يستحق حلاقة مجانية!");
-            else showToast(`🎫 تم تحديث البطاقة (${next} / 10 أختام)`);
-        } catch (e) {
-            showToast("❌ تعذر تحديث الأختام");
-        }
-    };
-
-    window.resetCustomerStamps = async function(rawPhone) {
-        const phoneKey = normalizePhoneKey(rawPhone);
-        if (!phoneKey) return;
-        try {
-            const cardRef = doc(db, "loyalty_cards", phoneKey);
-            await updateDoc(cardRef, {
-                stamps: 0,
-                totalCompletedCards: increment(1),
-                updatedAt: serverTimestamp()
-            });
-            showToast("🔄 تم تصفير البطاقة لبدء دورة أختام جديدة");
-        } catch (e) {
-            showToast("❌ تعذر تصفير البطاقة");
-        }
-    };
-
-    window.adminAddStampByPhone = async function() {
-        const phoneInput = document.getElementById("adminStampPhoneInput");
-        const nameInput = document.getElementById("adminStampNameInput");
-        const phoneKey = normalizePhoneKey(phoneInput.value);
-        if (!phoneKey || phoneKey.length < 8) {
-            showToast("⚠️ أدخل رقم موبايل الزبون أولاً");
-            return;
-        }
-        await adjustCustomerStamp(phoneKey, 1, nameInput.value.trim());
-        phoneInput.value = "";
-        nameInput.value = "";
-    };
-
-    window.saveLoyaltyTexts = async function() {
-        const r5 = document.getElementById("editReward5Text").value.trim() || DEFAULT_CONFIG.loyaltyReward5;
-        const r10 = document.getElementById("editReward10Text").value.trim() || DEFAULT_CONFIG.loyaltyReward10;
-        const inv = document.getElementById("editInviteSubText").value.trim() || DEFAULT_CONFIG.loyaltyInviteSub;
-        appConfig.loyaltyReward5 = r5;
-        appConfig.loyaltyReward10 = r10;
-        appConfig.loyaltyInviteSub = inv;
-        localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        applyConfigToUI();
-        try {
-            await setDoc(configDocRef, {
-                loyaltyReward5: r5,
-                loyaltyReward10: r10,
-                loyaltyInviteSub: inv
-            }, { merge: true });
-            showToast("✅ تم حفظ نصوص الهدايا بنجاح");
-        } catch (e) {}
-    };
-
-    function renderAdminLoyaltyList() {
-        const container = document.getElementById("adminLoyaltyListContainer");
-        if (!container) return;
-        const q = (document.getElementById("adminLoyaltySearchInput")?.value || "").trim().toLowerCase();
-        const filtered = allLoyaltyCards.filter(c => {
-            if (!q) return true;
-            return String(c.customerName || "").toLowerCase().includes(q) || String(c.phone || "").includes(q);
-        });
-        if (!filtered.length) {
-            container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 18px;">لا توجد بطاقات ولاء مطابقة حالياً.</p>`;
-            return;
-        }
-        container.innerHTML = filtered.map(c => {
-            const st = Number(c.stamps || 0);
-            const rewardBadge = st >= 10
-                ? `<span class="booking-badge badge-confirmed">👑 حلاقة مجانية</span>`
-                : st >= 5
-                ? `<span class="booking-badge badge-pending">🎁 وصل للخامسة</span>`
-                : `<span class="booking-badge badge-pending">${st} / 10</span>`;
-            return `
-                <div class="admin-item-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <strong style="font-size:0.98rem;">${escapeAttr(c.customerName || "زبون Picasso")}</strong>
-                        ${rewardBadge}
-                    </div>
-                    <div style="font-size:0.84rem; color:var(--text-muted);">
-                        📱 ${escapeAttr(c.phone)} • 🤝 دعوات ناجحة: ${Number(c.invitedFriendsCount || 0)} • 🏆 بطاقات مكتملة: ${Number(c.totalCompletedCards || 0)}
-                    </div>
-                    <div class="booking-actions">
-                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="adjustCustomerStamp('${escapeAttr(c.phone)}', 1)">+ ختم</button>
-                        <button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="adjustCustomerStamp('${escapeAttr(c.phone)}', -1)">− ختم</button>
-                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="resetCustomerStamps('${escapeAttr(c.phone)}')">🔄 تصفير</button>
-                    </div>
-                </div>
-            `;
-        }).join("");
-    }
 
     function renderAdminOrders() {
         const container = document.getElementById("ordersListContainer");
@@ -3288,10 +3355,10 @@
         applyConfigToUI();
         try {
             await setDoc(configDocRef, updated, { merge: true });
-            closeSettingsModal();
+            closeAdminFullView();
             showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!");
         } catch (err) {
-            closeSettingsModal();
+            closeAdminFullView();
         }
     };
 
