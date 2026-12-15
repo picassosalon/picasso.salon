@@ -61,6 +61,10 @@
             overflow-x: hidden;
         }
 
+        body.admin-mode-active {
+            padding-bottom: 36px;
+        }
+
         .ambient-gold-bg {
             position: fixed;
             inset: 0;
@@ -316,17 +320,20 @@
             color: var(--gold-bright);
         }
 
-        h1#shopNameDisplay {
-            font-size: 2.35rem;
-            font-weight: 900;
+        .gold-royal-word {
             font-style: italic;
-            letter-spacing: 1px;
-            line-height: 1.15;
+            font-weight: 900;
             background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #eab308 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
+        }
+
+        h1#shopNameDisplay {
+            font-size: 2.35rem;
+            letter-spacing: 1px;
+            line-height: 1.15;
             margin-bottom: 4px;
         }
 
@@ -376,6 +383,10 @@
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             padding: 12px 16px;
+        }
+
+        .hours-banner.hidden-in-card {
+            display: none;
         }
 
         .hours-bolt { color: var(--gold-bright); font-size: 1.15rem; flex-shrink: 0; }
@@ -796,14 +807,26 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
-        /* قسم بطاقتي الكامل والمريح */
+        /* قسم بطاقتي الفخم والمرتب */
         .loyalty-full-card {
-            background: linear-gradient(160deg, rgba(16, 17, 22, 0.98), rgba(26, 21, 9, 0.94));
-            border: 1.5px solid var(--border-gold);
-            box-shadow: var(--gold-glow-strong);
-            border-radius: 24px;
-            padding: 22px 18px;
+            background:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
+                linear-gradient(155deg, #0d1017 0%, #161208 55%, #0a0c12 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.58);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(234, 179, 8, 0.16);
+            border-radius: 26px;
+            padding: 24px 18px 20px;
             margin-bottom: 18px;
+            position: relative;
+        }
+
+        .loyalty-full-card::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 204, 21, 0.16);
+            pointer-events: none;
         }
 
         .loyalty-top-row {
@@ -811,18 +834,21 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
         }
 
         .loyalty-counter-pill {
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            font-size: 0.92rem;
-            font-weight: 800;
-            padding: 7px 14px;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(234, 179, 8, 0.08));
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            color: var(--gold-royal);
+            font-size: 0.94rem;
+            font-weight: 900;
+            padding: 7px 15px;
             border-radius: 999px;
             white-space: nowrap;
+            box-shadow: 0 0 12px rgba(234, 179, 8, 0.14);
         }
 
         .loyalty-brand-block {
@@ -830,25 +856,27 @@
         }
 
         .loyalty-brand-title {
-            font-size: 1.45rem;
-            font-weight: 900;
-            font-style: italic;
-            color: var(--gold-bright);
-            line-height: 1.15;
+            font-size: 1.65rem;
+            letter-spacing: 0.6px;
+            line-height: 1.12;
         }
 
         .loyalty-brand-sub {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: #cbd5e1;
             font-weight: 700;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
+        /* عكس ترتيب الأرقام من اليسار لليمين */
         .stamps-grid-10 {
+            direction: ltr;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 14px 10px;
-            margin: 12px 0 22px;
+            margin: 14px 0 22px;
+            position: relative;
+            z-index: 1;
         }
 
         .stamp-slot-wrap {
@@ -860,32 +888,33 @@
 
         .stamp-circle {
             width: 100%;
-            max-width: 64px;
+            max-width: 62px;
             aspect-ratio: 1 / 1;
             border-radius: 50%;
             border: 1.5px dashed rgba(148, 163, 184, 0.45);
-            background: rgba(6, 8, 12, 0.9);
+            background: rgba(5, 7, 11, 0.92);
             color: #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: 0.2s;
+            transition: 0.22s ease;
         }
 
         .stamp-circle svg {
-            width: 26px;
-            height: 26px;
+            width: 25px;
+            height: 25px;
         }
 
         .stamp-circle.stamped {
             border: 1.5px solid #fef08a;
-            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            background: linear-gradient(135deg, #fffbeb 0%, #facc15 55%, #eab308 100%);
             color: #030406;
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.34);
         }
 
         .stamp-slot-meta {
-            font-size: 0.78rem;
+            direction: rtl;
+            font-size: 0.8rem;
             font-weight: 800;
             color: var(--text-muted);
             display: inline-flex;
@@ -898,13 +927,15 @@
         }
 
         .loyalty-rewards-box {
-            border-top: 1px dashed var(--border-gold);
+            border-top: 1px dashed rgba(250, 204, 21, 0.38);
             padding-top: 16px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            font-size: 0.95rem;
+            gap: 9px;
+            font-size: 0.96rem;
             font-weight: 800;
+            position: relative;
+            z-index: 1;
         }
 
         .loyalty-reward-line {
@@ -915,7 +946,7 @@
         }
 
         .referral-box-card {
-            background: var(--bg-card);
+            background: linear-gradient(160deg, rgba(12, 15, 22, 0.96), rgba(18, 15, 8, 0.94));
             border: 1px solid var(--border-gold);
             border-radius: 22px;
             padding: 20px 18px;
@@ -966,65 +997,81 @@
             display: none;
         }
 
-        .fullpage-top-bar {
+        .admin-clean-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 20px;
-            padding: 14px 16px;
-            margin-bottom: 16px;
+            gap: 10px;
+            padding: 6px 2px 16px;
+            margin-bottom: 8px;
         }
 
-        .fullpage-title-wrap {
-            display: flex;
+        .admin-back-arrow-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold-bright);
+            font-size: 1.5rem;
+            font-weight: 900;
+            line-height: 1;
+            padding: 6px 10px;
+            cursor: pointer;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.15rem;
+            justify-content: center;
+            transition: transform 0.18s ease, color 0.18s ease;
+        }
+
+        .admin-back-arrow-btn:hover {
+            transform: translateX(3px);
+            color: var(--gold-royal);
+        }
+
+        .admin-centered-title {
+            flex: 1;
+            text-align: center;
+            font-size: 1.32rem;
             font-weight: 900;
             color: var(--gold-bright);
+            letter-spacing: 0.3px;
         }
 
-        .back-home-btn {
-            background: var(--gold-light);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            border-radius: 12px;
-            padding: 8px 14px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
+        .admin-header-spacer {
+            width: 38px;
+            flex-shrink: 0;
         }
 
+        /* أقسام الإدارة نصية بدون أيقونات وبدون إطارات */
         .admin-tabs {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
             margin-bottom: 18px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            padding-bottom: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
         }
+
+        .admin-tabs::-webkit-scrollbar { display: none; }
 
         .tab-btn {
-            padding: 11px 6px;
-            border-radius: 14px;
-            border: 1px solid var(--border-gold);
-            background: var(--bg-card);
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
             color: var(--text-muted);
             font-weight: 800;
-            font-size: 0.82rem;
+            font-size: 0.9rem;
+            padding: 9px 6px;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
+            white-space: nowrap;
+            transition: color 0.18s ease, border-color 0.18s ease;
         }
 
         .tab-btn.active {
-            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
-            color: #030406;
-            border-color: var(--gold-royal);
+            color: var(--gold-bright);
+            border-bottom-color: var(--gold-bright);
         }
 
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -1054,7 +1101,7 @@
 
         footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 28px; }
 
-        /* الشريط السفلي: أزرار موزعة بالتساوي، أيقونة وتحتها الاسم بدون أي إطار */
+        /* الشريط السفلي: مخفي تماماً داخل الإدارة، وظاهر بأزرار متساوية بدون إطارات في الرئيسية وبطاقتي */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -1064,6 +1111,10 @@
             background: rgba(5, 6, 9, 0.96);
             backdrop-filter: blur(12px);
             border-top: 1px solid var(--border-gold);
+        }
+
+        body.admin-mode-active .bottom-nav {
+            display: none;
         }
 
         .bottom-nav-inner {
@@ -1277,7 +1328,7 @@
                 </svg>
             </div>
 
-            <h1 id="shopNameDisplay">Picasso</h1>
+            <h1 id="shopNameDisplay" class="gold-royal-word">Picasso</h1>
             <div class="brand-tagline">STYLE • CRAFT • PRECISION</div>
             <p id="shopSubtitleDisplay">فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار</p>
 
@@ -1287,7 +1338,7 @@
                 <span class="line"></span>
             </div>
 
-            <div class="hours-banner">
+            <div class="hours-banner" id="hoursBannerBox">
                 <span class="hours-bolt">⚡</span>
                 <div class="hours-text-wrap" id="workingHoursDisplay">
                     <span class="hours-main-line">يومياً: 11:00 صباحاً - 11:00 مساءً</span>
@@ -1482,7 +1533,7 @@
                 <div class="loyalty-top-row">
                     <span class="loyalty-counter-pill" id="loyaltyProgressBadge">0 / 10 حلاقات</span>
                     <div class="loyalty-brand-block">
-                        <div class="loyalty-brand-title" id="loyaltyCardShopName">Picasso</div>
+                        <div class="loyalty-brand-title gold-royal-word" id="loyaltyCardShopName">Picasso</div>
                         <div class="loyalty-brand-sub">صالون حلاقة</div>
                     </div>
                 </div>
@@ -1535,35 +1586,18 @@
     </div>
 
     <div id="adminFullView">
-        <div class="fullpage-top-bar">
-            <div class="fullpage-title-wrap">
-                <span>✂️</span>
-                <span>لوحة إدارة الصالون</span>
-            </div>
-            <button type="button" class="back-home-btn" onclick="closeAdminFullView()">← الرئيسية</button>
+        <div class="admin-clean-header">
+            <button type="button" class="admin-back-arrow-btn" onclick="closeAdminFullView()" title="العودة للقائمة الرئيسية" aria-label="العودة للقائمة الرئيسية">→</button>
+            <div class="admin-centered-title">لوحة إدارة الصالون</div>
+            <div class="admin-header-spacer"></div>
         </div>
 
         <div class="admin-tabs">
-            <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">
-                <span>⚙️</span>
-                <span>الإعدادات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">
-                <span>📅</span>
-                <span>الحجوزات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
-                <span>📦</span>
-                <span>الطلبات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">
-                <span>🛍️</span>
-                <span>المنتجات</span>
-            </button>
-            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">
-                <span>🎟️</span>
-                <span>الأختام</span>
-            </button>
+            <button type="button" class="tab-btn active" id="tabConfigBtn" onclick="switchAdminTab('config')">الإعدادات</button>
+            <button type="button" class="tab-btn" id="tabBookingsBtn" onclick="switchAdminTab('bookings')">الحجوزات</button>
+            <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">الطلبات</button>
+            <button type="button" class="tab-btn" id="tabProductsBtn" onclick="switchAdminTab('products')">المنتجات</button>
+            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">الأختام</button>
         </div>
 
         <div id="adminConfigTab">
@@ -2266,7 +2300,8 @@
     let lastConfirmedTicket = null;
     let lastConfirmedOrderTicket = null;
     let activeBottomTab = "home";
-    let isAdminFullOpen = false;
+    let isAdminFullOpen = sessionStorage.getItem("picasso_admin_open") === "1";
+    let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
     let currentCustomerPhone = normalizePhoneKey(localStorage.getItem("picasso_loyalty_phone") || "");
     let incomingReferrerPhone = "";
 
@@ -2302,8 +2337,16 @@
         return `${baseUrl}?ref=${encodeURIComponent(code)}`;
     }
 
+    function syncHoursBannerVisibility() {
+        const hoursEl = document.getElementById("hoursBannerBox");
+        if (!hoursEl) return;
+        hoursEl.classList.toggle("hidden-in-card", activeBottomTab === "card");
+    }
+
     window.navigateBottomSection = function(section) {
         isAdminFullOpen = false;
+        sessionStorage.setItem("picasso_admin_open", "0");
+        document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
 
@@ -2313,6 +2356,7 @@
 
         document.getElementById("homeModeSwitcher").style.display = activeBottomTab === "home" ? "grid" : "none";
         document.getElementById("myCardView").style.display = activeBottomTab === "card" ? "block" : "none";
+        syncHoursBannerVisibility();
 
         if (activeBottomTab === "home") {
             const isBooking = document.getElementById("modeBookingBtn").classList.contains("active");
@@ -2328,6 +2372,8 @@
 
     window.switchMainMode = function(mode) {
         isAdminFullOpen = false;
+        sessionStorage.setItem("picasso_admin_open", "0");
+        document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
 
@@ -2336,6 +2382,7 @@
         document.getElementById("navMyCardCleanBtn").classList.remove("active");
         document.getElementById("homeModeSwitcher").style.display = "grid";
         document.getElementById("myCardView").style.display = "none";
+        syncHoursBannerVisibility();
 
         const isBooking = mode === "booking";
         document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
@@ -2405,6 +2452,7 @@
         document.getElementById("workingHoursDisplay").innerHTML = formatWorkingHoursHtml(appConfig.workingHours);
         document.getElementById("summaryShopName").textContent = appConfig.shopName;
         document.getElementById("footerShopName").textContent = appConfig.shopName;
+        syncHoursBannerVisibility();
 
         initDates();
         renderServices();
@@ -2437,7 +2485,7 @@
         const record = getMyLoyaltyRecord();
         const stampsCount = Math.max(0, Math.min(10, Number(record?.stamps || 0)));
         const friendsCount = currentCustomerPhone
-            ? allReferrals.filter(r => normalizePhoneKey(r.referrerPhone) === currentCustomerPhone).length
+            ? allReferrals.filter(r => normalizePhoneKey(r.referrerPhone) === currentCustomerPhone && r.status === "completed").length
             : 0;
 
         if (shopEl) shopEl.textContent = appConfig.shopName;
@@ -2469,6 +2517,22 @@
             `;
         }
         gridEl.innerHTML = html;
+    }
+
+    async function completeReferralsForInvitedPhone(invitedPhoneRaw) {
+        const invitedKey = normalizePhoneKey(invitedPhoneRaw);
+        if (!invitedKey) return;
+        const matching = allReferrals.filter(
+            r => normalizePhoneKey(r.invitedPhone) === invitedKey && r.status !== "completed"
+        );
+        for (const refItem of matching) {
+            try {
+                await updateDoc(doc(db, "referrals", refItem.id), {
+                    status: "completed",
+                    completedAt: serverTimestamp()
+                });
+            } catch (e) {}
+        }
     }
 
     window.saveLoyaltyPhoneFromInput = async function() {
@@ -2742,13 +2806,18 @@
                 }, { merge: true });
 
                 if (incomingReferrerPhone && incomingReferrerPhone !== normPhone) {
-                    await addDoc(referralsColRef, {
-                        referrerPhone: incomingReferrerPhone,
-                        invitedPhone: normPhone,
-                        invitedName: name,
-                        status: "pending",
-                        createdAt: serverTimestamp()
-                    });
+                    const alreadyInvited = allReferrals.some(
+                        r => normalizePhoneKey(r.referrerPhone) === incomingReferrerPhone && normalizePhoneKey(r.invitedPhone) === normPhone
+                    );
+                    if (!alreadyInvited) {
+                        await addDoc(referralsColRef, {
+                            referrerPhone: incomingReferrerPhone,
+                            invitedPhone: normPhone,
+                            invitedName: name,
+                            status: "pending",
+                            createdAt: serverTimestamp()
+                        });
+                    }
                 }
             }
 
@@ -2968,14 +3037,16 @@
     window.verifyAdminPassword = function() {
         if (document.getElementById("adminPassInput").value === "picasso1996") {
             closePasswordModal();
-            openAdminFullView();
+            openAdminFullView(savedAdminTab || "config");
         } else {
             showToast("❌ كلمة المرور غير صحيحة");
         }
     };
 
-    function openAdminFullView() {
+    function openAdminFullView(initialTab = "config") {
         isAdminFullOpen = true;
+        sessionStorage.setItem("picasso_admin_open", "1");
+        document.body.classList.add("admin-mode-active");
         document.getElementById("publicStorefrontView").style.display = "none";
         document.getElementById("adminFullView").style.display = "block";
 
@@ -2988,7 +3059,7 @@
         document.getElementById("editReward10Text").value = appConfig.reward10Text || DEFAULT_CONFIG.reward10Text;
         document.getElementById("editReferralDesc").value = appConfig.referralDesc || DEFAULT_CONFIG.referralDesc;
 
-        switchAdminTab("config");
+        switchAdminTab(initialTab);
         populateBreakDatesSelect();
         renderAdminBreakSlots();
         renderAdminServicesList();
@@ -3002,16 +3073,23 @@
 
     window.closeAdminFullView = function() {
         isAdminFullOpen = false;
+        sessionStorage.setItem("picasso_admin_open", "0");
+        document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "block";
         navigateBottomSection("home");
     };
 
     window.switchAdminTab = function(tab) {
-        ["config", "bookings", "orders", "products", "loyalty"].forEach(t => {
+        const validTabs = ["config", "bookings", "orders", "products", "loyalty"];
+        const activeTab = validTabs.includes(tab) ? tab : "config";
+        savedAdminTab = activeTab;
+        sessionStorage.setItem("picasso_admin_tab", activeTab);
+
+        validTabs.forEach(t => {
             const cap = t[0].toUpperCase() + t.slice(1);
-            document.getElementById(`admin${cap}Tab`).style.display = tab === t ? "block" : "none";
-            document.getElementById(`tab${cap}Btn`).classList.toggle("active", tab === t);
+            document.getElementById(`admin${cap}Tab`).style.display = activeTab === t ? "block" : "none";
+            document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
         });
     };
 
@@ -3050,6 +3128,11 @@
                 stamps: nextStamps,
                 updatedAt: serverTimestamp()
             }, { merge: true });
+
+            if (delta > 0 && currentStamps === 0 && nextStamps >= 1) {
+                await completeReferralsForInvitedPhone(phoneKey);
+            }
+
             showToast(`🎟️ أصبحت أختام ${phoneKey}: ${nextStamps} / 10`);
         } catch (e) {
             showToast("❌ تعذر تحديث الأختام");
@@ -3079,6 +3162,20 @@
         showToast(`تم تحديد ${phoneKey}`);
     };
 
+    window.deleteLoyaltyCard = async function(docId, phoneKey) {
+        try {
+            await deleteDoc(doc(db, "loyalty_cards", docId));
+            const currentInputKey = normalizePhoneKey(document.getElementById("adminLoyaltyPhoneInput").value.trim());
+            if (currentInputKey === normalizePhoneKey(phoneKey || docId)) {
+                document.getElementById("adminLoyaltyPhoneInput").value = "";
+                document.getElementById("adminLoyaltyNameInput").value = "";
+            }
+            showToast("🗑️ تم حذف بطاقة الزبون");
+        } catch (e) {
+            showToast("❌ تعذر حذف البطاقة");
+        }
+    };
+
     function renderAdminLoyaltyView() {
         const cardsListEl = document.getElementById("adminLoyaltyCardsList");
         const refsListEl = document.getElementById("adminReferralsList");
@@ -3095,7 +3192,10 @@
                                 <div style="font-weight:800; font-size:0.92rem;">${escapeAttr(pKey)} ${c.customerName ? `• <span style="color:#cbd5e1;">${escapeAttr(c.customerName)}</span>` : ""}</div>
                                 <div style="font-size:0.84rem; color:var(--gold-bright); font-weight:800;">الأختام: ${sCount} / 10</div>
                             </div>
-                            <button type="button" class="edit-btn" onclick="selectCustomerForLoyalty('${escapeAttr(pKey)}', '${escapeAttr(c.customerName || "")}')">اختيار</button>
+                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                <button type="button" class="edit-btn" onclick="selectCustomerForLoyalty('${escapeAttr(pKey)}', '${escapeAttr(c.customerName || "")}')">اختيار</button>
+                                <button type="button" class="del-btn" onclick="deleteLoyaltyCard('${escapeAttr(c.id)}', '${escapeAttr(pKey)}')">حذف</button>
+                            </div>
                         </div>
                     `;
                 }).join("");
@@ -3105,12 +3205,18 @@
             if (!allReferrals.length) {
                 refsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">لا توجد دعوات واردة بعد.</p>`;
             } else {
-                refsListEl.innerHTML = allReferrals.map(r => `
-                    <div class="admin-item-card" style="padding:12px; margin-bottom:8px;">
-                        <div style="font-weight:800; font-size:0.9rem;">الداعي: <span style="color:var(--gold-bright);">${escapeAttr(r.referrerPhone || "-")}</span></div>
-                        <div style="font-size:0.85rem; color:#cbd5e1;">المدعو: ${escapeAttr(r.invitedName || "")} (${escapeAttr(r.invitedPhone || "-")})</div>
-                    </div>
-                `).join("");
+                refsListEl.innerHTML = allReferrals.map(r => {
+                    const isDone = r.status === "completed";
+                    return `
+                        <div class="admin-item-card" style="padding:12px; margin-bottom:8px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                                <div style="font-weight:800; font-size:0.9rem;">الداعي: <span style="color:var(--gold-bright);">${escapeAttr(r.referrerPhone || "-")}</span></div>
+                                <span class="booking-badge ${isDone ? "badge-confirmed" : "badge-pending"}">${isDone ? "مكتملة ✓" : "بانتظار الحلاقة"}</span>
+                            </div>
+                            <div style="font-size:0.85rem; color:#cbd5e1;">المدعو: ${escapeAttr(r.invitedName || "")} (${escapeAttr(r.invitedPhone || "-")})</div>
+                        </div>
+                    `;
+                }).join("");
             }
         }
     }
@@ -3134,12 +3240,20 @@
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed', '${escapeAttr(b.customerPhone || "")}')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
-    window.updateBookingStatus = async function(id, status) {
-        try { await updateDoc(doc(db, "bookings", id), { status }); showToast("✅ تم تحديث حالة الحجز"); } catch (e) { showToast("❌ تعذر تحديث الحجز"); }
+    window.updateBookingStatus = async function(id, status, customerPhone = "") {
+        try {
+            await updateDoc(doc(db, "bookings", id), { status });
+            if (status === "confirmed" && customerPhone) {
+                await completeReferralsForInvitedPhone(customerPhone);
+            }
+            showToast("✅ تم تحديث حالة الحجز");
+        } catch (e) {
+            showToast("❌ تعذر تحديث الحجز");
+        }
     };
 
     window.deleteBookingItem = async function(id) {
@@ -3372,6 +3486,9 @@
     initDates();
     applyConfigToUI();
     initMessagingAndBanner();
+    if (isAdminFullOpen) {
+        openAdminFullView(savedAdminTab);
+    }
 </script>
 </body>
 </html>
