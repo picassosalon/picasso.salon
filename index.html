@@ -243,8 +243,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 10px;
+        }
+
+        .top-right-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .admin-btn {
@@ -264,6 +270,30 @@
         }
 
         .admin-btn:hover {
+            border-color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.12);
+        }
+
+        .loyalty-open-btn {
+            height: 38px;
+            padding: 0 13px;
+            border-radius: 999px;
+            background: rgba(10, 12, 18, 0.94);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--gold-glow);
+            color: var(--gold-bright);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .loyalty-open-btn:hover {
             border-color: var(--gold-bright);
             background: rgba(234, 179, 8, 0.12);
         }
@@ -924,15 +954,163 @@
 
         .ticket-divider { border-top: 1.5px dashed var(--border-gold); margin: 14px 0; }
 
-        .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+        /* Loyalty Stamp Card & Invite Styles */
+        .loyalty-physical-card {
+            background: linear-gradient(145deg, rgba(16, 18, 25, 0.98) 0%, rgba(30, 24, 9, 0.92) 55%, rgba(9, 11, 16, 0.98) 100%);
+            border: 1.5px solid var(--border-gold);
+            box-shadow: var(--gold-glow-strong), inset 0 0 18px rgba(234, 179, 8, 0.08);
+            border-radius: 22px;
+            padding: 18px 16px;
+            margin-bottom: 14px;
+        }
+
+        .loyalty-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .loyalty-brand-name {
+            font-size: 1.35rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--gold-bright);
+            line-height: 1.2;
+        }
+
+        .loyalty-brand-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .loyalty-count-pill {
+            background: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .stamps-grid-10 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 12px 0 14px;
+        }
+
+        .stamp-circle {
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(234, 179, 8, 0.42);
+            background: rgba(3, 4, 6, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: rgba(148, 163, 184, 0.45);
+            transition: 0.2s;
+        }
+
+        .stamp-circle.stamped {
+            border-style: solid;
+            border-color: #fef08a;
+            background: radial-gradient(circle at 35% 30%, #fef08a 0%, #facc15 55%, #ca8a04 100%);
+            color: #030406;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.32);
+        }
+
+        .stamp-circle.milestone:not(.stamped) {
+            border-style: solid;
+            border-color: rgba(250, 204, 21, 0.72);
+            color: var(--gold-bright);
+        }
+
+        .stamp-circle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .stamp-num-tag {
+            position: absolute;
+            bottom: -5px;
+            background: #07090d;
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 0 5px;
+            border-radius: 999px;
+            line-height: 1.35;
+        }
+
+        .loyalty-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(234, 179, 8, 0.35);
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .invite-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .invite-link-field {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            padding: 10px 12px;
+            color: var(--gold-bright);
+            font-size: 0.82rem;
+            font-weight: 700;
+            direction: ltr;
+            text-align: left;
+            margin: 10px 0;
+        }
+
+        .referral-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--gold-royal);
+        }
+
+        .referral-banner.show { display: flex; }
+
+        .admin-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 16px; }
         .tab-btn {
-            padding: 10px 4px;
+            padding: 10px 3px;
             border-radius: 12px;
             border: 1px solid var(--border-gold);
             background: var(--bg-card);
             color: var(--text-muted);
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -960,8 +1138,8 @@
         .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
-        .booking-actions { display: flex; gap: 8px; margin-top: 10px; }
-        .booking-actions button { flex: 1; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+        .booking-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .booking-actions button { flex: 1; min-width: 72px; padding: 7px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
         .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
         .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 8px 4px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
@@ -1023,14 +1201,24 @@
         <button type="button" class="push-enable-btn sparkle-host" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
     </div>
 
+    <div class="referral-banner" id="referralActiveBanner">
+        <span>🎁 أنت مدعو عبر صديق — عند إتمام حلاقتك الأولى تحصلان على مكافأة!</span>
+    </div>
+
     <header>
         <div class="top-controls-row">
-            <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
-                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-            </button>
+            <div class="top-right-group">
+                <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="loyalty-open-btn sparkle-host" onclick="openLoyaltyModal()" title="بطاقة الأختام والهدايا">
+                    <span>🎫 بطاقتي</span>
+                </button>
+            </div>
 
             <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
                 <span>📲 تثبيت التطبيق</span>
@@ -1258,6 +1446,74 @@
     </div>
 </nav>
 
+<div class="modal-overlay" id="loyaltyModal">
+    <div class="modal-box" style="max-width: 470px;">
+        <div class="modal-header">
+            <span class="modal-title">
+                <span class="modal-title-icon">🎫</span>
+                <span>بطاقة الأختام والهدايا</span>
+            </span>
+            <button type="button" class="close-btn" onclick="closeLoyaltyModal()">✕</button>
+        </div>
+
+        <div class="form-card" style="margin-bottom: 14px;" id="loyaltyLookupBox">
+            <div class="input-group">
+                <label for="loyaltyPhoneInput">رقم موبايلك لعرض بطاقتك ورابط الدعوة</label>
+                <input type="tel" id="loyaltyPhoneInput" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;" onkeyup="if(event.key==='Enter') lookupCustomerLoyalty()">
+            </div>
+            <div class="input-group" id="loyaltyNameOptionalGroup">
+                <label for="loyaltyNameInput">الاسم (إذا كانت أول مرة تفتح البطاقة)</label>
+                <input type="text" id="loyaltyNameInput" placeholder="أدخل اسمك">
+            </div>
+            <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px;" onclick="lookupCustomerLoyalty()">
+                <span>🔍 عرض بطاقتي</span>
+            </button>
+        </div>
+
+        <div id="loyaltyCardView" style="display: none;">
+            <div class="loyalty-physical-card">
+                <div class="loyalty-card-head">
+                    <div>
+                        <div class="loyalty-brand-name" id="loyaltyCardShopTitle">Picasso</div>
+                        <div class="loyalty-brand-sub" id="loyaltyCustomerDisplay">صالون حلاقة • 09xxxxxxxx</div>
+                    </div>
+                    <span class="loyalty-count-pill" id="loyaltyProgressBadge">0 / 10 حلاقات</span>
+                </div>
+
+                <div class="stamps-grid-10" id="loyaltyStampsGrid"></div>
+
+                <div class="loyalty-card-footer">
+                    <span id="loyaltyReward5Text">🎁 الخامسة: اللحية هدية</span>
+                    <span style="color: var(--gold-bright);" id="loyaltyReward10Text">👑 العاشرة: الحلاقة علي</span>
+                </div>
+            </div>
+
+            <div class="invite-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong style="font-size: 1rem; color: var(--gold-bright);">🤝 اعزم خويك</strong>
+                    <span class="booking-badge badge-pending" id="loyaltyInviteCountBadge">0 أصدقاء</span>
+                </div>
+                <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 3px;" id="loyaltyInviteSubText">
+                    لما يحلق أول مرة الاثنين تاخذون هدية 🎁
+                </p>
+                <input type="text" class="invite-link-field" id="loyaltyInviteLinkInput" readonly onclick="this.select()">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.88rem;" onclick="shareCustomerInviteWhatsapp()">
+                        <span>💬 شارك الرابط</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" style="padding: 11px; font-size: 0.88rem;" onclick="copyCustomerInviteLink()">
+                        <span>📋 نسخ الرابط</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="padding: 10px; font-size: 0.84rem;" onclick="switchLoyaltyAccount()">
+                <span>🔄 تغيير رقم الموبايل</span>
+            </button>
+        </div>
+    </div>
+</div>
+
 <div class="modal-overlay" id="ticketModal">
     <div class="modal-box" style="max-width: 440px;">
         <div class="modal-header">
@@ -1394,6 +1650,10 @@
                 <span>📅</span>
                 <span>الحجوزات</span>
             </button>
+            <button type="button" class="tab-btn" id="tabLoyaltyBtn" onclick="switchAdminTab('loyalty')">
+                <span>🎫</span>
+                <span>الأختام</span>
+            </button>
             <button type="button" class="tab-btn" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
                 <span>📦</span>
                 <span>الطلبات</span>
@@ -1457,6 +1717,39 @@
                 <div class="stat-box"><div class="stat-num" id="statTodayRevenue">0</div><div class="stat-label">دخل اليوم (ل.س)</div></div>
             </div>
             <div id="bookingsListContainer"></div>
+        </div>
+
+        <div id="adminLoyaltyTab" style="display: none;">
+            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 12px;">
+                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">🎁 إعدادات نصوص الهدايا والدعوات</h4>
+                <div class="input-group" style="margin-bottom: 8px;">
+                    <label for="editReward5Text">مكافأة الختم الخامس (5)</label>
+                    <input type="text" id="editReward5Text" placeholder="الخامسة: اللحية هدية">
+                </div>
+                <div class="input-group" style="margin-bottom: 8px;">
+                    <label for="editReward10Text">مكافأة الختم العاشر (10)</label>
+                    <input type="text" id="editReward10Text" placeholder="العاشرة: الحلاقة علي">
+                </div>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label for="editInviteSubText">نص دعوة الصديق (اعزم خويك)</label>
+                    <input type="text" id="editInviteSubText" placeholder="لما يحلق أول مرة الاثنين تاخذون هدية">
+                </div>
+                <button type="button" class="btn btn-secondary" style="padding: 9px; font-size: 0.86rem;" onclick="saveLoyaltyTexts()"><span>💾 حفظ نصوص الهدايا</span></button>
+            </div>
+
+            <div class="admin-item-card" style="border-color: var(--border-gold); margin-bottom: 12px;">
+                <h4 style="color: var(--gold-bright); margin-bottom: 8px; font-size: 0.95rem;">✂️ ختم بطاقة زبون يدوياً</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                    <input type="tel" id="adminStampPhoneInput" placeholder="رقم موبايل الزبون 09..." dir="ltr" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--text-main); text-align:right;">
+                    <input type="text" id="adminStampNameInput" placeholder="اسم الزبون (اختياري)" style="background:var(--bg-primary); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--text-main);">
+                </div>
+                <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.9rem;" onclick="adminAddStampByPhone()"><span>+ إضافة ختم للزبون</span></button>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 10px;">
+                <input type="text" id="adminLoyaltySearchInput" placeholder="🔍 ابحث بالاسم أو رقم الموبايل..." oninput="renderAdminLoyaltyList()">
+            </div>
+            <div id="adminLoyaltyListContainer"></div>
         </div>
 
         <div id="adminOrdersTab" style="display: none;">
@@ -1605,6 +1898,7 @@
         getFirestore,
         collection,
         doc,
+        getDoc,
         setDoc,
         addDoc,
         updateDoc,
@@ -1612,6 +1906,7 @@
         onSnapshot,
         query,
         orderBy,
+        increment,
         serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
@@ -1739,6 +2034,9 @@
         closeMondays: true,
         blockedSlots: {},
         skincareBlockedSlots: {},
+        loyaltyReward5: "🎁 الخامسة: اللحية هدية",
+        loyaltyReward10: "👑 العاشرة: الحلاقة علي",
+        loyaltyInviteSub: "لما يحلق أول مرة الاثنين تاخذون هدية 🎁",
         services: [
             { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
             { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
@@ -1792,6 +2090,15 @@
             .replace(/"/g, "&quot;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");
+    }
+
+    function normalizePhoneKey(raw = "") {
+        const arabicNums = "٠١٢٣٤٥٦٧٨٩";
+        const converted = String(raw).replace(/[٠-٩]/g, d => arabicNums.indexOf(d));
+        const digits = converted.replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("963") && digits.length >= 12) return "0" + digits.slice(3);
+        return digits;
     }
 
     function getLocalIsoDate(dateObj = new Date()) {
@@ -1880,12 +2187,19 @@
     if (!appConfig.skincareBlockedSlots || typeof appConfig.skincareBlockedSlots !== "object") appConfig.skincareBlockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
     if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
+    if (!appConfig.loyaltyReward5) appConfig.loyaltyReward5 = DEFAULT_CONFIG.loyaltyReward5;
+    if (!appConfig.loyaltyReward10) appConfig.loyaltyReward10 = DEFAULT_CONFIG.loyaltyReward10;
+    if (!appConfig.loyaltyInviteSub) appConfig.loyaltyInviteSub = DEFAULT_CONFIG.loyaltyInviteSub;
 
     let selectedServiceIds = [];
     let selectedDateObj = null;
     let selectedTime = null;
     let allBookings = [];
     let allProductOrders = [];
+    let allLoyaltyCards = [];
+    let currentCustomerPhoneKey = localStorage.getItem("picasso_customer_phone") || "";
+    let activeCustomerLoyalty = null;
+    let incomingRefCode = "";
     let currentProductCategory = "all";
     let productCart = {};
     let uploadedProductBase64 = "";
@@ -1895,6 +2209,21 @@
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
+    const loyaltyColRef = collection(db, "loyalty_cards");
+
+    (function checkReferralParam() {
+        const params = new URLSearchParams(window.location.search);
+        const ref = normalizePhoneKey(params.get("ref") || "");
+        if (ref) {
+            incomingRefCode = ref;
+            localStorage.setItem("picasso_incoming_ref", ref);
+        } else {
+            incomingRefCode = localStorage.getItem("picasso_incoming_ref") || "";
+        }
+        if (incomingRefCode) {
+            document.getElementById("referralActiveBanner")?.classList.add("show");
+        }
+    })();
 
     function getSalonWhatsappNumber() {
         const raw = (appConfig.whatsappNumber || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "");
@@ -1929,7 +2258,10 @@
                 products: Array.isArray(data.products) ? data.products : cloneConfig(DEFAULT_CONFIG.products),
                 blockedSlots: data.blockedSlots && typeof data.blockedSlots === "object" ? data.blockedSlots : {},
                 skincareBlockedSlots: data.skincareBlockedSlots && typeof data.skincareBlockedSlots === "object" ? data.skincareBlockedSlots : {},
-                closeMondays: typeof data.closeMondays === "boolean" ? data.closeMondays : true
+                closeMondays: typeof data.closeMondays === "boolean" ? data.closeMondays : true,
+                loyaltyReward5: data.loyaltyReward5 || DEFAULT_CONFIG.loyaltyReward5,
+                loyaltyReward10: data.loyaltyReward10 || DEFAULT_CONFIG.loyaltyReward10,
+                loyaltyInviteSub: data.loyaltyInviteSub || DEFAULT_CONFIG.loyaltyInviteSub
             };
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         } else {
@@ -1949,12 +2281,28 @@
         renderAdminOrders();
     }, () => {});
 
+    onSnapshot(loyaltyColRef, (snapshot) => {
+        allLoyaltyCards = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (currentCustomerPhoneKey) {
+            const matched = allLoyaltyCards.find(c => c.id === currentCustomerPhoneKey);
+            if (matched) {
+                activeCustomerLoyalty = matched;
+                renderLoyaltyCardUI(matched);
+            }
+        }
+        renderAdminLoyaltyList();
+    }, () => {});
+
     function applyConfigToUI() {
         document.getElementById("shopNameDisplay").textContent = appConfig.shopName;
         document.getElementById("shopSubtitleDisplay").textContent = appConfig.shopSubtitle;
         document.getElementById("workingHoursDisplay").textContent = appConfig.workingHours;
         document.getElementById("summaryShopName").textContent = appConfig.shopName;
         document.getElementById("footerShopName").textContent = appConfig.shopName;
+        document.getElementById("loyaltyCardShopTitle").textContent = appConfig.shopName;
+        document.getElementById("loyaltyReward5Text").textContent = appConfig.loyaltyReward5;
+        document.getElementById("loyaltyReward10Text").textContent = appConfig.loyaltyReward10;
+        document.getElementById("loyaltyInviteSubText").textContent = appConfig.loyaltyInviteSub;
 
         initDates();
         renderServices();
@@ -1973,12 +2321,138 @@
         return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
+    function getStampScissorSvg() {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"></circle><circle cx="6" cy="18.5" r="2.5"></circle><path d="M21 3L8.2 16.5"></path><path d="M13.5 13.5L21 21"></path><path d="M8.2 7.5L11.5 11"></path></svg>`;
+    }
+
     function getProductGoldIconSvg(cat) {
         if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
         if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
         if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
         return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
+
+    async function ensureCustomerLoyaltyDoc(phoneKey, name = "", invitedBy = "") {
+        if (!phoneKey) return null;
+        const cardRef = doc(db, "loyalty_cards", phoneKey);
+        const snap = await getDoc(cardRef);
+        if (snap.exists()) {
+            const existing = { id: snap.id, ...snap.data() };
+            if (name && (!existing.customerName || existing.customerName === "زبون Picasso")) {
+                await updateDoc(cardRef, { customerName: name }).catch(() => {});
+                existing.customerName = name;
+            }
+            return existing;
+        }
+        const newCard = {
+            phone: phoneKey,
+            customerName: name || "زبون Picasso",
+            stamps: 0,
+            totalCompletedCards: 0,
+            invitedFriendsCount: 0,
+            referredBy: invitedBy && invitedBy !== phoneKey ? invitedBy : "",
+            referralRewarded: false,
+            updatedAt: serverTimestamp()
+        };
+        await setDoc(cardRef, newCard);
+        return { id: phoneKey, ...newCard };
+    }
+
+    function buildInviteUrlForPhone(phoneKey) {
+        const base = window.location.origin + window.location.pathname;
+        return `${base}?ref=${encodeURIComponent(phoneKey)}`;
+    }
+
+    function renderLoyaltyCardUI(card) {
+        if (!card) return;
+        document.getElementById("loyaltyLookupBox").style.display = "none";
+        document.getElementById("loyaltyCardView").style.display = "block";
+        document.getElementById("loyaltyCardShopTitle").textContent = appConfig.shopName;
+        document.getElementById("loyaltyCustomerDisplay").textContent = `${card.customerName || "زبون Picasso"} • ${card.phone}`;
+
+        const stamps = Math.max(0, Math.min(10, Number(card.stamps || 0)));
+        document.getElementById("loyaltyProgressBadge").textContent = `${stamps} / 10 حلاقات`;
+        document.getElementById("loyaltyInviteCountBadge").textContent = `${Number(card.invitedFriendsCount || 0)} أصدقاء`;
+        document.getElementById("loyaltyInviteLinkInput").value = buildInviteUrlForPhone(card.phone);
+
+        const grid = document.getElementById("loyaltyStampsGrid");
+        let html = "";
+        for (let i = 1; i <= 10; i++) {
+            const isStamped = i <= stamps;
+            const isMilestone = i === 5 || i === 10;
+            const badgeText = i === 5 ? "🎁 5" : i === 10 ? "👑 10" : `${i}`;
+            html += `
+                <div class="stamp-circle ${isStamped ? "stamped" : ""} ${isMilestone ? "milestone" : ""}">
+                    ${getStampScissorSvg()}
+                    <span class="stamp-num-tag">${badgeText}</span>
+                </div>
+            `;
+        }
+        grid.innerHTML = html;
+    }
+
+    window.openLoyaltyModal = async function() {
+        document.getElementById("loyaltyModal").classList.add("active");
+        if (currentCustomerPhoneKey) {
+            document.getElementById("loyaltyPhoneInput").value = currentCustomerPhoneKey;
+            const cached = allLoyaltyCards.find(c => c.id === currentCustomerPhoneKey) || activeCustomerLoyalty;
+            if (cached) {
+                renderLoyaltyCardUI(cached);
+                return;
+            }
+            try {
+                const card = await ensureCustomerLoyaltyDoc(currentCustomerPhoneKey);
+                if (card) {
+                    activeCustomerLoyalty = card;
+                    renderLoyaltyCardUI(card);
+                }
+            } catch (e) {}
+        } else {
+            document.getElementById("loyaltyLookupBox").style.display = "flex";
+            document.getElementById("loyaltyCardView").style.display = "none";
+        }
+    };
+
+    window.closeLoyaltyModal = function() {
+        document.getElementById("loyaltyModal").classList.remove("active");
+    };
+
+    window.switchLoyaltyAccount = function() {
+        document.getElementById("loyaltyLookupBox").style.display = "flex";
+        document.getElementById("loyaltyCardView").style.display = "none";
+    };
+
+    window.lookupCustomerLoyalty = async function() {
+        const phoneKey = normalizePhoneKey(document.getElementById("loyaltyPhoneInput").value);
+        const name = document.getElementById("loyaltyNameInput").value.trim();
+        if (!phoneKey || phoneKey.length < 8) {
+            showToast("⚠️ يرجى إدخال رقم موبايل صحيح");
+            return;
+        }
+        try {
+            const card = await ensureCustomerLoyaltyDoc(phoneKey, name, incomingRefCode);
+            currentCustomerPhoneKey = phoneKey;
+            localStorage.setItem("picasso_customer_phone", phoneKey);
+            activeCustomerLoyalty = card;
+            renderLoyaltyCardUI(card);
+            showToast("🎫 تم فتح بطاقة الأختام الخاصة بك");
+        } catch (e) {
+            showToast("❌ تعذر تحميل البطاقة، تحقق من الاتصال");
+        }
+    };
+
+    window.copyCustomerInviteLink = function() {
+        const link = document.getElementById("loyaltyInviteLinkInput").value;
+        if (!link) return;
+        navigator.clipboard.writeText(link).then(() => showToast("📋 تم نسخ رابط الدعوة!"));
+    };
+
+    window.shareCustomerInviteWhatsapp = function() {
+        const link = document.getElementById("loyaltyInviteLinkInput").value;
+        if (!link) return;
+        const msg = `احجز موعدك في صالون ${appConfig.shopName} من خلال رابط الدعوة الخاص بي حتى نحصل على هديتنا ✂️🎁:\n${link}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    };
 
     function renderServices() {
         const container = document.getElementById("servicesList");
@@ -2174,6 +2648,7 @@
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
         const currentDateObj = { ...selectedDateObj };
         const currentTime = selectedTime;
+        const normalizedPhone = normalizePhoneKey(phone);
 
         const bookBtn = document.getElementById("bookNowBtn");
         bookBtn.disabled = true;
@@ -2188,9 +2663,17 @@
                 }
             }
 
+            if (normalizedPhone) {
+                currentCustomerPhoneKey = normalizedPhone;
+                localStorage.setItem("picasso_customer_phone", normalizedPhone);
+                ensureCustomerLoyaltyDoc(normalizedPhone, name, incomingRefCode).catch(() => {});
+            }
+
             await addDoc(bookingsColRef, {
                 customerName: name,
                 customerPhone: phone,
+                normalizedPhone,
+                referredBy: incomingRefCode && incomingRefCode !== normalizedPhone ? incomingRefCode : "",
                 notes,
                 dateIso: currentDateObj.iso,
                 dateLabel: currentDateObj.label,
@@ -2415,11 +2898,15 @@
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
+        document.getElementById("editReward5Text").value = appConfig.loyaltyReward5 || DEFAULT_CONFIG.loyaltyReward5;
+        document.getElementById("editReward10Text").value = appConfig.loyaltyReward10 || DEFAULT_CONFIG.loyaltyReward10;
+        document.getElementById("editInviteSubText").value = appConfig.loyaltyInviteSub || DEFAULT_CONFIG.loyaltyInviteSub;
         switchAdminTab("config");
         populateBreakDatesSelect();
         renderAdminBreakSlots();
         renderAdminServicesList();
         renderAdminBookings();
+        renderAdminLoyaltyList();
         renderAdminOrders();
         renderAdminProductsList();
         resetProductForm();
@@ -2429,7 +2916,7 @@
     window.closeSettingsModal = function() { document.getElementById("settingsModal").classList.remove("active"); };
 
     window.switchAdminTab = function(tab) {
-        ["config", "bookings", "orders", "products"].forEach(t => {
+        ["config", "bookings", "loyalty", "orders", "products"].forEach(t => {
             document.getElementById(`admin${t[0].toUpperCase() + t.slice(1)}Tab`).style.display = tab === t ? "block" : "none";
             document.getElementById(`tab${t[0].toUpperCase() + t.slice(1)}Btn`).classList.toggle("active", tab === t);
         });
@@ -2454,7 +2941,9 @@
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
+            const refTag = b.referredBy ? `<div style="font-size:0.78rem; color:#4ade80;">🤝 مدعو من: ${escapeAttr(b.referredBy)}</div>` : "";
+            const phoneKey = normalizePhoneKey(b.customerPhone || "");
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${refTag}${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${b.id}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(250,204,21,0.22); color:#fde047;" onclick="adjustCustomerStamp('${phoneKey}', 1, '${escapeAttr(b.customerName)}')">🎫 +ختم</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${b.id}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${b.id}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2465,6 +2954,130 @@
     window.deleteBookingItem = async function(id) {
         try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر حذف الحجز"); }
     };
+
+    window.adjustCustomerStamp = async function(rawPhone, delta, customerName = "") {
+        const phoneKey = normalizePhoneKey(rawPhone);
+        if (!phoneKey) {
+            showToast("⚠️ رقم موبايل غير صالح");
+            return;
+        }
+        try {
+            const card = await ensureCustomerLoyaltyDoc(phoneKey, customerName);
+            const cardRef = doc(db, "loyalty_cards", phoneKey);
+            const current = Number(card.stamps || 0);
+            const next = Math.max(0, Math.min(10, current + delta));
+            const updates = {
+                stamps: next,
+                updatedAt: serverTimestamp()
+            };
+            if (customerName) updates.customerName = customerName;
+            await updateDoc(cardRef, updates);
+
+            if (delta > 0 && current === 0 && card.referredBy && !card.referralRewarded) {
+                const inviterRef = doc(db, "loyalty_cards", card.referredBy);
+                const inviterSnap = await getDoc(inviterRef);
+                if (inviterSnap.exists()) {
+                    await updateDoc(inviterRef, {
+                        invitedFriendsCount: increment(1),
+                        updatedAt: serverTimestamp()
+                    }).catch(() => {});
+                }
+                await updateDoc(cardRef, { referralRewarded: true }).catch(() => {});
+            }
+
+            if (next === 5) showToast("🎁 الزبون وصل للختم الخامس (المكافأة الأولى)!");
+            else if (next === 10) showToast("👑 الزبون أكمل 10 أختام — يستحق حلاقة مجانية!");
+            else showToast(`🎫 تم تحديث البطاقة (${next} / 10 أختام)`);
+        } catch (e) {
+            showToast("❌ تعذر تحديث الأختام");
+        }
+    };
+
+    window.resetCustomerStamps = async function(rawPhone) {
+        const phoneKey = normalizePhoneKey(rawPhone);
+        if (!phoneKey) return;
+        try {
+            const cardRef = doc(db, "loyalty_cards", phoneKey);
+            await updateDoc(cardRef, {
+                stamps: 0,
+                totalCompletedCards: increment(1),
+                updatedAt: serverTimestamp()
+            });
+            showToast("🔄 تم تصفير البطاقة لبدء دورة أختام جديدة");
+        } catch (e) {
+            showToast("❌ تعذر تصفير البطاقة");
+        }
+    };
+
+    window.adminAddStampByPhone = async function() {
+        const phoneInput = document.getElementById("adminStampPhoneInput");
+        const nameInput = document.getElementById("adminStampNameInput");
+        const phoneKey = normalizePhoneKey(phoneInput.value);
+        if (!phoneKey || phoneKey.length < 8) {
+            showToast("⚠️ أدخل رقم موبايل الزبون أولاً");
+            return;
+        }
+        await adjustCustomerStamp(phoneKey, 1, nameInput.value.trim());
+        phoneInput.value = "";
+        nameInput.value = "";
+    };
+
+    window.saveLoyaltyTexts = async function() {
+        const r5 = document.getElementById("editReward5Text").value.trim() || DEFAULT_CONFIG.loyaltyReward5;
+        const r10 = document.getElementById("editReward10Text").value.trim() || DEFAULT_CONFIG.loyaltyReward10;
+        const inv = document.getElementById("editInviteSubText").value.trim() || DEFAULT_CONFIG.loyaltyInviteSub;
+        appConfig.loyaltyReward5 = r5;
+        appConfig.loyaltyReward10 = r10;
+        appConfig.loyaltyInviteSub = inv;
+        localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+        applyConfigToUI();
+        try {
+            await setDoc(configDocRef, {
+                loyaltyReward5: r5,
+                loyaltyReward10: r10,
+                loyaltyInviteSub: inv
+            }, { merge: true });
+            showToast("✅ تم حفظ نصوص الهدايا بنجاح");
+        } catch (e) {}
+    };
+
+    function renderAdminLoyaltyList() {
+        const container = document.getElementById("adminLoyaltyListContainer");
+        if (!container) return;
+        const q = (document.getElementById("adminLoyaltySearchInput")?.value || "").trim().toLowerCase();
+        const filtered = allLoyaltyCards.filter(c => {
+            if (!q) return true;
+            return String(c.customerName || "").toLowerCase().includes(q) || String(c.phone || "").includes(q);
+        });
+        if (!filtered.length) {
+            container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 18px;">لا توجد بطاقات ولاء مطابقة حالياً.</p>`;
+            return;
+        }
+        container.innerHTML = filtered.map(c => {
+            const st = Number(c.stamps || 0);
+            const rewardBadge = st >= 10
+                ? `<span class="booking-badge badge-confirmed">👑 حلاقة مجانية</span>`
+                : st >= 5
+                ? `<span class="booking-badge badge-pending">🎁 وصل للخامسة</span>`
+                : `<span class="booking-badge badge-pending">${st} / 10</span>`;
+            return `
+                <div class="admin-item-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                        <strong style="font-size:0.98rem;">${escapeAttr(c.customerName || "زبون Picasso")}</strong>
+                        ${rewardBadge}
+                    </div>
+                    <div style="font-size:0.84rem; color:var(--text-muted);">
+                        📱 ${escapeAttr(c.phone)} • 🤝 دعوات ناجحة: ${Number(c.invitedFriendsCount || 0)} • 🏆 بطاقات مكتملة: ${Number(c.totalCompletedCards || 0)}
+                    </div>
+                    <div class="booking-actions">
+                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="adjustCustomerStamp('${escapeAttr(c.phone)}', 1)">+ ختم</button>
+                        <button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="adjustCustomerStamp('${escapeAttr(c.phone)}', -1)">− ختم</button>
+                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="resetCustomerStamps('${escapeAttr(c.phone)}')">🔄 تصفير</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
 
     function renderAdminOrders() {
         const container = document.getElementById("ordersListContainer");
