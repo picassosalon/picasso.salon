@@ -239,6 +239,12 @@
             text-align: center;
             position: relative;
             margin-bottom: 14px;
+            transition: padding 0.2s ease, margin 0.2s ease;
+        }
+
+        header.compact-for-card {
+            padding-bottom: 6px;
+            margin-bottom: 6px;
         }
 
         .top-controls-row {
@@ -362,6 +368,10 @@
             max-width: 280px;
         }
 
+        header.compact-for-card .gold-diamond-divider {
+            margin: 0 auto 4px;
+        }
+
         .gold-diamond-divider span.line {
             flex: 1;
             height: 1.5px;
@@ -446,6 +456,7 @@
 
         .section { margin-bottom: 22px; }
         .section-header-luxury { text-align: center; margin-bottom: 14px; }
+        .section-header-luxury.compact-top { margin-bottom: 10px; }
 
         .section-title-row {
             display: inline-flex;
@@ -807,25 +818,23 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
-        /* قسم بطاقتي الفخم والمرتب */
+        /* بطاقة أختام VIP هادئة وفخمة بإضاءة مريحة */
         .loyalty-full-card {
-            background:
-                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(250, 204, 21, 0.16), transparent 72%),
-                linear-gradient(155deg, #0d1017 0%, #161208 55%, #0a0c12 100%);
-            border: 1.5px solid rgba(250, 204, 21, 0.58);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(234, 179, 8, 0.16);
-            border-radius: 26px;
-            padding: 24px 18px 20px;
-            margin-bottom: 18px;
+            background: linear-gradient(160deg, #0b0d12 0%, #110f0a 52%, #08090d 100%);
+            border: 1px solid rgba(234, 179, 8, 0.44);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 20px 18px 18px;
+            margin-bottom: 16px;
             position: relative;
         }
 
         .loyalty-full-card::before {
             content: "";
             position: absolute;
-            inset: 6px;
-            border-radius: 20px;
-            border: 1px solid rgba(250, 204, 21, 0.16);
+            inset: 5px;
+            border-radius: 19px;
+            border: 1px solid rgba(234, 179, 8, 0.12);
             pointer-events: none;
         }
 
@@ -834,36 +843,53 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             position: relative;
             z-index: 1;
         }
 
         .loyalty-counter-pill {
-            background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(234, 179, 8, 0.08));
-            border: 1px solid rgba(250, 204, 21, 0.55);
-            color: var(--gold-royal);
-            font-size: 0.94rem;
-            font-weight: 900;
-            padding: 7px 15px;
+            background: rgba(234, 179, 8, 0.11);
+            border: 1px solid rgba(234, 179, 8, 0.42);
+            color: var(--gold-bright);
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 6px 14px;
             border-radius: 999px;
             white-space: nowrap;
-            box-shadow: 0 0 12px rgba(234, 179, 8, 0.14);
         }
 
         .loyalty-brand-block {
             text-align: left;
         }
 
+        .loyalty-brand-header-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
         .loyalty-brand-title {
-            font-size: 1.65rem;
+            font-size: 1.58rem;
             letter-spacing: 0.6px;
             line-height: 1.12;
         }
 
+        .vip-badge-chip {
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.38);
+            border-radius: 6px;
+            padding: 1px 6px;
+            line-height: 1.4;
+        }
+
         .loyalty-brand-sub {
-            font-size: 0.82rem;
-            color: #cbd5e1;
+            font-size: 0.8rem;
+            color: #94a3b8;
             font-weight: 700;
             margin-top: 3px;
         }
@@ -874,7 +900,7 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 14px 10px;
-            margin: 14px 0 22px;
+            margin: 12px 0 20px;
             position: relative;
             z-index: 1;
         }
@@ -888,28 +914,28 @@
 
         .stamp-circle {
             width: 100%;
-            max-width: 62px;
+            max-width: 60px;
             aspect-ratio: 1 / 1;
             border-radius: 50%;
-            border: 1.5px dashed rgba(148, 163, 184, 0.45);
-            background: rgba(5, 7, 11, 0.92);
+            border: 1.5px dashed rgba(148, 163, 184, 0.38);
+            background: rgba(5, 6, 9, 0.94);
             color: #64748b;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: 0.22s ease;
+            transition: 0.2s ease;
         }
 
         .stamp-circle svg {
-            width: 25px;
-            height: 25px;
+            width: 24px;
+            height: 24px;
         }
 
         .stamp-circle.stamped {
-            border: 1.5px solid #fef08a;
-            background: linear-gradient(135deg, #fffbeb 0%, #facc15 55%, #eab308 100%);
+            border: 1.5px solid rgba(253, 224, 71, 0.85);
+            background: linear-gradient(145deg, #fde047 0%, #eab308 100%);
             color: #030406;
-            box-shadow: 0 0 15px rgba(250, 204, 21, 0.34);
+            box-shadow: 0 0 8px rgba(234, 179, 8, 0.18);
         }
 
         .stamp-slot-meta {
@@ -927,12 +953,12 @@
         }
 
         .loyalty-rewards-box {
-            border-top: 1px dashed rgba(250, 204, 21, 0.38);
-            padding-top: 16px;
+            border-top: 1px dashed rgba(234, 179, 8, 0.28);
+            padding-top: 14px;
             display: flex;
             flex-direction: column;
-            gap: 9px;
-            font-size: 0.96rem;
+            gap: 8px;
+            font-size: 0.94rem;
             font-weight: 800;
             position: relative;
             z-index: 1;
@@ -942,14 +968,14 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            color: #f8fafc;
+            color: #f1f5f9;
         }
 
         .referral-box-card {
-            background: linear-gradient(160deg, rgba(12, 15, 22, 0.96), rgba(18, 15, 8, 0.94));
-            border: 1px solid var(--border-gold);
+            background: linear-gradient(160deg, rgba(11, 13, 18, 0.96), rgba(15, 13, 8, 0.95));
+            border: 1px solid rgba(234, 179, 8, 0.36);
             border-radius: 22px;
-            padding: 20px 18px;
+            padding: 18px 16px;
             margin-bottom: 16px;
         }
 
@@ -962,8 +988,8 @@
         }
 
         .referral-friends-pill {
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid var(--border-gold);
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid rgba(234, 179, 8, 0.38);
             color: var(--gold-bright);
             font-size: 0.85rem;
             font-weight: 800;
@@ -976,9 +1002,9 @@
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 13px 14px;
-            margin: 14px 0;
-            font-size: 0.88rem;
+            padding: 12px 14px;
+            margin: 12px 0;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--gold-bright);
             direction: ltr;
@@ -1040,7 +1066,6 @@
             flex-shrink: 0;
         }
 
-        /* أقسام الإدارة نصية بدون أيقونات وبدون إطارات */
         .admin-tabs {
             display: flex;
             align-items: center;
@@ -1101,7 +1126,7 @@
 
         footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 28px; }
 
-        /* الشريط السفلي: مخفي تماماً داخل الإدارة، وظاهر بأزرار متساوية بدون إطارات في الرئيسية وبطاقتي */
+        /* الشريط السفلي + نقطة التنبيه الحمراء على «بطاقتي» */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -1142,6 +1167,13 @@
             transition: color 0.18s ease, transform 0.18s ease;
         }
 
+        .nav-icon-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .nav-clean-btn svg {
             width: 23px;
             height: 23px;
@@ -1154,6 +1186,23 @@
 
         .nav-clean-btn.active svg {
             filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.35));
+        }
+
+        .card-alert-dot {
+            display: none;
+            position: absolute;
+            top: -2px;
+            right: -4px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 1.5px solid #050609;
+            box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);
+        }
+
+        .card-alert-dot.show {
+            display: block;
         }
 
         .modal-overlay {
@@ -1288,7 +1337,7 @@
 <div class="container">
     <div class="referral-banner" id="referralIncomingBanner">
         <span>🎁</span>
-        <span id="referralIncomingText">أنت مدعو عبر صديق — عند إتمام حلاقتك الأولى تحصلان على مكافأة!</span>
+        <span id="referralIncomingText">أنت مدعو عبر صديق — عند حجز موعدك الأول من رقمك يُحسب لصديقك!</span>
     </div>
 
     <div class="push-banner" id="pushPermissionBanner">
@@ -1300,7 +1349,7 @@
     </div>
 
     <div id="publicStorefrontView">
-        <header>
+        <header id="mainStoreHeader">
             <div class="top-controls-row">
                 <button type="button" class="admin-btn" onclick="openPasswordModal()" title="إعدادات الصالون">
                     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
@@ -1521,7 +1570,7 @@
         </div>
 
         <div id="myCardView" style="display: none;">
-            <div class="section-header-luxury">
+            <div class="section-header-luxury compact-top">
                 <div class="section-title-row">
                     <span>بطاقة الأختام والهدايا</span>
                     <span class="crown-icon">👑</span>
@@ -1533,7 +1582,10 @@
                 <div class="loyalty-top-row">
                     <span class="loyalty-counter-pill" id="loyaltyProgressBadge">0 / 10 حلاقات</span>
                     <div class="loyalty-brand-block">
-                        <div class="loyalty-brand-title gold-royal-word" id="loyaltyCardShopName">Picasso</div>
+                        <div class="loyalty-brand-header-line">
+                            <span class="vip-badge-chip">VIP</span>
+                            <span class="loyalty-brand-title gold-royal-word" id="loyaltyCardShopName">Picasso</span>
+                        </div>
                         <div class="loyalty-brand-sub">صالون حلاقة</div>
                     </div>
                 </div>
@@ -1755,18 +1807,23 @@
 <nav class="bottom-nav" aria-label="التنقل السفلي">
     <div class="bottom-nav-inner">
         <button type="button" class="nav-clean-btn active" id="navHomeCleanBtn" onclick="navigateBottomSection('home')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
-            </svg>
+            <span class="nav-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+                </svg>
+            </span>
             <span>الرئيسية</span>
         </button>
 
         <button type="button" class="nav-clean-btn" id="navMyCardCleanBtn" onclick="navigateBottomSection('card')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="5" width="20" height="14" rx="3"/>
-                <line x1="2" y1="10" x2="22" y2="10"/>
-                <circle cx="16.5" cy="14.5" r="1.5"/>
-            </svg>
+            <span class="nav-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="3"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                    <circle cx="16.5" cy="14.5" r="1.5"/>
+                </svg>
+                <span class="card-alert-dot" id="myCardAlertDot"></span>
+            </span>
             <span>بطاقتي</span>
         </button>
     </div>
@@ -2186,6 +2243,25 @@
         return String(phone).replace(/\D/g, "");
     }
 
+    function parseSlotToMinutes(slotStr = "") {
+        const match = String(slotStr).trim().match(/^(\d{1,2}):(\d{2})\s*(ص|م)$/);
+        if (!match) return null;
+        let hours = parseInt(match[1], 10);
+        const mins = parseInt(match[2], 10);
+        const period = match[3];
+        if (period === "ص") {
+            if (hours === 12) hours = 0;
+        } else if (period === "م") {
+            if (hours !== 12) hours += 12;
+        }
+        return hours * 60 + mins;
+    }
+
+    function getClosingMinutesForPool(isSkincareMode) {
+        // نهاية الدوام العام 11:00 مساءً (23:00 = 1380 دقيقة)، وتنظيف البشرة ينتهي 09:00 م / 09:30 م بعد آخر فترة
+        return isSkincareMode ? (21 * 60 + 30) : (23 * 60);
+    }
+
     function formatWorkingHoursHtml(rawText = "") {
         const clean = String(rawText || DEFAULT_CONFIG.workingHours).trim();
         const match = clean.match(/^(.*?)(\(\s*عدا\s+يوم\s+الاثنين\s*\))(.*)$/i);
@@ -2226,9 +2302,13 @@
         return isSkincareBookingMode() ? SKINCARE_TIME_SLOTS : HAIRCUT_TIME_SLOTS;
     }
 
-    function getRequiredSlotsCount() {
+    function getSelectedTotalDuration() {
         const chosen = appConfig.services.filter(s => selectedServiceIds.includes(s.id));
-        const totalDuration = chosen.reduce((sum, s) => sum + Number(s.duration || 0), 0);
+        return chosen.reduce((sum, s) => sum + Number(s.duration || 0), 0);
+    }
+
+    function getRequiredSlotsCount() {
+        const totalDuration = getSelectedTotalDuration();
         if (totalDuration <= 0) return 1;
         return Math.max(1, Math.ceil(totalDuration / 30));
     }
@@ -2263,10 +2343,18 @@
         return unavailable;
     }
 
-    function getSpanSlotsForStart(startSlot, neededCount, pool, unavailableSet) {
+    function getSpanSlotsForStart(startSlot, neededCount, pool, unavailableSet, isSkincareMode = false, totalDurationMins = 0) {
         const startIdx = pool.indexOf(startSlot);
         if (startIdx === -1) return null;
         if (startIdx + neededCount > pool.length) return null;
+
+        const startMins = parseSlotToMinutes(startSlot);
+        const durationToCheck = totalDurationMins > 0 ? totalDurationMins : (neededCount * 30);
+        if (startMins !== null) {
+            const closingMins = getClosingMinutesForPool(isSkincareMode);
+            if (startMins + durationToCheck > closingMins) return null;
+        }
+
         const span = [];
         for (let i = 0; i < neededCount; i++) {
             const candidate = pool[startIdx + i];
@@ -2303,6 +2391,7 @@
     let isAdminFullOpen = sessionStorage.getItem("picasso_admin_open") === "1";
     let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
     let currentCustomerPhone = normalizePhoneKey(localStorage.getItem("picasso_loyalty_phone") || "");
+    let hasVisitedCardSection = localStorage.getItem("picasso_visited_card") === "1";
     let incomingReferrerPhone = "";
 
     const configDocRef = doc(db, "settings", "picasso_config");
@@ -2337,10 +2426,20 @@
         return `${baseUrl}?ref=${encodeURIComponent(code)}`;
     }
 
+    function syncCardAlertDotVisibility() {
+        const dotEl = document.getElementById("myCardAlertDot");
+        if (!dotEl) return;
+        // النقطة الحمراء تبقى ظاهرة حتى يدخل الزبون فعلياً قسم «بطاقتي»
+        const shouldShow = !hasVisitedCardSection && activeBottomTab !== "card";
+        dotEl.classList.toggle("show", shouldShow);
+    }
+
     function syncHoursBannerVisibility() {
         const hoursEl = document.getElementById("hoursBannerBox");
-        if (!hoursEl) return;
-        hoursEl.classList.toggle("hidden-in-card", activeBottomTab === "card");
+        const headerEl = document.getElementById("mainStoreHeader");
+        const isCard = activeBottomTab === "card";
+        if (hoursEl) hoursEl.classList.toggle("hidden-in-card", isCard);
+        if (headerEl) headerEl.classList.toggle("compact-for-card", isCard);
     }
 
     window.navigateBottomSection = function(section) {
@@ -2351,8 +2450,14 @@
         document.getElementById("publicStorefrontView").style.display = "block";
 
         activeBottomTab = section === "card" ? "card" : "home";
+        if (activeBottomTab === "card") {
+            hasVisitedCardSection = true;
+            localStorage.setItem("picasso_visited_card", "1");
+        }
+
         document.getElementById("navHomeCleanBtn").classList.toggle("active", activeBottomTab === "home");
         document.getElementById("navMyCardCleanBtn").classList.toggle("active", activeBottomTab === "card");
+        syncCardAlertDotVisibility();
 
         document.getElementById("homeModeSwitcher").style.display = activeBottomTab === "home" ? "grid" : "none";
         document.getElementById("myCardView").style.display = activeBottomTab === "card" ? "block" : "none";
@@ -2380,6 +2485,7 @@
         activeBottomTab = "home";
         document.getElementById("navHomeCleanBtn").classList.add("active");
         document.getElementById("navMyCardCleanBtn").classList.remove("active");
+        syncCardAlertDotVisibility();
         document.getElementById("homeModeSwitcher").style.display = "grid";
         document.getElementById("myCardView").style.display = "none";
         syncHoursBannerVisibility();
@@ -2453,6 +2559,7 @@
         document.getElementById("summaryShopName").textContent = appConfig.shopName;
         document.getElementById("footerShopName").textContent = appConfig.shopName;
         syncHoursBannerVisibility();
+        syncCardAlertDotVisibility();
 
         initDates();
         renderServices();
@@ -2485,7 +2592,7 @@
         const record = getMyLoyaltyRecord();
         const stampsCount = Math.max(0, Math.min(10, Number(record?.stamps || 0)));
         const friendsCount = currentCustomerPhone
-            ? allReferrals.filter(r => normalizePhoneKey(r.referrerPhone) === currentCustomerPhone && r.status === "completed").length
+            ? allReferrals.filter(r => normalizePhoneKey(r.referrerPhone) === currentCustomerPhone && r.status === "booked").length
             : 0;
 
         if (shopEl) shopEl.textContent = appConfig.shopName;
@@ -2500,7 +2607,7 @@
             phoneInputEl.value = currentCustomerPhone;
         }
 
-        const miniScissor = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><path d="M21 3L8.2 16"/><path d="M13.5 13.5L21 21"/><path d="M8.2 7.5L11.5 11"/></svg>`;
+        const miniScissor = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><path d="M21 3L8.2 16"/><path d="M13.5 13.5L21 21"/><path d="M8.2 7.5L11.5 11"/></svg>`;
         let html = "";
         for (let i = 1; i <= 10; i++) {
             const isStamped = i <= stampsCount;
@@ -2523,13 +2630,13 @@
         const invitedKey = normalizePhoneKey(invitedPhoneRaw);
         if (!invitedKey) return;
         const matching = allReferrals.filter(
-            r => normalizePhoneKey(r.invitedPhone) === invitedKey && r.status !== "completed"
+            r => normalizePhoneKey(r.invitedPhone) === invitedKey && r.status !== "booked"
         );
         for (const refItem of matching) {
             try {
                 await updateDoc(doc(db, "referrals", refItem.id), {
-                    status: "completed",
-                    completedAt: serverTimestamp()
+                    status: "booked",
+                    bookedAt: serverTimestamp()
                 });
             } catch (e) {}
         }
@@ -2543,6 +2650,9 @@
         }
         currentCustomerPhone = norm;
         localStorage.setItem("picasso_loyalty_phone", norm);
+        hasVisitedCardSection = true;
+        localStorage.setItem("picasso_visited_card", "1");
+        syncCardAlertDotVisibility();
         renderMyLoyaltyCard();
         try {
             await setDoc(doc(db, "loyalty_cards", norm), {
@@ -2690,6 +2800,7 @@
         const skinMode = isSkincareBookingMode();
         const pool = getActiveSlotPool();
         const neededCount = getRequiredSlotsCount();
+        const totalDurationMins = getSelectedTotalDuration();
         const dateIso = selectedDateObj?.iso || "";
         const unavailableSet = getUnavailableSlotsSet(dateIso, pool, skinMode);
 
@@ -2698,12 +2809,12 @@
         }
         if (noteEl) {
             noteEl.textContent = skinMode
-                ? "* أوقات تنظيف البشرة متاحة من 12:00 م إلى 09:00 م؛ يُقفل الوقت تلقائياً حسب مدة الجلسة المختارة."
-                : "* الأوقات المقفلة (المشطوبة) محجوزة مسبقاً أو وقت استراحة أو لا تتسع لمدة الخدمات المختارة.";
+                ? "* أوقات تنظيف البشرة متاحة من 12:00 م إلى 09:00 م؛ يُقفل تلقائياً أي وقت لا يتسع لمدة الجلسة قبل نهاية الدوام."
+                : "* الأوقات المقفلة (المشطوبة) محجوزة أو استراحة أو لا تتسع لمدة الخدمات قبل نهاية الدوام (11:00 م).";
         }
 
         if (selectedTime) {
-            const validSpan = getSpanSlotsForStart(selectedTime, neededCount, pool, unavailableSet);
+            const validSpan = getSpanSlotsForStart(selectedTime, neededCount, pool, unavailableSet, skinMode, totalDurationMins);
             if (!validSpan) {
                 selectedTime = null;
                 updateBookingSummary();
@@ -2711,7 +2822,7 @@
         }
 
         pool.forEach(slot => {
-            const span = getSpanSlotsForStart(slot, neededCount, pool, unavailableSet);
+            const span = getSpanSlotsForStart(slot, neededCount, pool, unavailableSet, skinMode, totalDurationMins);
             const isUnavailable = !span;
             const btn = document.createElement("button");
             btn.type = "button";
@@ -2732,9 +2843,10 @@
         const chosen = appConfig.services.filter(s => selectedServiceIds.includes(s.id));
         const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
+        const skinMode = isSkincareBookingMode();
         const pool = getActiveSlotPool();
         const neededCount = getRequiredSlotsCount();
-        const span = selectedTime ? getSpanSlotsForStart(selectedTime, neededCount, pool, getUnavailableSlotsSet(selectedDateObj?.iso || "", pool, isSkincareBookingMode())) : null;
+        const span = selectedTime ? getSpanSlotsForStart(selectedTime, neededCount, pool, getUnavailableSlotsSet(selectedDateObj?.iso || "", pool, skinMode), skinMode, duration) : null;
 
         document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(s => s.name).join(" + ") : "لم يتم اختيار خدمة";
         if (selectedDateObj && selectedTime) {
@@ -2766,11 +2878,12 @@
         const skinMode = isSkincareBookingMode();
         const pool = getActiveSlotPool();
         const neededCount = getRequiredSlotsCount();
+        const totalDurationMins = getSelectedTotalDuration();
         const unavailableSet = getUnavailableSlotsSet(selectedDateObj.iso, pool, skinMode);
-        const consumedSlots = getSpanSlotsForStart(selectedTime, neededCount, pool, unavailableSet);
+        const consumedSlots = getSpanSlotsForStart(selectedTime, neededCount, pool, unavailableSet, skinMode, totalDurationMins);
 
         if (!consumedSlots) {
-            showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة، اختر وقتاً آخر");
+            showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة قبل إغلاق الصالون، اختر وقتاً آخر");
             renderTimes();
             return;
         }
@@ -2805,16 +2918,17 @@
                     updatedAt: serverTimestamp()
                 }, { merge: true });
 
+                // احتساب الصديق بمجرد حجزه موعداً من رقمه وجهازه (بشرط اختلاف الرقم عن رقم الداعي وعدم التكرار)
                 if (incomingReferrerPhone && incomingReferrerPhone !== normPhone) {
-                    const alreadyInvited = allReferrals.some(
+                    const alreadyCounted = allReferrals.some(
                         r => normalizePhoneKey(r.referrerPhone) === incomingReferrerPhone && normalizePhoneKey(r.invitedPhone) === normPhone
                     );
-                    if (!alreadyInvited) {
+                    if (!alreadyCounted) {
                         await addDoc(referralsColRef, {
                             referrerPhone: incomingReferrerPhone,
                             invitedPhone: normPhone,
                             invitedName: name,
-                            status: "pending",
+                            status: "booked",
                             createdAt: serverTimestamp()
                         });
                     }
@@ -2881,8 +2995,9 @@
         const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
         const notes = document.getElementById("customerNotes").value.trim();
         if (!selectedServiceIds.length || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
+        const skinMode = isSkincareBookingMode();
         const pool = getActiveSlotPool();
-        const span = getSpanSlotsForStart(selectedTime, getRequiredSlotsCount(), pool, getUnavailableSlotsSet(selectedDateObj.iso, pool, isSkincareBookingMode())) || [selectedTime];
+        const span = getSpanSlotsForStart(selectedTime, getRequiredSlotsCount(), pool, getUnavailableSlotsSet(selectedDateObj.iso, pool, skinMode), skinMode, getSelectedTotalDuration()) || [selectedTime];
         const chosen = appConfig.services.filter(s => selectedServiceIds.includes(s.id));
         const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
         const text = buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(s => s.name), total, span);
@@ -3206,12 +3321,12 @@
                 refsListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">لا توجد دعوات واردة بعد.</p>`;
             } else {
                 refsListEl.innerHTML = allReferrals.map(r => {
-                    const isDone = r.status === "completed";
+                    const isDone = r.status === "booked" || r.status === "completed";
                     return `
                         <div class="admin-item-card" style="padding:12px; margin-bottom:8px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
                                 <div style="font-weight:800; font-size:0.9rem;">الداعي: <span style="color:var(--gold-bright);">${escapeAttr(r.referrerPhone || "-")}</span></div>
-                                <span class="booking-badge ${isDone ? "badge-confirmed" : "badge-pending"}">${isDone ? "مكتملة ✓" : "بانتظار الحلاقة"}</span>
+                                <span class="booking-badge ${isDone ? "badge-confirmed" : "badge-pending"}">${isDone ? "حجز موعد ✓" : "بانتظار الحجز"}</span>
                             </div>
                             <div style="font-size:0.85rem; color:#cbd5e1;">المدعو: ${escapeAttr(r.invitedName || "")} (${escapeAttr(r.invitedPhone || "-")})</div>
                         </div>
