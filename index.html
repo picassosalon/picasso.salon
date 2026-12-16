@@ -55,10 +55,14 @@
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 36px;
+            padding-bottom: 108px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
+        }
+
+        body.admin-mode-active {
+            padding-bottom: 36px;
         }
 
         .ambient-gold-bg {
@@ -799,6 +803,204 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
+        /* صفحات الزبون الكاملة: حجوزاتي & ستايلات */
+        .full-subpage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 2px 16px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(234, 179, 8, 0.22);
+        }
+
+        .subpage-back-btn {
+            background: rgba(12, 15, 22, 0.94);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 12px;
+            padding: 7px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .subpage-title-centered {
+            flex: 1;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+
+        .my-booking-card {
+            background: linear-gradient(145deg, rgba(12, 15, 22, 0.98), rgba(20, 17, 10, 0.92));
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--gold-glow);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .my-booking-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(234, 179, 8, 0.3);
+        }
+
+        .my-booking-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .my-booking-actions button {
+            padding: 10px 8px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .style-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .style-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .style-badge-tag {
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .style-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .style-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            color: #cbd5e1;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .empty-state-box {
+            background: var(--bg-card);
+            border: 1px dashed var(--border-gold);
+            border-radius: 20px;
+            padding: 32px 18px;
+            text-align: center;
+        }
+
+        /* الشريط السفلي */
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 648px;
+            background: rgba(8, 10, 15, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), var(--gold-glow);
+            border-radius: 22px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            z-index: 900;
+        }
+
+        .bottom-nav-btn {
+            position: relative;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            border-radius: 16px;
+            padding: 9px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .bottom-nav-btn svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .bottom-nav-btn.active {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #030406;
+            border-color: rgba(254, 240, 138, 0.85);
+            box-shadow: var(--gold-glow);
+        }
+
+        .bottom-nav-btn.active svg {
+            transform: translateY(-1px);
+        }
+
+        .nav-alert-dot {
+            display: none;
+            position: absolute;
+            top: 7px;
+            right: 26%;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 1.5px solid #080a10;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+        }
+
+        .nav-alert-dot.show {
+            display: block;
+        }
+
         /* لوحة الإدارة صفحة كاملة */
         #adminFullView {
             display: none;
@@ -995,7 +1197,7 @@
 
         .toast {
             position: fixed;
-            bottom: 24px;
+            bottom: 94px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
@@ -1049,6 +1251,7 @@
         <button type="button" class="push-enable-btn sparkle-host" id="enablePushBtn" onclick="requestPushNotificationsNow()">تفعيل</button>
     </div>
 
+    <!-- الصفحة 1: الرئيسية (حجز موعد + المنتجات) -->
     <div id="publicStorefrontView">
         <header id="mainStoreHeader">
             <div class="top-controls-row">
@@ -1272,6 +1475,52 @@
         </div>
     </div>
 
+    <!-- الصفحة 2: حجوزاتي (صفحة كاملة خاصة بجهاز الزبون فقط) -->
+    <div id="myBookingsFullView" style="display: none;">
+        <div class="full-subpage-header">
+            <button type="button" class="subpage-back-btn" onclick="switchBottomPage('home')">→ الرئيسية</button>
+            <div class="subpage-title-centered">حجوزاتي</div>
+            <div style="width: 72px;"></div>
+        </div>
+
+        <div class="section-header-luxury">
+            <div class="section-title-row">
+                <span>مواعيدك المسجلة على هذا الجهاز</span>
+                <span class="crown-icon">📅</span>
+            </div>
+            <div class="section-sub-hint">تُحفظ حجوزاتك تلقائياً وتظهر لك وحدك مع تحديث حالتها مباشرة</div>
+        </div>
+
+        <div id="customerMyBookingsList"></div>
+    </div>
+
+    <!-- الصفحة 3: ستايلات (صفحة كاملة للقصات والتسريحات) -->
+    <div id="stylesFullView" style="display: none;">
+        <div class="full-subpage-header">
+            <button type="button" class="subpage-back-btn" onclick="switchBottomPage('home')">→ الرئيسية</button>
+            <div class="subpage-title-centered">ستايلات Picasso</div>
+            <div style="width: 72px;"></div>
+        </div>
+
+        <div class="section-header-luxury">
+            <div class="section-title-row">
+                <span>اختر الستايل المناسب لقصّتك</span>
+                <span class="crown-icon">✂️</span>
+            </div>
+            <div class="section-sub-hint">اضغط «اختيار هذا الستايل» لإضافته تلقائياً إلى ملاحظات حجزك</div>
+        </div>
+
+        <div class="category-tabs" id="stylesCategoryTabs">
+            <button type="button" class="cat-pill active" onclick="filterStyles('all', this)">الكل</button>
+            <button type="button" class="cat-pill" onclick="filterStyles('fade', this)">تدرّج Fade</button>
+            <button type="button" class="cat-pill" onclick="filterStyles('wavy', this)">ويفي وكيرلي</button>
+            <button type="button" class="cat-pill" onclick="filterStyles('classic', this)">كلاسيك ولحية</button>
+        </div>
+
+        <div id="stylesCatalogList"></div>
+    </div>
+
+    <!-- لوحة الإدارة -->
     <div id="adminFullView">
         <div class="admin-clean-header">
             <button type="button" class="admin-back-arrow-btn" onclick="closeAdminFullView()" title="العودة للقائمة الرئيسية" aria-label="العودة للقائمة الرئيسية">→</button>
@@ -1391,6 +1640,39 @@
         <span id="footerShopName">Picasso</span> © — جميع الحقوق محفوظة
     </footer>
 </div>
+
+<!-- الشريط السفلي للزبون: الرئيسية - حجوزاتي - ستايلات -->
+<nav class="bottom-nav-bar" id="customerBottomNav" aria-label="التنقل الرئيسي">
+    <button type="button" class="bottom-nav-btn active" id="navHomeBtn" onclick="switchBottomPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span>الرئيسية</span>
+    </button>
+
+    <button type="button" class="bottom-nav-btn" id="navMyBookingsBtn" onclick="switchBottomPage('myBookings')">
+        <span class="nav-alert-dot" id="myBookingsAlertDot"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 15l2 2 4-4"></path>
+        </svg>
+        <span>حجوزاتي</span>
+    </button>
+
+    <button type="button" class="bottom-nav-btn" id="navStylesBtn" onclick="switchBottomPage('styles')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+        </svg>
+        <span>ستايلات</span>
+    </button>
+</nav>
 
 <div class="modal-overlay" id="ticketModal">
     <div class="modal-box">
@@ -1760,6 +2042,63 @@
         ]
     };
 
+    const HAIRCUT_STYLES_CATALOG = [
+        {
+            id: "st_low_fade",
+            category: "fade",
+            badge: "الأكثر طلباً",
+            name: "Low Fade (تدرّج منخفض نظيف)",
+            description: "تدرج ناعم يبدأ من أسفل الأذن والرقبة ويحافظ على كثافة الشعر في الأعلى لإطلالة عصرية ومرتبة.",
+            suitableFor: "يناسب جميع أشكال الوجه",
+            suggestedService: "قص شعر ستايل"
+        },
+        {
+            id: "st_mid_taper",
+            category: "fade",
+            badge: "عصري",
+            name: "Mid Taper Fade (تيبر متوسط)",
+            description: "تخفيف متدرج حول السوالف ومؤخرة الرأس مع ترك الجوانب ممتلئة بشكل طبيعي وأنيق.",
+            suitableFor: "الشعر الكثيف والمتوسط",
+            suggestedService: "قص شعر ستايل"
+        },
+        {
+            id: "st_messy_wavy",
+            category: "wavy",
+            badge: "ترند 2026",
+            name: "Messy Wavy Fringe (ويفي مع غرّة)",
+            description: "تسريحة حيوية بملمس متموج طبيعي في المقدمة مع تدرج جانبي خفيف، مثالية مع الواكس المطفي.",
+            suitableFor: "الشعر المموج والناعم",
+            suggestedService: "قص شعر ستايل"
+        },
+        {
+            id: "st_textured_crop",
+            category: "wavy",
+            badge: "شبابي",
+            name: "Textured French Crop (كروب مدرّج)",
+            description: "قصة قصيرة عملية من الجوانب مع خصلات مدرجة في الأعلى وغرة أمامية محددة بدقة.",
+            suitableFor: "الوجه البيضاوي والمربع",
+            suggestedService: "قص شعر ستايل"
+        },
+        {
+            id: "st_classic_side",
+            category: "classic",
+            badge: "كلاسيك",
+            name: "Classic Side Part + تحديد لحية",
+            description: "فرقة جانبية كلاسيكية راقية مع تحديد زوايا اللحية بدقة بالموس والسيشوار.",
+            suitableFor: "الإطلالات الرسمية واليومية",
+            suggestedService: "باقة كاملة ( شعر + ذقن + سيشوار )"
+        },
+        {
+            id: "st_sharp_beard",
+            category: "classic",
+            badge: "عناية اللحية",
+            name: "تحديد لحية Sharp مع بخار",
+            description: "رسم خطوط اللحية والشارب بتناسق مع الوجه وتنعيمها بالزيوت المغذية.",
+            suitableFor: "اللحية المتوسطة والكثيفة",
+            suggestedService: "تحديد وحلاقة ذقن"
+        }
+    ];
+
     const HAIRCUT_TIME_SLOTS = [
         "11:00 ص", "11:30 ص", "12:00 م", "12:30 م",
         "01:00 م", "01:30 م", "02:00 م", "02:30 م",
@@ -1933,17 +2272,72 @@
     let allBookings = [];
     let allProductOrders = [];
     let currentProductCategory = "all";
+    let currentStyleCategory = "all";
     let productCart = {};
     let uploadedProductBase64 = "";
     let lastConfirmedTicket = null;
     let lastConfirmedOrderTicket = null;
+    let activeBottomPage = "home";
     let isAdminFullOpen = sessionStorage.getItem("picasso_admin_open") === "1";
     let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
     let seenAdminItemsCount = Number(localStorage.getItem("picasso_seen_admin_items") || "0");
 
+    // تخزين حجوزات الزبون الخاصة بجهازه فقط في localStorage
+    let myLocalBookings = [];
+    try {
+        myLocalBookings = JSON.parse(localStorage.getItem("picasso_device_bookings") || "[]");
+        if (!Array.isArray(myLocalBookings)) myLocalBookings = [];
+    } catch (e) {
+        myLocalBookings = [];
+    }
+    let hasUnreadMyBookingsBadge = localStorage.getItem("picasso_my_bookings_unread") === "1";
+
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
+
+    function persistMyLocalBookings() {
+        localStorage.setItem("picasso_device_bookings", JSON.stringify(myLocalBookings));
+    }
+
+    function setMyBookingsUnread(flag) {
+        hasUnreadMyBookingsBadge = Boolean(flag);
+        localStorage.setItem("picasso_my_bookings_unread", hasUnreadMyBookingsBadge ? "1" : "0");
+        const dot = document.getElementById("myBookingsAlertDot");
+        if (dot) dot.classList.toggle("show", hasUnreadMyBookingsBadge);
+    }
+
+    function syncMyLocalBookingsWithFirestore() {
+        if (!myLocalBookings.length) return;
+        let statusChanged = false;
+        const liveMap = new Map(allBookings.map(b => [b.id, b]));
+
+        myLocalBookings = myLocalBookings.map(localItem => {
+            const liveItem = liveMap.get(localItem.id);
+            if (!liveItem) return localItem;
+            if (liveItem.status && liveItem.status !== localItem.status) {
+                statusChanged = true;
+            }
+            return {
+                ...localItem,
+                status: liveItem.status || localItem.status,
+                dateLabel: liveItem.dateLabel || localItem.dateLabel,
+                time: liveItem.time || localItem.time,
+                blockedSlots: liveItem.blockedSlots || localItem.blockedSlots,
+                services: liveItem.services || localItem.services,
+                totalPrice: liveItem.totalPrice ?? localItem.totalPrice,
+                notes: liveItem.notes ?? localItem.notes
+            };
+        });
+
+        persistMyLocalBookings();
+        if (statusChanged && activeBottomPage !== "myBookings") {
+            setMyBookingsUnread(true);
+        }
+        if (activeBottomPage === "myBookings") {
+            renderCustomerMyBookings();
+        }
+    }
 
     function getSalonWhatsappNumber() {
         const raw = (appConfig.whatsappNumber || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "");
@@ -1964,13 +2358,36 @@
         syncAdminGearAlertDot();
     }
 
-    window.switchMainMode = function(mode) {
+    window.switchBottomPage = function(pageName) {
         isAdminFullOpen = false;
         sessionStorage.setItem("picasso_admin_open", "0");
+        document.body.classList.remove("admin-mode-active");
         document.getElementById("adminFullView").style.display = "none";
-        document.getElementById("publicStorefrontView").style.display = "block";
-        syncAdminGearAlertDot();
+        document.getElementById("customerBottomNav").style.display = "grid";
 
+        activeBottomPage = pageName;
+        document.getElementById("publicStorefrontView").style.display = pageName === "home" ? "block" : "none";
+        document.getElementById("myBookingsFullView").style.display = pageName === "myBookings" ? "block" : "none";
+        document.getElementById("stylesFullView").style.display = pageName === "styles" ? "block" : "none";
+
+        document.getElementById("navHomeBtn").classList.toggle("active", pageName === "home");
+        document.getElementById("navMyBookingsBtn").classList.toggle("active", pageName === "myBookings");
+        document.getElementById("navStylesBtn").classList.toggle("active", pageName === "styles");
+
+        if (pageName === "myBookings") {
+            setMyBookingsUnread(false);
+            renderCustomerMyBookings();
+        } else if (pageName === "styles") {
+            renderStylesCatalog();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.switchMainMode = function(mode) {
+        if (activeBottomPage !== "home") {
+            switchBottomPage("home");
+        }
         const isBooking = mode === "booking";
         document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
         document.getElementById("productsView").style.display = isBooking ? "none" : "block";
@@ -1980,7 +2397,6 @@
             renderProducts();
             updateCartSummary();
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     // Firestore هو المرجع الأساسي لضمان بقاء تعديلاتك من داخل التطبيق بعد أي تحديث للكود
@@ -2012,6 +2428,7 @@
         allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         if (isAdminFullOpen) markAdminItemsAsSeen();
         else syncAdminGearAlertDot();
+        syncMyLocalBookingsWithFirestore();
         renderTimes();
         renderAdminBookings();
     }, () => renderTimes());
@@ -2030,6 +2447,7 @@
         document.getElementById("summaryShopName").textContent = appConfig.shopName;
         document.getElementById("footerShopName").textContent = appConfig.shopName;
         syncAdminGearAlertDot();
+        setMyBookingsUnread(hasUnreadMyBookingsBadge);
 
         initDates();
         renderServices();
@@ -2266,7 +2684,7 @@
                 }
             }
 
-            await addDoc(bookingsColRef, {
+            const addedDocRef = await addDoc(bookingsColRef, {
                 customerName: name,
                 customerPhone: phone,
                 notes,
@@ -2284,11 +2702,30 @@
                 createdAt: serverTimestamp()
             });
 
+            // حفظ الحجز مباشرة في جهاز هذا الزبون فقط وإظهار النقطة الحمراء على قسم حجوزاتي
+            myLocalBookings.unshift({
+                id: addedDocRef.id,
+                customerName: name,
+                customerPhone: phone,
+                notes,
+                dateIso: currentDateObj.iso,
+                dateLabel: currentDateObj.label,
+                time: currentTime,
+                blockedSlots: consumedSlots,
+                services: servicesNames,
+                totalPrice: total,
+                totalDuration: duration,
+                status: "pending",
+                savedAt: Date.now()
+            });
+            persistMyLocalBookings();
+            setMyBookingsUnread(true);
+
             seenAdminItemsCount = Math.max(0, seenAdminItemsCount - 1);
             localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
             syncAdminGearAlertDot();
 
-            if (!tokenToSave) showToast("ℹ️ تم حفظ الحجز، لكن رمز الإشعار غير مفعّل على هذا الجهاز");
+            if (!tokenToSave) showToast("ℹ️ تم حفظ الحجز في قسم «حجوزاتي»، لكن رمز الإشعار غير مفعّل");
 
             const displayTime = consumedSlots.length > 1
                 ? `${currentTime} (${consumedSlots.join(" - ")})`
@@ -2317,6 +2754,228 @@
         } finally {
             bookBtn.disabled = false;
         }
+    };
+
+    // عرض حجوزات الزبون الخاصة بجهازه فقط مع خيارات التحكم الكاملة
+    function renderCustomerMyBookings() {
+        const container = document.getElementById("customerMyBookingsList");
+        if (!container) return;
+
+        if (!myLocalBookings.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div>
+                    <h3 style="color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد من الصفحة الرئيسية، سيظهر هنا تلقائياً لمتابعته وتعديله بسهولة.</p>
+                    <button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')">
+                        <span>✂️ احجز موعدك الآن</span>
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = myLocalBookings.map(b => {
+            const statusText = b.status === "confirmed"
+                ? "✓ مؤكد من الصالون"
+                : b.status === "cancelled"
+                    ? "✕ ملغي"
+                    : "⏳ قيد الانتظار";
+            const badgeClass = b.status === "confirmed"
+                ? "badge-confirmed"
+                : b.status === "cancelled"
+                    ? "badge-cancelled"
+                    : "badge-pending";
+
+            const slotsText = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1
+                ? ` (${b.blockedSlots.join(" - ")})`
+                : "";
+            const servicesText = Array.isArray(b.services) ? b.services.join(" + ") : "";
+            const isCancelled = b.status === "cancelled";
+
+            return `
+                <div class="my-booking-card">
+                    <div class="my-booking-top">
+                        <div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div>
+                            <strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong>
+                        </div>
+                        <span class="booking-badge ${badgeClass}">${statusText}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">اليوم:</span>
+                        <span class="summary-value">${escapeAttr(b.dateLabel)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">الساعة:</span>
+                        <span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">الخدمات:</span>
+                        <span class="summary-value">${escapeAttr(servicesText)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">الموبايل:</span>
+                        <span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span>
+                    </div>
+                    ${b.notes ? `
+                    <div class="summary-row">
+                        <span class="summary-label">ملاحظات:</span>
+                        <span class="summary-value">${escapeAttr(b.notes)}</span>
+                    </div>` : ""}
+                    <div class="summary-row">
+                        <span class="summary-label">المجموع:</span>
+                        <span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${Number(b.totalPrice || 0).toLocaleString()} ل.س</span>
+                    </div>
+
+                    <div class="my-booking-actions">
+                        <button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${b.id}')">
+                            <span>💬 واتساب الصالون</span>
+                        </button>
+                        <button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${b.id}')">
+                            <span>📋 نسخ البطاقة</span>
+                        </button>
+                        ${!isCancelled ? `
+                        <button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${b.id}')">
+                            <span>✕ إلغاء الموعد</span>
+                        </button>
+                        <button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${b.id}')">
+                            <span>🔄 حجز موعد جديد</span>
+                        </button>` : `
+                        <button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${b.id}')">
+                            <span>🔄 إعادة الحجز</span>
+                        </button>
+                        <button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${b.id}')">
+                            <span>🗑 إزالة من القائمة</span>
+                        </button>`}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    window.sendMyBookingWhatsapp = function(bookingId) {
+        const b = myLocalBookings.find(item => item.id === bookingId);
+        if (!b) return;
+        const text = buildBookingMessage(
+            b.customerName,
+            b.customerPhone,
+            b.notes || "",
+            b.dateLabel,
+            b.time,
+            b.services || [],
+            Number(b.totalPrice || 0),
+            b.blockedSlots || []
+        );
+        window.open(`https://wa.me/${getSalonWhatsappNumber()}?text=${encodeURIComponent(text)}`, "_blank");
+    };
+
+    window.copyMyBookingItem = function(bookingId) {
+        const b = myLocalBookings.find(item => item.id === bookingId);
+        if (!b) return;
+        const text = buildBookingMessage(
+            b.customerName,
+            b.customerPhone,
+            b.notes || "",
+            b.dateLabel,
+            b.time,
+            b.services || [],
+            Number(b.totalPrice || 0),
+            b.blockedSlots || []
+        );
+        navigator.clipboard.writeText(text).then(() => showToast("📋 تم نسخ تفاصيل حجزك!"));
+    };
+
+    window.cancelMyCustomerBooking = async function(bookingId) {
+        const idx = myLocalBookings.findIndex(item => item.id === bookingId);
+        if (idx === -1) return;
+        try {
+            await updateDoc(doc(db, "bookings", bookingId), { status: "cancelled" });
+            myLocalBookings[idx].status = "cancelled";
+            persistMyLocalBookings();
+            renderCustomerMyBookings();
+            renderTimes();
+            showToast("✅ تم إلغاء موعدك وفتح الوقت في الجدول");
+        } catch (e) {
+            showToast("❌ تعذر إلغاء الموعد، تحقق من الاتصال");
+        }
+    };
+
+    window.removeMyBookingFromDevice = function(bookingId) {
+        myLocalBookings = myLocalBookings.filter(item => item.id !== bookingId);
+        persistMyLocalBookings();
+        renderCustomerMyBookings();
+        showToast("🗑️ تمت إزالة الحجز من قائمتك");
+    };
+
+    window.rebookFromMyBooking = function(bookingId) {
+        const b = myLocalBookings.find(item => item.id === bookingId);
+        switchBottomPage("home");
+        switchMainMode("booking");
+        if (b) {
+            document.getElementById("customerName").value = b.customerName || "";
+            document.getElementById("customerPhone").value = b.customerPhone || "";
+            if (b.notes) document.getElementById("customerNotes").value = b.notes;
+        }
+        showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
+    };
+
+    // صفحة ستايلات
+    window.filterStyles = function(cat, btnEl) {
+        currentStyleCategory = cat;
+        document.querySelectorAll("#stylesCategoryTabs .cat-pill").forEach(b => b.classList.remove("active"));
+        btnEl?.classList.add("active");
+        renderStylesCatalog();
+    };
+
+    function renderStylesCatalog() {
+        const container = document.getElementById("stylesCatalogList");
+        if (!container) return;
+        const filtered = HAIRCUT_STYLES_CATALOG.filter(s => currentStyleCategory === "all" || s.category === currentStyleCategory);
+
+        container.innerHTML = filtered.map(st => `
+            <div class="style-card">
+                <div class="style-card-top">
+                    <div style="font-size: 1.08rem; font-weight: 900; color: var(--text-main);">${escapeAttr(st.name)}</div>
+                    <span class="style-badge-tag">${escapeAttr(st.badge)}</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">${escapeAttr(st.description)}</p>
+                <div class="style-meta-chips">
+                    <span class="style-chip">👤 ${escapeAttr(st.suitableFor)}</span>
+                    <span class="style-chip">✂️ الخدمة المناسبة: ${escapeAttr(st.suggestedService)}</span>
+                </div>
+                <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.92rem;" onclick="applyStyleToBooking('${st.id}')">
+                    <span>✓ اختيار هذا الستايل للحجز</span>
+                </button>
+            </div>
+        `).join("");
+    }
+
+    window.applyStyleToBooking = function(styleId) {
+        const st = HAIRCUT_STYLES_CATALOG.find(item => item.id === styleId);
+        if (!st) return;
+
+        // تحديد الخدمة المقترحة تلقائياً إذا كانت موجودة ولم تكن محددة
+        const matchedSrv = appConfig.services.find(s => s.name.includes(st.suggestedService) || st.suggestedService.includes(s.name));
+        if (matchedSrv && !selectedServiceIds.includes(matchedSrv.id)) {
+            selectedServiceIds.push(matchedSrv.id);
+        }
+
+        const notesEl = document.getElementById("customerNotes");
+        if (notesEl) {
+            const styleNote = `الستايل المطلوب: ${st.name}`;
+            notesEl.value = notesEl.value.trim()
+                ? `${notesEl.value.trim()} | ${styleNote}`
+                : styleNote;
+        }
+
+        switchBottomPage("home");
+        switchMainMode("booking");
+        renderServices();
+        renderTimes();
+        updateBookingSummary();
+        showToast(`✂️ تم إضافة «${st.name}» إلى ملاحظات حجزك!`);
     };
 
     window.sendBookingToWhatsapp = function() {
@@ -2373,7 +3032,7 @@
 
     window.filterProducts = function(cat, btnEl) {
         currentProductCategory = cat;
-        document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#productCategoryTabs .cat-pill").forEach(b => b.classList.remove("active"));
         btnEl?.classList.add("active");
         renderProducts();
     };
@@ -2500,7 +3159,11 @@
         isAdminFullOpen = true;
         sessionStorage.setItem("picasso_admin_open", "1");
         markAdminItemsAsSeen();
+        document.body.classList.add("admin-mode-active");
+        document.getElementById("customerBottomNav").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "none";
+        document.getElementById("myBookingsFullView").style.display = "none";
+        document.getElementById("stylesFullView").style.display = "none";
         document.getElementById("adminFullView").style.display = "block";
 
         document.getElementById("editShopName").value = appConfig.shopName;
@@ -2524,9 +3187,7 @@
         isAdminFullOpen = false;
         sessionStorage.setItem("picasso_admin_open", "0");
         markAdminItemsAsSeen();
-        document.getElementById("adminFullView").style.display = "none";
-        document.getElementById("publicStorefrontView").style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        switchBottomPage(activeBottomPage || "home");
     };
 
     window.switchAdminTab = function(tab) {
@@ -2817,6 +3478,7 @@
 
     initDates();
     applyConfigToUI();
+    renderStylesCatalog();
     initMessagingAndBanner();
     if (isAdminFullOpen) {
         openAdminFullView(savedAdminTab);
