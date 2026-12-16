@@ -55,7 +55,7 @@
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 108px;
+            padding-bottom: 84px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -928,72 +928,69 @@
             text-align: center;
         }
 
-        /* الشريط السفلي */
+        /* الشريط السفلي الكلاسيكي المتصل بعرض الشاشة */
         .bottom-nav-bar {
             position: fixed;
-            bottom: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 28px);
-            max-width: 648px;
-            background: rgba(8, 10, 15, 0.96);
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(7, 9, 13, 0.98);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-gold);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), var(--gold-glow);
-            border-radius: 22px;
-            padding: 6px;
+            border-top: 1px solid var(--border-gold);
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.75);
+            padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 4px;
             z-index: 900;
         }
 
         .bottom-nav-btn {
             position: relative;
             background: transparent;
-            border: 1px solid transparent;
+            border: none;
+            border-radius: 12px;
             color: var(--text-muted);
-            border-radius: 16px;
-            padding: 9px 6px;
+            padding: 6px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
-            font-size: 0.82rem;
+            gap: 2px;
+            font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: color 0.18s ease, background-color 0.18s ease;
         }
 
         .bottom-nav-btn svg {
-            width: 20px;
-            height: 20px;
-            transition: transform 0.2s ease;
+            width: 21px;
+            height: 21px;
+            transition: transform 0.18s ease;
         }
 
         .bottom-nav-btn.active {
-            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-            color: #030406;
-            border-color: rgba(254, 240, 138, 0.85);
-            box-shadow: var(--gold-glow);
+            color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.08);
         }
 
         .bottom-nav-btn.active svg {
+            color: var(--gold-bright);
             transform: translateY(-1px);
         }
 
         .nav-alert-dot {
             display: none;
             position: absolute;
-            top: 7px;
-            right: 26%;
+            top: 4px;
+            right: calc(50% - 16px);
             width: 9px;
             height: 9px;
             border-radius: 50%;
             background: #ef4444;
-            border: 1.5px solid #080a10;
+            border: 1.5px solid #07090d;
             box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
         }
 
@@ -1197,7 +1194,7 @@
 
         .toast {
             position: fixed;
-            bottom: 94px;
+            bottom: 76px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: var(--bg-card);
@@ -1644,7 +1641,7 @@
 <!-- الشريط السفلي للزبون: الرئيسية - حجوزاتي - ستايلات -->
 <nav class="bottom-nav-bar" id="customerBottomNav" aria-label="التنقل الرئيسي">
     <button type="button" class="bottom-nav-btn active" id="navHomeBtn" onclick="switchBottomPage('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
         </svg>
         <span>الرئيسية</span>
@@ -1652,7 +1649,7 @@
 
     <button type="button" class="bottom-nav-btn" id="navMyBookingsBtn" onclick="switchBottomPage('myBookings')">
         <span class="nav-alert-dot" id="myBookingsAlertDot"></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="3"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -1663,7 +1660,7 @@
     </button>
 
     <button type="button" class="bottom-nav-btn" id="navStylesBtn" onclick="switchBottomPage('styles')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="6" cy="6" r="3"></circle>
             <circle cx="6" cy="18" r="3"></circle>
             <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
@@ -2282,7 +2279,6 @@
     let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
     let seenAdminItemsCount = Number(localStorage.getItem("picasso_seen_admin_items") || "0");
 
-    // تخزين حجوزات الزبون الخاصة بجهازه فقط في localStorage
     let myLocalBookings = [];
     try {
         myLocalBookings = JSON.parse(localStorage.getItem("picasso_device_bookings") || "[]");
@@ -2399,7 +2395,6 @@
         }
     };
 
-    // Firestore هو المرجع الأساسي لضمان بقاء تعديلاتك من داخل التطبيق بعد أي تحديث للكود
     onSnapshot(configDocRef, (snap) => {
         if (snap.exists()) {
             const data = snap.data();
@@ -2702,7 +2697,6 @@
                 createdAt: serverTimestamp()
             });
 
-            // حفظ الحجز مباشرة في جهاز هذا الزبون فقط وإظهار النقطة الحمراء على قسم حجوزاتي
             myLocalBookings.unshift({
                 id: addedDocRef.id,
                 customerName: name,
@@ -2756,7 +2750,6 @@
         }
     };
 
-    // عرض حجوزات الزبون الخاصة بجهازه فقط مع خيارات التحكم الكاملة
     function renderCustomerMyBookings() {
         const container = document.getElementById("customerMyBookingsList");
         if (!container) return;
@@ -2921,7 +2914,6 @@
         showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
     };
 
-    // صفحة ستايلات
     window.filterStyles = function(cat, btnEl) {
         currentStyleCategory = cat;
         document.querySelectorAll("#stylesCategoryTabs .cat-pill").forEach(b => b.classList.remove("active"));
@@ -2956,7 +2948,6 @@
         const st = HAIRCUT_STYLES_CATALOG.find(item => item.id === styleId);
         if (!st) return;
 
-        // تحديد الخدمة المقترحة تلقائياً إذا كانت موجودة ولم تكن محددة
         const matchedSrv = appConfig.services.find(s => s.name.includes(st.suggestedService) || st.suggestedService.includes(s.name));
         if (matchedSrv && !selectedServiceIds.includes(matchedSrv.id)) {
             selectedServiceIds.push(matchedSrv.id);
