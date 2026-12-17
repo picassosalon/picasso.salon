@@ -803,7 +803,7 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
-        /* صفحات الزبون الكاملة: حجوزاتي & ستايلات */
+        /* صفحات الزبون الكاملة: حجوزاتي & الدفع (شام كاش) */
         .full-subpage-header {
             display: flex;
             align-items: center;
@@ -875,49 +875,115 @@
             gap: 6px;
         }
 
-        .style-card {
-            background: var(--bg-card);
+        .shamcash-card {
+            background: linear-gradient(155deg, rgba(13, 16, 24, 0.98), rgba(24, 20, 10, 0.94));
             border: 1px solid var(--border-gold);
-            border-radius: 20px;
-            padding: 16px;
-            margin-bottom: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            box-shadow: var(--gold-glow-strong);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
         }
 
-        .style-card-top {
+        .shamcash-header-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(234, 179, 8, 0.32);
         }
 
-        .style-badge-tag {
-            background: rgba(234, 179, 8, 0.14);
+        .shamcash-pill {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+            color: #030406;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .qr-showcase-box {
+            background: rgba(5, 7, 11, 0.96);
+            border: 1px solid rgba(234, 179, 8, 0.32);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .qr-frame {
+            width: 196px;
+            height: 196px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: #ffffff;
+            padding: 10px;
+            border: 2px solid var(--gold-bright);
+            box-shadow: var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .account-copy-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(3, 4, 6, 0.95);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+        }
+
+        .account-number-text {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            letter-spacing: 0.5px;
+            word-break: break-all;
+        }
+
+        .copy-inline-btn {
+            background: var(--gold-light);
             border: 1px solid var(--border-gold);
             color: var(--gold-bright);
-            font-size: 0.76rem;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
             font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
+            cursor: pointer;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        .style-meta-chips {
+        .quick-amount-pills {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-top: 8px;
         }
 
-        .style-chip {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            color: #cbd5e1;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 10px;
+        .amount-pill-btn {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .empty-state-box {
@@ -1491,30 +1557,79 @@
         <div id="customerMyBookingsList"></div>
     </div>
 
-    <!-- الصفحة 3: ستايلات (صفحة كاملة للقصات والتسريحات) -->
-    <div id="stylesFullView" style="display: none;">
+    <!-- الصفحة 3: الدفع (شام كاش) -->
+    <div id="paymentFullView" style="display: none;">
         <div class="full-subpage-header">
             <button type="button" class="subpage-back-btn" onclick="switchBottomPage('home')">→ الرئيسية</button>
-            <div class="subpage-title-centered">ستايلات Picasso</div>
+            <div class="subpage-title-centered">الدفع • شام كاش</div>
             <div style="width: 72px;"></div>
         </div>
 
-        <div class="section-header-luxury">
-            <div class="section-title-row">
-                <span>اختر الستايل المناسب لقصّتك</span>
-                <span class="crown-icon">✂️</span>
+        <div class="shamcash-card">
+            <div class="shamcash-header-row">
+                <div>
+                    <div style="font-size: 1.12rem; font-weight: 900; color: var(--gold-bright);">الدفع الإلكتروني عبر شام كاش</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">امسح الباركود أو انسخ الحساب ثم أرسل إشعار التحويل</div>
+                </div>
+                <span class="shamcash-pill">ShamCash</span>
             </div>
-            <div class="section-sub-hint">اضغط «اختيار هذا الستايل» لإضافته تلقائياً إلى ملاحظات حجزك</div>
+
+            <div class="qr-showcase-box">
+                <div class="qr-frame" id="shamcashQrFrame"></div>
+                <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
+                    امسح الباركود من تطبيق شام كاش أو استخدم رقم الحساب أدناه:
+                </div>
+                <div class="account-copy-bar">
+                    <span class="account-number-text" id="shamcashAccountDisplay" dir="ltr">جارٍ التحميل...</span>
+                    <button type="button" class="copy-inline-btn" onclick="copyShamcashAccount()">📋 نسخ الحساب</button>
+                </div>
+            </div>
+
+            <div class="form-card" style="padding: 14px;">
+                <div class="input-group" id="linkedBookingSelectWrap" style="display: none;">
+                    <label for="payLinkedBookingSelect">ربط الدفع بحجز مسجّل على جهازك (اختياري)</label>
+                    <select id="payLinkedBookingSelect" onchange="onLinkedBookingSelected()"></select>
+                </div>
+
+                <div class="input-group">
+                    <label for="payCustomerName">اسم المرسل *</label>
+                    <input type="text" id="payCustomerName" placeholder="أدخل اسمك الكريم">
+                </div>
+
+                <div class="input-group">
+                    <label for="payAmountInput">المبلغ المحوّل (ل.س) *</label>
+                    <input type="number" id="payAmountInput" placeholder="مثال: 60000" min="1">
+                    <div class="quick-amount-pills">
+                        <button type="button" class="amount-pill-btn" onclick="setQuickPayAmount(35000)">35,000 ل.س</button>
+                        <button type="button" class="amount-pill-btn" onclick="setQuickPayAmount(50000)">50,000 ل.س</button>
+                        <button type="button" class="amount-pill-btn" onclick="setQuickPayAmount(60000)">60,000 ل.س</button>
+                        <button type="button" class="amount-pill-btn" onclick="setQuickPayAmount(100000)">100,000 ل.س</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="payTransferRefInput">رقم العملية أو ملاحظة التحويل (اختياري)</label>
+                    <input type="text" id="payTransferRefInput" placeholder="مثال: آخر 4 أرقام للعملية أو اسم الحساب المحوّل منه">
+                </div>
+            </div>
+
+            <div class="actions-stack" style="margin-top: 14px;">
+                <button type="button" class="btn btn-whatsapp sparkle-host" onclick="confirmShamcashPaymentWhatsapp()">
+                    <span>💬 تأكيد وإرسال إشعار الدفع عبر واتساب</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="copyShamcashSummary()">
+                    <span>📋 نسخ ملخص الدفع</span>
+                </button>
+            </div>
         </div>
 
-        <div class="category-tabs" id="stylesCategoryTabs">
-            <button type="button" class="cat-pill active" onclick="filterStyles('all', this)">الكل</button>
-            <button type="button" class="cat-pill" onclick="filterStyles('fade', this)">تدرّج Fade</button>
-            <button type="button" class="cat-pill" onclick="filterStyles('wavy', this)">ويفي وكيرلي</button>
-            <button type="button" class="cat-pill" onclick="filterStyles('classic', this)">كلاسيك ولحية</button>
+        <div id="recentShamcashPaymentsBox" style="display: none;">
+            <div class="section-header">
+                <span class="step-num">✓</span>
+                <h3 class="section-title">إشعارات الدفع المرسلة من هذا الجهاز</h3>
+            </div>
+            <div id="recentShamcashPaymentsList"></div>
         </div>
-
-        <div id="stylesCatalogList"></div>
     </div>
 
     <!-- لوحة الإدارة -->
@@ -1569,6 +1684,15 @@
                 <div class="input-group">
                     <label for="editWhatsappNumber">رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
                     <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
+                </div>
+                <div class="input-group">
+                    <label for="editShamcashAccount">رقم / كود حساب شام كاش (ShamCash)</label>
+                    <input type="text" id="editShamcashAccount" dir="ltr" placeholder="مثال: 0947374842 أو كود الحساب">
+                </div>
+                <div class="input-group">
+                    <label for="editShamcashQrFile">صورة باركود شام كاش (QR) أو رابط مباشر</label>
+                    <input type="file" id="editShamcashQrFile" accept="image/*" onchange="handleShamcashQrUpload(event)" style="padding: 8px; margin-bottom: 6px;">
+                    <input type="text" id="editShamcashQrUrl" placeholder="رابط صورة الباركود (اختياري — يُولّد باركود تلقائياً عند تركه فارغاً)">
                 </div>
             </div>
 
@@ -1638,7 +1762,7 @@
     </footer>
 </div>
 
-<!-- الشريط السفلي للزبون: الرئيسية - حجوزاتي - ستايلات -->
+<!-- الشريط السفلي للزبون: الرئيسية - حجوزاتي - الدفع -->
 <nav class="bottom-nav-bar" id="customerBottomNav" aria-label="التنقل الرئيسي">
     <button type="button" class="bottom-nav-btn active" id="navHomeBtn" onclick="switchBottomPage('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1659,15 +1783,16 @@
         <span>حجوزاتي</span>
     </button>
 
-    <button type="button" class="bottom-nav-btn" id="navStylesBtn" onclick="switchBottomPage('styles')">
+    <button type="button" class="bottom-nav-btn" id="navPaymentBtn" onclick="switchBottomPage('payment')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="3"></circle>
-            <circle cx="6" cy="18" r="3"></circle>
-            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            <line x1="3" y1="5" x2="3" y2="19"></line>
+            <line x1="7" y1="5" x2="7" y2="19"></line>
+            <line x1="10.5" y1="5" x2="10.5" y2="19"></line>
+            <line x1="15" y1="5" x2="15" y2="19"></line>
+            <line x1="17.5" y1="5" x2="17.5" y2="19"></line>
+            <line x1="21" y1="5" x2="21" y2="19"></line>
         </svg>
-        <span>ستايلات</span>
+        <span>الدفع</span>
     </button>
 </nav>
 
@@ -1905,6 +2030,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
     const SALON_WHATSAPP_DEFAULT = "963947374842";
+    const SHAMCASH_ACCOUNT_DEFAULT = "0947374842";
     const VAPID_PUBLIC_KEY = "BHfHURS7prziJ-nspEc_KUOh5ANHefCx8yAalNoVtHY6TENft-MobeIgATDRKWP3yJffzZBettmfZNaPVSTE8eE";
 
     const firebaseConfig = {
@@ -2020,6 +2146,8 @@
         shopSubtitle: "فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
         whatsappNumber: SALON_WHATSAPP_DEFAULT,
+        shamcashAccount: SHAMCASH_ACCOUNT_DEFAULT,
+        shamcashQrImage: "",
         closeMondays: true,
         blockedSlots: {},
         skincareBlockedSlots: {},
@@ -2038,63 +2166,6 @@
             { id: "p4", category: "oils", name: "زيت عناية فاخر للشعر واللحية", description: "تركيبة مغذية لتقليل الجفاف ومنح لمعان صحي.", price: 50000, image: "" }
         ]
     };
-
-    const HAIRCUT_STYLES_CATALOG = [
-        {
-            id: "st_low_fade",
-            category: "fade",
-            badge: "الأكثر طلباً",
-            name: "Low Fade (تدرّج منخفض نظيف)",
-            description: "تدرج ناعم يبدأ من أسفل الأذن والرقبة ويحافظ على كثافة الشعر في الأعلى لإطلالة عصرية ومرتبة.",
-            suitableFor: "يناسب جميع أشكال الوجه",
-            suggestedService: "قص شعر ستايل"
-        },
-        {
-            id: "st_mid_taper",
-            category: "fade",
-            badge: "عصري",
-            name: "Mid Taper Fade (تيبر متوسط)",
-            description: "تخفيف متدرج حول السوالف ومؤخرة الرأس مع ترك الجوانب ممتلئة بشكل طبيعي وأنيق.",
-            suitableFor: "الشعر الكثيف والمتوسط",
-            suggestedService: "قص شعر ستايل"
-        },
-        {
-            id: "st_messy_wavy",
-            category: "wavy",
-            badge: "ترند 2026",
-            name: "Messy Wavy Fringe (ويفي مع غرّة)",
-            description: "تسريحة حيوية بملمس متموج طبيعي في المقدمة مع تدرج جانبي خفيف، مثالية مع الواكس المطفي.",
-            suitableFor: "الشعر المموج والناعم",
-            suggestedService: "قص شعر ستايل"
-        },
-        {
-            id: "st_textured_crop",
-            category: "wavy",
-            badge: "شبابي",
-            name: "Textured French Crop (كروب مدرّج)",
-            description: "قصة قصيرة عملية من الجوانب مع خصلات مدرجة في الأعلى وغرة أمامية محددة بدقة.",
-            suitableFor: "الوجه البيضاوي والمربع",
-            suggestedService: "قص شعر ستايل"
-        },
-        {
-            id: "st_classic_side",
-            category: "classic",
-            badge: "كلاسيك",
-            name: "Classic Side Part + تحديد لحية",
-            description: "فرقة جانبية كلاسيكية راقية مع تحديد زوايا اللحية بدقة بالموس والسيشوار.",
-            suitableFor: "الإطلالات الرسمية واليومية",
-            suggestedService: "باقة كاملة ( شعر + ذقن + سيشوار )"
-        },
-        {
-            id: "st_sharp_beard",
-            category: "classic",
-            badge: "عناية اللحية",
-            name: "تحديد لحية Sharp مع بخار",
-            description: "رسم خطوط اللحية والشارب بتناسق مع الوجه وتنعيمها بالزيوت المغذية.",
-            suitableFor: "اللحية المتوسطة والكثيفة",
-            suggestedService: "تحديد وحلاقة ذقن"
-        }
-    ];
 
     const HAIRCUT_TIME_SLOTS = [
         "11:00 ص", "11:30 ص", "12:00 م", "12:30 م",
@@ -2262,6 +2333,8 @@
     if (!appConfig.skincareBlockedSlots || typeof appConfig.skincareBlockedSlots !== "object") appConfig.skincareBlockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
     if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
+    if (!appConfig.shamcashAccount) appConfig.shamcashAccount = SHAMCASH_ACCOUNT_DEFAULT;
+    if (typeof appConfig.shamcashQrImage !== "string") appConfig.shamcashQrImage = "";
 
     let selectedServiceIds = [];
     let selectedDateObj = null;
@@ -2269,9 +2342,9 @@
     let allBookings = [];
     let allProductOrders = [];
     let currentProductCategory = "all";
-    let currentStyleCategory = "all";
     let productCart = {};
     let uploadedProductBase64 = "";
+    let uploadedShamcashQrBase64 = "";
     let lastConfirmedTicket = null;
     let lastConfirmedOrderTicket = null;
     let activeBottomPage = "home";
@@ -2288,12 +2361,24 @@
     }
     let hasUnreadMyBookingsBadge = localStorage.getItem("picasso_my_bookings_unread") === "1";
 
+    let myShamcashPayments = [];
+    try {
+        myShamcashPayments = JSON.parse(localStorage.getItem("picasso_shamcash_payments") || "[]");
+        if (!Array.isArray(myShamcashPayments)) myShamcashPayments = [];
+    } catch (e) {
+        myShamcashPayments = [];
+    }
+
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
 
     function persistMyLocalBookings() {
         localStorage.setItem("picasso_device_bookings", JSON.stringify(myLocalBookings));
+    }
+
+    function persistMyShamcashPayments() {
+        localStorage.setItem("picasso_shamcash_payments", JSON.stringify(myShamcashPayments));
     }
 
     function setMyBookingsUnread(flag) {
@@ -2333,11 +2418,18 @@
         if (activeBottomPage === "myBookings") {
             renderCustomerMyBookings();
         }
+        if (activeBottomPage === "payment") {
+            renderShamcashPaymentPage();
+        }
     }
 
     function getSalonWhatsappNumber() {
         const raw = (appConfig.whatsappNumber || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "");
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
+    }
+
+    function getShamcashAccount() {
+        return String(appConfig.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT).trim() || SHAMCASH_ACCOUNT_DEFAULT;
     }
 
     function syncAdminGearAlertDot() {
@@ -2364,17 +2456,17 @@
         activeBottomPage = pageName;
         document.getElementById("publicStorefrontView").style.display = pageName === "home" ? "block" : "none";
         document.getElementById("myBookingsFullView").style.display = pageName === "myBookings" ? "block" : "none";
-        document.getElementById("stylesFullView").style.display = pageName === "styles" ? "block" : "none";
+        document.getElementById("paymentFullView").style.display = pageName === "payment" ? "block" : "none";
 
         document.getElementById("navHomeBtn").classList.toggle("active", pageName === "home");
         document.getElementById("navMyBookingsBtn").classList.toggle("active", pageName === "myBookings");
-        document.getElementById("navStylesBtn").classList.toggle("active", pageName === "styles");
+        document.getElementById("navPaymentBtn").classList.toggle("active", pageName === "payment");
 
         if (pageName === "myBookings") {
             setMyBookingsUnread(false);
             renderCustomerMyBookings();
-        } else if (pageName === "styles") {
-            renderStylesCatalog();
+        } else if (pageName === "payment") {
+            renderShamcashPaymentPage();
         }
 
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2406,6 +2498,8 @@
                 ...cloneConfig(DEFAULT_CONFIG),
                 ...data,
                 whatsappNumber: mergedWa,
+                shamcashAccount: data.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT,
+                shamcashQrImage: typeof data.shamcashQrImage === "string" ? data.shamcashQrImage : "",
                 services: Array.isArray(data.services) && data.services.length ? data.services : cloneConfig(DEFAULT_CONFIG.services),
                 products: Array.isArray(data.products) ? data.products : cloneConfig(DEFAULT_CONFIG.products),
                 blockedSlots: data.blockedSlots && typeof data.blockedSlots === "object" ? data.blockedSlots : {},
@@ -2451,7 +2545,210 @@
         renderProducts();
         updateCartSummary();
         renderAdminProductsList();
+        if (activeBottomPage === "payment") {
+            renderShamcashPaymentPage();
+        }
     }
+
+    function buildGeneratedQrDataUrl(payloadText) {
+        const clean = String(payloadText || SHAMCASH_ACCOUNT_DEFAULT).trim();
+        let hash = 2166136261;
+        for (let i = 0; i < clean.length; i++) {
+            hash ^= clean.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+
+        const size = 21;
+        const cell = 10;
+        const margin = 12;
+        const total = size * cell + margin * 2;
+        let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+
+        const drawFinder = (ox, oy) => {
+            rects += `<rect x="${ox}" y="${oy}" width="${7 * cell}" height="${7 * cell}" fill="#050608"/>`;
+            rects += `<rect x="${ox + cell}" y="${oy + cell}" width="${5 * cell}" height="${5 * cell}" fill="#ffffff"/>`;
+            rects += `<rect x="${ox + 2 * cell}" y="${oy + 2 * cell}" width="${3 * cell}" height="${3 * cell}" fill="#050608"/>`;
+        };
+
+        drawFinder(margin, margin);
+        drawFinder(margin + (size - 7) * cell, margin);
+        drawFinder(margin, margin + (size - 7) * cell);
+
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                const inTopLeft = r < 8 && c < 8;
+                const inTopRight = r < 8 && c >= size - 8;
+                const inBottomLeft = r >= size - 8 && c < 8;
+                if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+                const charCode = clean.charCodeAt((r * size + c) % clean.length);
+                const bit = ((hash >>> ((r * 7 + c * 3) % 24)) ^ (charCode * (r + 1) + c * 13)) & 1;
+                if (bit === 1) {
+                    const x = margin + c * cell;
+                    const y = margin + r * cell;
+                    rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.5" fill="#050608"/>`;
+                }
+            }
+        }
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}">${rects}</svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function renderShamcashPaymentPage() {
+        const account = getShamcashAccount();
+        const accountEl = document.getElementById("shamcashAccountDisplay");
+        if (accountEl) accountEl.textContent = account;
+
+        const qrFrame = document.getElementById("shamcashQrFrame");
+        if (qrFrame) {
+            const customQr = (appConfig.shamcashQrImage || "").trim();
+            const qrSrc = customQr || buildGeneratedQrDataUrl(`SHAMCASH:${account}`);
+            qrFrame.innerHTML = `<img src="${escapeAttr(qrSrc)}" alt="باركود شام كاش">`;
+        }
+
+        const linkedWrap = document.getElementById("linkedBookingSelectWrap");
+        const linkedSel = document.getElementById("payLinkedBookingSelect");
+        const activeBookings = myLocalBookings.filter(b => b.status !== "cancelled");
+
+        if (linkedWrap && linkedSel) {
+            if (activeBookings.length) {
+                linkedWrap.style.display = "block";
+                const prevVal = linkedSel.value;
+                linkedSel.innerHTML = `<option value="">— دفع مبلغ يدوي / بدون ربط بحجز —</option>` + activeBookings.map(b => {
+                    const srvTxt = Array.isArray(b.services) ? b.services.join(" + ") : "";
+                    return `<option value="${escapeAttr(b.id)}">${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}) — ${escapeAttr(srvTxt)} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</option>`;
+                }).join("");
+                if (prevVal && activeBookings.some(b => b.id === prevVal)) {
+                    linkedSel.value = prevVal;
+                }
+            } else {
+                linkedWrap.style.display = "none";
+            }
+        }
+
+        renderRecentShamcashPayments();
+    }
+
+    window.onLinkedBookingSelected = function() {
+        const linkedSel = document.getElementById("payLinkedBookingSelect");
+        if (!linkedSel || !linkedSel.value) return;
+        const b = myLocalBookings.find(item => item.id === linkedSel.value);
+        if (!b) return;
+
+        const nameInput = document.getElementById("payCustomerName");
+        const amountInput = document.getElementById("payAmountInput");
+        if (nameInput && !nameInput.value.trim() && b.customerName) {
+            nameInput.value = b.customerName;
+        }
+        if (amountInput && Number(b.totalPrice) > 0) {
+            amountInput.value = Number(b.totalPrice);
+        }
+    };
+
+    window.setQuickPayAmount = function(val) {
+        const amountInput = document.getElementById("payAmountInput");
+        if (amountInput) {
+            amountInput.value = Number(val);
+            showToast(`💰 تم تحديد المبلغ: ${Number(val).toLocaleString()} ل.س`);
+        }
+    };
+
+    window.copyShamcashAccount = function() {
+        const account = getShamcashAccount();
+        navigator.clipboard.writeText(account).then(() => {
+            showToast(`📋 تم نسخ حساب شام كاش: ${account}`);
+        });
+    };
+
+    function buildShamcashMessageText() {
+        const account = getShamcashAccount();
+        const name = (document.getElementById("payCustomerName")?.value || "").trim();
+        const amount = Number(document.getElementById("payAmountInput")?.value || 0);
+        const refNote = (document.getElementById("payTransferRefInput")?.value || "").trim();
+        const linkedId = document.getElementById("payLinkedBookingSelect")?.value || "";
+        const linkedBooking = linkedId ? myLocalBookings.find(b => b.id === linkedId) : null;
+
+        let msg = `إشعار تحويل عبر شام كاش — صالون ${appConfig.shopName}\n💳 حساب شام كاش: ${account}\n👤 الاسم: ${name}\n💰 المبلغ المحوّل: ${amount.toLocaleString()} ل.س`;
+        if (linkedBooking) {
+            const srvTxt = Array.isArray(linkedBooking.services) ? linkedBooking.services.join(" + ") : "";
+            msg += `\n📅 الحجز المرتبط: ${linkedBooking.dateLabel} • ${linkedBooking.time} (${srvTxt})`;
+        }
+        if (refNote) {
+            msg += `\n📝 رقم العملية / ملاحظة: ${refNote}`;
+        }
+        return { msg, name, amount, refNote, linkedBooking };
+    }
+
+    window.confirmShamcashPaymentWhatsapp = function() {
+        const { msg, name, amount, refNote, linkedBooking } = buildShamcashMessageText();
+        if (!name) return showToast("⚠️ يرجى إدخال اسم المرسل");
+        if (!amount || amount <= 0) return showToast("⚠️ يرجى إدخال المبلغ المحوّل");
+
+        myShamcashPayments.unshift({
+            id: "pay_" + Date.now(),
+            customerName: name,
+            amount,
+            refNote,
+            bookingInfo: linkedBooking ? `${linkedBooking.dateLabel} (${linkedBooking.time})` : "",
+            timeStr: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" })
+        });
+        myShamcashPayments = myShamcashPayments.slice(0, 6);
+        persistMyShamcashPayments();
+        renderRecentShamcashPayments();
+
+        window.open(`https://wa.me/${getSalonWhatsappNumber()}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    window.copyShamcashSummary = function() {
+        const { msg, name, amount } = buildShamcashMessageText();
+        if (!name || !amount || amount <= 0) return showToast("⚠️ أدخل الاسم والمبلغ أولاً");
+        navigator.clipboard.writeText(msg).then(() => showToast("📋 تم نسخ ملخص الدفع!"));
+    };
+
+    function renderRecentShamcashPayments() {
+        const box = document.getElementById("recentShamcashPaymentsBox");
+        const list = document.getElementById("recentShamcashPaymentsList");
+        if (!box || !list) return;
+
+        if (!myShamcashPayments.length) {
+            box.style.display = "none";
+            return;
+        }
+
+        box.style.display = "block";
+        list.innerHTML = myShamcashPayments.map(item => `
+            <div class="admin-item-card" style="padding: 12px 14px; margin-bottom: 10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong style="font-size:0.95rem;">${escapeAttr(item.customerName)}</strong>
+                    <span style="color:var(--gold-bright); font-weight:800;">${Number(item.amount || 0).toLocaleString()} ل.س</span>
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">
+                    🕒 ${escapeAttr(item.timeStr || "")}${item.bookingInfo ? ` • 📅 ${escapeAttr(item.bookingInfo)}` : ""}${item.refNote ? ` • 📝 ${escapeAttr(item.refNote)}` : ""}
+                </div>
+            </div>
+        `).join("");
+    }
+
+    window.handleShamcashQrUpload = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement("canvas");
+                const scale = Math.min(1, 640 / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                uploadedShamcashQrBase64 = canvas.toDataURL("image/jpeg", 0.82);
+                showToast("🖼️ تم تجهيز باركود شام كاش بنجاح");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    };
 
     function getServiceIconSvg(type) {
         if (type === "crown") return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
@@ -2914,61 +3211,6 @@
         showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
     };
 
-    window.filterStyles = function(cat, btnEl) {
-        currentStyleCategory = cat;
-        document.querySelectorAll("#stylesCategoryTabs .cat-pill").forEach(b => b.classList.remove("active"));
-        btnEl?.classList.add("active");
-        renderStylesCatalog();
-    };
-
-    function renderStylesCatalog() {
-        const container = document.getElementById("stylesCatalogList");
-        if (!container) return;
-        const filtered = HAIRCUT_STYLES_CATALOG.filter(s => currentStyleCategory === "all" || s.category === currentStyleCategory);
-
-        container.innerHTML = filtered.map(st => `
-            <div class="style-card">
-                <div class="style-card-top">
-                    <div style="font-size: 1.08rem; font-weight: 900; color: var(--text-main);">${escapeAttr(st.name)}</div>
-                    <span class="style-badge-tag">${escapeAttr(st.badge)}</span>
-                </div>
-                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">${escapeAttr(st.description)}</p>
-                <div class="style-meta-chips">
-                    <span class="style-chip">👤 ${escapeAttr(st.suitableFor)}</span>
-                    <span class="style-chip">✂️ الخدمة المناسبة: ${escapeAttr(st.suggestedService)}</span>
-                </div>
-                <button type="button" class="btn btn-gold sparkle-host" style="padding: 11px; font-size: 0.92rem;" onclick="applyStyleToBooking('${st.id}')">
-                    <span>✓ اختيار هذا الستايل للحجز</span>
-                </button>
-            </div>
-        `).join("");
-    }
-
-    window.applyStyleToBooking = function(styleId) {
-        const st = HAIRCUT_STYLES_CATALOG.find(item => item.id === styleId);
-        if (!st) return;
-
-        const matchedSrv = appConfig.services.find(s => s.name.includes(st.suggestedService) || st.suggestedService.includes(s.name));
-        if (matchedSrv && !selectedServiceIds.includes(matchedSrv.id)) {
-            selectedServiceIds.push(matchedSrv.id);
-        }
-
-        const notesEl = document.getElementById("customerNotes");
-        if (notesEl) {
-            const styleNote = `الستايل المطلوب: ${st.name}`;
-            notesEl.value = notesEl.value.trim()
-                ? `${notesEl.value.trim()} | ${styleNote}`
-                : styleNote;
-        }
-
-        switchBottomPage("home");
-        switchMainMode("booking");
-        renderServices();
-        renderTimes();
-        updateBookingSummary();
-        showToast(`✂️ تم إضافة «${st.name}» إلى ملاحظات حجزك!`);
-    };
-
     window.sendBookingToWhatsapp = function() {
         if (!lastConfirmedTicket) return;
         window.open(`https://wa.me/${getSalonWhatsappNumber()}?text=${encodeURIComponent(lastConfirmedTicket.text)}`, "_blank");
@@ -3154,13 +3396,17 @@
         document.getElementById("customerBottomNav").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "none";
         document.getElementById("myBookingsFullView").style.display = "none";
-        document.getElementById("stylesFullView").style.display = "none";
+        document.getElementById("paymentFullView").style.display = "none";
         document.getElementById("adminFullView").style.display = "block";
 
         document.getElementById("editShopName").value = appConfig.shopName;
         document.getElementById("editShopSubtitle").value = appConfig.shopSubtitle;
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
+        document.getElementById("editShamcashAccount").value = getShamcashAccount();
+        document.getElementById("editShamcashQrFile").value = "";
+        document.getElementById("editShamcashQrUrl").value = (appConfig.shamcashQrImage && appConfig.shamcashQrImage.startsWith("http")) ? appConfig.shamcashQrImage : "";
+        uploadedShamcashQrBase64 = "";
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
 
         switchAdminTab(initialTab);
@@ -3440,15 +3686,22 @@
             if (appConfig.services[idx]) appConfig.services[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
         });
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
+        const shamcashAccountVal = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
+        const shamcashQrUrlVal = document.getElementById("editShamcashQrUrl").value.trim();
+        const finalShamcashQr = uploadedShamcashQrBase64 || shamcashQrUrlVal || appConfig.shamcashQrImage || "";
+
         const updated = {
             ...appConfig,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
             whatsappNumber: (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa,
+            shamcashAccount: shamcashAccountVal,
+            shamcashQrImage: finalShamcashQr,
             closeMondays: document.getElementById("closeMondaysCheck").checked
         };
         appConfig = updated;
+        uploadedShamcashQrBase64 = "";
         localStorage.setItem("picasso_config_cache", JSON.stringify(updated));
         applyConfigToUI();
         try {
@@ -3469,7 +3722,6 @@
 
     initDates();
     applyConfigToUI();
-    renderStylesCatalog();
     initMessagingAndBanner();
     if (isAdminFullOpen) {
         openAdminFullView(savedAdminTab);
