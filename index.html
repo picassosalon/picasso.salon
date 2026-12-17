@@ -1397,106 +1397,11 @@
             font-size: 1.1rem;
         }
 
-        .guide-top-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .guide-version-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: var(--gold-bright);
-            background: rgba(234, 179, 8, 0.12);
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            border-radius: 999px;
-            padding: 3px 10px;
-        }
-
-        .guide-counter-text {
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-
-        .guide-image-stage {
-            width: 100%;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border-gold);
-            background: #050609;
-            margin-bottom: 14px;
-            box-shadow: var(--gold-glow);
-        }
-
-        .guide-image-stage img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .guide-caption-card {
-            background: rgba(10, 12, 18, 0.95);
-            border: 1px solid rgba(234, 179, 8, 0.25);
-            border-radius: 15px;
-            padding: 13px 14px;
-            margin-bottom: 14px;
-        }
-
-        .guide-caption-title {
-            font-size: 1rem;
-            font-weight: 900;
-            color: var(--gold-bright);
-            margin-bottom: 4px;
-        }
-
-        .guide-caption-desc {
-            font-size: 0.86rem;
-            color: #e2e8f0;
-            line-height: 1.6;
-        }
-
-        .guide-dots-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            margin-bottom: 14px;
-        }
-
-        .guide-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.35);
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .guide-dot.active {
-            width: 22px;
-            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
-        }
-
-        .guide-nav-row {
-            display: grid;
-            grid-template-columns: 1fr 1.4fr;
-            gap: 10px;
-        }
-
-        .guide-nav-row.single-btn {
-            grid-template-columns: 1fr;
-        }
-
         .guide-step-item {
-            background: rgba(10, 12, 18, 0.95);
-            border: 1px solid rgba(234, 179, 8, 0.25);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 11px 13px;
+            padding: 12px 14px;
             margin-bottom: 10px;
             display: flex;
             align-items: flex-start;
@@ -1519,15 +1424,15 @@
         }
 
         .guide-step-title {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             font-weight: 800;
             color: var(--gold-bright);
             margin-bottom: 2px;
         }
 
         .guide-step-desc {
-            font-size: 0.82rem;
-            color: #cbd5e1;
+            font-size: 0.84rem;
+            color: var(--text-muted);
             line-height: 1.5;
         }
 
@@ -2145,41 +2050,56 @@
     </div>
 </div>
 
-<!-- نافذة الدليل الترحيبي التفاعلية -->
+<!-- نافذة الدليل الترحيبي للأزرار (نصية كما كانت) -->
 <div class="modal-overlay" id="welcomeGuideModal">
     <div class="modal-box">
         <div class="modal-header">
             <span class="modal-title">
                 <span class="modal-title-icon">📖</span>
-                <span>جولة تعريفية • Picasso</span>
+                <span>إرشادات الأزرار في Picasso</span>
             </span>
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <div class="guide-top-meta">
-            <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.4</span>
-            <span class="guide-counter-text" id="guideSlideCounter">1 / 5</span>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px;">
+            شرح سريع لوظيفة كل زر وأقسام التطبيق لتسهيل الاستخدام:
+        </p>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">1</div>
+            <div>
+                <div class="guide-step-title">أزرار «حجز موعد» و«المنتجات»</div>
+                <div class="guide-step-desc">التنقل بين حجز مواعيد تنظيف البشرة والحلاقة (بجدولين مستقلين) وبين متجر منتجات العناية.</div>
+            </div>
         </div>
 
-        <div class="guide-image-stage">
-            <img id="guideSlideImage" src="" alt="صورة توضيحية للقسم">
+        <div class="guide-step-item">
+            <div class="guide-step-badge">2</div>
+            <div>
+                <div class="guide-step-title">الشريط السفلي: «الرئيسية» • «حجوزاتي» • «الدفع»</div>
+                <div class="guide-step-desc">من «حجوزاتي» تتابع مواعيدك وتعدّل وقتها أو تلغيها، ومن «الدفع» تنسخ حساب شام كاش أو تمسح الباركود وترسل إشعار التحويل.</div>
+            </div>
         </div>
 
-        <div class="guide-caption-card">
-            <div class="guide-caption-title" id="guideSlideTitle"></div>
-            <div class="guide-caption-desc" id="guideSlideDesc"></div>
+        <div class="guide-step-item">
+            <div class="guide-step-badge">3</div>
+            <div>
+                <div class="guide-step-title">زر «📲 تثبيت التطبيق» وزر الترس «⚙️»</div>
+                <div class="guide-step-desc">«تثبيت التطبيق» يضيف أيقونة Picasso لشاشتك الرئيسية، وزر الترس «⚙️» في الأعلى مخصص لدخول لوحة إدارة الصالون.</div>
+            </div>
         </div>
 
-        <div class="guide-dots-row" id="guideDotsRow"></div>
-
-        <div class="guide-nav-row" id="guideNavRow">
-            <button type="button" class="btn btn-secondary" id="guidePrevBtn" style="padding: 12px; font-size: 0.92rem;" onclick="prevGuideSlide()">
-                <span>→ السابق</span>
-            </button>
-            <button type="button" class="btn btn-gold sparkle-host" id="guideNextBtn" style="padding: 12px; font-size: 0.92rem;" onclick="nextGuideSlide()">
-                <span>التالي ←</span>
-            </button>
+        <div class="guide-step-item" style="margin-bottom: 14px;">
+            <div class="guide-step-badge">4</div>
+            <div>
+                <div class="guide-step-title">زر «📖 دليل التطبيق»</div>
+                <div class="guide-step-desc">يفتح هذه الإرشادات في أي وقت، كما تظهر تلقائياً عند وجود نسخة إرشادات جديدة.</div>
+            </div>
         </div>
+
+        <button type="button" class="btn btn-gold sparkle-host" onclick="dismissWelcomeGuideModal()">
+            <span>حسناً، فهمت</span>
+        </button>
     </div>
 </div>
 
@@ -2354,193 +2274,6 @@
 <script>
     const APP_GUIDE_VERSION = "1.4";
 
-    function createGuideIllustrationDataUrl(slideIndex) {
-        const scenes = [
-            {
-                badge: "1 • جدولان مستقلان",
-                heading: "تنظيف البشرة مستقل عن الحلاقة",
-                sub: "كرسي ومواعيد خاصة للبشرة + مواعيد مستقلة للحلاقة",
-                box1Title: "✦ كرسي ومواعيد البشرة",
-                box1Meta: "بخار سنفرة • تنظيف عميق",
-                box2Title: "✂️ مواعيد الحلاقة الأساسية",
-                box2Meta: "احجز أحدهما أو كليهما بنفس اليوم"
-            },
-            {
-                badge: "2 • متجر المنتجات",
-                heading: "منتجات الشعر واللحية والبشرة",
-                sub: "إظهار حالة التوفر فوراً + اختيار استلام أو توصيل",
-                box1Title: "✦ واكس مات & زيت لحية",
-                box1Meta: "الشعر • اللحية • البشرة • الزيوت",
-                box2Title: "🛒 استلام أو توصيل",
-                box2Meta: "إرسال الطلب وتأكيده بسهولة"
-            },
-            {
-                badge: "3 • حجوزاتي والدفع",
-                heading: "تعديل الوقت + شام كاش",
-                sub: "غيّر وقت موعدك مباشرة أو أرسل إشعار تحويل شام كاش",
-                box1Title: "✏️ تعديل الوقت بسهولة",
-                box1Meta: "تغيير اليوم أو الساعة من «حجوزاتي»",
-                box2Title: "💳 الدفع (شام كاش)",
-                box2Meta: "باركود QR + نسخ الحساب + ربط الحجز"
-            },
-            {
-                badge: "4 • تثبيت التطبيق",
-                heading: "أضف أيقونة Picasso لشاشتك",
-                sub: "تثبيت فوري لأندرويد وإرشاد خاص لـ Safari على آيفون",
-                box1Title: "📲 زر تثبيت التطبيق",
-                box1Meta: "وصول سريع من الشاشة الرئيسية",
-                box2Title: " دليل خاص للآيفون",
-                box2Meta: "مشاركة ⬆️ ← إضافة إلى الشاشة الرئيسية"
-            },
-            {
-                badge: "5 • تحديثات تلقائية",
-                heading: "كل تعديل جديد يظهر لك تلقائياً",
-                sub: "مع إمكانية إعادة فتح الدليل بأي وقت من الأعلى",
-                box1Title: "📖 زر دليل التطبيق",
-                box1Meta: "مراجعة الشرح في أي لحظة",
-                box2Title: "✨ جاهز للبدء",
-                box2Meta: "اضغط «ابدأ الآن» للانطلاق"
-            }
-        ];
-
-        const s = scenes[slideIndex] || scenes[0];
-        const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310">
-            <defs>
-                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#07090e"/>
-                    <stop offset="55%" stop-color="#0d0f16"/>
-                    <stop offset="100%" stop-color="#181307"/>
-                </linearGradient>
-                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#fef08a"/>
-                    <stop offset="50%" stop-color="#facc15"/>
-                    <stop offset="100%" stop-color="#eab308"/>
-                </linearGradient>
-            </defs>
-            <rect width="640" height="310" fill="url(#bgGrad)"/>
-            <circle cx="540" cy="55" r="95" fill="#eab308" fill-opacity="0.07"/>
-            <circle cx="95" cy="260" r="85" fill="#facc15" fill-opacity="0.06"/>
-            <rect x="18" y="18" width="604" height="274" rx="22" fill="none" stroke="#eab308" stroke-opacity="0.38" stroke-width="1.5"/>
-
-            <rect x="42" y="38" width="182" height="34" rx="17" fill="url(#goldGrad)"/>
-            <text x="133" y="61" text-anchor="middle" fill="#030406" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">${s.badge}</text>
-
-            <text x="598" y="60" text-anchor="end" fill="#facc15" font-family="Cairo, sans-serif" font-size="19.5" font-weight="900">${s.heading}</text>
-            <text x="598" y="88" text-anchor="end" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="14" font-weight="600">${s.sub}</text>
-
-            <rect x="42" y="114" width="266" height="150" rx="18" fill="#06080c" stroke="#eab308" stroke-opacity="0.45" stroke-width="1.5"/>
-            <text x="286" y="162" text-anchor="end" fill="#f8fafc" font-family="Cairo, sans-serif" font-size="18.5" font-weight="800">${s.box1Title}</text>
-            <text x="286" y="196" text-anchor="end" fill="#facc15" font-family="Cairo, sans-serif" font-size="14" font-weight="700">${s.box1Meta}</text>
-            <rect x="64" y="218" width="90" height="24" rx="12" fill="#eab308" fill-opacity="0.16" stroke="#eab308" stroke-opacity="0.4"/>
-            <text x="109" y="235" text-anchor="middle" fill="#facc15" font-family="Cairo, sans-serif" font-size="12" font-weight="800">Picasso</text>
-
-            <rect x="332" y="114" width="266" height="150" rx="18" fill="#06080c" stroke="#eab308" stroke-opacity="0.45" stroke-width="1.5"/>
-            <text x="576" y="162" text-anchor="end" fill="#f8fafc" font-family="Cairo, sans-serif" font-size="18.5" font-weight="800">${s.box2Title}</text>
-            <text x="576" y="196" text-anchor="end" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="14" font-weight="700">${s.box2Meta}</text>
-            <rect x="354" y="218" width="112" height="24" rx="12" fill="url(#goldGrad)"/>
-            <text x="410" y="235" text-anchor="middle" fill="#030406" font-family="Cairo, sans-serif" font-size="12" font-weight="900">سهل وسريع</text>
-        </svg>`;
-        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
-
-    const GUIDE_SLIDES = [
-        {
-            title: "1. جدولان مستقلان للبشرة والحلاقة",
-            desc: "مواعيد وكرسي تنظيف البشرة مستقلة تماماً عن مواعيد الحلاقة الأساسية: يمكنك حجز تنظيف البشرة ثم الحلاقة بنفس اليوم، أو العكس، أو حجز أحدهما فقط بسهولة.",
-            image: createGuideIllustrationDataUrl(0)
-        },
-        {
-            title: "2. متجر المنتجات وتوفرها",
-            desc: "تصفح منتجات الشعر واللحية والبشرة والزيوت، مع ظهور حالة التوفر فوراً وإمكانية اختيار استلام من الصالون أو توصيل.",
-            image: createGuideIllustrationDataUrl(1)
-        },
-        {
-            title: "3. «حجوزاتي» و«الدفع عبر شام كاش»",
-            desc: "من «حجوزاتي» يمكنك تعديل وقت موعدك أو إلغاؤه مباشرة، ومن «الدفع» يمكنك مسح باركود شام كاش أو نسخ الحساب وربط إشعار التحويل بحجزك.",
-            image: createGuideIllustrationDataUrl(2)
-        },
-        {
-            title: "4. زر «تثبيت التطبيق» ودليل الآيفون",
-            desc: "اضغط زر «📲 تثبيت التطبيق» في الأعلى لإضافة التطبيق إلى شاشتك الرئيسية؛ وعلى أجهزة الآيفون تفتح نافذة خاصة بخطوات Safari.",
-            image: createGuideIllustrationDataUrl(3)
-        },
-        {
-            title: "5. التحديث التلقائي مع كل تعديل",
-            desc: "كل ما نضيف ميزة أو تعديل جديد ويتم رفع نسخة الدليل، يظهر لك الدليل تلقائياً عند دخولك، ويمكنك فتحه بأي وقت عبر زر «📖 دليل التطبيق».",
-            image: createGuideIllustrationDataUrl(4)
-        }
-    ];
-
-    let currentGuideSlideIndex = 0;
-
-    function renderGuideSlide() {
-        const slide = GUIDE_SLIDES[currentGuideSlideIndex] || GUIDE_SLIDES[0];
-        const total = GUIDE_SLIDES.length;
-        const isLast = currentGuideSlideIndex === total - 1;
-
-        const badge = document.getElementById("guideVersionBadge");
-        if (badge) badge.textContent = `الإصدار ${APP_GUIDE_VERSION}`;
-
-        const counter = document.getElementById("guideSlideCounter");
-        if (counter) counter.textContent = `${currentGuideSlideIndex + 1} / ${total}`;
-
-        const imgEl = document.getElementById("guideSlideImage");
-        if (imgEl) {
-            imgEl.src = slide.image;
-            imgEl.alt = slide.title;
-        }
-
-        const titleEl = document.getElementById("guideSlideTitle");
-        if (titleEl) titleEl.textContent = slide.title;
-
-        const descEl = document.getElementById("guideSlideDesc");
-        if (descEl) descEl.textContent = slide.desc;
-
-        const dotsRow = document.getElementById("guideDotsRow");
-        if (dotsRow) {
-            dotsRow.innerHTML = GUIDE_SLIDES.map((_, idx) =>
-                `<button type="button" class="guide-dot ${idx === currentGuideSlideIndex ? "active" : ""}" aria-label="الخطوة ${idx + 1}" onclick="goToGuideSlide(${idx})"></button>`
-            ).join("");
-        }
-
-        const navRow = document.getElementById("guideNavRow");
-        const prevBtn = document.getElementById("guidePrevBtn");
-        const nextBtn = document.getElementById("guideNextBtn");
-
-        if (prevBtn) {
-            prevBtn.style.display = currentGuideSlideIndex === 0 ? "none" : "inline-flex";
-        }
-        if (navRow) {
-            navRow.classList.toggle("single-btn", currentGuideSlideIndex === 0);
-        }
-        if (nextBtn) {
-            nextBtn.innerHTML = isLast ? "<span>ابدأ الآن ✨</span>" : "<span>التالي ←</span>";
-        }
-    }
-
-    window.goToGuideSlide = function(idx) {
-        if (idx < 0 || idx >= GUIDE_SLIDES.length) return;
-        currentGuideSlideIndex = idx;
-        renderGuideSlide();
-    };
-
-    window.nextGuideSlide = function() {
-        if (currentGuideSlideIndex < GUIDE_SLIDES.length - 1) {
-            currentGuideSlideIndex += 1;
-            renderGuideSlide();
-        } else {
-            dismissWelcomeGuideModal();
-        }
-    };
-
-    window.prevGuideSlide = function() {
-        if (currentGuideSlideIndex > 0) {
-            currentGuideSlideIndex -= 1;
-            renderGuideSlide();
-        }
-    };
-
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
         const isAppleTouch = /iphone|ipad|ipod/i.test(ua);
@@ -2553,8 +2286,6 @@
         if (!modal) return;
         const seenVersion = localStorage.getItem("picasso_seen_guide_version");
         if (forceShow || seenVersion !== APP_GUIDE_VERSION) {
-            currentGuideSlideIndex = 0;
-            renderGuideSlide();
             modal.classList.add("active");
         }
     };
