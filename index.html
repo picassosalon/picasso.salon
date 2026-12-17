@@ -227,8 +227,36 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 10px;
+        }
+
+        .top-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-chip-btn {
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: rgba(12, 15, 22, 0.94);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .guide-chip-btn:hover {
+            background: rgba(234, 179, 8, 0.14);
         }
 
         .admin-btn {
@@ -272,7 +300,7 @@
 
         .install-app-btn {
             height: 38px;
-            padding: 0 15px;
+            padding: 0 14px;
             border-radius: 999px;
             background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
             border: 1px solid rgba(254, 240, 138, 0.85);
@@ -803,7 +831,6 @@
 
         .qty-val { font-weight: 800; font-size: 1rem; }
 
-        /* صفحات الزبون الكاملة: حجوزاتي & الدفع (شام كاش) */
         .full-subpage-header {
             display: flex;
             align-items: center;
@@ -994,7 +1021,6 @@
             text-align: center;
         }
 
-        /* الشريط السفلي الكلاسيكي المتصل بعرض الشاشة */
         .bottom-nav-bar {
             position: fixed;
             bottom: 0;
@@ -1064,7 +1090,6 @@
             display: block;
         }
 
-        /* لوحة الإدارة صفحة كاملة */
         #adminFullView {
             display: none;
         }
@@ -1195,7 +1220,7 @@
             box-shadow: var(--gold-glow);
             border-radius: 20px;
             width: 100%;
-            max-width: 440px;
+            max-width: 450px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
@@ -1233,6 +1258,57 @@
             border-radius: 10px;
             cursor: pointer;
             font-size: 1.1rem;
+        }
+
+        .guide-step-item {
+            background: rgba(10, 12, 18, 0.95);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            border-radius: 14px;
+            padding: 11px 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .guide-step-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #030406;
+            font-weight: 900;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .guide-step-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            margin-bottom: 2px;
+        }
+
+        .guide-step-desc {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .guide-version-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            border-radius: 999px;
+            padding: 2px 10px;
+            margin-bottom: 12px;
         }
 
         .ticket-card {
@@ -1326,9 +1402,15 @@
                     <span class="admin-alert-dot" id="adminGearAlertDot"></span>
                 </button>
 
-                <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
-                    <span>📲 تثبيت التطبيق</span>
-                </button>
+                <div class="top-right-actions">
+                    <button type="button" class="guide-chip-btn" onclick="openWelcomeGuideModal(true)" title="دليل استخدام التطبيق">
+                        <span>📖 دليل التطبيق</span>
+                    </button>
+
+                    <button type="button" class="install-app-btn sparkle-host" id="installAppBtn" onclick="triggerPwaInstall()">
+                        <span>📲 تثبيت التطبيق</span>
+                    </button>
+                </div>
             </div>
 
             <div class="logo-badge sparkle-host">
@@ -1538,7 +1620,7 @@
         </div>
     </div>
 
-    <!-- الصفحة 2: حجوزاتي (صفحة كاملة خاصة بجهاز الزبون فقط) -->
+    <!-- الصفحة 2: حجوزاتي -->
     <div id="myBookingsFullView" style="display: none;">
         <div class="full-subpage-header">
             <button type="button" class="subpage-back-btn" onclick="switchBottomPage('home')">→ الرئيسية</button>
@@ -1796,6 +1878,104 @@
     </button>
 </nav>
 
+<!-- نافذة الدليل الإرشادي الشامل للتطبيق (تظهر تلقائياً عند دخول نسخة جديدة أو لأول مرة) -->
+<div class="modal-overlay" id="welcomeGuideModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span class="modal-title">
+                <span class="modal-title-icon">📖</span>
+                <span>دليل استخدام Picasso</span>
+            </span>
+            <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
+        </div>
+
+        <div style="text-align: center;">
+            <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.2 • أحدث المزايا</span>
+        </div>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">1</div>
+            <div>
+                <div class="guide-step-title">حجز موعد واختيار الخدمات</div>
+                <div class="guide-step-desc">من تبويب <strong>«حجز موعد»</strong> اختر خدمة أو أكثر، وحدد اليوم والوقت المناسب (يُحسب الوقت والمدّة تلقائياً ويُقفل الوقت غير المتاح)، ثم أدخل اسمك ورقم موبايلك وأكد حجزك.</div>
+            </div>
+        </div>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">2</div>
+            <div>
+                <div class="guide-step-title">متجر منتجات العناية</div>
+                <div class="guide-step-desc">انتقل إلى <strong>«المنتجات»</strong> لتصفح منتجات الشعر واللحية والبشرة والزيوت، أضف الكميات المطلوبة، وأرسل طلبك بسهولة.</div>
+            </div>
+        </div>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">3</div>
+            <div>
+                <div class="guide-step-title">الشريط السفلي: الرئيسية • حجوزاتي • الدفع</div>
+                <div class="guide-step-desc"><strong>الرئيسية:</strong> للحجز والمنتجات. <strong>حجوزاتي:</strong> لمتابعة مواعيدك المسجلة على جهازك أو إلغائها أو إرسالها للواتساب. <strong>الدفع:</strong> لمسح باركود شام كاش أو نسخ الحساب وإرسال إشعار التحويل.</div>
+            </div>
+        </div>
+
+        <div class="guide-step-item" style="margin-bottom: 14px;">
+            <div class="guide-step-badge">4</div>
+            <div>
+                <div class="guide-step-title">تثبيت التطبيق على جهازك</div>
+                <div class="guide-step-desc">اضغط زر <strong>«📲 تثبيت التطبيق»</strong> بالأعلى لإضافة أيقونة الصالون إلى شاشتك الرئيسية والدخول السريع في أي وقت.</div>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-gold sparkle-host" onclick="dismissWelcomeGuideModal()">
+            <span>فهمت، ابدأ الآن ✨</span>
+        </button>
+    </div>
+</div>
+
+<!-- نافذة إرشادية خاصة بهواتف الآيفون فقط عند الضغط على تثبيت التطبيق -->
+<div class="modal-overlay" id="iosInstallModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span class="modal-title">
+                <span class="modal-title-icon"></span>
+                <span>تثبيت التطبيق على الآيفون</span>
+            </span>
+            <button type="button" class="close-btn" onclick="closeIosInstallModal()">✕</button>
+        </div>
+
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+            نظراً لأن نظام iOS يثبّت التطبيقات عبر متصفح <strong>Safari</strong>، اتبع هذه الخطوات البسيطة:
+        </p>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">1</div>
+            <div>
+                <div class="guide-step-title">افتح زر المشاركة (Share) في Safari</div>
+                <div class="guide-step-desc">اضغط على أيقونة المشاركة (مربع يخرج منه سهم للأعلى ⬆️) أسفل أو أعلى شاشة Safari.</div>
+            </div>
+        </div>
+
+        <div class="guide-step-item">
+            <div class="guide-step-badge">2</div>
+            <div>
+                <div class="guide-step-title">اختر «إضافة إلى الشاشة الرئيسية»</div>
+                <div class="guide-step-desc">اسحب القائمة للأسفل واضغط على <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</div>
+            </div>
+        </div>
+
+        <div class="guide-step-item" style="margin-bottom: 14px;">
+            <div class="guide-step-badge">3</div>
+            <div>
+                <div class="guide-step-title">اضغط «إضافة» (Add)</div>
+                <div class="guide-step-desc">ستظهر أيقونة <strong>Picasso</strong> مباشرة على شاشة الآيفون كتطبيق مستقل.</div>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-gold sparkle-host" onclick="closeIosInstallModal()">
+            <span>حسناً، فهمت</span>
+        </button>
+    </div>
+</div>
+
 <div class="modal-overlay" id="ticketModal">
     <div class="modal-box">
         <div class="modal-header">
@@ -1916,6 +2096,45 @@
 <div class="toast" id="toast"></div>
 
 <script>
+    const APP_GUIDE_VERSION = "1.2";
+
+    function isIosDevice() {
+        const ua = window.navigator.userAgent || "";
+        const isAppleTouch = /iphone|ipad|ipod/i.test(ua);
+        const isIpadDesktopMode = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+        return isAppleTouch || isIpadDesktopMode;
+    }
+
+    window.openWelcomeGuideModal = function(forceShow = false) {
+        const modal = document.getElementById("welcomeGuideModal");
+        if (!modal) return;
+        const badge = document.getElementById("guideVersionBadge");
+        if (badge) {
+            badge.textContent = `الإصدار ${APP_GUIDE_VERSION} • دليل الأزرار والمزايا`;
+        }
+        const seenVersion = localStorage.getItem("picasso_seen_guide_version");
+        if (forceShow || seenVersion !== APP_GUIDE_VERSION) {
+            modal.classList.add("active");
+        }
+    };
+
+    window.dismissWelcomeGuideModal = function() {
+        localStorage.setItem("picasso_seen_guide_version", APP_GUIDE_VERSION);
+        const modal = document.getElementById("welcomeGuideModal");
+        if (modal) modal.classList.remove("active");
+    };
+
+    window.openIosInstallModal = function() {
+        if (!isIosDevice()) return;
+        const modal = document.getElementById("iosInstallModal");
+        if (modal) modal.classList.add("active");
+    };
+
+    window.closeIosInstallModal = function() {
+        const modal = document.getElementById("iosInstallModal");
+        if (modal) modal.classList.remove("active");
+    };
+
     (function setupPwaManifest() {
         const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
@@ -1986,6 +2205,11 @@
             return;
         }
 
+        if (isIosDevice()) {
+            openIosInstallModal();
+            return;
+        }
+
         if (deferredInstallPrompt) {
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
@@ -1997,12 +2221,7 @@
             return;
         }
 
-        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        if (isIos) {
-            notify("📲 في Safari اضغط زر المشاركة (⬆️) ثم اختر «إضافة إلى الشاشة الرئيسية»");
-        } else {
-            notify("📲 افتح قائمة المتصفح (⋮) واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»");
-        }
+        notify("📲 افتح قائمة المتصفح (⋮) واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»");
     };
 
     refreshInstallButtonState();
@@ -3723,6 +3942,7 @@
     initDates();
     applyConfigToUI();
     initMessagingAndBanner();
+    openWelcomeGuideModal(false);
     if (isAdminFullOpen) {
         openAdminFullView(savedAdminTab);
     }
