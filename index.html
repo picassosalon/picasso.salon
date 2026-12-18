@@ -1012,7 +1012,7 @@
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.4</span>
+        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.5</span>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">1</div>
@@ -1181,7 +1181,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const APP_GUIDE_VERSION = "1.4";
+    const APP_GUIDE_VERSION = "1.5";
 
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -1297,8 +1297,13 @@
 
     function openExternalWhatsapp(text) {
         const url = `https://wa.me/${window.__picassoWaNumber || "963947374842"}?text=${encodeURIComponent(text)}`;
-        const opened = window.open(url, "_blank", "noopener,noreferrer");
-        if (!opened) window.location.href = url;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
     }
 
     refreshInstallButtonState();
@@ -1532,8 +1537,8 @@
     let activeBottomPage = "home";
     let isAdminFullOpen = sessionStorage.getItem("picasso_admin_open") === "1";
     let savedAdminTab = sessionStorage.getItem("picasso_admin_tab") || "config";
-    let seenAdminItemsCount = Number(localStorage.getItem("picasso_seen_admin_items") || "0");
 
+    let seenCounts = JSON.parse(localStorage.getItem("picasso_seen_counts") || '{"bookings":0,"orders":0,"payments":0}');
     let myLocalBookings = JSON.parse(localStorage.getItem("picasso_device_bookings") || "[]");
     if (!Array.isArray(myLocalBookings)) myLocalBookings = [];
     let hasUnreadMyBookingsBadge = localStorage.getItem("picasso_my_bookings_unread") === "1";
@@ -1608,7 +1613,11 @@
         for (const localItem of myLocalBookings) {
             const liveItem = liveMap.get(localItem.id);
             if (!liveItem) {
-                statusChanged = true;
+                if (allBookings.length > 0) {
+                    statusChanged = true;
+                    continue;
+                }
+                nextList.push(localItem);
                 continue;
             }
             if (liveItem.status && liveItem.status !== localItem.status) statusChanged = true;
@@ -1638,17 +1647,25 @@
 
     function getShamcashAccount() { return String(appConfig.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT).trim() || SHAMCASH_ACCOUNT_DEFAULT; }
 
-    function getTotalIncomingCount() { return allBookings.length + allProductOrders.length + allShamcashPayments.length; }
+    function hasUnseenAdminItems() {
+        return (
+            allBookings.length > (seenCounts.bookings || 0) ||
+            allProductOrders.length > (seenCounts.orders || 0) ||
+            allShamcashPayments.length > (seenCounts.payments || 0)
+        );
+    }
 
     function syncAdminGearAlertDot() {
         const dotEl = document.getElementById("adminGearAlertDot");
         if (!dotEl) return;
-        dotEl.classList.toggle("show", !isAdminFullOpen && getTotalIncomingCount() > seenAdminItemsCount);
+        dotEl.classList.toggle("show", !isAdminFullOpen && hasUnseenAdminItems());
     }
 
-    function markAdminItemsAsSeen() {
-        seenAdminItemsCount = getTotalIncomingCount();
-        localStorage.setItem("picasso_seen_admin_items", String(seenAdminItemsCount));
+    function markAdminSectionSeen(section) {
+        if (section === "bookings") seenCounts.bookings = allBookings.length;
+        else if (section === "orders") seenCounts.orders = allProductOrders.length;
+        else if (section === "payments") seenCounts.payments = allShamcashPayments.length;
+        localStorage.setItem("picasso_seen_counts", JSON.stringify(seenCounts));
         syncAdminGearAlertDot();
     }
 
@@ -1708,7 +1725,7 @@
     onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         bookingsSnapshotReady = true;
-        if (isAdminFullOpen) markAdminItemsAsSeen(); else syncAdminGearAlertDot();
+        if (isAdminFullOpen && savedAdminTab === "bookings") markAdminSectionSeen("bookings"); else syncAdminGearAlertDot();
         syncMyLocalBookingsWithFirestore();
         renderTimes();
         renderAdminBookings();
@@ -1716,13 +1733,13 @@
 
     onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allProductOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (isAdminFullOpen) markAdminItemsAsSeen(); else syncAdminGearAlertDot();
+        if (isAdminFullOpen && savedAdminTab === "orders") markAdminSectionSeen("orders"); else syncAdminGearAlertDot();
         renderAdminOrders();
     }, () => {});
 
     onSnapshot(query(paymentsColRef, orderBy("createdAt", "desc")), (snapshot) => {
         allShamcashPayments = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (isAdminFullOpen) markAdminItemsAsSeen(); else syncAdminGearAlertDot();
+        if (isAdminFullOpen && savedAdminTab === "payments") markAdminSectionSeen("payments"); else syncAdminGearAlertDot();
         renderAdminPayments();
     }, () => {});
 
@@ -1886,24 +1903,34 @@
         `).join("");
     }
 
-    window.handleShamcashQrUpload = function(event) {
-        const file = event.target.files[0];
-        if (!file) return;
+    function resizeImageToBase64(file, maxDim, quality, onSuccess) {
+        if (!file || !file.type.startsWith("image/")) {
+            return showToast("⚠️ يرجى اختيار ملف صورة صالح");
+        }
         const reader = new FileReader();
+        reader.onerror = () => showToast("❌ تعذر قراءة ملف الصورة");
         reader.onload = function(e) {
             const img = new Image();
+            img.onerror = () => showToast("❌ الصورة غير صالحة أو تالفة");
             img.onload = function() {
+                if (!img.width || !img.height) return showToast("❌ أبعاد الصورة غير صالحة");
                 const canvas = document.createElement("canvas");
-                const scale = Math.min(1, 512 / img.width);
-                canvas.width = img.width * scale;
-                canvas.height = img.height * scale;
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
                 canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                uploadedShamcashQrBase64 = canvas.toDataURL("image/jpeg", 0.75);
-                showToast("🖼️ تم تجهيز باركود شام كاش بنجاح");
+                onSuccess(canvas.toDataURL("image/jpeg", quality));
             };
             img.src = e.target.result;
         };
         reader.readAsDataURL(file);
+    }
+
+    window.handleShamcashQrUpload = function(event) {
+        resizeImageToBase64(event.target.files[0], 512, 0.75, (dataUrl) => {
+            uploadedShamcashQrBase64 = dataUrl;
+            showToast("🖼️ تم تجهيز باركود شام كاش بنجاح");
+        });
     };
 
     function getServiceIconSvg(type) {
@@ -1915,7 +1942,7 @@
     }
 
     function getProductGoldIconSvg(cat) {
-        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
+        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
         if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
         if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
         return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
@@ -2288,7 +2315,6 @@
     function openAdminFullView(initialTab = "config") {
         isAdminFullOpen = true;
         sessionStorage.setItem("picasso_admin_open", "1");
-        markAdminItemsAsSeen();
         document.body.classList.add("admin-mode-active");
         document.getElementById("customerBottomNav").style.display = "none";
         document.getElementById("publicStorefrontView").style.display = "none";
@@ -2315,7 +2341,7 @@
     window.closeAdminFullView = function() {
         isAdminFullOpen = false;
         sessionStorage.setItem("picasso_admin_open", "0");
-        markAdminItemsAsSeen();
+        syncAdminGearAlertDot();
         switchBottomPage(activeBottomPage || "home");
     };
 
@@ -2329,6 +2355,9 @@
             document.getElementById(`admin${cap}Tab`).style.display = activeTab === t ? "block" : "none";
             document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
         });
+        if (activeTab === "bookings" || activeTab === "orders" || activeTab === "payments") {
+            markAdminSectionSeen(activeTab);
+        }
     };
 
     function renderAdminBookings() {
@@ -2408,22 +2437,10 @@
     };
 
     window.handleProductImageUpload = function(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                const canvas = document.createElement("canvas");
-                const scale = Math.min(1, 512 / img.width);
-                canvas.width = img.width * scale; canvas.height = img.height * scale;
-                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-                uploadedProductBase64 = canvas.toDataURL("image/jpeg", 0.72);
-                showToast("🖼️ تم تجهيز الصورة بنجاح");
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+        resizeImageToBase64(event.target.files[0], 512, 0.72, (dataUrl) => {
+            uploadedProductBase64 = dataUrl;
+            showToast("🖼️ تم تجهيز الصورة بنجاح");
+        });
     };
 
     window.saveProductItem = async function() {
@@ -2502,24 +2519,38 @@
     function renderAdminServicesList() {
         const list = document.getElementById("adminServicesList");
         list.innerHTML = "";
-        appConfig.services.forEach((srv, idx) => {
+        appConfig.services.forEach(srv => {
             const row = document.createElement("div");
             row.className = "admin-service-row";
-            row.innerHTML = `<input type="text" value="${escapeAttr(srv.name)}" data-idx="${idx}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" data-idx="${idx}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" data-idx="${idx}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>`;
+            row.innerHTML = `<input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>`;
             list.appendChild(row);
         });
     }
 
-    window.addAdminServiceRow = function() { appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" }); renderAdminServicesList(); };
-    window.removeAdminServiceRow = function(idx) { appConfig.services.splice(idx, 1); renderAdminServicesList(); };
+    window.addAdminServiceRow = function() {
+        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" });
+        renderAdminServicesList();
+    };
+
+    window.removeAdminServiceRow = function(serviceId) {
+        appConfig.services = appConfig.services.filter(s => s.id !== serviceId);
+        renderAdminServicesList();
+    };
 
     window.saveAdminSettings = async function() {
         const nextServices = appConfig.services.map(s => ({ ...s }));
-        document.querySelectorAll("#adminServicesList input").forEach(inp => {
-            const idx = Number(inp.dataset.idx);
+        const serviceMap = new Map(nextServices.map(s => [s.id, s]));
+
+        document.querySelectorAll("#adminServicesList input[data-service-id]").forEach(inp => {
+            const item = serviceMap.get(inp.dataset.serviceId);
             const field = inp.dataset.field;
-            if (nextServices[idx]) nextServices[idx][field] = field === "name" ? inp.value.trim() : Number(inp.value) || 0;
+            if (!item) return;
+            item[field] = field === "name" ? inp.value.trim() : Math.max(0, Number(inp.value) || 0);
         });
+
+        const cleanedServices = nextServices.filter(s => s.name.length > 0);
+        if (!cleanedServices.length) return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
+
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
         const shamcashAccountVal = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
         const shamcashQrUrlVal = document.getElementById("editShamcashQrUrl").value.trim();
@@ -2527,7 +2558,7 @@
 
         const updated = {
             ...appConfig,
-            services: nextServices,
+            services: cleanedServices,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
