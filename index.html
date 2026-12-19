@@ -310,6 +310,7 @@
         .section-title { font-size: 1.12rem; font-weight: 800; }
 
         .services-list { display: flex; flex-direction: column; gap: 12px; }
+        .service-group-wrap { display: flex; flex-direction: column; gap: 8px; }
         .service-card { background: linear-gradient(90deg, rgba(9, 11, 16, 0.96), rgba(20, 17, 10, 0.9)); border: 1px solid var(--border-gold); border-radius: 20px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: all 0.2s ease; }
         .service-card.selected { border-color: var(--gold-bright); background: linear-gradient(90deg, rgba(16, 19, 25, 0.98), rgba(38, 31, 9, 0.65)); box-shadow: var(--gold-glow); }
         .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; position: relative; z-index: 1; }
@@ -322,6 +323,42 @@
         .service-duration { color: #cbd5e1; font-weight: 600; font-size: 0.82rem; }
         .service-icon-box { width: 56px; height: 56px; border-radius: 16px; background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(7, 8, 12, 0.98) 76%); border: 1px solid var(--border-gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; }
         .service-icon-box svg { width: 28px; height: 28px; }
+
+        .service-options-drawer {
+            background: rgba(11, 14, 21, 0.96);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            margin-right: 10px;
+            margin-left: 4px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 480px) {
+            .service-options-drawer { grid-template-columns: 1fr; }
+        }
+        .service-option-chip {
+            background: rgba(5, 7, 11, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 10px 12px;
+            text-align: right;
+            cursor: pointer;
+            transition: 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .service-option-chip:hover { border-color: var(--border-gold); }
+        .service-option-chip.selected {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(234, 179, 8, 0.08));
+            border-color: var(--gold-bright);
+            box-shadow: var(--gold-glow);
+        }
+        .service-option-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
+        .service-option-price { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
 
         .dates-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
         .dates-scroll::-webkit-scrollbar { display: none; }
@@ -437,6 +474,10 @@
         .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
         .admin-service-row { display: grid; grid-template-columns: 1fr 105px 85px 38px; gap: 8px; align-items: center; margin-bottom: 10px; }
         .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.88rem; width: 100%; }
+        .admin-suboptions-editor { background: rgba(5, 7, 11, 0.92); border: 1px dashed rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .admin-suboption-row { display: grid; grid-template-columns: 1fr 125px; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .admin-suboption-row:last-child { margin-bottom: 0; }
+        .admin-suboption-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.86rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
         .admin-product-thumb { width: 68px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
         .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; height: 38px; padding: 0 11px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
@@ -607,7 +648,7 @@
                         <span>اختر الخدمة المطلوبة</span>
                         <span class="crown-icon">👑</span>
                     </div>
-                    <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة</div>
+                    <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة، والضغط على الصبغة أو التسبيل يفتح خياراتها</div>
                 </div>
                 <div class="services-list" id="servicesList"></div>
             </section>
@@ -898,7 +939,7 @@
             </div>
 
             <div class="admin-item-card">
-                <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--gold-bright);">الخدمات والأسعار والمدد</h3>
+                <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--gold-bright);">الخدمات والأسعار والمدد (مع أسعار خيارات الصبغة والتسبيل)</h3>
                 <div id="adminServicesList"></div>
                 <button type="button" class="btn btn-secondary" style="margin: 12px 0 16px; padding: 11px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
                 <button type="button" class="btn btn-gold sparkle-host" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
@@ -1010,13 +1051,13 @@
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.5</span>
+        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.6</span>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">1</div>
             <div>
                 <div class="guide-step-title">حجز موعد</div>
-                <div class="guide-step-desc">اختر خدمة أو أكثر، وحدد اليوم والوقت المناسب. يتم حساب المدة تلقائياً وقفل الأوقات غير المتاحة قبل نهاية الدوام.</div>
+                <div class="guide-step-desc">اختر خدمة أو أكثر، وحدد اليوم والوقت المناسب. عند اختيار «صبغة / حناء» أو «تسبيل الشعر» تظهر خياراتهما فوراً.</div>
             </div>
         </div>
 
@@ -1179,7 +1220,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const APP_GUIDE_VERSION = "1.5";
+    const APP_GUIDE_VERSION = "1.6";
 
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -1433,6 +1474,39 @@
         }
     };
 
+    const DEFAULT_SERVICES = [
+        { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
+        { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
+        { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "child" },
+        { id: "s4", name: "باقة كاملة ( شعر + ذقن + سيشوار )", price: 100000, duration: 60, icon: "crown" },
+        { id: "s_skin_steam", name: "بخار سنفرة للوجه", price: 50000, duration: 30, icon: "steam" },
+        { id: "s_skin_deep", name: "تنظيف بشرة عميق", price: 120000, duration: 120, icon: "steam" },
+        {
+            id: "s_dye",
+            name: "صبغة / حناء",
+            price: 60000,
+            duration: 45,
+            icon: "dye",
+            options: [
+                { id: "dye_hair", label: "صبغة شعر", price: 60000 },
+                { id: "dye_beard", label: "صبغة ذقن", price: 40000 },
+                { id: "dye_mustache", label: "شارب فقط", price: 25000 },
+                { id: "dye_both", label: "صبغة كامل شعر وذقن", price: 90000 }
+            ]
+        },
+        {
+            id: "s_straighten",
+            name: "تسبيل الشعر",
+            price: 150000,
+            duration: 90,
+            icon: "straighten",
+            options: [
+                { id: "str_keratin", label: "كرياتين", price: 150000 },
+                { id: "str_protein", label: "بروتين", price: 170000 }
+            ]
+        }
+    ];
+
     const DEFAULT_CONFIG = {
         shopName: "Picasso",
         shopSubtitle: "فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار",
@@ -1443,14 +1517,7 @@
         closeMondays: true,
         blockedSlots: {},
         skincareBlockedSlots: {},
-        services: [
-            { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
-            { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
-            { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "child" },
-            { id: "s4", name: "باقة كاملة ( شعر + ذقن + سيشوار )", price: 100000, duration: 60, icon: "crown" },
-            { id: "s_skin_steam", name: "بخار سنفرة للوجه", price: 50000, duration: 30, icon: "steam" },
-            { id: "s_skin_deep", name: "تنظيف بشرة عميق", price: 120000, duration: 120, icon: "steam" }
-        ],
+        services: DEFAULT_SERVICES,
         products: [
             { id: "p1", category: "hair", name: "واكس تثبيت شعر مات قوي", description: "تثبيت قوي بلمسة مطفية طبيعية وسهل الغسل.", price: 45000, image: "" },
             { id: "p2", category: "beard", name: "زيت مغذي ومنعّم للحية", description: "يرطب اللحية والجلد أسفلها ويمنحها نعومة ورائحة مميزة.", price: 55000, image: "" },
@@ -1484,6 +1551,36 @@
             return clean;
         }
         return "";
+    }
+
+    function normalizeServicesList(rawServices) {
+        const base = Array.isArray(rawServices) && rawServices.length ? cloneConfig(rawServices) : cloneConfig(DEFAULT_SERVICES);
+        const defaultsById = new Map(DEFAULT_SERVICES.map(s => [s.id, s]));
+
+        for (const defSrv of DEFAULT_SERVICES) {
+            if (defSrv.options && !base.some(s => s.id === defSrv.id)) {
+                base.push(cloneConfig(defSrv));
+            }
+        }
+
+        return base.map(srv => {
+            const defSrv = defaultsById.get(srv.id);
+            const normalized = { ...srv };
+            if (defSrv && Array.isArray(defSrv.options)) {
+                const existingOpts = Array.isArray(srv.options) ? srv.options : [];
+                const optMap = new Map(existingOpts.map(o => [o.id, o]));
+                normalized.options = defSrv.options.map(defOpt => {
+                    const found = optMap.get(defOpt.id);
+                    return {
+                        id: defOpt.id,
+                        label: (found && found.label) ? String(found.label).trim() : defOpt.label,
+                        price: found && found.price !== undefined ? Math.max(0, Number(found.price) || 0) : defOpt.price
+                    };
+                });
+                normalized.price = normalized.options[0]?.price ?? Math.max(0, Number(srv.price) || 0);
+            }
+            return normalized;
+        });
     }
 
     function parseSlotToMinutes(slotStr = "") {
@@ -1528,7 +1625,7 @@
 
     let appConfig = JSON.parse(localStorage.getItem("picasso_config_cache")) || cloneConfig(DEFAULT_CONFIG);
     if (!Array.isArray(appConfig.products)) appConfig.products = cloneConfig(DEFAULT_CONFIG.products);
-    if (!Array.isArray(appConfig.services) || !appConfig.services.length) appConfig.services = cloneConfig(DEFAULT_CONFIG.services);
+    appConfig.services = normalizeServicesList(appConfig.services);
     if (!appConfig.blockedSlots || typeof appConfig.blockedSlots !== "object") appConfig.blockedSlots = {};
     if (!appConfig.skincareBlockedSlots || typeof appConfig.skincareBlockedSlots !== "object") appConfig.skincareBlockedSlots = {};
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
@@ -1538,6 +1635,8 @@
     window.__picassoWaNumber = appConfig.whatsappNumber;
 
     let selectedServiceIds = [];
+    let selectedServiceOptions = {}; // { [serviceId]: optionId }
+    let expandedDrawerServiceIds = {}; // { [serviceId]: boolean }
     let selectedDateObj = null;
     let selectedTime = null;
     let allBookings = [];
@@ -1569,6 +1668,25 @@
 
     function getSelectedServices() {
         return appConfig.services.filter(s => selectedServiceIds.includes(s.id));
+    }
+
+    function getServiceSelectedOption(srv) {
+        if (!srv || !Array.isArray(srv.options) || !srv.options.length) return null;
+        const chosenId = selectedServiceOptions[srv.id];
+        return srv.options.find(o => o.id === chosenId) || srv.options[0];
+    }
+
+    function getServiceEffectivePrice(srv) {
+        const opt = getServiceSelectedOption(srv);
+        if (opt && selectedServiceIds.includes(srv.id)) return Number(opt.price || 0);
+        if (opt) return Number(opt.price || srv.price || 0);
+        return Number(srv.price || 0);
+    }
+
+    function getServiceDisplayLabel(srv) {
+        const opt = getServiceSelectedOption(srv);
+        if (opt && selectedServiceIds.includes(srv.id)) return `${srv.name} (${opt.label})`;
+        return srv.name;
     }
 
     function hasMixedServicesSelected() {
@@ -1751,7 +1869,7 @@
                 whatsappNumber: mergedWa,
                 shamcashAccount: data.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT,
                 shamcashQrImage: typeof data.shamcashQrImage === "string" ? data.shamcashQrImage : "",
-                services: Array.isArray(data.services) && data.services.length ? data.services : cloneConfig(DEFAULT_CONFIG.services),
+                services: normalizeServicesList(data.services),
                 products: Array.isArray(data.products) ? data.products : cloneConfig(DEFAULT_CONFIG.products),
                 blockedSlots: data.blockedSlots && typeof data.blockedSlots === "object" ? data.blockedSlots : {},
                 skincareBlockedSlots: data.skincareBlockedSlots && typeof data.skincareBlockedSlots === "object" ? data.skincareBlockedSlots : {},
@@ -1979,6 +2097,8 @@
         if (type === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
         if (type === "child") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
         if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
+        if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15.5h5"/></svg>`;
+        if (type === "straighten") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M5 19h14"/></svg>`;
         return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
@@ -1994,17 +2114,94 @@
         container.innerHTML = "";
         appConfig.services.forEach(srv => {
             const isSelected = selectedServiceIds.includes(srv.id);
+            const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
+            const isDrawerOpen = Boolean(expandedDrawerServiceIds[srv.id] || (hasOptions && isSelected));
+            const chosenOpt = getServiceSelectedOption(srv);
+            const displayPrice = getServiceEffectivePrice(srv);
+
+            const groupWrap = document.createElement("div");
+            groupWrap.className = "service-group-wrap";
+
             const card = document.createElement("div");
             card.className = `service-card sparkle-host ${isSelected ? "selected" : ""}`;
             card.onclick = () => toggleService(srv.id);
-            card.innerHTML = `<div class="service-left-check"><div class="check-circle">${isSelected ? "✓" : ""}</div><div class="service-info-col"><div class="service-name">${escapeAttr(srv.name)}</div><div class="service-meta"><span class="service-price">${Number(srv.price).toLocaleString()} ل.س</span><span class="service-duration">🕒 ${Number(srv.duration)} دقيقة</span></div></div></div><div class="service-icon-box">${getServiceIconSvg(srv.icon)}</div>`;
-            container.appendChild(card);
+
+            const subHint = hasOptions
+                ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
+                : "";
+
+            card.innerHTML = `
+                <div class="service-left-check">
+                    <div class="check-circle">${isSelected ? "✓" : ""}</div>
+                    <div class="service-info-col">
+                        <div class="service-name">${escapeAttr(srv.name)}</div>
+                        <div class="service-meta">
+                            <span class="service-price">${Number(displayPrice).toLocaleString()} ل.س</span>
+                            <span class="service-duration">🕒 ${Number(srv.duration)} دقيقة</span>
+                            ${subHint}
+                        </div>
+                    </div>
+                </div>
+                <div class="service-icon-box">${getServiceIconSvg(srv.icon)}</div>
+            `;
+            groupWrap.appendChild(card);
+
+            if (hasOptions && isDrawerOpen) {
+                const drawer = document.createElement("div");
+                drawer.className = "service-options-drawer";
+                srv.options.forEach(opt => {
+                    const isOptSelected = isSelected && chosenOpt && chosenOpt.id === opt.id;
+                    const chip = document.createElement("button");
+                    chip.type = "button";
+                    chip.className = `service-option-chip ${isOptSelected ? "selected" : ""}`;
+                    chip.onclick = (e) => {
+                        e.stopPropagation();
+                        selectServiceOption(srv.id, opt.id);
+                    };
+                    chip.innerHTML = `
+                        <span class="service-option-title">${escapeAttr(opt.label)}</span>
+                        <span class="service-option-price">${Number(opt.price || 0).toLocaleString()} ل.س</span>
+                    `;
+                    drawer.appendChild(chip);
+                });
+                groupWrap.appendChild(drawer);
+            }
+
+            container.appendChild(groupWrap);
         });
     }
 
-    function toggleService(id) {
+    function selectServiceOption(serviceId, optionId) {
         const prevSkinMode = isSkincareBookingMode();
-        selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(item => item !== id) : [...selectedServiceIds, id];
+        selectedServiceOptions[serviceId] = optionId;
+        if (!selectedServiceIds.includes(serviceId)) {
+            selectedServiceIds = [...selectedServiceIds, serviceId];
+        }
+        expandedDrawerServiceIds[serviceId] = true;
+        if (prevSkinMode !== isSkincareBookingMode()) selectedTime = null;
+        renderServices(); renderTimes(); updateBookingSummary();
+    }
+
+    function toggleService(id) {
+        const srv = appConfig.services.find(s => s.id === id);
+        const hasOptions = srv && Array.isArray(srv.options) && srv.options.length > 0;
+        const prevSkinMode = isSkincareBookingMode();
+
+        if (hasOptions) {
+            if (!selectedServiceIds.includes(id)) {
+                selectedServiceIds = [...selectedServiceIds, id];
+                if (!selectedServiceOptions[id]) selectedServiceOptions[id] = srv.options[0].id;
+                expandedDrawerServiceIds[id] = true;
+            } else if (!expandedDrawerServiceIds[id]) {
+                expandedDrawerServiceIds[id] = true;
+            } else {
+                selectedServiceIds = selectedServiceIds.filter(item => item !== id);
+                expandedDrawerServiceIds[id] = false;
+            }
+        } else {
+            selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(item => item !== id) : [...selectedServiceIds, id];
+        }
+
         if (prevSkinMode !== isSkincareBookingMode()) selectedTime = null;
         renderServices(); renderTimes(); updateBookingSummary();
     }
@@ -2091,12 +2288,12 @@
 
     function updateBookingSummary() {
         const chosen = getSelectedServices();
-        const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
+        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
         const dateIso = selectedDateObj?.iso || "";
         const span = selectedTime ? isSlotAvailableForCurrentSelection(selectedTime, dateIso) : null;
 
-        document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(s => s.name).join(" + ") : "لم يتم اختيار خدمة";
+        document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(getServiceDisplayLabel).join(" + ") : "لم يتم اختيار خدمة";
         document.getElementById("summaryDateTime").textContent = (selectedDateObj && selectedTime)
             ? `${selectedDateObj.label} • الساعة ${selectedTime}${span && span.length > 1 ? ` (يحجز: ${span.join(" - ")})` : ""}`
             : "يرجى اختيار اليوم والوقت";
@@ -2125,8 +2322,8 @@
         if (!consumedSlots) { renderTimes(); return showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة"); }
 
         const chosen = getSelectedServices();
-        const servicesNames = chosen.map(s => s.name);
-        const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
+        const servicesNames = chosen.map(getServiceDisplayLabel);
+        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
         const currentDateObj = { ...selectedDateObj };
         const currentTime = selectedTime;
 
@@ -2236,8 +2433,8 @@
         if (!selectedServiceIds.length || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
         const span = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso) || [selectedTime];
         const chosen = getSelectedServices();
-        const total = chosen.reduce((sum, s) => sum + Number(s.price), 0);
-        navigator.clipboard.writeText(buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(s => s.name), total, span)).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
+        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
+        navigator.clipboard.writeText(buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(getServiceDisplayLabel), total, span)).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
     };
 
     function openTicketModal(t) {
@@ -2575,10 +2772,33 @@
         const list = document.getElementById("adminServicesList");
         list.innerHTML = "";
         appConfig.services.forEach(srv => {
+            const block = document.createElement("div");
+            block.style.marginBottom = "12px";
+
             const row = document.createElement("div");
             row.className = "admin-service-row";
-            row.innerHTML = `<input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة"><input type="number" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر"><input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>`;
-            list.appendChild(row);
+            row.style.marginBottom = Array.isArray(srv.options) && srv.options.length ? "6px" : "10px";
+            row.innerHTML = `
+                <input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة">
+                <input type="number" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر الافتراضي">
+                <input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق">
+                <button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>
+            `;
+            block.appendChild(row);
+
+            if (Array.isArray(srv.options) && srv.options.length) {
+                const subEditor = document.createElement("div");
+                subEditor.className = "admin-suboptions-editor";
+                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}):</div>` + srv.options.map(opt => `
+                    <div class="admin-suboption-row">
+                        <input type="text" value="${escapeAttr(opt.label)}" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="label" placeholder="اسم الخيار">
+                        <input type="number" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر (ل.س)">
+                    </div>
+                `).join("");
+                block.appendChild(subEditor);
+            }
+
+            list.appendChild(block);
         });
     }
 
@@ -2594,17 +2814,34 @@
     };
 
     window.saveAdminSettings = async function() {
-        const nextServices = appConfig.services.map(s => ({ ...s }));
+        const nextServices = appConfig.services.map(s => ({
+            ...s,
+            options: Array.isArray(s.options) ? s.options.map(o => ({ ...o })) : undefined
+        }));
         const serviceMap = new Map(nextServices.map(s => [s.id, s]));
 
-        document.querySelectorAll("#adminServicesList input[data-service-id]").forEach(inp => {
+        document.querySelectorAll("#adminServicesList input[data-service-id][data-field]").forEach(inp => {
             const item = serviceMap.get(inp.dataset.serviceId);
             const field = inp.dataset.field;
             if (!item) return;
             item[field] = field === "name" ? inp.value.trim() : Math.max(0, Number(inp.value) || 0);
         });
 
-        const cleanedServices = nextServices.filter(s => s.name.length > 0);
+        document.querySelectorAll("#adminServicesList input[data-service-id][data-option-id]").forEach(inp => {
+            const item = serviceMap.get(inp.dataset.serviceId);
+            if (!item || !Array.isArray(item.options)) return;
+            const opt = item.options.find(o => o.id === inp.dataset.optionId);
+            if (!opt) return;
+            const field = inp.dataset.optField;
+            opt[field] = field === "label" ? (inp.value.trim() || opt.label) : Math.max(0, Number(inp.value) || 0);
+        });
+
+        const cleanedServices = nextServices.filter(s => s.name.length > 0).map(s => {
+            if (Array.isArray(s.options) && s.options.length) {
+                s.price = Number(s.options[0].price || s.price || 0);
+            }
+            return s;
+        });
         if (!cleanedServices.length) return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
 
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
