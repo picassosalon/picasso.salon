@@ -1690,6 +1690,61 @@
     let myShamcashPayments = JSON.parse(localStorage.getItem("picasso_shamcash_payments") || "[]");
     if (!Array.isArray(myShamcashPayments)) myShamcashPayments = [];
 
+    const CUSTOMER_PROFILE_KEY = "picasso_customer_profile";
+    function loadCustomerProfile() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(CUSTOMER_PROFILE_KEY) || "null");
+            return raw && typeof raw === "object"
+                ? { name: String(raw.name || "").trim(), phone: String(raw.phone || "").trim() }
+                : { name: "", phone: "" };
+        } catch (e) {
+            return { name: "", phone: "" };
+        }
+    }
+    function saveCustomerProfile(name, phone) {
+        const cleanName = String(name || "").trim();
+        const cleanPhone = String(phone || "").trim();
+        const prev = loadCustomerProfile();
+        const next = {
+            name: cleanName || prev.name,
+            phone: cleanPhone || prev.phone
+        };
+        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(next));
+        applySavedCustomerProfileToInputs();
+    }
+    function applySavedCustomerProfileToInputs() {
+        const profile = loadCustomerProfile();
+        const pairs = [
+            ["customerName", "customerPhone"],
+            ["orderCustomerName", "orderCustomerPhone"]
+        ];
+        pairs.forEach(([nameId, phoneId]) => {
+            const nameEl = document.getElementById(nameId);
+            const phoneEl = document.getElementById(phoneId);
+            if (nameEl && !nameEl.value.trim() && profile.name) nameEl.value = profile.name;
+            if (phoneEl && !phoneEl.value.trim() && profile.phone) phoneEl.value = profile.phone;
+        });
+        const payNameEl = document.getElementById("payCustomerName");
+        if (payNameEl && !payNameEl.value.trim() && profile.name) payNameEl.value = profile.name;
+    }
+    function bindCustomerProfileAutoSave() {
+        const fields = [
+            ["customerName", "customerPhone"],
+            ["orderCustomerName", "orderCustomerPhone"]
+        ];
+        fields.forEach(([nameId, phoneId]) => {
+            const nameEl = document.getElementById(nameId);
+            const phoneEl = document.getElementById(phoneId);
+            const sync = () => saveCustomerProfile(nameEl?.value || "", phoneEl?.value || "");
+            nameEl?.addEventListener("change", sync);
+            phoneEl?.addEventListener("change", sync);
+        });
+        const payNameEl = document.getElementById("payCustomerName");
+        payNameEl?.addEventListener("change", () => {
+            if (payNameEl.value.trim()) saveCustomerProfile(payNameEl.value.trim(), "");
+        });
+    }
+
     const configDocRef = doc(db, "settings", "picasso_config");
     const bookingsColRef = collection(db, "bookings");
     const ordersColRef = collection(db, "product_orders");
@@ -1885,6 +1940,7 @@
         document.getElementById("navMyBookingsBtn").classList.toggle("active", pageName === "myBookings");
         document.getElementById("navPaymentBtn").classList.toggle("active", pageName === "payment");
 
+        applySavedCustomerProfileToInputs();
         if (pageName === "myBookings") { setMyBookingsUnread(false); renderCustomerMyBookings(); }
         else if (pageName === "payment") { renderShamcashPaymentPage(); }
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1897,6 +1953,7 @@
         document.getElementById("productsView").style.display = isBooking ? "none" : "block";
         document.getElementById("modeBookingBtn").classList.toggle("active", isBooking);
         document.getElementById("modeProductsBtn").classList.toggle("active", !isBooking);
+        applySavedCustomerProfileToInputs();
         if (!isBooking) { renderProducts(); updateCartSummary(); }
     };
 
@@ -1959,6 +2016,7 @@
         renderProducts();
         updateCartSummary();
         renderAdminProductsList();
+        applySavedCustomerProfileToInputs();
         if (activeBottomPage === "payment") renderShamcashPaymentPage();
     }
 
@@ -1974,6 +2032,8 @@
                 ? `<img src="${escapeAttr(safeQr)}" alt="باركود شام كاش">`
                 : `<div class="qr-placeholder-note">لم يتم رفع صورة باركود بعد.<br>انسخ رقم الحساب أدناه للتحويل.</div>`;
         }
+
+        applySavedCustomerProfileToInputs();
 
         const linkedWrap = document.getElementById("linkedBookingSelectWrap");
         const linkedSel = document.getElementById("payLinkedBookingSelect");
@@ -2036,6 +2096,8 @@
         const { msg, name, amount, refNote, linkedBooking } = buildShamcashMessageText();
         if (!name) return showToast("⚠️ يرجى إدخال اسم المرسل");
         if (!amount || amount <= 0) return showToast("⚠️ يرجى إدخال المبلغ المحوّل");
+
+        saveCustomerProfile(name, "");
 
         const record = {
             account: getShamcashAccount(),
@@ -2359,6 +2421,8 @@
         if (!selectedDateObj || !selectedTime) return showToast("⚠️ يرجى اختيار اليوم والساعة المناسبة");
         if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
+        saveCustomerProfile(name, phone);
+
         const skinMode = isSkincareBookingMode();
         const totalDurationMins = getSelectedTotalDuration();
         const consumedSlots = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso);
@@ -2402,9 +2466,8 @@
             lastConfirmedTicket = { shopName: appConfig.shopName, customerName: name, dateIso: currentDateObj.iso, dateLabel: currentDateObj.label, time: displayTime, services: servicesNames.join(" + "), totalText: totals.text, text: waText };
             openTicketModal(lastConfirmedTicket);
 
-            document.getElementById("customerName").value = "";
-            document.getElementById("customerPhone").value = "";
             document.getElementById("customerNotes").value = "";
+            applySavedCustomerProfileToInputs();
             selectedTime = null;
             renderTimes(); updateBookingSummary();
         } catch (e) {
@@ -2470,8 +2533,7 @@
         const b = myLocalBookings.find(i => i.id === id);
         switchBottomPage("home"); switchMainMode("booking");
         if (b) {
-            document.getElementById("customerName").value = b.customerName || "";
-            document.getElementById("customerPhone").value = b.customerPhone || "";
+            saveCustomerProfile(b.customerName || "", b.customerPhone || "");
             if (b.notes) document.getElementById("customerNotes").value = b.notes;
         }
         showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
@@ -2578,6 +2640,8 @@
         if (!entries.length) return showToast("⚠️ يرجى إضافة منتج واحد على الأقل للطلب");
         if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
+        saveCustomerProfile(name, phone);
+
         let total = 0;
         const itemsSummary = entries.map(({ prod, qty }) => { total += Number(prod.price) * qty; return `${prod.name} × ${qty}`; });
         const lines = entries.map(({ prod, qty }) => `• ${prod.name} (الكمية: ${qty}) = ${(Number(prod.price) * qty).toLocaleString()} ل.س`).join("\n");
@@ -2591,9 +2655,8 @@
             lastConfirmedOrderTicket = { shopName: appConfig.shopName, customerName: name, customerPhone: phone, itemsSummaryText: itemsSummary.join(" ، "), notes, total, text: msg };
             openOrderTicketModal(lastConfirmedOrderTicket);
             productCart = {};
-            document.getElementById("orderCustomerName").value = "";
-            document.getElementById("orderCustomerPhone").value = "";
             document.getElementById("orderCustomerNotes").value = "";
+            applySavedCustomerProfileToInputs();
             renderProducts(); updateCartSummary();
         } catch (e) { showToast("❌ حدث خطأ أثناء تسجيل الطلب"); } finally { btn.disabled = false; }
     };
@@ -2962,6 +3025,7 @@
         setTimeout(() => t.classList.remove("show"), 3200);
     }
 
+    bindCustomerProfileAutoSave();
     initDates();
     applyConfigToUI();
     initMessagingAndBanner();
