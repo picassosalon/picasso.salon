@@ -472,53 +472,49 @@
         .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
         .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-        .admin-service-block {
-            background: rgba(8, 10, 15, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 15px;
-            padding: 10px;
-            margin-bottom: 12px;
-            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        .admin-service-block { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; border-radius: 14px; }
+        .admin-service-block.drag-armed {
+            outline: 1.5px dashed var(--gold-bright);
+            background: rgba(234, 179, 8, 0.08);
+            box-shadow: var(--gold-glow-strong);
+            transform: scale(1.015);
+            z-index: 20;
+            position: relative;
         }
-        .admin-service-block.dragging {
-            opacity: 0.92;
-            border-color: var(--gold-bright);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), var(--gold-glow-strong);
-            z-index: 30;
+        .admin-service-block.drag-over-target {
+            border-top: 3px solid var(--gold-bright);
+            padding-top: 6px;
         }
-        .admin-service-block.drag-over-top { border-top: 3px solid var(--gold-royal); }
-        .admin-service-block.drag-over-bottom { border-bottom: 3px solid var(--gold-royal); }
-
-        .admin-service-row { display: grid; grid-template-columns: 1fr 98px 72px 36px 36px; gap: 6px; align-items: center; margin-bottom: 8px; }
-        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.88rem; width: 100%; min-width: 0; }
-
+        .admin-service-row { display: grid; grid-template-columns: 1fr 96px 76px 36px 36px; gap: 6px; align-items: center; margin-bottom: 10px; }
+        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.88rem; width: 100%; }
         .drag-handle-btn {
-            width: 36px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(234, 179, 8, 0.12);
-            border: 1px solid var(--border-gold);
+            background: rgba(234, 179, 8, 0.14);
             color: var(--gold-bright);
-            font-size: 1.05rem;
-            font-weight: 900;
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            height: 38px;
+            width: 36px;
             cursor: grab;
+            font-weight: 900;
+            font-size: 1rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
-        .drag-handle-btn:active { cursor: grabbing; background: rgba(250, 204, 21, 0.28); }
-
-        .admin-suboptions-editor { background: rgba(5, 7, 11, 0.92); border: 1px dashed rgba(234, 179, 8, 0.35); border-radius: 13px; padding: 10px 12px; }
-        .admin-suboptions-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-        .admin-suboption-row { display: grid; grid-template-columns: 1fr 112px 34px; gap: 6px; align-items: center; margin-bottom: 7px; }
+        .drag-handle-btn:active, .drag-handle-btn.armed {
+            cursor: grabbing;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #030406;
+            border-color: var(--gold-royal);
+        }
+        .admin-suboptions-editor { background: rgba(5, 7, 11, 0.92); border: 1px dashed rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .admin-suboption-row { display: grid; grid-template-columns: 1fr 125px; gap: 8px; align-items: center; margin-bottom: 8px; }
         .admin-suboption-row:last-child { margin-bottom: 0; }
-        .admin-suboption-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.86rem; width: 100%; min-width: 0; }
-        .subopt-add-btn { background: rgba(234, 179, 8, 0.14); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 9px; padding: 4px 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-        .subopt-del-btn { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.32); color: #fca5a5; border-radius: 9px; height: 34px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
-
+        .admin-suboption-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.86rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
         .admin-product-thumb { width: 68px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
         .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; height: 38px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
@@ -689,7 +685,7 @@
                         <span>اختر الخدمة المطلوبة</span>
                         <span class="crown-icon">👑</span>
                     </div>
-                    <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة، والخدمات ذات الخيارات تفتح خياراتها فوراً</div>
+                    <div class="section-sub-hint">يمكنك اختيار أكثر من خدمة، والضغط على الصبغة أو التسبيل يفتح خياراتها</div>
                 </div>
                 <div class="services-list" id="servicesList"></div>
             </section>
@@ -981,9 +977,7 @@
 
             <div class="admin-item-card">
                 <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--gold-bright);">الخدمات والأسعار والمدد (تسبيل الشعر بالدولار $)</h3>
-                <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
-                    اضغط مطوّلاً على زر <strong style="color:var(--gold-bright);">☰</strong> واسحب لتغيير ترتيب الخدمات، ويمكنك إضافة أو تعديل أو حذف خيارات فرعية لأي خدمة.
-                </div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">اضغط مطوّلاً على زر <strong style="color:var(--gold-bright);">☰</strong> واسحب للأعلى أو الأسفل لتغيير ترتيب الخدمات.</div>
                 <div id="adminServicesList"></div>
                 <button type="button" class="btn btn-secondary" style="margin: 12px 0 16px; padding: 11px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
                 <button type="button" class="btn btn-gold sparkle-host" id="saveAdminSettingsBtn" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
@@ -1101,7 +1095,7 @@
             <div class="guide-step-badge">1</div>
             <div>
                 <div class="guide-step-title">حجز موعد</div>
-                <div class="guide-step-desc">اختر خدمة أو أكثر، وحدد اليوم والوقت المناسب. أي خدمة لها خيارات فرعية تفتح خياراتها فوراً عند الضغط عليها.</div>
+                <div class="guide-step-desc">اختر خدمة أو أكثر، وحدد اليوم والوقت المناسب. عند اختيار «صبغة / حناء» أو «تسبيل الشعر» تظهر خياراتهما فوراً.</div>
             </div>
         </div>
 
@@ -1519,12 +1513,12 @@
     };
 
     const DEFAULT_SERVICES = [
-        { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors", options: [] },
-        { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard", options: [] },
-        { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "child", options: [] },
-        { id: "s4", name: "باقة كاملة ( شعر + ذقن + سيشوار )", price: 100000, duration: 60, icon: "crown", options: [] },
-        { id: "s_skin_steam", name: "بخار سنفرة للوجه", price: 50000, duration: 30, icon: "steam", options: [] },
-        { id: "s_skin_deep", name: "تنظيف بشرة عميق", price: 120000, duration: 120, icon: "steam", options: [] },
+        { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
+        { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
+        { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "child" },
+        { id: "s4", name: "باقة كاملة ( شعر + ذقن + سيشوار )", price: 100000, duration: 60, icon: "crown" },
+        { id: "s_skin_steam", name: "بخار سنفرة للوجه", price: 50000, duration: 30, icon: "steam" },
+        { id: "s_skin_deep", name: "تنظيف بشرة عميق", price: 120000, duration: 120, icon: "steam" },
         {
             id: "s_dye",
             name: "صبغة / حناء",
@@ -1629,22 +1623,28 @@
         const base = Array.isArray(rawServices) && rawServices.length ? cloneConfig(rawServices) : cloneConfig(DEFAULT_SERVICES);
         const defaultsById = new Map(DEFAULT_SERVICES.map(s => [s.id, s]));
 
+        for (const defSrv of DEFAULT_SERVICES) {
+            if (defSrv.options && !base.some(s => s.id === defSrv.id)) {
+                base.push(cloneConfig(defSrv));
+            }
+        }
+
         return base.map(srv => {
             const defSrv = defaultsById.get(srv.id);
             const normalized = { ...srv };
-            if (defSrv?.currency && !normalized.currency) normalized.currency = defSrv.currency;
-            const rawOpts = Array.isArray(srv.options) ? srv.options : [];
-            normalized.options = rawOpts
-                .filter(o => o && (String(o.label || "").trim() || o.id))
-                .map((o, idx) => ({
-                    id: String(o.id || `opt_${idx}`),
-                    label: String(o.label || "").trim(),
-                    price: Math.max(0, Number(o.price) || 0)
-                }));
-            if (normalized.options.length) {
-                normalized.price = Number(normalized.options[0].price ?? normalized.price ?? 0);
-            } else {
-                normalized.price = Math.max(0, Number(normalized.price) || 0);
+            if (defSrv?.currency) normalized.currency = defSrv.currency;
+            if (defSrv && Array.isArray(defSrv.options)) {
+                const existingOpts = Array.isArray(srv.options) ? srv.options : [];
+                const optMap = new Map(existingOpts.map(o => [o.id, o]));
+                normalized.options = defSrv.options.map(defOpt => {
+                    const found = optMap.get(defOpt.id);
+                    return {
+                        id: defOpt.id,
+                        label: (found && String(found.label || "").trim()) ? String(found.label).trim() : defOpt.label,
+                        price: found && found.price !== undefined ? Math.max(0, Number(found.price) || 0) : defOpt.price
+                    };
+                });
+                normalized.price = normalized.options[0]?.price ?? Math.max(0, Number(srv.price) || 0);
             }
             return normalized;
         });
@@ -1701,7 +1701,6 @@
     if (typeof appConfig.shamcashQrImage !== "string") appConfig.shamcashQrImage = "";
     window.__picassoWaNumber = appConfig.whatsappNumber;
 
-    let adminDraftServices = null;
     let selectedServiceIds = [];
     let selectedServiceOptions = {};
     let expandedDrawerServiceIds = {};
@@ -1744,13 +1743,19 @@
         const cleanName = String(name || "").trim();
         const cleanPhone = String(phone || "").trim();
         const prev = loadCustomerProfile();
-        const next = { name: cleanName || prev.name, phone: cleanPhone || prev.phone };
+        const next = {
+            name: cleanName || prev.name,
+            phone: cleanPhone || prev.phone
+        };
         localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(next));
         applySavedCustomerProfileToInputs();
     }
     function applySavedCustomerProfileToInputs() {
         const profile = loadCustomerProfile();
-        const pairs = [["customerName", "customerPhone"], ["orderCustomerName", "orderCustomerPhone"]];
+        const pairs = [
+            ["customerName", "customerPhone"],
+            ["orderCustomerName", "orderCustomerPhone"]
+        ];
         pairs.forEach(([nameId, phoneId]) => {
             const nameEl = document.getElementById(nameId);
             const phoneEl = document.getElementById(phoneId);
@@ -1761,7 +1766,10 @@
         if (payNameEl && !payNameEl.value.trim() && profile.name) payNameEl.value = profile.name;
     }
     function bindCustomerProfileAutoSave() {
-        const fields = [["customerName", "customerPhone"], ["orderCustomerName", "orderCustomerPhone"]];
+        const fields = [
+            ["customerName", "customerPhone"],
+            ["orderCustomerName", "orderCustomerPhone"]
+        ];
         fields.forEach(([nameId, phoneId]) => {
             const nameEl = document.getElementById(nameId);
             const phoneEl = document.getElementById(phoneId);
@@ -1798,7 +1806,7 @@
 
     function getServiceDisplayLabel(srv) {
         const opt = getServiceSelectedOption(srv);
-        if (opt && selectedServiceIds.includes(srv.id) && opt.label) return `${srv.name} (${opt.label})`;
+        if (opt && selectedServiceIds.includes(srv.id)) return `${srv.name} (${opt.label})`;
         return srv.name;
     }
 
@@ -1820,7 +1828,10 @@
         return hasSkin && hasHair;
     }
 
-    function isSkincareBookingMode() { return getSelectedServices().some(isSkincareService); }
+    function isSkincareBookingMode() {
+        return getSelectedServices().some(isSkincareService);
+    }
+
     function getActiveSlotPool() { return isSkincareBookingMode() ? SKINCARE_TIME_SLOTS : HAIRCUT_TIME_SLOTS; }
     function getSelectedTotalDuration() { return getSelectedServices().reduce((sum, s) => sum + Number(s.duration || 0), 0); }
     function getRequiredSlotsCount() { const d = getSelectedTotalDuration(); return d <= 0 ? 1 : Math.max(1, Math.ceil(d / 30)); }
@@ -1847,7 +1858,10 @@
             }
         });
 
-        pool.forEach(slot => { if (isSlotPastToday(dateIso, slot)) unavailable.add(slot); });
+        pool.forEach(slot => {
+            if (isSlotPastToday(dateIso, slot)) unavailable.add(slot);
+        });
+
         return unavailable;
     }
 
@@ -1893,7 +1907,10 @@
 
         for (const localItem of myLocalBookings) {
             const liveItem = liveMap.get(localItem.id);
-            if (!liveItem) { statusChanged = true; continue; }
+            if (!liveItem) {
+                statusChanged = true;
+                continue;
+            }
             if (liveItem.status && liveItem.status !== localItem.status) statusChanged = true;
             nextList.push({
                 ...localItem,
@@ -1920,6 +1937,7 @@
         const raw = (appConfig.whatsappNumber || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "");
         return (!raw || raw === "963900000000") ? SALON_WHATSAPP_DEFAULT : raw;
     }
+
     function getShamcashAccount() { return String(appConfig.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT).trim() || SHAMCASH_ACCOUNT_DEFAULT; }
 
     function hasUnseenAdminItems() {
@@ -1932,7 +1950,8 @@
 
     function syncAdminGearAlertDot() {
         const dotEl = document.getElementById("adminGearAlertDot");
-        if (dotEl) dotEl.classList.toggle("show", !isAdminFullOpen && hasUnseenAdminItems());
+        if (!dotEl) return;
+        dotEl.classList.toggle("show", !isAdminFullOpen && hasUnseenAdminItems());
     }
 
     function markAdminSectionSeen(section) {
@@ -2133,7 +2152,10 @@
         persistMyShamcashPayments();
         renderRecentShamcashPayments();
 
-        try { await addDoc(paymentsColRef, { ...record, createdAt: serverTimestamp() }); } catch (e) {}
+        try {
+            await addDoc(paymentsColRef, { ...record, createdAt: serverTimestamp() });
+        } catch (e) {}
+
         openExternalWhatsapp(msg);
     };
 
@@ -2183,7 +2205,9 @@
     }
 
     function resizeImageToBase64(file, maxDim, quality, onSuccess) {
-        if (!file || !file.type.startsWith("image/")) return showToast("⚠️ يرجى اختيار ملف صورة صالح");
+        if (!file || !file.type.startsWith("image/")) {
+            return showToast("⚠️ يرجى اختيار ملف صورة صالح");
+        }
         const reader = new FileReader();
         reader.onerror = () => showToast("❌ تعذر قراءة ملف الصورة");
         reader.onload = function(e) {
@@ -2246,7 +2270,7 @@
             card.onclick = () => toggleService(srv.id);
 
             const subHint = hasOptions
-                ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt?.label || "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
+                ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
                 : "";
 
             card.innerHTML = `
@@ -2273,7 +2297,10 @@
                     const chip = document.createElement("button");
                     chip.type = "button";
                     chip.className = `service-option-chip ${isOptSelected ? "selected" : ""}`;
-                    chip.onclick = (e) => { e.stopPropagation(); selectServiceOption(srv.id, opt.id); };
+                    chip.onclick = (e) => {
+                        e.stopPropagation();
+                        selectServiceOption(srv.id, opt.id);
+                    };
                     chip.innerHTML = `
                         <span class="service-option-title">${escapeAttr(opt.label)}</span>
                         <span class="service-option-price">${escapeAttr(formatMoney(opt.price || 0, currency))}</span>
@@ -2290,7 +2317,9 @@
     function selectServiceOption(serviceId, optionId) {
         const prevSkinMode = isSkincareBookingMode();
         selectedServiceOptions[serviceId] = optionId;
-        if (!selectedServiceIds.includes(serviceId)) selectedServiceIds = [...selectedServiceIds, serviceId];
+        if (!selectedServiceIds.includes(serviceId)) {
+            selectedServiceIds = [...selectedServiceIds, serviceId];
+        }
         expandedDrawerServiceIds[serviceId] = true;
         if (prevSkinMode !== isSkincareBookingMode()) selectedTime = null;
         renderServices(); renderTimes(); updateBookingSummary();
@@ -2704,8 +2733,6 @@
         uploadedShamcashQrBase64 = "";
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
 
-        adminDraftServices = normalizeServicesList(appConfig.services);
-
         switchAdminTab(initialTab);
         populateBreakDatesSelect(); renderAdminBreakSlots(); renderAdminServicesList();
         renderAdminBookings(); renderAdminOrders(); renderAdminPayments(); renderAdminProductsList(); resetProductForm();
@@ -2714,7 +2741,6 @@
 
     window.closeAdminFullView = function() {
         isAdminFullOpen = false;
-        adminDraftServices = null;
         sessionStorage.setItem("picasso_admin_open", "0");
         syncAdminGearAlertDot();
         switchBottomPage(activeBottomPage || "home");
@@ -2896,199 +2922,195 @@
         }).join("");
     }
 
-    function snapshotAdminServicesFromDom() {
-        const listEl = document.getElementById("adminServicesList");
-        if (!listEl || !Array.isArray(adminDraftServices)) return;
-        const blocks = Array.from(listEl.querySelectorAll(".admin-service-block[data-service-id]"));
-        if (!blocks.length) return;
+    function snapshotAdminServiceInputs() {
+        const nextServices = appConfig.services.map(s => {
+            const cleanItem = {
+                id: String(s.id),
+                name: String(s.name || ""),
+                price: Math.max(0, Number(s.price) || 0),
+                duration: Math.max(5, Number(s.duration) || 15),
+                icon: String(s.icon || "scissors")
+            };
+            if (isUsdService(s)) cleanItem.currency = "USD";
+            if (Array.isArray(s.options) && s.options.length) {
+                cleanItem.options = s.options.map(o => ({
+                    id: String(o.id),
+                    label: String(o.label || ""),
+                    price: Math.max(0, Number(o.price) || 0)
+                }));
+            }
+            return cleanItem;
+        });
+        const serviceMap = new Map(nextServices.map(s => [s.id, s]));
 
-        const mapById = new Map(adminDraftServices.map(s => [s.id, s]));
-        const ordered = [];
-
-        blocks.forEach(block => {
-            const sid = block.dataset.serviceId;
-            const srv = mapById.get(sid);
-            if (!srv) return;
-            const nameInp = block.querySelector(`input[data-field="name"]`);
-            const priceInp = block.querySelector(`input[data-field="price"]`);
-            const durInp = block.querySelector(`input[data-field="duration"]`);
-            if (nameInp) srv.name = nameInp.value.trim();
-            if (priceInp) srv.price = Math.max(0, Number(priceInp.value) || 0);
-            if (durInp) srv.duration = Math.max(5, Number(durInp.value) || 15);
-
-            const optRows = Array.from(block.querySelectorAll(".admin-suboption-row[data-option-id]"));
-            srv.options = optRows.map(row => {
-                const oid = row.dataset.optionId;
-                const lblInp = row.querySelector(`input[data-opt-field="label"]`);
-                const prcInp = row.querySelector(`input[data-opt-field="price"]`);
-                return {
-                    id: oid,
-                    label: lblInp ? lblInp.value.trim() : "",
-                    price: prcInp ? Math.max(0, Number(prcInp.value) || 0) : 0
-                };
-            });
-            ordered.push(srv);
+        document.querySelectorAll("#adminServicesList input[data-service-id][data-field]").forEach(inp => {
+            const item = serviceMap.get(inp.dataset.serviceId);
+            const field = inp.dataset.field;
+            if (!item) return;
+            item[field] = field === "name" ? inp.value.trim() : Math.max(0, Number(inp.value) || 0);
         });
 
-        adminDraftServices = ordered;
+        document.querySelectorAll("#adminServicesList input[data-service-id][data-option-id]").forEach(inp => {
+            const item = serviceMap.get(inp.dataset.serviceId);
+            if (!item || !Array.isArray(item.options)) return;
+            const opt = item.options.find(o => o.id === inp.dataset.optionId);
+            if (!opt) return;
+            const field = inp.dataset.optField;
+            opt[field] = field === "label" ? (inp.value.trim() || opt.label) : Math.max(0, Number(inp.value) || 0);
+        });
+
+        return nextServices;
     }
 
-    let activeTouchDrag = null;
+    let longPressDragState = null;
 
-    function attachDragHandleListeners(handleBtn, blockEl, serviceId) {
-        const clearIndicators = () => {
-            document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => {
-                el.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
-            });
+    function clearDragVisuals() {
+        document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => {
+            el.classList.remove("drag-armed", "drag-over-target");
+        });
+        document.querySelectorAll("#adminServicesList .drag-handle-btn").forEach(btn => {
+            btn.classList.remove("armed");
+        });
+    }
+
+    function moveAdminService(fromIdx, toIdx) {
+        if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= appConfig.services.length || toIdx >= appConfig.services.length) return;
+        const snapshot = snapshotAdminServiceInputs();
+        const [moved] = snapshot.splice(fromIdx, 1);
+        snapshot.splice(toIdx, 0, moved);
+        appConfig.services = snapshot;
+        renderAdminServicesList();
+        renderServices();
+    }
+
+    function attachLongPressDrag(handleBtn, blockEl, index) {
+        let pressTimer = null;
+        let armed = false;
+        let startY = 0;
+
+        const cancelTimer = () => {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
         };
 
-        const moveServiceToTarget = (sourceId, targetId, placeAfter) => {
-            if (!Array.isArray(adminDraftServices) || sourceId === targetId) return;
-            snapshotAdminServicesFromDom();
-            const fromIdx = adminDraftServices.findIndex(s => s.id === sourceId);
-            const toIdx = adminDraftServices.findIndex(s => s.id === targetId);
-            if (fromIdx === -1 || toIdx === -1) return;
-            const [moved] = adminDraftServices.splice(fromIdx, 1);
-            let insertIdx = adminDraftServices.findIndex(s => s.id === targetId);
-            if (placeAfter) insertIdx += 1;
-            adminDraftServices.splice(insertIdx, 0, moved);
-            renderAdminServicesList();
-            showToast("↕️ تم تغيير ترتيب الخدمة");
+        const armDrag = () => {
+            armed = true;
+            longPressDragState = { activeIndex: index, targetIndex: index };
+            clearDragVisuals();
+            blockEl.classList.add("drag-armed");
+            handleBtn.classList.add("armed");
+            if (navigator.vibrate) navigator.vibrate(25);
+            showToast("↕️ اسحب للأعلى أو الأسفل لتغيير الترتيب");
+        };
+
+        const updateTargetFromY = (clientY) => {
+            if (!armed) return;
+            const blocks = Array.from(document.querySelectorAll("#adminServicesList .admin-service-block"));
+            blocks.forEach(b => b.classList.remove("drag-over-target"));
+            let newTarget = index;
+            for (let i = 0; i < blocks.length; i++) {
+                const rect = blocks[i].getBoundingClientRect();
+                const mid = rect.top + rect.height / 2;
+                if (clientY > mid) newTarget = i;
+            }
+            if (blocks[newTarget] && newTarget !== index) {
+                blocks[newTarget].classList.add("drag-over-target");
+            }
+            longPressDragState = { activeIndex: index, targetIndex: newTarget };
+        };
+
+        const finishDrag = () => {
+            cancelTimer();
+            if (armed && longPressDragState) {
+                const { activeIndex, targetIndex } = longPressDragState;
+                armed = false;
+                longPressDragState = null;
+                clearDragVisuals();
+                if (activeIndex !== targetIndex) {
+                    moveAdminService(activeIndex, targetIndex);
+                }
+            } else {
+                armed = false;
+                longPressDragState = null;
+                clearDragVisuals();
+            }
         };
 
         handleBtn.addEventListener("pointerdown", (e) => {
             e.preventDefault();
-            const startY = e.clientY;
-            let isDragging = false;
-            let currentTargetId = null;
-            let placeAfter = false;
-
-            const longPressTimer = setTimeout(() => {
-                isDragging = true;
-                blockEl.classList.add("dragging");
-                showToast("↕️ اسحب للأعلى أو للأسفل لتغيير الترتيب");
-            }, 220);
-
-            const onMove = (moveEvt) => {
-                if (!isDragging && Math.abs(moveEvt.clientY - startY) > 14) {
-                    clearTimeout(longPressTimer);
-                }
-                if (!isDragging) return;
-                moveEvt.preventDefault();
-                const blocks = Array.from(document.querySelectorAll("#adminServicesList .admin-service-block"));
-                clearIndicators();
-                blockEl.classList.add("dragging");
-                currentTargetId = null;
-                for (const cand of blocks) {
-                    if (cand.dataset.serviceId === serviceId) continue;
-                    const rect = cand.getBoundingClientRect();
-                    if (moveEvt.clientY >= rect.top && moveEvt.clientY <= rect.bottom) {
-                        currentTargetId = cand.dataset.serviceId;
-                        placeAfter = moveEvt.clientY > rect.top + rect.height / 2;
-                        cand.classList.add(placeAfter ? "drag-over-bottom" : "drag-over-top");
-                        break;
-                    }
-                }
-            };
-
-            const finishDrag = () => {
-                clearTimeout(longPressTimer);
-                window.removeEventListener("pointermove", onMove);
-                window.removeEventListener("pointerup", finishDrag);
-                window.removeEventListener("pointercancel", finishDrag);
-                const wasDragging = isDragging;
-                isDragging = false;
-                clearIndicators();
-                if (wasDragging && currentTargetId) {
-                    moveServiceToTarget(serviceId, currentTargetId, placeAfter);
-                }
-            };
-
-            window.addEventListener("pointermove", onMove, { passive: false });
-            window.addEventListener("pointerup", finishDrag);
-            window.addEventListener("pointercancel", finishDrag);
+            startY = e.clientY;
+            cancelTimer();
+            pressTimer = setTimeout(armDrag, 260);
         });
+
+        handleBtn.addEventListener("pointermove", (e) => {
+            if (!armed) {
+                if (Math.abs(e.clientY - startY) > 12) cancelTimer();
+                return;
+            }
+            e.preventDefault();
+            updateTargetFromY(e.clientY);
+        });
+
+        handleBtn.addEventListener("pointerup", finishDrag);
+        handleBtn.addEventListener("pointercancel", finishDrag);
+        handleBtn.addEventListener("contextmenu", (e) => e.preventDefault());
     }
 
     function renderAdminServicesList() {
         const list = document.getElementById("adminServicesList");
-        if (!Array.isArray(adminDraftServices)) adminDraftServices = normalizeServicesList(appConfig.services);
         list.innerHTML = "";
-
-        adminDraftServices.forEach(srv => {
+        appConfig.services.forEach((srv, index) => {
             const usd = isUsdService(srv);
             const priceStep = usd ? "0.5" : "1";
             const priceUnit = usd ? "($)" : "(ل.س)";
-            const opts = Array.isArray(srv.options) ? srv.options : [];
 
             const block = document.createElement("div");
             block.className = "admin-service-block";
-            block.dataset.serviceId = srv.id;
+            block.style.marginBottom = "12px";
 
             const row = document.createElement("div");
             row.className = "admin-service-row";
+            row.style.marginBottom = Array.isArray(srv.options) && srv.options.length ? "6px" : "10px";
             row.innerHTML = `
-                <input type="text" value="${escapeAttr(srv.name)}" data-field="name" placeholder="اسم الخدمة">
-                <input type="number" step="${priceStep}" value="${srv.price}" min="0" data-field="price" placeholder="السعر ${priceUnit}">
-                <input type="number" value="${srv.duration}" min="5" data-field="duration" placeholder="الدقائق">
-                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لتغيير الترتيب" aria-label="تغيير ترتيب الخدمة">☰</button>
-                <button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')" title="حذف الخدمة">✕</button>
+                <input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة">
+                <input type="number" step="${priceStep}" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر ${priceUnit}">
+                <input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق">
+                <button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>
+                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="إعادة ترتيب الخدمة">☰</button>
             `;
             block.appendChild(row);
 
-            const handleBtn = row.querySelector(".drag-handle-btn");
-            attachDragHandleListeners(handleBtn, block, srv.id);
+            const dragBtn = row.querySelector(".drag-handle-btn");
+            attachLongPressDrag(dragBtn, block, index);
 
-            const subEditor = document.createElement("div");
-            subEditor.className = "admin-suboptions-editor";
-            const rowsHtml = opts.map(opt => `
-                <div class="admin-suboption-row" data-option-id="${escapeAttr(opt.id)}">
-                    <input type="text" value="${escapeAttr(opt.label)}" data-opt-field="label" placeholder="اسم الخيار الفرعي">
-                    <input type="number" step="${priceStep}" value="${opt.price}" min="0" data-opt-field="price" placeholder="السعر ${priceUnit}">
-                    <button type="button" class="subopt-del-btn" onclick="removeServiceSubOption('${escapeAttr(srv.id)}', '${escapeAttr(opt.id)}')" title="حذف الخيار">✕</button>
-                </div>
-            `).join("");
+            if (Array.isArray(srv.options) && srv.options.length) {
+                const subEditor = document.createElement("div");
+                subEditor.className = "admin-suboptions-editor";
+                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}) ${priceUnit}:</div>` + srv.options.map(opt => `
+                    <div class="admin-suboption-row">
+                        <input type="text" value="${escapeAttr(opt.label)}" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="label" placeholder="اسم الخيار">
+                        <input type="number" step="${priceStep}" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر ${priceUnit}">
+                    </div>
+                `).join("");
+                block.appendChild(subEditor);
+            }
 
-            subEditor.innerHTML = `
-                <div class="admin-suboptions-header">
-                    <span style="font-size:0.8rem; color:var(--gold-bright); font-weight:800;">خيارات فرعية (${opts.length}) ${priceUnit}:</span>
-                    <button type="button" class="subopt-add-btn" onclick="addServiceSubOption('${escapeAttr(srv.id)}')">+ إضافة خيار فرعي</button>
-                </div>
-                ${rowsHtml || `<div style="font-size:0.78rem; color:var(--text-muted);">لا توجد خيارات فرعية (الزر يعمل كحجز مباشر).</div>`}
-            `;
-            block.appendChild(subEditor);
             list.appendChild(block);
         });
     }
 
     window.addAdminServiceRow = function() {
-        snapshotAdminServicesFromDom();
-        adminDraftServices.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors", options: [] });
+        appConfig.services = snapshotAdminServiceInputs();
+        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" });
         renderAdminServicesList();
     };
 
     window.removeAdminServiceRow = function(serviceId) {
         if (!confirm("هل أنت متأكد من إزالة هذه الخدمة؟")) return;
-        snapshotAdminServicesFromDom();
-        adminDraftServices = adminDraftServices.filter(s => s.id !== serviceId);
-        renderAdminServicesList();
-    };
-
-    window.addServiceSubOption = function(serviceId) {
-        snapshotAdminServicesFromDom();
-        const srv = adminDraftServices.find(s => s.id === serviceId);
-        if (!srv) return;
-        if (!Array.isArray(srv.options)) srv.options = [];
-        const defaultPrice = isUsdService(srv) ? 50 : (Number(srv.price) || 40000);
-        srv.options.push({ id: "opt_" + Date.now() + "_" + Math.floor(Math.random() * 1000), label: "خيار جديد", price: defaultPrice });
-        renderAdminServicesList();
-    };
-
-    window.removeServiceSubOption = function(serviceId, optionId) {
-        snapshotAdminServicesFromDom();
-        const srv = adminDraftServices.find(s => s.id === serviceId);
-        if (!srv || !Array.isArray(srv.options)) return;
-        srv.options = srv.options.filter(o => o.id !== optionId);
+        appConfig.services = snapshotAdminServiceInputs().filter(s => s.id !== serviceId);
         renderAdminServicesList();
     };
 
@@ -3096,35 +3118,13 @@
         const saveBtn = document.getElementById("saveAdminSettingsBtn");
         if (saveBtn) saveBtn.disabled = true;
 
-        snapshotAdminServicesFromDom();
-
-        const cleanedServices = (adminDraftServices || [])
-            .filter(s => String(s.name || "").trim().length > 0)
-            .map(s => {
-                const cleanItem = {
-                    id: String(s.id),
-                    name: String(s.name).trim(),
-                    price: Math.max(0, Number(s.price) || 0),
-                    duration: Math.max(5, Number(s.duration) || 15),
-                    icon: String(s.icon || "scissors")
-                };
-                if (isUsdService(s)) cleanItem.currency = "USD";
-                const cleanOpts = (Array.isArray(s.options) ? s.options : [])
-                    .filter(o => String(o.label || "").trim().length > 0)
-                    .map(o => ({
-                        id: String(o.id),
-                        label: String(o.label).trim(),
-                        price: Math.max(0, Number(o.price) || 0)
-                    }));
-                if (cleanOpts.length) {
-                    cleanItem.options = cleanOpts;
-                    cleanItem.price = Number(cleanOpts[0].price ?? cleanItem.price ?? 0);
-                } else {
-                    cleanItem.options = [];
-                }
-                return cleanItem;
-            });
-
+        const nextServices = snapshotAdminServiceInputs();
+        const cleanedServices = nextServices.filter(s => s.name.length > 0).map(s => {
+            if (Array.isArray(s.options) && s.options.length) {
+                s.price = Number(s.options[0].price ?? s.price ?? 0);
+            }
+            return s;
+        });
         if (!cleanedServices.length) {
             if (saveBtn) saveBtn.disabled = false;
             return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
@@ -3152,7 +3152,6 @@
         try {
             await setDoc(configDocRef, updated, { merge: true });
             appConfig = { ...cloneConfig(DEFAULT_CONFIG), ...updated };
-            adminDraftServices = normalizeServicesList(appConfig.services);
             uploadedShamcashQrBase64 = "";
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
