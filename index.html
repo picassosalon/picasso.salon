@@ -939,10 +939,10 @@
             </div>
 
             <div class="admin-item-card">
-                <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--gold-bright);">الخدمات والأسعار والمدد (مع أسعار خيارات الصبغة والتسبيل)</h3>
+                <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--gold-bright);">الخدمات والأسعار والمدد (تسبيل الشعر بالدولار $)</h3>
                 <div id="adminServicesList"></div>
                 <button type="button" class="btn btn-secondary" style="margin: 12px 0 16px; padding: 11px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
-                <button type="button" class="btn btn-gold sparkle-host" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
+                <button type="button" class="btn btn-gold sparkle-host" id="saveAdminSettingsBtn" onclick="saveAdminSettings()"><span>💾 حفظ التغييرات</span></button>
             </div>
         </div>
 
@@ -1051,7 +1051,7 @@
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.6</span>
+        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.7</span>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">1</div>
@@ -1220,7 +1220,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const APP_GUIDE_VERSION = "1.6";
+    const APP_GUIDE_VERSION = "1.7";
 
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -1487,6 +1487,7 @@
             price: 60000,
             duration: 45,
             icon: "dye",
+            currency: "SYP",
             options: [
                 { id: "dye_hair", label: "صبغة شعر", price: 60000 },
                 { id: "dye_beard", label: "صبغة ذقن", price: 40000 },
@@ -1497,12 +1498,13 @@
         {
             id: "s_straighten",
             name: "تسبيل الشعر",
-            price: 150000,
+            price: 50,
             duration: 90,
             icon: "straighten",
+            currency: "USD",
             options: [
-                { id: "str_keratin", label: "كرياتين", price: 150000 },
-                { id: "str_protein", label: "بروتين", price: 170000 }
+                { id: "str_keratin", label: "كرياتين", price: 50 },
+                { id: "str_protein", label: "بروتين", price: 60 }
             ]
         }
     ];
@@ -1553,6 +1555,32 @@
         return "";
     }
 
+    function isUsdService(srv) {
+        return Boolean(srv && (srv.id === "s_straighten" || srv.currency === "USD"));
+    }
+
+    function formatMoney(amount, currency = "SYP") {
+        const num = Number(amount || 0);
+        if (currency === "USD") {
+            const formatted = Number.isInteger(num) ? num.toLocaleString() : num.toFixed(2).replace(/\.?0+$/, "");
+            return `${formatted} $`;
+        }
+        return `${Math.round(num).toLocaleString()} ل.س`;
+    }
+
+    function formatMixedTotals(sypTotal, usdTotal) {
+        const parts = [];
+        if (Number(sypTotal || 0) > 0 || Number(usdTotal || 0) === 0) {
+            parts.push(`${Math.round(Number(sypTotal || 0)).toLocaleString()} ل.س`);
+        }
+        if (Number(usdTotal || 0) > 0) {
+            const u = Number(usdTotal);
+            const uStr = Number.isInteger(u) ? u.toLocaleString() : u.toFixed(2).replace(/\.?0+$/, "");
+            parts.push(`${uStr} $`);
+        }
+        return parts.join(" + ");
+    }
+
     function normalizeServicesList(rawServices) {
         const base = Array.isArray(rawServices) && rawServices.length ? cloneConfig(rawServices) : cloneConfig(DEFAULT_SERVICES);
         const defaultsById = new Map(DEFAULT_SERVICES.map(s => [s.id, s]));
@@ -1566,6 +1594,7 @@
         return base.map(srv => {
             const defSrv = defaultsById.get(srv.id);
             const normalized = { ...srv };
+            if (defSrv?.currency) normalized.currency = defSrv.currency;
             if (defSrv && Array.isArray(defSrv.options)) {
                 const existingOpts = Array.isArray(srv.options) ? srv.options : [];
                 const optMap = new Map(existingOpts.map(o => [o.id, o]));
@@ -1573,7 +1602,7 @@
                     const found = optMap.get(defOpt.id);
                     return {
                         id: defOpt.id,
-                        label: (found && found.label) ? String(found.label).trim() : defOpt.label,
+                        label: (found && String(found.label || "").trim()) ? String(found.label).trim() : defOpt.label,
                         price: found && found.price !== undefined ? Math.max(0, Number(found.price) || 0) : defOpt.price
                     };
                 });
@@ -1635,8 +1664,8 @@
     window.__picassoWaNumber = appConfig.whatsappNumber;
 
     let selectedServiceIds = [];
-    let selectedServiceOptions = {}; // { [serviceId]: optionId }
-    let expandedDrawerServiceIds = {}; // { [serviceId]: boolean }
+    let selectedServiceOptions = {};
+    let expandedDrawerServiceIds = {};
     let selectedDateObj = null;
     let selectedTime = null;
     let allBookings = [];
@@ -1678,8 +1707,7 @@
 
     function getServiceEffectivePrice(srv) {
         const opt = getServiceSelectedOption(srv);
-        if (opt && selectedServiceIds.includes(srv.id)) return Number(opt.price || 0);
-        if (opt) return Number(opt.price || srv.price || 0);
+        if (opt) return Number(opt.price ?? srv.price ?? 0);
         return Number(srv.price || 0);
     }
 
@@ -1687,6 +1715,17 @@
         const opt = getServiceSelectedOption(srv);
         if (opt && selectedServiceIds.includes(srv.id)) return `${srv.name} (${opt.label})`;
         return srv.name;
+    }
+
+    function computeServicesTotals(chosenList) {
+        let syp = 0;
+        let usd = 0;
+        for (const s of chosenList) {
+            const p = getServiceEffectivePrice(s);
+            if (isUsdService(s)) usd += p;
+            else syp += p;
+        }
+        return { syp, usd, text: formatMixedTotals(syp, usd) };
     }
 
     function hasMixedServicesSelected() {
@@ -1788,6 +1827,8 @@
                 blockedSlots: liveItem.blockedSlots || localItem.blockedSlots,
                 services: liveItem.services || localItem.services,
                 totalPrice: liveItem.totalPrice ?? localItem.totalPrice,
+                totalPriceUsd: liveItem.totalPriceUsd ?? localItem.totalPriceUsd,
+                totalDisplay: liveItem.totalDisplay || localItem.totalDisplay,
                 notes: liveItem.notes ?? localItem.notes
             });
         }
@@ -1943,7 +1984,8 @@
                 const prevVal = linkedSel.value;
                 linkedSel.innerHTML = `<option value="">— دفع مبلغ يدوي / بدون ربط بحجز —</option>` + activeBookings.map(b => {
                     const srvTxt = Array.isArray(b.services) ? b.services.join(" + ") : "";
-                    return `<option value="${escapeAttr(b.id)}">${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}) — ${escapeAttr(srvTxt)} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</option>`;
+                    const totTxt = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+                    return `<option value="${escapeAttr(b.id)}">${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}) — ${escapeAttr(srvTxt)} (${escapeAttr(totTxt)})</option>`;
                 }).join("");
                 if (prevVal && activeBookings.some(b => b.id === prevVal)) linkedSel.value = prevVal;
             } else {
@@ -2118,6 +2160,7 @@
             const isDrawerOpen = Boolean(expandedDrawerServiceIds[srv.id] || (hasOptions && isSelected));
             const chosenOpt = getServiceSelectedOption(srv);
             const displayPrice = getServiceEffectivePrice(srv);
+            const currency = isUsdService(srv) ? "USD" : "SYP";
 
             const groupWrap = document.createElement("div");
             groupWrap.className = "service-group-wrap";
@@ -2136,7 +2179,7 @@
                     <div class="service-info-col">
                         <div class="service-name">${escapeAttr(srv.name)}</div>
                         <div class="service-meta">
-                            <span class="service-price">${Number(displayPrice).toLocaleString()} ل.س</span>
+                            <span class="service-price">${escapeAttr(formatMoney(displayPrice, currency))}</span>
                             <span class="service-duration">🕒 ${Number(srv.duration)} دقيقة</span>
                             ${subHint}
                         </div>
@@ -2160,7 +2203,7 @@
                     };
                     chip.innerHTML = `
                         <span class="service-option-title">${escapeAttr(opt.label)}</span>
-                        <span class="service-option-price">${Number(opt.price || 0).toLocaleString()} ل.س</span>
+                        <span class="service-option-price">${escapeAttr(formatMoney(opt.price || 0, currency))}</span>
                     `;
                     drawer.appendChild(chip);
                 });
@@ -2288,7 +2331,7 @@
 
     function updateBookingSummary() {
         const chosen = getSelectedServices();
-        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
+        const totals = computeServicesTotals(chosen);
         const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
         const dateIso = selectedDateObj?.iso || "";
         const span = selectedTime ? isSlotAvailableForCurrentSelection(selectedTime, dateIso) : null;
@@ -2298,12 +2341,12 @@
             ? `${selectedDateObj.label} • الساعة ${selectedTime}${span && span.length > 1 ? ` (يحجز: ${span.join(" - ")})` : ""}`
             : "يرجى اختيار اليوم والوقت";
         document.getElementById("summaryDuration").textContent = `${duration} دقيقة تقريباً`;
-        document.getElementById("summaryTotal").textContent = `${total.toLocaleString()} ل.س`;
+        document.getElementById("summaryTotal").textContent = totals.text;
     }
 
-    function buildBookingMessage(name, phone, notes, dateLabel, time, servicesNames, total, spanSlots = []) {
+    function buildBookingMessage(name, phone, notes, dateLabel, time, servicesNames, totalText, spanSlots = []) {
         const spanLine = spanSlots.length > 1 ? `\n⏱️ الفترات المحجوزة: ${spanSlots.join(" - ")}` : "";
-        let msg = `حجز موعد جديد في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${dateLabel}\n🕒 الوقت: ${time}${spanLine}\n✂️ الخدمات: ${servicesNames.join(" + ")}\n💰 المجموع: ${total.toLocaleString()} ل.س`;
+        let msg = `حجز موعد جديد في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${dateLabel}\n🕒 الوقت: ${time}${spanLine}\n✂️ الخدمات: ${servicesNames.join(" + ")}\n💰 المجموع: ${totalText}`;
         if (notes) msg += `\n📝 ملاحظات: ${notes}`;
         return msg;
     }
@@ -2323,7 +2366,7 @@
 
         const chosen = getSelectedServices();
         const servicesNames = chosen.map(getServiceDisplayLabel);
-        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
+        const totals = computeServicesTotals(chosen);
         const currentDateObj = { ...selectedDateObj };
         const currentTime = selectedTime;
 
@@ -2339,7 +2382,8 @@
                 customerName: name, customerPhone: phone, notes,
                 dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
                 time: currentTime, blockedSlots: consumedSlots, isSkincare: skinMode,
-                services: servicesNames, totalPrice: total, totalDuration: totalDurationMins,
+                services: servicesNames, totalPrice: totals.syp, totalPriceUsd: totals.usd, totalDisplay: totals.text,
+                totalDuration: totalDurationMins,
                 fcmToken: tokenToSave || "", reminderSent: false, status: "pending", createdAt: serverTimestamp()
             });
 
@@ -2347,14 +2391,15 @@
                 id: addedDocRef.id, customerName: name, customerPhone: phone, notes,
                 dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
                 time: currentTime, blockedSlots: consumedSlots, services: servicesNames,
-                totalPrice: total, totalDuration: totalDurationMins, status: "pending", savedAt: Date.now()
+                totalPrice: totals.syp, totalPriceUsd: totals.usd, totalDisplay: totals.text,
+                totalDuration: totalDurationMins, status: "pending", savedAt: Date.now()
             });
             persistMyLocalBookings();
             setMyBookingsUnread(true);
 
             const displayTime = consumedSlots.length > 1 ? `${currentTime} (${consumedSlots.join(" - ")})` : currentTime;
-            const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, total, consumedSlots);
-            lastConfirmedTicket = { shopName: appConfig.shopName, customerName: name, dateIso: currentDateObj.iso, dateLabel: currentDateObj.label, time: displayTime, services: servicesNames.join(" + "), total, text: waText };
+            const waText = buildBookingMessage(name, phone, notes, currentDateObj.label, currentTime, servicesNames, totals.text, consumedSlots);
+            lastConfirmedTicket = { shopName: appConfig.shopName, customerName: name, dateIso: currentDateObj.iso, dateLabel: currentDateObj.label, time: displayTime, services: servicesNames.join(" + "), totalText: totals.text, text: waText };
             openTicketModal(lastConfirmedTicket);
 
             document.getElementById("customerName").value = "";
@@ -2381,19 +2426,26 @@
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsText = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` (${b.blockedSlots.join(" - ")})` : "";
             const servicesText = Array.isArray(b.services) ? b.services.join(" + ") : "";
+            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
             const isCancelled = b.status === "cancelled";
-            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong></div><span class="booking-badge ${badgeClass}">${statusText}</span></div><div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${Number(b.totalPrice || 0).toLocaleString()} ل.س</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الصالون</span></button><button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
+            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong></div><span class="booking-badge ${badgeClass}">${statusText}</span></div><div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الصالون</span></button><button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
         }).join("");
     }
 
     window.sendMyBookingWhatsapp = function(id) {
         const b = myLocalBookings.find(i => i.id === id);
-        if (b) openExternalWhatsapp(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.dateLabel, b.time, b.services || [], Number(b.totalPrice || 0), b.blockedSlots || []));
+        if (b) {
+            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+            openExternalWhatsapp(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || []));
+        }
     };
 
     window.copyMyBookingItem = function(id) {
         const b = myLocalBookings.find(i => i.id === id);
-        if (b) navigator.clipboard.writeText(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.dateLabel, b.time, b.services || [], Number(b.totalPrice || 0), b.blockedSlots || [])).then(() => showToast("📋 تم نسخ تفاصيل حجزك!"));
+        if (b) {
+            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+            navigator.clipboard.writeText(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || [])).then(() => showToast("📋 تم نسخ تفاصيل حجزك!"));
+        }
     };
 
     window.cancelMyCustomerBooking = async function(id) {
@@ -2433,8 +2485,8 @@
         if (!selectedServiceIds.length || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
         const span = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso) || [selectedTime];
         const chosen = getSelectedServices();
-        const total = chosen.reduce((sum, s) => sum + getServiceEffectivePrice(s), 0);
-        navigator.clipboard.writeText(buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(getServiceDisplayLabel), total, span)).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
+        const totals = computeServicesTotals(chosen);
+        navigator.clipboard.writeText(buildBookingMessage(name, phone, notes, selectedDateObj.label, selectedTime, chosen.map(getServiceDisplayLabel), totals.text, span)).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
     };
 
     function openTicketModal(t) {
@@ -2443,7 +2495,7 @@
         document.getElementById("ticketDate").textContent = t.dateLabel;
         document.getElementById("ticketTime").textContent = t.time;
         document.getElementById("ticketServices").textContent = t.services;
-        document.getElementById("ticketTotal").textContent = `${Number(t.total).toLocaleString()} ل.س`;
+        document.getElementById("ticketTotal").textContent = t.totalText;
         document.getElementById("ticketModal").classList.add("active");
     }
     window.closeTicketModal = function() { document.getElementById("ticketModal").classList.remove("active"); };
@@ -2622,7 +2674,8 @@
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${Number(b.totalPrice || 0).toLocaleString()} ل.س)</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${escapeAttr(b.id)}')">🗑 حذف</button></div></div>`;
+            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${escapeAttr(totalText)})</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${escapeAttr(b.id)}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
@@ -2772,6 +2825,10 @@
         const list = document.getElementById("adminServicesList");
         list.innerHTML = "";
         appConfig.services.forEach(srv => {
+            const usd = isUsdService(srv);
+            const priceStep = usd ? "0.5" : "1";
+            const priceUnit = usd ? "($)" : "(ل.س)";
+
             const block = document.createElement("div");
             block.style.marginBottom = "12px";
 
@@ -2780,7 +2837,7 @@
             row.style.marginBottom = Array.isArray(srv.options) && srv.options.length ? "6px" : "10px";
             row.innerHTML = `
                 <input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة">
-                <input type="number" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر الافتراضي">
+                <input type="number" step="${priceStep}" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر ${priceUnit}">
                 <input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق">
                 <button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>
             `;
@@ -2789,10 +2846,10 @@
             if (Array.isArray(srv.options) && srv.options.length) {
                 const subEditor = document.createElement("div");
                 subEditor.className = "admin-suboptions-editor";
-                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}):</div>` + srv.options.map(opt => `
+                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}) ${priceUnit}:</div>` + srv.options.map(opt => `
                     <div class="admin-suboption-row">
                         <input type="text" value="${escapeAttr(opt.label)}" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="label" placeholder="اسم الخيار">
-                        <input type="number" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر (ل.س)">
+                        <input type="number" step="${priceStep}" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر ${priceUnit}">
                     </div>
                 `).join("");
                 block.appendChild(subEditor);
@@ -2814,10 +2871,27 @@
     };
 
     window.saveAdminSettings = async function() {
-        const nextServices = appConfig.services.map(s => ({
-            ...s,
-            options: Array.isArray(s.options) ? s.options.map(o => ({ ...o })) : undefined
-        }));
+        const saveBtn = document.getElementById("saveAdminSettingsBtn");
+        if (saveBtn) saveBtn.disabled = true;
+
+        const nextServices = appConfig.services.map(s => {
+            const cleanItem = {
+                id: String(s.id),
+                name: String(s.name || ""),
+                price: Math.max(0, Number(s.price) || 0),
+                duration: Math.max(5, Number(s.duration) || 15),
+                icon: String(s.icon || "scissors")
+            };
+            if (isUsdService(s)) cleanItem.currency = "USD";
+            if (Array.isArray(s.options) && s.options.length) {
+                cleanItem.options = s.options.map(o => ({
+                    id: String(o.id),
+                    label: String(o.label || ""),
+                    price: Math.max(0, Number(o.price) || 0)
+                }));
+            }
+            return cleanItem;
+        });
         const serviceMap = new Map(nextServices.map(s => [s.id, s]));
 
         document.querySelectorAll("#adminServicesList input[data-service-id][data-field]").forEach(inp => {
@@ -2838,11 +2912,14 @@
 
         const cleanedServices = nextServices.filter(s => s.name.length > 0).map(s => {
             if (Array.isArray(s.options) && s.options.length) {
-                s.price = Number(s.options[0].price || s.price || 0);
+                s.price = Number(s.options[0].price ?? s.price ?? 0);
             }
             return s;
         });
-        if (!cleanedServices.length) return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
+        if (!cleanedServices.length) {
+            if (saveBtn) saveBtn.disabled = false;
+            return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
+        }
 
         const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
         const shamcashAccountVal = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
@@ -2850,27 +2927,31 @@
         const finalShamcashQr = uploadedShamcashQrBase64 || shamcashQrUrlVal || appConfig.shamcashQrImage || "";
 
         const updated = {
-            ...appConfig,
-            services: cleanedServices,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
             whatsappNumber: (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa,
             shamcashAccount: shamcashAccountVal,
             shamcashQrImage: finalShamcashQr,
-            closeMondays: document.getElementById("closeMondaysCheck").checked
+            closeMondays: Boolean(document.getElementById("closeMondaysCheck").checked),
+            blockedSlots: appConfig.blockedSlots || {},
+            skincareBlockedSlots: appConfig.skincareBlockedSlots || {},
+            services: cleanedServices,
+            products: appConfig.products || []
         };
 
         try {
             await setDoc(configDocRef, updated, { merge: true });
-            appConfig = updated;
+            appConfig = { ...cloneConfig(DEFAULT_CONFIG), ...updated };
             uploadedShamcashQrBase64 = "";
-            localStorage.setItem("picasso_config_cache", JSON.stringify(updated));
+            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
             closeAdminFullView();
             showToast("✅ تم حفظ إعدادات صالون Picasso بنجاح!");
         } catch (err) {
-            showToast("❌ فشل الحفظ السحابي، أبقينا لوحة الإدارة مفتوحة");
+            showToast(`❌ فشل الحفظ السحابي: ${err?.code || "تحقق من الاتصال أو قواعد Firestore"}`);
+        } finally {
+            if (saveBtn) saveBtn.disabled = false;
         }
     };
 
