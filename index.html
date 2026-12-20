@@ -466,10 +466,16 @@
         .tab-btn { flex: 1; background: transparent; border: none; border-bottom: 2.5px solid transparent; color: var(--text-muted); font-weight: 800; font-size: 0.92rem; padding: 9px 6px; cursor: pointer; white-space: nowrap; }
         .tab-btn.active { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
         .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 14px 10px; text-align: center; }
         .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); }
+        .stat-sub { font-size: 0.8rem; font-weight: 800; color: #fde047; margin-top: 2px; }
         .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+        .bookings-filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+        .bookings-filter-bar::-webkit-scrollbar { display: none; }
+        .booking-filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+        .booking-filter-pill.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
 
         .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
         .admin-service-block { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; border-radius: 14px; }
@@ -526,7 +532,7 @@
         .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
         .booking-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-        .booking-actions button { flex: 1; min-width: 80px; padding: 8px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+        .booking-actions button { flex: 1; min-width: 76px; padding: 8px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
 
         .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
         .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 9px 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
@@ -988,8 +994,21 @@
             <div class="stats-grid">
                 <div class="stat-box"><div class="stat-num" id="statTodayCount">0</div><div class="stat-label">حجوزات اليوم</div></div>
                 <div class="stat-box"><div class="stat-num" id="statConfirmedCount">0</div><div class="stat-label">حجوزات مؤكدة</div></div>
-                <div class="stat-box"><div class="stat-num" id="statTodayRevenue">0</div><div class="stat-label">دخل اليوم (ل.س)</div></div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statTodayRevenue">0</div>
+                    <div class="stat-sub" id="statTodayRevenueUsd" style="display:none;"></div>
+                    <div class="stat-label">دخل اليوم (ل.س)</div>
+                </div>
             </div>
+
+            <div class="bookings-filter-bar" id="bookingsFilterBar">
+                <button type="button" class="booking-filter-pill active" data-filter="all" onclick="setBookingFilter('all', this)">الكل</button>
+                <button type="button" class="booking-filter-pill" data-filter="today" onclick="setBookingFilter('today', this)">اليوم</button>
+                <button type="button" class="booking-filter-pill" data-filter="upcoming" onclick="setBookingFilter('upcoming', this)">القادم</button>
+                <button type="button" class="booking-filter-pill" data-filter="pending" onclick="setBookingFilter('pending', this)">قيد الانتظار</button>
+                <button type="button" class="booking-filter-pill" data-filter="cancelled" onclick="setBookingFilter('cancelled', this)">الملغي</button>
+            </div>
+
             <div id="bookingsListContainer"></div>
         </div>
 
@@ -1372,8 +1391,9 @@
         notify("📲 افتح قائمة المتصفح (⋮) واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»");
     };
 
-    function openExternalWhatsapp(text) {
-        const rawWa = String(window.__picassoWaNumber || "963947374842").replace(/\D/g, "") || "963947374842";
+    function openExternalWhatsapp(text, customPhone = "") {
+        const cleanCustom = String(customPhone || "").replace(/\D/g, "");
+        const rawWa = cleanCustom || String(window.__picassoWaNumber || "963947374842").replace(/\D/g, "") || "963947374842";
         const url = `https://wa.me/${rawWa}?text=${encodeURIComponent(text)}`;
         const a = document.createElement("a");
         a.href = url;
@@ -1754,6 +1774,7 @@
     let allShamcashPayments = [];
     let bookingsSnapshotReady = false;
     let currentProductCategory = "all";
+    let currentBookingFilter = sessionStorage.getItem("picasso_admin_booking_filter") || "all";
     let productCart = {};
     let uploadedProductBase64 = "";
     let uploadedShamcashQrBase64 = "";
@@ -2782,6 +2803,7 @@
         uploadedShamcashQrBase64 = "";
         document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
 
+        syncBookingFilterButtonsUI();
         switchAdminTab(initialTab);
         populateBreakDatesSelect(); renderAdminBreakSlots(); renderAdminServicesList();
         renderAdminBookings(); renderAdminOrders(); renderAdminPayments(); renderAdminProductsList(); resetProductForm();
@@ -2810,22 +2832,100 @@
         }
     };
 
+    function syncBookingFilterButtonsUI() {
+        document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.filter === currentBookingFilter);
+        });
+    }
+
+    window.setBookingFilter = function(filterKey, btnEl) {
+        currentBookingFilter = filterKey || "all";
+        sessionStorage.setItem("picasso_admin_booking_filter", currentBookingFilter);
+        if (btnEl) {
+            document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(b => b.classList.remove("active"));
+            btnEl.classList.add("active");
+        } else {
+            syncBookingFilterButtonsUI();
+        }
+        renderAdminBookings();
+    };
+
+    window.contactBookingCustomerWhatsapp = function(bookingId) {
+        const b = allBookings.find(item => item.id === bookingId);
+        if (!b) return;
+        const phone = String(b.customerPhone || "").replace(/\D/g, "");
+        if (!phone) return showToast("⚠️ لا يوجد رقم موبايل مسجل للزبون");
+        const servicesTxt = Array.isArray(b.services) ? b.services.join(" + ") : "";
+        const msg = `مرحباً ${b.customerName}، نود تأكيد موعدك في صالون ${appConfig.shopName} يوم ${b.dateLabel} الساعة ${b.time} (${servicesTxt}).`;
+        openExternalWhatsapp(msg, phone);
+    };
+
     function renderAdminBookings() {
         const container = document.getElementById("bookingsListContainer");
         if (!container) return;
         const todayIso = getLocalIsoDate(new Date());
-        const todayActive = allBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
-        const confirmedAll = allBookings.filter(b => b.status === "confirmed");
+
+        // نافذة يوم جديد: استبعاد الحجوزات التي انتهى يومها تلقائياً
+        const currentAndFutureBookings = allBookings.filter(b => !b.dateIso || b.dateIso >= todayIso);
+
+        const todayActive = currentAndFutureBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
+        const confirmedAll = currentAndFutureBookings.filter(b => b.status === "confirmed");
+
+        const todaySyp = todayActive.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
+        const todayUsd = todayActive.reduce((sum, b) => sum + Number(b.totalPriceUsd || 0), 0);
+
         document.getElementById("statTodayCount").textContent = todayActive.length;
         document.getElementById("statConfirmedCount").textContent = confirmedAll.length;
-        document.getElementById("statTodayRevenue").textContent = todayActive.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0).toLocaleString();
-        if (!allBookings.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات مسجلة حالياً.</p>`;
-        container.innerHTML = allBookings.map(b => {
+        document.getElementById("statTodayRevenue").textContent = todaySyp.toLocaleString();
+
+        const usdEl = document.getElementById("statTodayRevenueUsd");
+        if (usdEl) {
+            if (todayUsd > 0) {
+                const uStr = Number.isInteger(todayUsd) ? todayUsd.toLocaleString() : todayUsd.toFixed(2).replace(/\.?0+$/, "");
+                usdEl.textContent = `+ ${uStr} $`;
+                usdEl.style.display = "block";
+            } else {
+                usdEl.style.display = "none";
+            }
+        }
+
+        let filtered = currentAndFutureBookings;
+        if (currentBookingFilter === "today") {
+            filtered = currentAndFutureBookings.filter(b => b.dateIso === todayIso);
+        } else if (currentBookingFilter === "upcoming") {
+            filtered = currentAndFutureBookings.filter(b => b.dateIso > todayIso && b.status !== "cancelled");
+        } else if (currentBookingFilter === "pending") {
+            filtered = currentAndFutureBookings.filter(b => b.status === "pending");
+        } else if (currentBookingFilter === "cancelled") {
+            filtered = currentAndFutureBookings.filter(b => b.status === "cancelled");
+        }
+
+        if (!filtered.length) {
+            return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات ضمن هذا الفلتر لليوم الجديد.</p>`;
+        }
+
+        container.innerHTML = filtered.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
             const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${escapeAttr(totalText)})</div>${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${escapeAttr(b.id)}')">🗑 حذف</button></div></div>`;
+            return `
+                <div class="admin-item-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong>
+                        <span class="booking-badge ${badgeClass}">${statusText}</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div>
+                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${escapeAttr(totalText)})</div>
+                    ${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}
+                    <div class="booking-actions">
+                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button>
+                        <button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button>
+                        <button type="button" style="background:rgba(34,197,94,0.14); color:#4ade80;" onclick="contactBookingCustomerWhatsapp('${escapeAttr(b.id)}')">💬 واتساب</button>
+                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${escapeAttr(b.id)}')">🗑 حذف</button>
+                    </div>
+                </div>
+            `;
         }).join("");
     }
 
