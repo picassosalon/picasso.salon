@@ -1089,7 +1089,7 @@
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.8</span>
+        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 1.9</span>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">1</div>
@@ -1258,7 +1258,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const APP_GUIDE_VERSION = "1.8";
+    const APP_GUIDE_VERSION = "1.9";
 
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -1512,13 +1512,44 @@
         }
     };
 
+    function inferServiceIconFromName(name = "") {
+        const n = String(name || "").toLowerCase();
+        if (n.includes("اطفال") || n.includes("أطفال") || n.includes("طفل") || n.includes("سيارة") || n.includes("kids") || n.includes("child")) {
+            return "car";
+        }
+        if (n.includes("شمع") || n.includes("واكس") || n.includes("wax")) {
+            return "wax";
+        }
+        if (n.includes("سيشوار") || n.includes("سشوار") || n.includes("استشوار") || n.includes("مجفف") || n.includes("غسيل شعر") || n.includes("dryer") || n.includes("blow")) {
+            return "dryer";
+        }
+        if (n.includes("بخار") || n.includes("سنفرة") || n.includes("بشرة") || n.includes("تنظيف") || n.includes("steam") || n.includes("skin")) {
+            return "steam";
+        }
+        if (n.includes("صبغ") || n.includes("حناء") || n.includes("dye")) {
+            return "dye";
+        }
+        if (n.includes("تسبيل") || n.includes("كرياتين") || n.includes("بروتين") || n.includes("straighten")) {
+            return "straighten";
+        }
+        if (n.includes("ذقن") || n.includes("لحية") || n.includes("beard")) {
+            return "beard";
+        }
+        if (n.includes("باقة كاملة") || n.includes("ملكي") || n.includes("vip") || n.includes("crown")) {
+            return "crown";
+        }
+        return "scissors";
+    }
+
     const DEFAULT_SERVICES = [
         { id: "s1", name: "قص شعر ستايل", price: 60000, duration: 30, icon: "scissors" },
         { id: "s2", name: "تحديد وحلاقة ذقن", price: 50000, duration: 25, icon: "beard" },
-        { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "child" },
+        { id: "s3", name: "حلاقة اطفال", price: 35000, duration: 25, icon: "car" },
         { id: "s4", name: "باقة كاملة ( شعر + ذقن + سيشوار )", price: 100000, duration: 60, icon: "crown" },
+        { id: "s_wash_blow", name: "غسيل شعر + استشوار", price: 30000, duration: 20, icon: "dryer" },
         { id: "s_skin_steam", name: "بخار سنفرة للوجه", price: 50000, duration: 30, icon: "steam" },
         { id: "s_skin_deep", name: "تنظيف بشرة عميق", price: 120000, duration: 120, icon: "steam" },
+        { id: "s_wax", name: "شمع", price: 25000, duration: 10, icon: "wax" },
         {
             id: "s_dye",
             name: "صبغة / حناء",
@@ -1632,6 +1663,18 @@
         return base.map(srv => {
             const defSrv = defaultsById.get(srv.id);
             const normalized = { ...srv };
+            const inferred = inferServiceIconFromName(normalized.name);
+            if (normalized.id === "s_skin_deep" || normalized.id === "s_skin_steam") {
+                normalized.icon = "steam";
+            } else if (normalized.id === "s3") {
+                normalized.icon = "car";
+            } else if (normalized.id === "s_wax") {
+                normalized.icon = "wax";
+            } else if (normalized.id === "s_wash_blow") {
+                normalized.icon = "dryer";
+            } else if (!normalized.icon || (inferred !== "scissors" && normalized.icon === "scissors")) {
+                normalized.icon = inferred;
+            }
             if (defSrv?.currency) normalized.currency = defSrv.currency;
             if (defSrv && Array.isArray(defSrv.options)) {
                 const existingOpts = Array.isArray(srv.options) ? srv.options : [];
@@ -2237,6 +2280,9 @@
     function getServiceIconSvg(type) {
         if (type === "crown") return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
         if (type === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
+        if (type === "car") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2v-3l2.4-4.8A2 2 0 0 1 6.2 6h11.6a2 2 0 0 1 1.8 1.2L22 12v3a2 2 0 0 1-2 2h-1"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><line x1="9.2" y1="17" x2="14.8" y2="17"/></svg>`;
+        if (type === "dryer") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a4 4 0 0 0 0 8h8l4 2.5V2.5L14 5z"/><circle cx="6.5" cy="9" r="1.4"/><path d="M12 13l-1.5 6.5a1.5 1.5 0 0 0 2.9.7L15 14"/><path d="M20.5 6.5c1 .7 1 2.3 0 3"/></svg>`;
+        if (type === "wax") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8l1 10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L8 9z"/><path d="M9.5 9V6.5a2.5 2.5 0 0 1 5 0V9"/><path d="M7.5 14.5c1.5-1.2 3 1.2 4.5 0s3 1.2 4.5 0"/></svg>`;
         if (type === "child") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
         if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15.5h5"/></svg>`;
@@ -2261,6 +2307,9 @@
             const chosenOpt = getServiceSelectedOption(srv);
             const displayPrice = getServiceEffectivePrice(srv);
             const currency = isUsdService(srv) ? "USD" : "SYP";
+            const effectiveIcon = (srv.id === "s_skin_deep" || srv.id === "s_skin_steam")
+                ? "steam"
+                : (srv.icon || inferServiceIconFromName(srv.name));
 
             const groupWrap = document.createElement("div");
             groupWrap.className = "service-group-wrap";
@@ -2285,7 +2334,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="service-icon-box">${getServiceIconSvg(srv.icon)}</div>
+                <div class="service-icon-box">${getServiceIconSvg(effectiveIcon)}</div>
             `;
             groupWrap.appendChild(card);
 
@@ -2929,7 +2978,7 @@
                 name: String(s.name || ""),
                 price: Math.max(0, Number(s.price) || 0),
                 duration: Math.max(5, Number(s.duration) || 15),
-                icon: String(s.icon || "scissors")
+                icon: String(s.icon || inferServiceIconFromName(s.name))
             };
             if (isUsdService(s)) cleanItem.currency = "USD";
             if (Array.isArray(s.options) && s.options.length) {
@@ -2948,6 +2997,13 @@
             const field = inp.dataset.field;
             if (!item) return;
             item[field] = field === "name" ? inp.value.trim() : Math.max(0, Number(inp.value) || 0);
+            if (field === "name") {
+                if (item.id === "s_skin_deep" || item.id === "s_skin_steam") item.icon = "steam";
+                else if (item.id === "s3") item.icon = "car";
+                else if (item.id === "s_wax") item.icon = "wax";
+                else if (item.id === "s_wash_blow") item.icon = "dryer";
+                else item.icon = inferServiceIconFromName(item.name);
+            }
         });
 
         document.querySelectorAll("#adminServicesList input[data-service-id][data-option-id]").forEach(inp => {
@@ -3104,7 +3160,14 @@
 
     window.addAdminServiceRow = function() {
         appConfig.services = snapshotAdminServiceInputs();
-        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" });
+        const newName = "خدمة جديدة";
+        appConfig.services.push({
+            id: "s_" + Date.now(),
+            name: newName,
+            price: 30000,
+            duration: 20,
+            icon: inferServiceIconFromName(newName)
+        });
         renderAdminServicesList();
     };
 
@@ -3120,6 +3183,11 @@
 
         const nextServices = snapshotAdminServiceInputs();
         const cleanedServices = nextServices.filter(s => s.name.length > 0).map(s => {
+            if (s.id === "s_skin_deep" || s.id === "s_skin_steam") s.icon = "steam";
+            else if (s.id === "s3") s.icon = "car";
+            else if (s.id === "s_wax") s.icon = "wax";
+            else if (s.id === "s_wash_blow") s.icon = "dryer";
+            else s.icon = inferServiceIconFromName(s.name);
             if (Array.isArray(s.options) && s.options.length) {
                 s.price = Number(s.options[0].price ?? s.price ?? 0);
             }
