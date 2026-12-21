@@ -360,7 +360,6 @@
         .service-option-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
         .service-option-price { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
 
-        /* اختيار الحلاق */
         .barbers-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -790,7 +789,6 @@
                 <div class="services-list" id="servicesList"></div>
             </section>
 
-            <!-- الخطوة 2: اختر حلاقك -->
             <section class="section">
                 <div class="section-header">
                     <span class="step-num">2</span>
@@ -800,7 +798,6 @@
                 <div class="split-notice-banner" id="splitNoticeBanner"></div>
             </section>
 
-            <!-- الخطوة 3: اليوم -->
             <section class="section">
                 <div class="section-header">
                     <span class="step-num">3</span>
@@ -809,7 +806,6 @@
                 <div class="dates-scroll" id="datesList"></div>
             </section>
 
-            <!-- الخطوة 4: الوقت -->
             <section class="section">
                 <div class="section-header">
                     <span class="step-num">4</span>
@@ -821,7 +817,6 @@
                 <p class="times-note" id="timesHelperNote">* الأوقات المقفلة (المشطوبة) محجوزة مسبقاً أو وقت استراحة.</p>
             </section>
 
-            <!-- الخطوة 5: بيانات الزبون -->
             <section class="section">
                 <div class="section-header">
                     <span class="step-num">5</span>
@@ -1081,8 +1076,12 @@
                     <input type="text" id="editWorkingHours">
                 </div>
                 <div class="input-group">
-                    <label for="editWhatsappNumber">رقم واتساب الصالون (مع رمز الدولة بدون +)</label>
+                    <label for="editWhatsappNumber">رقم واتساب الصالون — لنبيل وزهير (مع رمز الدولة بدون +)</label>
                     <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
+                </div>
+                <div class="input-group">
+                    <label for="editWhatsappHaitham">رقم واتساب هيثم الخاص (مع رمز الدولة بدون +)</label>
+                    <input type="text" id="editWhatsappHaitham" dir="ltr" placeholder="مثال: 9639xxxxxxxx (إذا تُرك فارغاً يستخدم رقم الصالون)">
                 </div>
                 <div class="input-group">
                     <label for="editShamcashAccount">رقم / كود حساب شام كاش (ShamCash)</label>
@@ -1115,7 +1114,6 @@
                 </div>
             </div>
 
-            <!-- فلتر الحلاق -->
             <div class="bookings-filter-bar" id="bookingsBarberFilterBar">
                 <button type="button" class="booking-filter-pill active" data-barber="all" onclick="setBookingBarberFilter('all', this)">كل الحلاقين</button>
                 <button type="button" class="booking-filter-pill" data-barber="nabil" onclick="setBookingBarberFilter('nabil', this)">نبيل</button>
@@ -1123,7 +1121,6 @@
                 <button type="button" class="booking-filter-pill" data-barber="zuhair" onclick="setBookingBarberFilter('zuhair', this)">زهير</button>
             </div>
 
-            <!-- فلتر الحالة والوقت -->
             <div class="bookings-filter-bar" id="bookingsFilterBar">
                 <button type="button" class="booking-filter-pill active" data-filter="all" onclick="setBookingFilter('all', this)">الكل</button>
                 <button type="button" class="booking-filter-pill" data-filter="today" onclick="setBookingFilter('today', this)">اليوم</button>
@@ -1737,6 +1734,11 @@
         shopSubtitle: "فن الحلاقة الرجالية العصرية ▪︎ احجز دورك بدون انتظار",
         workingHours: "يومياً: 11:00 صباحاً - 11:00 مساءً ( عدا يوم الاثنين )",
         whatsappNumber: SALON_WHATSAPP_DEFAULT,
+        barberWhatsapps: {
+            nabil: SALON_WHATSAPP_DEFAULT,
+            haitham: SALON_WHATSAPP_DEFAULT,
+            zuhair: SALON_WHATSAPP_DEFAULT
+        },
         shamcashAccount: SHAMCASH_ACCOUNT_DEFAULT,
         shamcashQrImage: "",
         closeMondays: true,
@@ -1840,6 +1842,27 @@
         });
     }
 
+    function normalizeBarberWhatsapps(raw = {}, fallbackSalonWa = SALON_WHATSAPP_DEFAULT) {
+        const cleanFallback = String(fallbackSalonWa || SALON_WHATSAPP_DEFAULT).replace(/\D/g, "") || SALON_WHATSAPP_DEFAULT;
+        const pick = (val) => {
+            const digits = String(val || "").replace(/\D/g, "");
+            return (!digits || digits === "963900000000") ? cleanFallback : digits;
+        };
+        return {
+            nabil: pick(raw?.nabil),
+            haitham: pick(raw?.haitham),
+            zuhair: pick(raw?.zuhair)
+        };
+    }
+
+    function getWhatsappForBarber(barberId = "nabil") {
+        const salonWa = getSalonWhatsappNumber();
+        const cleanId = String(barberId || "nabil").toLowerCase();
+        if (cleanId !== "haitham") return salonWa; // نبيل وزهير (بما فيهما تنظيف البشرة) على رقم الصالون
+        const map = normalizeBarberWhatsapps(appConfig.barberWhatsapps, salonWa);
+        return map.haitham || salonWa;
+    }
+
     function parseSlotToMinutes(slotStr = "") {
         const match = String(slotStr).trim().match(/^(\d{1,2}):(\d{2})\s*(ص|م)$/);
         if (!match) return null;
@@ -1893,6 +1916,7 @@
     });
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
     if (!appConfig.whatsappNumber || appConfig.whatsappNumber === "963900000000") appConfig.whatsappNumber = SALON_WHATSAPP_DEFAULT;
+    appConfig.barberWhatsapps = normalizeBarberWhatsapps(appConfig.barberWhatsapps, appConfig.whatsappNumber);
     if (!appConfig.shamcashAccount) appConfig.shamcashAccount = SHAMCASH_ACCOUNT_DEFAULT;
     if (typeof appConfig.shamcashQrImage !== "string") appConfig.shamcashQrImage = "";
     window.__picassoWaNumber = appConfig.whatsappNumber;
@@ -1903,7 +1927,7 @@
     let selectedBarberId = "nabil";
     let selectedDateObj = null;
     let selectedTime = null;
-    let selectedSkinTime = null; // عند فصل الحجزين داخل نفس المسار (تنظيف البشرة مع زهير)
+    let selectedSkinTime = null;
     let allBookings = [];
     let allProductOrders = [];
     let allShamcashPayments = [];
@@ -2211,6 +2235,7 @@
                 ...cloneConfig(DEFAULT_CONFIG),
                 ...data,
                 whatsappNumber: mergedWa,
+                barberWhatsapps: normalizeBarberWhatsapps(data.barberWhatsapps, mergedWa),
                 shamcashAccount: data.shamcashAccount || SHAMCASH_ACCOUNT_DEFAULT,
                 shamcashQrImage: typeof data.shamcashQrImage === "string" ? data.shamcashQrImage : "",
                 services: normalizeServicesList(data.services),
@@ -2364,7 +2389,8 @@
             await addDoc(paymentsColRef, { ...record, createdAt: serverTimestamp() });
         } catch (e) {}
 
-        openExternalWhatsapp(msg);
+        const targetWa = linkedBooking ? getWhatsappForBarber(linkedBooking.barberId || "nabil") : getSalonWhatsappNumber();
+        openExternalWhatsapp(msg, targetWa);
     };
 
     window.copyShamcashSummary = function() {
@@ -2870,6 +2896,9 @@
                 persistMyLocalBookings();
                 setMyBookingsUnread(true);
 
+                const primaryText = buildBookingMessage(name, phone, notes, primaryBarberName, currentDateObj.label, selectedTime, otherNames, otherTotals.text, otherSlots);
+                const skinText = buildBookingMessage(name, phone, notes, "زهير", currentDateObj.label, selectedSkinTime, skinNames, skinTotals.text, skinSlots);
+
                 const waText =
                     `حجز موعدين منفصلين في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${currentDateObj.label}\n\n` +
                     `1️⃣ الحلاق ${primaryBarberName} • الساعة ${selectedTime}\n✂️ ${otherNames.join(" + ")} (${otherTotals.text})\n\n` +
@@ -2877,6 +2906,10 @@
                     `💰 المجموع الكلي: ${combinedTotals.text}` + (notes ? `\n📝 ملاحظات: ${notes}` : "");
 
                 lastConfirmedTicket = {
+                    isSplit: true,
+                    primaryBarberId: selectedBarberId,
+                    primaryText,
+                    skinText,
                     shopName: appConfig.shopName,
                     customerName: name,
                     barberName: `${primaryBarberName} + زهير`,
@@ -2930,6 +2963,8 @@
                 const displayTime = consumedSlots.length > 1 ? `${selectedTime} (${consumedSlots.join(" - ")})` : selectedTime;
                 const waText = buildBookingMessage(name, phone, notes, barberName, currentDateObj.label, selectedTime, servicesNames, totals.text, consumedSlots);
                 lastConfirmedTicket = {
+                    isSplit: false,
+                    barberId: selectedBarberId,
                     shopName: appConfig.shopName,
                     customerName: name,
                     barberName,
@@ -2970,7 +3005,8 @@
             const barberName = b.barberName || getBarberName(b.barberId);
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
             const isCancelled = b.status === "cancelled";
-            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong><span class="barber-pill-badge">💈 ${escapeAttr(barberName)}</span></div><span class="booking-badge ${badgeClass}">${statusText}</span></div><div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الصالون</span></button><button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
+            const waBtnLabel = (b.barberId === "haitham") ? "💬 واتساب هيثم" : "💬 واتساب الصالون";
+            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong><span class="barber-pill-badge">💈 ${escapeAttr(barberName)}</span></div><span class="booking-badge ${badgeClass}">${statusText}</span></div><div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>${waBtnLabel}</span></button><button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
         }).join("");
     }
 
@@ -2978,8 +3014,12 @@
         const b = myLocalBookings.find(i => i.id === id);
         if (b) {
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const barberName = b.barberName || getBarberName(b.barberId);
-            openExternalWhatsapp(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", barberName, b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || []));
+            const barberId = b.barberId || "nabil";
+            const barberName = b.barberName || getBarberName(barberId);
+            openExternalWhatsapp(
+                buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", barberName, b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || []),
+                getWhatsappForBarber(barberId)
+            );
         }
     };
 
@@ -3025,7 +3065,19 @@
         showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
     };
 
-    window.sendBookingToWhatsapp = function() { if (lastConfirmedTicket) openExternalWhatsapp(lastConfirmedTicket.text); };
+    window.sendBookingToWhatsapp = function() {
+        if (!lastConfirmedTicket) return;
+        if (lastConfirmedTicket.isSplit && lastConfirmedTicket.primaryText && lastConfirmedTicket.skinText) {
+            openExternalWhatsapp(lastConfirmedTicket.primaryText, getWhatsappForBarber(lastConfirmedTicket.primaryBarberId || "nabil"));
+            setTimeout(() => {
+                openExternalWhatsapp(lastConfirmedTicket.skinText, getWhatsappForBarber("zuhair"));
+            }, 650);
+            return;
+        }
+        const targetBarberId = lastConfirmedTicket.barberId || (lastConfirmedTicket.barberName === "هيثم" ? "haitham" : "nabil");
+        openExternalWhatsapp(lastConfirmedTicket.text, getWhatsappForBarber(targetBarberId));
+    };
+
     window.copyBookingText = function() {
         const name = document.getElementById("customerName").value.trim() || "غير محدد";
         const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
@@ -3075,7 +3127,7 @@
         document.getElementById("orderTicketModal").classList.add("active");
     }
     window.closeOrderTicketModal = function() { document.getElementById("orderTicketModal").classList.remove("active"); };
-    window.sendOrderToWhatsapp = function() { if (lastConfirmedOrderTicket) openExternalWhatsapp(lastConfirmedOrderTicket.text); };
+    window.sendOrderToWhatsapp = function() { if (lastConfirmedOrderTicket) openExternalWhatsapp(lastConfirmedOrderTicket.text, getSalonWhatsappNumber()); };
     window.copyOrderTicketDetails = function() { if (lastConfirmedOrderTicket) navigator.clipboard.writeText(lastConfirmedOrderTicket.text).then(() => showToast("📋 تم نسخ بطاقة الطلب!")); };
 
     window.filterProducts = function(cat, btnEl) {
@@ -3186,10 +3238,14 @@
         document.getElementById("paymentFullView").style.display = "none";
         document.getElementById("adminFullView").style.display = "block";
 
+        const salonWa = getSalonWhatsappNumber();
+        const waMap = normalizeBarberWhatsapps(appConfig.barberWhatsapps, salonWa);
+
         document.getElementById("editShopName").value = appConfig.shopName;
         document.getElementById("editShopSubtitle").value = appConfig.shopSubtitle;
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
-        document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
+        document.getElementById("editWhatsappNumber").value = salonWa;
+        document.getElementById("editWhatsappHaitham").value = waMap.haitham || "";
         document.getElementById("editShamcashAccount").value = getShamcashAccount();
         document.getElementById("editShamcashQrFile").value = "";
         document.getElementById("editShamcashQrUrl").value = (appConfig.shamcashQrImage && appConfig.shamcashQrImage.startsWith("http")) ? appConfig.shamcashQrImage : "";
@@ -3663,9 +3719,9 @@
             row.innerHTML = `
                 <input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة">
                 <input type="number" step="${priceStep}" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر ${priceUnit}">
-                <input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق">
-                <button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button>
-                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="إعادة ترتيب الخدمة">☰</button>
+                <input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="دقيقة">
+                <button type="button" class="drag-handle-btn" title="اضغط مطولاً واسحب لتغيير الترتيب" aria-label="سحب لإعادة الترتيب">☰</button>
+                <button type="button" class="del-btn" onclick="removeAdminServiceRow(${index})">✕</button>
             `;
             block.appendChild(row);
 
@@ -3675,12 +3731,16 @@
             if (Array.isArray(srv.options) && srv.options.length) {
                 const subEditor = document.createElement("div");
                 subEditor.className = "admin-suboptions-editor";
-                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}) ${priceUnit}:</div>` + srv.options.map(opt => `
-                    <div class="admin-suboption-row">
+                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">خيارات ${escapeAttr(srv.name)} ${usd ? "(بالدولار $)" : "(بالليرة)"}:</div>`;
+                srv.options.forEach(opt => {
+                    const optRow = document.createElement("div");
+                    optRow.className = "admin-suboption-row";
+                    optRow.innerHTML = `
                         <input type="text" value="${escapeAttr(opt.label)}" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="label" placeholder="اسم الخيار">
                         <input type="number" step="${priceStep}" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر ${priceUnit}">
-                    </div>
-                `).join("");
+                    `;
+                    subEditor.appendChild(optRow);
+                });
                 block.appendChild(subEditor);
             }
 
@@ -3690,74 +3750,74 @@
 
     window.addAdminServiceRow = function() {
         appConfig.services = snapshotAdminServiceInputs();
-        const newName = "خدمة جديدة";
-        appConfig.services.push({
-            id: "s_" + Date.now(),
-            name: newName,
-            price: 30000,
-            duration: 20,
-            icon: inferServiceIconFromName(newName)
-        });
+        appConfig.services.push({ id: "srv_" + Date.now(), name: "خدمة جديدة", price: 40000, duration: 30, icon: "scissors" });
         renderAdminServicesList();
     };
 
-    window.removeAdminServiceRow = function(serviceId) {
-        if (!confirm("هل أنت متأكد من إزالة هذه الخدمة؟")) return;
-        appConfig.services = snapshotAdminServiceInputs().filter(s => s.id !== serviceId);
+    window.removeAdminServiceRow = function(index) {
+        appConfig.services = snapshotAdminServiceInputs();
+        appConfig.services.splice(index, 1);
         renderAdminServicesList();
     };
 
     window.saveAdminSettings = async function() {
+        const shopName = document.getElementById("editShopName").value.trim() || "Picasso";
+        const shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
+        const workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
+        const rawWa = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "");
+        const whatsappNumber = (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa;
+        const rawHaithamWa = document.getElementById("editWhatsappHaitham").value.replace(/\D/g, "");
+        const haithamWa = rawHaithamWa || whatsappNumber;
+
+        const rawShamcash = document.getElementById("editShamcashAccount").value.trim();
+        const shamcashAccount = rawShamcash || SHAMCASH_ACCOUNT_DEFAULT;
+        const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
+        const finalShamcashQr = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
+
+        const nextServices = snapshotAdminServiceInputs().filter(s => s.name);
+        if (!nextServices.length) return showToast("⚠️ يجب أن تحتوي القائمة على خدمة واحدة على الأقل");
+
         const saveBtn = document.getElementById("saveAdminSettingsBtn");
         saveBtn.disabled = true;
-
-        const cleanServices = snapshotAdminServiceInputs()
-            .filter(s => s.name)
-            .map(s => {
-                if (Array.isArray(s.options) && s.options.length) s.price = s.options[0].price;
-                return s;
-            });
-
-        const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
-        const finalQrImage = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
-
-        const updatedPayload = {
-            shopName: document.getElementById("editShopName").value.trim() || "Picasso",
-            shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
-            workingHours: document.getElementById("editWorkingHours").value.trim(),
-            whatsappNumber: document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "") || SALON_WHATSAPP_DEFAULT,
-            shamcashAccount: document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT,
-            shamcashQrImage: finalQrImage,
-            closeMondays: document.getElementById("closeMondaysCheck").checked,
-            services: cleanServices.length ? cleanServices : cloneConfig(DEFAULT_SERVICES)
-        };
-
         try {
-            await setDoc(configDocRef, updatedPayload, { merge: true });
-            appConfig = { ...appConfig, ...updatedPayload };
+            const barberWhatsapps = {
+                nabil: whatsappNumber,
+                haitham: haithamWa,
+                zuhair: whatsappNumber
+            };
+            const payload = {
+                shopName, shopSubtitle, workingHours, whatsappNumber, barberWhatsapps,
+                shamcashAccount, shamcashQrImage: finalShamcashQr,
+                closeMondays: !!appConfig.closeMondays,
+                barberBlockedSlots: appConfig.barberBlockedSlots || { nabil: {}, haitham: {}, zuhair: {} },
+                services: normalizeServicesList(nextServices),
+                products: appConfig.products || []
+            };
+            await setDoc(configDocRef, payload, { merge: true });
+            appConfig = { ...appConfig, ...payload };
             window.__picassoWaNumber = getSalonWhatsappNumber();
             uploadedShamcashQrBase64 = "";
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
-            showToast("✅ تم حفظ الإعدادات بنجاح!");
-        } catch (e) { showToast("❌ تعذر الحفظ في قاعدة البيانات"); } finally { saveBtn.disabled = false; }
+            showToast("✅ تم حفظ الإعدادات ومزامنتها مع جميع الأجهزة!");
+        } catch (e) { showToast("❌ تعذر حفظ الإعدادات في السحابة"); } finally { saveBtn.disabled = false; }
     };
 
     function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg; toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3200);
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    applyConfigToUI();
-    bindCustomerProfileAutoSave();
-    applySavedCustomerProfileToInputs();
-    if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
+    initDates(); renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
+    renderProducts(); updateCartSummary(); renderRecentShamcashPayments();
+    bindCustomerProfileAutoSave(); applySavedCustomerProfileToInputs();
     initMessagingAndBanner();
+    setTimeout(() => openWelcomeGuideModal(false), 550);
 
-    setTimeout(() => {
-        if (window.openWelcomeGuideModal && !isAdminFullOpen) window.openWelcomeGuideModal(false);
-    }, 350);
+    if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
+    else switchBottomPage("home");
 </script>
+
 </body>
 </html>
