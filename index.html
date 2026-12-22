@@ -360,11 +360,7 @@
         .service-option-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
         .service-option-price { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
 
-        .barbers-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
+        .barbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .barber-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -384,10 +380,7 @@
             border-color: var(--gold-bright);
             box-shadow: var(--gold-glow);
         }
-        .barber-card.locked {
-            opacity: 0.42;
-            cursor: not-allowed;
-        }
+        .barber-card.locked { opacity: 0.42; cursor: not-allowed; }
         .barber-avatar {
             width: 44px;
             height: 44px;
@@ -423,34 +416,6 @@
             line-height: 1.55;
         }
         .split-notice-banner.show { display: block; }
-
-        .split-slot-box {
-            background: rgba(11, 14, 21, 0.95);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
-        .split-slot-title {
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: var(--gold-bright);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .split-slot-tag {
-            font-size: 0.75rem;
-            font-weight: 800;
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid rgba(234, 179, 8, 0.38);
-            color: var(--gold-bright);
-            padding: 2px 10px;
-            border-radius: 999px;
-        }
 
         .dates-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
         .dates-scroll::-webkit-scrollbar { display: none; }
@@ -1272,7 +1237,7 @@
             <div class="guide-step-badge">1</div>
             <div>
                 <div class="guide-step-title">حجز موعد</div>
-                <div class="guide-step-desc">اختر الخدمة ثم حلاقك المفضل (نبيل، هيثم، أو زهير) ثم اليوم والوقت. خدمات تنظيف البشرة حصرية مع زهير وتُفصل تلقائياً إن اخترت معها خدمة لحلاق آخر.</div>
+                <div class="guide-step-desc">اختر الخدمة ثم حلاقك المفضل (نبيل، هيثم، أو زهير) ثم اليوم والوقت. إذا جمعت حلاقة مع بشرة، يُحجز موعد البشرة تلقائياً مع زهير بعد الحلاقة مباشرة.</div>
             </div>
         </div>
 
@@ -1710,30 +1675,14 @@
 
     function inferServiceIconFromName(name = "") {
         const n = String(name || "").toLowerCase();
-        if (n.includes("اطفال") || n.includes("أطفال") || n.includes("طفل") || n.includes("سيارة") || n.includes("kids") || n.includes("child")) {
-            return "car";
-        }
-        if (n.includes("شمع") || n.includes("واكس") || n.includes("wax")) {
-            return "wax";
-        }
-        if (n.includes("سيشوار") || n.includes("سشوار") || n.includes("استشوار") || n.includes("مجفف") || n.includes("غسيل شعر") || n.includes("dryer") || n.includes("blow")) {
-            return "dryer";
-        }
-        if (n.includes("بخار") || n.includes("سنفرة") || n.includes("بشرة") || n.includes("تنظيف") || n.includes("steam") || n.includes("skin")) {
-            return "steam";
-        }
-        if (n.includes("صبغ") || n.includes("حناء") || n.includes("dye")) {
-            return "dye";
-        }
-        if (n.includes("تسبيل") || n.includes("كرياتين") || n.includes("بروتين") || n.includes("straighten")) {
-            return "straighten";
-        }
-        if (n.includes("ذقن") || n.includes("لحية") || n.includes("beard")) {
-            return "beard";
-        }
-        if (n.includes("باقة كاملة") || n.includes("ملكي") || n.includes("vip") || n.includes("crown")) {
-            return "crown";
-        }
+        if (n.includes("اطفال") || n.includes("أطفال") || n.includes("طفل") || n.includes("سيارة") || n.includes("kids") || n.includes("child")) return "car";
+        if (n.includes("شمع") || n.includes("واكس") || n.includes("wax")) return "wax";
+        if (n.includes("سيشوار") || n.includes("سشوار") || n.includes("استشوار") || n.includes("مجفف") || n.includes("غسيل شعر") || n.includes("dryer") || n.includes("blow")) return "dryer";
+        if (n.includes("بخار") || n.includes("سنفرة") || n.includes("بشرة") || n.includes("تنظيف") || n.includes("steam") || n.includes("skin")) return "steam";
+        if (n.includes("صبغ") || n.includes("حناء") || n.includes("dye")) return "dye";
+        if (n.includes("تسبيل") || n.includes("كرياتين") || n.includes("بروتين") || n.includes("straighten")) return "straighten";
+        if (n.includes("ذقن") || n.includes("لحية") || n.includes("beard")) return "beard";
+        if (n.includes("باقة كاملة") || n.includes("ملكي") || n.includes("vip") || n.includes("crown")) return "crown";
         return "scissors";
     }
 
@@ -1813,15 +1762,11 @@
     function sanitizeMediaSrc(src = "") {
         const clean = String(src || "").trim();
         if (!clean) return "";
-        if (/^https?:\/\//i.test(clean) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(clean)) {
-            return clean;
-        }
+        if (/^https?:\/\//i.test(clean) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(clean)) return clean;
         return "";
     }
 
-    function isUsdService(srv) {
-        return Boolean(srv && (srv.id === "s_straighten" || srv.currency === "USD"));
-    }
+    function isUsdService(srv) { return Boolean(srv && (srv.id === "s_straighten" || srv.currency === "USD")); }
 
     function formatMoney(amount, currency = "SYP") {
         const num = Number(amount || 0);
@@ -1834,9 +1779,7 @@
 
     function formatMixedTotals(sypTotal, usdTotal) {
         const parts = [];
-        if (Number(sypTotal || 0) > 0 || Number(usdTotal || 0) === 0) {
-            parts.push(`${Math.round(Number(sypTotal || 0)).toLocaleString()} ل.س`);
-        }
+        if (Number(sypTotal || 0) > 0 || Number(usdTotal || 0) === 0) parts.push(`${Math.round(Number(sypTotal || 0)).toLocaleString()} ل.س`);
         if (Number(usdTotal || 0) > 0) {
             const u = Number(usdTotal);
             const uStr = Number.isInteger(u) ? u.toLocaleString() : u.toFixed(2).replace(/\.?0+$/, "");
@@ -1850,26 +1793,19 @@
         const defaultsById = new Map(DEFAULT_SERVICES.map(s => [s.id, s]));
 
         for (const defSrv of DEFAULT_SERVICES) {
-            if (defSrv.options && !base.some(s => s.id === defSrv.id)) {
-                base.push(cloneConfig(defSrv));
-            }
+            if (defSrv.options && !base.some(s => s.id === defSrv.id)) base.push(cloneConfig(defSrv));
         }
 
         return base.map(srv => {
             const defSrv = defaultsById.get(srv.id);
             const normalized = { ...srv };
             const inferred = inferServiceIconFromName(normalized.name);
-            if (normalized.id === "s_skin_deep" || normalized.id === "s_skin_steam") {
-                normalized.icon = "steam";
-            } else if (normalized.id === "s3") {
-                normalized.icon = "car";
-            } else if (normalized.id === "s_wax") {
-                normalized.icon = "wax";
-            } else if (normalized.id === "s_wash_blow") {
-                normalized.icon = "dryer";
-            } else if (!normalized.icon || (inferred !== "scissors" && normalized.icon === "scissors")) {
-                normalized.icon = inferred;
-            }
+            if (normalized.id === "s_skin_deep" || normalized.id === "s_skin_steam") normalized.icon = "steam";
+            else if (normalized.id === "s3") normalized.icon = "car";
+            else if (normalized.id === "s_wax") normalized.icon = "wax";
+            else if (normalized.id === "s_wash_blow") normalized.icon = "dryer";
+            else if (!normalized.icon || (inferred !== "scissors" && normalized.icon === "scissors")) normalized.icon = inferred;
+
             if (defSrv?.currency) normalized.currency = defSrv.currency;
             if (defSrv && Array.isArray(defSrv.options)) {
                 const existingOpts = Array.isArray(srv.options) ? srv.options : [];
@@ -1894,11 +1830,7 @@
             const digits = String(val || "").replace(/\D/g, "");
             return (!digits || digits === "963900000000") ? cleanFallback : digits;
         };
-        return {
-            nabil: pick(raw?.nabil),
-            haitham: pick(raw?.haitham),
-            zuhair: pick(raw?.zuhair)
-        };
+        return { nabil: pick(raw?.nabil), haitham: pick(raw?.haitham), zuhair: pick(raw?.zuhair) };
     }
 
     function normalizeZuhairEveningOverrides(raw = {}) {
@@ -1957,8 +1889,7 @@
         const slotMins = parseSlotToMinutes(slotStr);
         if (slotMins === null) return false;
         const now = new Date();
-        const nowMins = now.getHours() * 60 + now.getMinutes();
-        return slotMins <= nowMins;
+        return slotMins <= (now.getHours() * 60 + now.getMinutes());
     }
 
     function formatWorkingHoursHtml(rawText = "") {
@@ -1983,13 +1914,9 @@
     let appConfig = JSON.parse(localStorage.getItem("picasso_config_cache")) || cloneConfig(DEFAULT_CONFIG);
     if (!Array.isArray(appConfig.products)) appConfig.products = cloneConfig(DEFAULT_CONFIG.products);
     appConfig.services = normalizeServicesList(appConfig.services);
-    if (!appConfig.barberBlockedSlots || typeof appConfig.barberBlockedSlots !== "object") {
-        appConfig.barberBlockedSlots = { nabil: {}, haitham: {}, zuhair: {} };
-    }
+    if (!appConfig.barberBlockedSlots || typeof appConfig.barberBlockedSlots !== "object") appConfig.barberBlockedSlots = { nabil: {}, haitham: {}, zuhair: {} };
     ["nabil", "haitham", "zuhair"].forEach(id => {
-        if (!appConfig.barberBlockedSlots[id] || typeof appConfig.barberBlockedSlots[id] !== "object") {
-            appConfig.barberBlockedSlots[id] = {};
-        }
+        if (!appConfig.barberBlockedSlots[id] || typeof appConfig.barberBlockedSlots[id] !== "object") appConfig.barberBlockedSlots[id] = {};
     });
     if (typeof appConfig.closeMondays !== "boolean") appConfig.closeMondays = true;
     appConfig.zuhairEveningOpenOverrides = normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides);
@@ -2005,7 +1932,6 @@
     let selectedBarberId = "nabil";
     let selectedDateObj = null;
     let selectedTime = null;
-    let selectedSkinTime = null;
     let allBookings = [];
     let allProductOrders = [];
     let allShamcashPayments = [];
@@ -2037,28 +1963,18 @@
             return raw && typeof raw === "object"
                 ? { name: String(raw.name || "").trim(), phone: String(raw.phone || "").trim() }
                 : { name: "", phone: "" };
-        } catch (e) {
-            return { name: "", phone: "" };
-        }
+        } catch (e) { return { name: "", phone: "" }; }
     }
     function saveCustomerProfile(name, phone) {
         const cleanName = String(name || "").trim();
         const cleanPhone = String(phone || "").trim();
         const prev = loadCustomerProfile();
-        const next = {
-            name: cleanName || prev.name,
-            phone: cleanPhone || prev.phone
-        };
-        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(next));
+        localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify({ name: cleanName || prev.name, phone: cleanPhone || prev.phone }));
         applySavedCustomerProfileToInputs();
     }
     function applySavedCustomerProfileToInputs() {
         const profile = loadCustomerProfile();
-        const pairs = [
-            ["customerName", "customerPhone"],
-            ["orderCustomerName", "orderCustomerPhone"]
-        ];
-        pairs.forEach(([nameId, phoneId]) => {
+        [["customerName", "customerPhone"], ["orderCustomerName", "orderCustomerPhone"]].forEach(([nameId, phoneId]) => {
             const nameEl = document.getElementById(nameId);
             const phoneEl = document.getElementById(phoneId);
             if (nameEl && !nameEl.value.trim() && profile.name) nameEl.value = profile.name;
@@ -2068,11 +1984,7 @@
         if (payNameEl && !payNameEl.value.trim() && profile.name) payNameEl.value = profile.name;
     }
     function bindCustomerProfileAutoSave() {
-        const fields = [
-            ["customerName", "customerPhone"],
-            ["orderCustomerName", "orderCustomerPhone"]
-        ];
-        fields.forEach(([nameId, phoneId]) => {
+        [["customerName", "customerPhone"], ["orderCustomerName", "orderCustomerPhone"]].forEach(([nameId, phoneId]) => {
             const nameEl = document.getElementById(nameId);
             const phoneEl = document.getElementById(phoneId);
             const sync = () => saveCustomerProfile(nameEl?.value || "", phoneEl?.value || "");
@@ -2080,9 +1992,7 @@
             phoneEl?.addEventListener("change", sync);
         });
         const payNameEl = document.getElementById("payCustomerName");
-        payNameEl?.addEventListener("change", () => {
-            if (payNameEl.value.trim()) saveCustomerProfile(payNameEl.value.trim(), "");
-        });
+        payNameEl?.addEventListener("change", () => { if (payNameEl.value.trim()) saveCustomerProfile(payNameEl.value.trim(), ""); });
     }
 
     const configDocRef = doc(db, "settings", "picasso_config");
@@ -2090,9 +2000,7 @@
     const ordersColRef = collection(db, "product_orders");
     const paymentsColRef = collection(db, "shamcash_payments");
 
-    function getSelectedServices() {
-        return appConfig.services.filter(s => selectedServiceIds.includes(s.id));
-    }
+    function getSelectedServices() { return appConfig.services.filter(s => selectedServiceIds.includes(s.id)); }
 
     function getSelectedSplitGroups() {
         const chosen = getSelectedServices();
@@ -2116,8 +2024,7 @@
 
     function getServiceEffectivePrice(srv) {
         const opt = getServiceSelectedOption(srv);
-        if (opt) return Number(opt.price ?? srv.price ?? 0);
-        return Number(srv.price || 0);
+        return opt ? Number(opt.price ?? srv.price ?? 0) : Number(srv.price || 0);
     }
 
     function getServiceDisplayLabel(srv) {
@@ -2127,8 +2034,7 @@
     }
 
     function computeServicesTotals(chosenList) {
-        let syp = 0;
-        let usd = 0;
+        let syp = 0, usd = 0;
         for (const s of chosenList) {
             const p = getServiceEffectivePrice(s);
             if (isUsdService(s)) usd += p;
@@ -2137,9 +2043,7 @@
         return { syp, usd, text: formatMixedTotals(syp, usd) };
     }
 
-    function getTotalDurationOf(servicesList) {
-        return servicesList.reduce((sum, s) => sum + Number(s.duration || 0), 0);
-    }
+    function getTotalDurationOf(servicesList) { return servicesList.reduce((sum, s) => sum + Number(s.duration || 0), 0); }
 
     function getSlotsConsumedByBooking(booking) {
         if (Array.isArray(booking.blockedSlots) && booking.blockedSlots.length) return booking.blockedSlots;
@@ -2158,17 +2062,12 @@
             .filter(b => b.dateIso === dateIso && b.status !== "cancelled")
             .forEach(b => {
                 const bId = b.barberId || (b.isSkincare ? "zuhair" : "nabil");
-                if (bId === barberId) {
-                    getSlotsConsumedByBooking(b).forEach(s => unavailable.add(s));
-                }
+                if (bId === barberId) getSlotsConsumedByBooking(b).forEach(s => unavailable.add(s));
             });
 
         TIME_SLOTS.forEach(slot => {
-            if (isSlotPastToday(dateIso, slot) || isSlotBlockedByZuhairEveningRule(dateIso, barberId, slot)) {
-                unavailable.add(slot);
-            }
+            if (isSlotPastToday(dateIso, slot) || isSlotBlockedByZuhairEveningRule(dateIso, barberId, slot)) unavailable.add(slot);
         });
-
         return unavailable;
     }
 
@@ -2191,6 +2090,48 @@
         return span;
     }
 
+    /**
+     * يحسب موعد البشرة التلقائي مع زهير بعد انتهاء الحلاقة:
+     * 1) يبدأ البحث من نهاية الحلاقة (startMins + otherDurationMins).
+     * 2) إن لم يتوفر وقت بعد نهاية الحلاقة، يبحث عن آخر موعد متاح في جدول زهير ضمن حدود اليوم.
+     */
+    function computeAutoZuhairSkinSchedule(dateIso, primaryStartSlot, otherDurationMins, skinDurationMins) {
+        const primaryStartMins = parseSlotToMinutes(primaryStartSlot);
+        if (primaryStartMins === null) return null;
+
+        const earliestSkinMins = primaryStartMins + Math.max(0, Number(otherDurationMins || 0));
+
+        // 1) أقرب موعد متاح بعد انتهاء الحلاقة مباشرة
+        for (let i = 0; i < TIME_SLOTS.length; i++) {
+            const slot = TIME_SLOTS[i];
+            const slotMins = parseSlotToMinutes(slot);
+            if (slotMins === null || slotMins < earliestSkinMins) continue;
+            const span = getSpanSlotsForBarber(slot, skinDurationMins, dateIso, "zuhair");
+            if (span) {
+                return {
+                    slot,
+                    slots: span,
+                    mode: slotMins === earliestSkinMins ? "immediate" : "next_available"
+                };
+            }
+        }
+
+        // 2) بديل متأخر: آخر موعد متاح في قائمة زهير لنفس اليوم (بدون إغلاق مواعيد الحلاق الأول)
+        for (let i = TIME_SLOTS.length - 1; i >= 0; i--) {
+            const slot = TIME_SLOTS[i];
+            const span = getSpanSlotsForBarber(slot, skinDurationMins, dateIso, "zuhair");
+            if (span) {
+                return {
+                    slot,
+                    slots: span,
+                    mode: "last_available"
+                };
+            }
+        }
+
+        return null;
+    }
+
     function persistMyLocalBookings() { localStorage.setItem("picasso_device_bookings", JSON.stringify(myLocalBookings)); }
     function persistMyShamcashPayments() { localStorage.setItem("picasso_shamcash_payments", JSON.stringify(myShamcashPayments)); }
 
@@ -2208,10 +2149,7 @@
 
         for (const localItem of myLocalBookings) {
             const liveItem = liveMap.get(localItem.id);
-            if (!liveItem) {
-                statusChanged = true;
-                continue;
-            }
+            if (!liveItem) { statusChanged = true; continue; }
             if (liveItem.status && liveItem.status !== localItem.status) statusChanged = true;
             nextList.push({
                 ...localItem,
@@ -2253,8 +2191,7 @@
 
     function syncAdminGearAlertDot() {
         const dotEl = document.getElementById("adminGearAlertDot");
-        if (!dotEl) return;
-        dotEl.classList.toggle("show", !isAdminFullOpen && hasUnseenAdminItems());
+        if (dotEl) dotEl.classList.toggle("show", !isAdminFullOpen && hasUnseenAdminItems());
     }
 
     function markAdminSectionSeen(section) {
@@ -2302,13 +2239,9 @@
         if (snap.exists()) {
             const data = snap.data();
             const mergedWa = (!data.whatsappNumber || data.whatsappNumber === "963900000000") ? SALON_WHATSAPP_DEFAULT : data.whatsappNumber;
-            const incomingBarberBlocked = (data.barberBlockedSlots && typeof data.barberBlockedSlots === "object")
-                ? data.barberBlockedSlots
-                : { nabil: {}, haitham: {}, zuhair: {} };
+            const incomingBarberBlocked = (data.barberBlockedSlots && typeof data.barberBlockedSlots === "object") ? data.barberBlockedSlots : { nabil: {}, haitham: {}, zuhair: {} };
             ["nabil", "haitham", "zuhair"].forEach(id => {
-                if (!incomingBarberBlocked[id] || typeof incomingBarberBlocked[id] !== "object") {
-                    incomingBarberBlocked[id] = {};
-                }
+                if (!incomingBarberBlocked[id] || typeof incomingBarberBlocked[id] !== "object") incomingBarberBlocked[id] = {};
             });
 
             appConfig = {
@@ -2328,10 +2261,7 @@
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
         }
         applyConfigToUI();
-        if (isAdminFullOpen) {
-            renderZuhairEveningOverridesUI();
-            renderAdminBreakSlots();
-        }
+        if (isAdminFullOpen) { renderZuhairEveningOverridesUI(); renderAdminBreakSlots(); }
     }, () => applyConfigToUI());
 
     onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
@@ -2339,8 +2269,7 @@
         bookingsSnapshotReady = true;
         if (isAdminFullOpen && savedAdminTab === "bookings") markAdminSectionSeen("bookings"); else syncAdminGearAlertDot();
         syncMyLocalBookingsWithFirestore();
-        renderTimes();
-        renderAdminBookings();
+        renderTimes(); updateBookingSummary(); renderAdminBookings();
     }, () => renderTimes());
 
     onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
@@ -2364,15 +2293,8 @@
         window.__picassoWaNumber = getSalonWhatsappNumber();
         syncAdminGearAlertDot();
         setMyBookingsUnread(hasUnreadMyBookingsBadge);
-        initDates();
-        renderServices();
-        renderBarbers();
-        renderTimes();
-        updateBookingSummary();
-        renderProducts();
-        updateCartSummary();
-        renderAdminProductsList();
-        applySavedCustomerProfileToInputs();
+        initDates(); renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
+        renderProducts(); updateCartSummary(); renderAdminProductsList(); applySavedCustomerProfileToInputs();
         if (activeBottomPage === "payment") renderShamcashPaymentPage();
     }
 
@@ -2470,9 +2392,7 @@
         persistMyShamcashPayments();
         renderRecentShamcashPayments();
 
-        try {
-            await addDoc(paymentsColRef, { ...record, createdAt: serverTimestamp() });
-        } catch (e) {}
+        try { await addDoc(paymentsColRef, { ...record, createdAt: serverTimestamp() }); } catch (e) {}
 
         const targetWa = linkedBooking ? getWhatsappForBarber(linkedBooking.barberId || "nabil") : getSalonWhatsappNumber();
         openExternalWhatsapp(msg, targetWa);
@@ -2506,10 +2426,7 @@
     function renderAdminPayments() {
         const container = document.getElementById("adminPaymentsContainer");
         if (!container) return;
-        if (!allShamcashPayments.length) {
-            container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد إشعارات دفع مسجلة حالياً.</p>`;
-            return;
-        }
+        if (!allShamcashPayments.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد إشعارات دفع مسجلة حالياً.</p>`;
         container.innerHTML = allShamcashPayments.map(p => `
             <div class="admin-item-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -2524,9 +2441,7 @@
     }
 
     function resizeImageToBase64(file, maxDim, quality, onSuccess) {
-        if (!file || !file.type.startsWith("image/")) {
-            return showToast("⚠️ يرجى اختيار ملف صورة صالح");
-        }
+        if (!file || !file.type.startsWith("image/")) return showToast("⚠️ يرجى اختيار ملف صورة صالح");
         const reader = new FileReader();
         reader.onerror = () => showToast("❌ تعذر قراءة ملف الصورة");
         reader.onload = function(e) {
@@ -2559,7 +2474,6 @@
         if (type === "car") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2v-3l2.4-4.8A2 2 0 0 1 6.2 6h11.6a2 2 0 0 1 1.8 1.2L22 12v3a2 2 0 0 1-2 2h-1"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><line x1="9.2" y1="17" x2="14.8" y2="17"/></svg>`;
         if (type === "dryer") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a4 4 0 0 0 0 8h8l4 2.5V2.5L14 5z"/><circle cx="6.5" cy="9" r="1.4"/><path d="M12 13l-1.5 6.5a1.5 1.5 0 0 0 2.9.7L15 14"/><path d="M20.5 6.5c1 .7 1 2.3 0 3"/></svg>`;
         if (type === "wax") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8l1 10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L8 9z"/><path d="M9.5 9V6.5a2.5 2.5 0 0 1 5 0V9"/><path d="M7.5 14.5c1.5-1.2 3 1.2 4.5 0s3 1.2 4.5 0"/></svg>`;
-        if (type === "child") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.2"/><path d="M6.5 19.5c1-2.5 3-3.5 5.5-3.5s4.5 1 5.5 3.5"/><path d="M10 4.2c1-.8 2.5-.8 3.5 0"/></svg>`;
         if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15.5h5"/></svg>`;
         if (type === "straighten") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M5 19h14"/></svg>`;
@@ -2583,9 +2497,7 @@
             const chosenOpt = getServiceSelectedOption(srv);
             const displayPrice = getServiceEffectivePrice(srv);
             const currency = isUsdService(srv) ? "USD" : "SYP";
-            const effectiveIcon = (srv.id === "s_skin_deep" || srv.id === "s_skin_steam")
-                ? "steam"
-                : (srv.icon || inferServiceIconFromName(srv.name));
+            const effectiveIcon = (srv.id === "s_skin_deep" || srv.id === "s_skin_steam") ? "steam" : (srv.icon || inferServiceIconFromName(srv.name));
 
             const groupWrap = document.createElement("div");
             groupWrap.className = "service-group-wrap";
@@ -2594,12 +2506,8 @@
             card.className = `service-card sparkle-host ${isSelected ? "selected" : ""}`;
             card.onclick = () => toggleService(srv.id);
 
-            const subHint = hasOptions
-                ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
-                : "";
-            const skinBadge = isSkincareService(srv)
-                ? `<span style="color: var(--gold-bright); font-size: 0.78rem; font-weight: 700;">• حصري مع زهير</span>`
-                : "";
+            const subHint = hasOptions ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>` : "";
+            const skinBadge = isSkincareService(srv) ? `<span style="color: var(--gold-bright); font-size: 0.78rem; font-weight: 700;">• تلقائي مع زهير</span>` : "";
 
             card.innerHTML = `
                 <div class="service-left-check">
@@ -2626,19 +2534,12 @@
                     const chip = document.createElement("button");
                     chip.type = "button";
                     chip.className = `service-option-chip ${isOptSelected ? "selected" : ""}`;
-                    chip.onclick = (e) => {
-                        e.stopPropagation();
-                        selectServiceOption(srv.id, opt.id);
-                    };
-                    chip.innerHTML = `
-                        <span class="service-option-title">${escapeAttr(opt.label)}</span>
-                        <span class="service-option-price">${escapeAttr(formatMoney(opt.price || 0, currency))}</span>
-                    `;
+                    chip.onclick = (e) => { e.stopPropagation(); selectServiceOption(srv.id, opt.id); };
+                    chip.innerHTML = `<span class="service-option-title">${escapeAttr(opt.label)}</span><span class="service-option-price">${escapeAttr(formatMoney(opt.price || 0, currency))}</span>`;
                     drawer.appendChild(chip);
                 });
                 groupWrap.appendChild(drawer);
             }
-
             container.appendChild(groupWrap);
         });
     }
@@ -2659,15 +2560,10 @@
             card.type = "button";
             card.className = `barber-card ${isSelected ? "selected" : ""} ${isLocked ? "locked" : ""}`;
             card.onclick = () => {
-                if (isLocked) {
-                    return showToast("✨ خدمات تنظيف البشرة حصرية مع الحلاق زهير");
-                }
+                if (isLocked) return showToast("✨ خدمات تنظيف البشرة حصرية مع الحلاق زهير");
                 selectedBarberId = barber.id;
                 selectedTime = null;
-                selectedSkinTime = null;
-                renderBarbers();
-                renderTimes();
-                updateBookingSummary();
+                renderBarbers(); renderTimes(); updateBookingSummary();
             };
             card.innerHTML = `
                 <div class="barber-avatar">${escapeAttr(barber.name.charAt(0))}</div>
@@ -2679,7 +2575,7 @@
 
         if (noticeEl) {
             if (isSplit) {
-                noticeEl.innerHTML = `✨ تم فصل جلسة تنظيف البشرة تلقائياً مع <strong>زهير</strong> لأنها حصرية له، بينما تبقى باقي الخدمات مع <strong>${escapeAttr(getBarberName(selectedBarberId))}</strong>. اختر وقتاً لكل موعد بالأسفل.`;
+                noticeEl.innerHTML = `✨ اختر وقت الحلاقة مع <strong>${escapeAttr(getBarberName(selectedBarberId))}</strong> فقط، وسيتم حجز موعد البشرة مع <strong>زهير</strong> تلقائياً بعد انتهاء الحلاقة (أو في آخر وقت متاح له إن كان متأخراً).`;
                 noticeEl.classList.add("show");
             } else if (onlySkin) {
                 noticeEl.innerHTML = `✨ خدمات تنظيف البشرة حصرية مع <strong>زهير</strong> — تم اختياره تلقائياً مع قائمة أوقاته الخاصة.`;
@@ -2692,9 +2588,7 @@
 
     function selectServiceOption(serviceId, optionId) {
         selectedServiceOptions[serviceId] = optionId;
-        if (!selectedServiceIds.includes(serviceId)) {
-            selectedServiceIds = [...selectedServiceIds, serviceId];
-        }
+        if (!selectedServiceIds.includes(serviceId)) selectedServiceIds = [...selectedServiceIds, serviceId];
         expandedDrawerServiceIds[serviceId] = true;
         handleBarberAutoSwitchOnServiceChange();
         renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
@@ -2702,10 +2596,7 @@
 
     function handleBarberAutoSwitchOnServiceChange() {
         const { hasSkin, hasOther } = getSelectedSplitGroups();
-        if (hasSkin && !hasOther) {
-            selectedBarberId = "zuhair";
-            selectedSkinTime = null;
-        }
+        if (hasSkin && !hasOther) selectedBarberId = "zuhair";
     }
 
     function toggleService(id) {
@@ -2731,7 +2622,6 @@
 
         handleBarberAutoSwitchOnServiceChange();
         selectedTime = null;
-        selectedSkinTime = null;
         renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
     }
 
@@ -2765,7 +2655,6 @@
                 if (d.isClosed) return showToast("⚠️ يوم الإثنين عطلة الصالون");
                 selectedDateObj = { iso: d.iso, label: d.label };
                 selectedTime = null;
-                selectedSkinTime = null;
                 initDates(); renderTimes(); updateBookingSummary();
             };
             card.innerHTML = `<div class="date-day">${d.isToday ? "اليوم" : d.dayName}</div><div class="date-num">${d.dayNum}</div><div class="date-month">${d.isClosed ? "مغلق" : d.monthName}</div>`;
@@ -2795,69 +2684,25 @@
 
         const dateIso = selectedDateObj?.iso || "";
         const { chosen, skinServices, otherServices, isSplit } = getSelectedSplitGroups();
-        const zuhairEveningNotice = isZuhairEveningClosedForDate(dateIso)
-            ? " • مواعيد زهير مغلقة بعد 8:30 مساءً في هذا اليوم"
-            : "";
+        const zuhairEveningNotice = isZuhairEveningClosedForDate(dateIso) ? " • مواعيد زهير مغلقة بعد 8:30 مساءً في هذا اليوم" : "";
+
+        const durationToCheck = isSplit ? getTotalDurationOf(otherServices) : getTotalDurationOf(chosen);
+        if (selectedTime && !getSpanSlotsForBarber(selectedTime, durationToCheck, dateIso, selectedBarberId)) selectedTime = null;
 
         if (isSplit) {
-            const otherDur = getTotalDurationOf(otherServices);
-            const skinDur = getTotalDurationOf(skinServices);
-            if (selectedTime && !getSpanSlotsForBarber(selectedTime, otherDur, dateIso, selectedBarberId)) selectedTime = null;
-            if (selectedSkinTime && !getSpanSlotsForBarber(selectedSkinTime, skinDur, dateIso, "zuhair")) selectedSkinTime = null;
-
-            if (titleEl) titleEl.textContent = "اختر وقت كل موعد";
-            if (noteEl) noteEl.textContent = `* تم فصل الحجزين داخل نفس المسار لأن تنظيف البشرة حصري مع زهير.${zuhairEveningNotice}`;
-
-            container.innerHTML = `
-                <div class="split-slot-box">
-                    <div class="split-slot-title">
-                        <span>1) موعد الحلاقة مع ${escapeAttr(getBarberName(selectedBarberId))}</span>
-                        <span class="split-slot-tag">${otherDur} دقيقة</span>
-                    </div>
-                    <div class="times-grid" id="splitPrimaryTimesGrid"></div>
-                </div>
-                <div class="split-slot-box">
-                    <div class="split-slot-title">
-                        <span>2) موعد تنظيف البشرة مع زهير</span>
-                        <span class="split-slot-tag">${skinDur} دقيقة</span>
-                    </div>
-                    <div class="times-grid" id="splitSkinTimesGrid"></div>
-                </div>
-            `;
-
-            renderSingleTimeGrid(
-                document.getElementById("splitPrimaryTimesGrid"),
-                dateIso,
-                selectedBarberId,
-                otherDur,
-                selectedTime,
-                (slot) => { selectedTime = slot; renderTimes(); updateBookingSummary(); }
-            );
-            renderSingleTimeGrid(
-                document.getElementById("splitSkinTimesGrid"),
-                dateIso,
-                "zuhair",
-                skinDur,
-                selectedSkinTime,
-                (slot) => { selectedSkinTime = slot; renderTimes(); updateBookingSummary(); }
-            );
-            return;
+            if (titleEl) titleEl.textContent = `اختر وقت الحلاقة (${getBarberName(selectedBarberId)})`;
+            if (noteEl) noteEl.textContent = `* يُحجز موعد البشرة مع زهير تلقائياً بعد انتهاء الحلاقة بدون إغلاق مواعيد الحلاق الأول.${zuhairEveningNotice}`;
+        } else {
+            if (titleEl) titleEl.textContent = `اختر الوقت (جدول ${getBarberName(selectedBarberId)})`;
+            if (noteEl) noteEl.textContent = `* الأوقات المعروضة خاصة بجدول ${getBarberName(selectedBarberId)} فقط؛ الأوقات المشطوبة محجوزة أو استراحة أو منتهية.${selectedBarberId === "zuhair" ? zuhairEveningNotice : ""}`;
         }
-
-        const totalDur = getTotalDurationOf(chosen);
-        if (selectedTime && !getSpanSlotsForBarber(selectedTime, totalDur, dateIso, selectedBarberId)) {
-            selectedTime = null;
-        }
-
-        if (titleEl) titleEl.textContent = `اختر الوقت (جدول ${getBarberName(selectedBarberId)})`;
-        if (noteEl) noteEl.textContent = `* الأوقات المعروضة خاصة بجدول ${getBarberName(selectedBarberId)} فقط؛ الأوقات المشطوبة محجوزة أو استراحة أو منتهية.${selectedBarberId === "zuhair" ? zuhairEveningNotice : ""}`;
 
         container.innerHTML = `<div class="times-grid" id="timesGrid"></div>`;
         renderSingleTimeGrid(
             document.getElementById("timesGrid"),
             dateIso,
             selectedBarberId,
-            totalDur,
+            durationToCheck,
             selectedTime,
             (slot) => { selectedTime = slot; renderTimes(); updateBookingSummary(); }
         );
@@ -2870,13 +2715,23 @@
         const dateIso = selectedDateObj?.iso || "";
 
         if (isSplit) {
-            const pSpan = selectedTime ? getSpanSlotsForBarber(selectedTime, getTotalDurationOf(otherServices), dateIso, selectedBarberId) : null;
-            const sSpan = selectedSkinTime ? getSpanSlotsForBarber(selectedSkinTime, getTotalDurationOf(skinServices), dateIso, "zuhair") : null;
-            document.getElementById("summaryBarber").textContent = `${getBarberName(selectedBarberId)} + زهير (حجزين منفصلين)`;
+            const otherDur = getTotalDurationOf(otherServices);
+            const skinDur = getTotalDurationOf(skinServices);
+            const pSpan = selectedTime ? getSpanSlotsForBarber(selectedTime, otherDur, dateIso, selectedBarberId) : null;
+            const autoSkin = selectedTime ? computeAutoZuhairSkinSchedule(dateIso, selectedTime, otherDur, skinDur) : null;
+
+            document.getElementById("summaryBarber").textContent = `${getBarberName(selectedBarberId)} ← ثم زهير (تلقائي)`;
             document.getElementById("summaryServices").textContent = `${otherServices.map(getServiceDisplayLabel).join(" + ")} | ${skinServices.map(getServiceDisplayLabel).join(" + ")}`;
-            const pTxt = selectedTime ? `${getBarberName(selectedBarberId)}: ${selectedTime}${pSpan && pSpan.length > 1 ? ` (${pSpan.join(" - ")})` : ""}` : `${getBarberName(selectedBarberId)}: لم يُحدد`;
-            const sTxt = selectedSkinTime ? `زهير: ${selectedSkinTime}${sSpan && sSpan.length > 1 ? ` (${sSpan.join(" - ")})` : ""}` : `زهير: لم يُحدد`;
-            document.getElementById("summaryDateTime").textContent = `${selectedDateObj ? selectedDateObj.label : ""} • ${pTxt} | ${sTxt}`;
+
+            if (selectedDateObj && selectedTime) {
+                const pTxt = `${getBarberName(selectedBarberId)}: ${selectedTime}${pSpan && pSpan.length > 1 ? ` (${pSpan.join(" - ")})` : ""}`;
+                const sTxt = autoSkin
+                    ? `زهير: ${autoSkin.slot}${autoSkin.mode === "last_available" ? " (آخر وقت متاح)" : ""}`
+                    : "زهير: لا يوجد وقت متاح اليوم";
+                document.getElementById("summaryDateTime").textContent = `${selectedDateObj.label} • ${pTxt} | ${sTxt}`;
+            } else {
+                document.getElementById("summaryDateTime").textContent = "يرجى اختيار اليوم ووقت الحلاقة";
+            }
         } else {
             const span = selectedTime ? getSpanSlotsForBarber(selectedTime, duration, dateIso, selectedBarberId) : null;
             document.getElementById("summaryBarber").textContent = getBarberName(selectedBarberId);
@@ -2905,6 +2760,7 @@
 
         if (!chosen.length) return showToast("⚠️ يرجى اختيار خدمة واحدة على الأقل");
         if (!selectedDateObj) return showToast("⚠️ يرجى اختيار اليوم المناسب");
+        if (!selectedTime) return showToast("⚠️ يرجى اختيار الساعة المناسبة");
         if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
 
         saveCustomerProfile(name, phone);
@@ -2919,18 +2775,19 @@
             }
 
             if (isSplit) {
-                if (!selectedTime || !selectedSkinTime) {
-                    bookBtn.disabled = false;
-                    return showToast("⚠️ يرجى اختيار وقت لكل من الحلاق وتنظيف البشرة");
-                }
                 const otherDur = getTotalDurationOf(otherServices);
                 const skinDur = getTotalDurationOf(skinServices);
                 const otherSlots = getSpanSlotsForBarber(selectedTime, otherDur, currentDateObj.iso, selectedBarberId);
-                const skinSlots = getSpanSlotsForBarber(selectedSkinTime, skinDur, currentDateObj.iso, "zuhair");
-                if (!otherSlots || !skinSlots) {
+                if (!otherSlots) {
                     renderTimes();
                     bookBtn.disabled = false;
-                    return showToast("⚠️ أحد الأوقات المختارة لم يعد متاحاً، يرجى التحديث");
+                    return showToast("⚠️ الوقت المختار للحلاقة لم يعد متاحاً، يرجى التحديث");
+                }
+
+                const autoSkin = computeAutoZuhairSkinSchedule(currentDateObj.iso, selectedTime, otherDur, skinDur);
+                if (!autoSkin) {
+                    bookBtn.disabled = false;
+                    return showToast("⚠️ لا يوجد وقت متاح للبشرة مع زهير في هذا اليوم");
                 }
 
                 const otherNames = otherServices.map(getServiceDisplayLabel);
@@ -2940,13 +2797,14 @@
                 const combinedTotals = computeServicesTotals(chosen);
                 const splitGroupId = "grp_" + Date.now();
                 const primaryBarberName = getBarberName(selectedBarberId);
+                const skinNoteSuffix = autoSkin.mode === "last_available" ? " (آخر وقت متاح لزهير)" : (autoSkin.mode === "next_available" ? " (أقرب وقت متاح بعد الحلاقة)" : "");
 
                 const doc1Ref = await addDoc(bookingsColRef, {
                     customerName: name, customerPhone: phone, notes,
                     barberId: selectedBarberId, barberName: primaryBarberName,
                     dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
                     time: selectedTime, blockedSlots: otherSlots, isSkincare: false,
-                    splitGroupId,
+                    splitGroupId, autoScheduledFromPrimary: false,
                     services: otherNames, totalPrice: otherTotals.syp, totalPriceUsd: otherTotals.usd, totalDisplay: otherTotals.text,
                     totalDuration: otherDur,
                     fcmToken: tokenToSave || "", reminderSent: false, status: "pending", createdAt: serverTimestamp()
@@ -2956,8 +2814,8 @@
                     customerName: name, customerPhone: phone, notes,
                     barberId: "zuhair", barberName: "زهير",
                     dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
-                    time: selectedSkinTime, blockedSlots: skinSlots, isSkincare: true,
-                    splitGroupId,
+                    time: autoSkin.slot, blockedSlots: autoSkin.slots, isSkincare: true,
+                    splitGroupId, autoScheduledFromPrimary: true,
                     services: skinNames, totalPrice: skinTotals.syp, totalPriceUsd: skinTotals.usd, totalDisplay: skinTotals.text,
                     totalDuration: skinDur,
                     fcmToken: tokenToSave || "", reminderSent: false, status: "pending", createdAt: serverTimestamp()
@@ -2968,7 +2826,7 @@
                         id: doc2Ref.id, customerName: name, customerPhone: phone, notes,
                         barberId: "zuhair", barberName: "زهير",
                         dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
-                        time: selectedSkinTime, blockedSlots: skinSlots, services: skinNames,
+                        time: autoSkin.slot, blockedSlots: autoSkin.slots, services: skinNames,
                         totalPrice: skinTotals.syp, totalPriceUsd: skinTotals.usd, totalDisplay: skinTotals.text,
                         totalDuration: skinDur, status: "pending", savedAt: Date.now()
                     },
@@ -2985,12 +2843,12 @@
                 setMyBookingsUnread(true);
 
                 const primaryText = buildBookingMessage(name, phone, notes, primaryBarberName, currentDateObj.label, selectedTime, otherNames, otherTotals.text, otherSlots);
-                const skinText = buildBookingMessage(name, phone, notes, "زهير", currentDateObj.label, selectedSkinTime, skinNames, skinTotals.text, skinSlots);
+                const skinText = buildBookingMessage(name, phone, notes, "زهير", currentDateObj.label, `${autoSkin.slot}${skinNoteSuffix}`, skinNames, skinTotals.text, autoSkin.slots);
 
                 const waText =
-                    `حجز موعدين منفصلين في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${currentDateObj.label}\n\n` +
+                    `حجز موعدين في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${currentDateObj.label}\n\n` +
                     `1️⃣ الحلاق ${primaryBarberName} • الساعة ${selectedTime}\n✂️ ${otherNames.join(" + ")} (${otherTotals.text})\n\n` +
-                    `2️⃣ الحلاق زهير (تنظيف بشرة) • الساعة ${selectedSkinTime}\n✨ ${skinNames.join(" + ")} (${skinTotals.text})\n\n` +
+                    `2️⃣ الحلاق زهير (تلقائي بعد الحلاقة) • الساعة ${autoSkin.slot}${skinNoteSuffix}\n✨ ${skinNames.join(" + ")} (${skinTotals.text})\n\n` +
                     `💰 المجموع الكلي: ${combinedTotals.text}` + (notes ? `\n📝 ملاحظات: ${notes}` : "");
 
                 lastConfirmedTicket = {
@@ -3000,20 +2858,16 @@
                     skinText,
                     shopName: appConfig.shopName,
                     customerName: name,
-                    barberName: `${primaryBarberName} + زهير`,
+                    barberName: `${primaryBarberName} ← ثم زهير`,
                     dateIso: currentDateObj.iso,
                     dateLabel: currentDateObj.label,
-                    time: `${primaryBarberName}: ${selectedTime} | زهير: ${selectedSkinTime}`,
+                    time: `${primaryBarberName}: ${selectedTime} | زهير: ${autoSkin.slot}${skinNoteSuffix}`,
                     services: `${otherNames.join(" + ")} | ${skinNames.join(" + ")}`,
                     totalText: combinedTotals.text,
                     text: waText
                 };
                 openTicketModal(lastConfirmedTicket);
             } else {
-                if (!selectedTime) {
-                    bookBtn.disabled = false;
-                    return showToast("⚠️ يرجى اختيار الساعة المناسبة");
-                }
                 const totalDurationMins = getTotalDurationOf(chosen);
                 const consumedSlots = getSpanSlotsForBarber(selectedTime, totalDurationMins, currentDateObj.iso, selectedBarberId);
                 if (!consumedSlots) {
@@ -3069,7 +2923,6 @@
             document.getElementById("customerNotes").value = "";
             applySavedCustomerProfileToInputs();
             selectedTime = null;
-            selectedSkinTime = null;
             renderTimes(); updateBookingSummary();
         } catch (e) {
             showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
@@ -3082,8 +2935,7 @@
         const container = document.getElementById("customerMyBookingsList");
         if (!container) return;
         if (!myLocalBookings.length) {
-            container.innerHTML = `<div class="empty-state-box"><div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div><h3 style="color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3><p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد سيظهر هنا تلقائياً.</p><button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')"><span>✂️ احجز موعدك الآن</span></button></div>`;
-            return;
+            return container.innerHTML = `<div class="empty-state-box"><div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div><h3 style="color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3><p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد سيظهر هنا تلقائياً.</p><button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')"><span>✂️ احجز موعدك الآن</span></button></div>`;
         }
         container.innerHTML = myLocalBookings.map(b => {
             const statusText = b.status === "confirmed" ? "✓ مؤكد من الصالون" : b.status === "cancelled" ? "✕ ملغي" : "⏳ قيد الانتظار";
@@ -3104,10 +2956,7 @@
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
             const barberId = b.barberId || "nabil";
             const barberName = b.barberName || getBarberName(barberId);
-            openExternalWhatsapp(
-                buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", barberName, b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || []),
-                getWhatsappForBarber(barberId)
-            );
+            openExternalWhatsapp(buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", barberName, b.dateLabel, b.time, b.services || [], totalText, b.blockedSlots || []), getWhatsappForBarber(barberId));
         }
     };
 
@@ -3144,11 +2993,7 @@
         if (b) {
             saveCustomerProfile(b.customerName || "", b.customerPhone || "");
             if (b.notes) document.getElementById("customerNotes").value = b.notes;
-            if (b.barberId && BARBER_MAP[b.barberId]) {
-                selectedBarberId = b.barberId;
-                renderBarbers();
-                renderTimes();
-            }
+            if (b.barberId && BARBER_MAP[b.barberId]) { selectedBarberId = b.barberId; renderBarbers(); renderTimes(); }
         }
         showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
     };
@@ -3157,9 +3002,7 @@
         if (!lastConfirmedTicket) return;
         if (lastConfirmedTicket.isSplit && lastConfirmedTicket.primaryText && lastConfirmedTicket.skinText) {
             openExternalWhatsapp(lastConfirmedTicket.primaryText, getWhatsappForBarber(lastConfirmedTicket.primaryBarberId || "nabil"));
-            setTimeout(() => {
-                openExternalWhatsapp(lastConfirmedTicket.skinText, getWhatsappForBarber("zuhair"));
-            }, 650);
+            setTimeout(() => { openExternalWhatsapp(lastConfirmedTicket.skinText, getWhatsappForBarber("zuhair")); }, 650);
             return;
         }
         const targetBarberId = lastConfirmedTicket.barberId || (lastConfirmedTicket.barberName === "هيثم" ? "haitham" : "nabil");
@@ -3171,21 +3014,22 @@
         const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
         const notes = document.getElementById("customerNotes").value.trim();
         const { chosen, isSplit, skinServices, otherServices } = getSelectedSplitGroups();
-        if (!chosen.length || !selectedDateObj) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
+        if (!chosen.length || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة واليوم والوقت أولاً");
 
         if (isSplit) {
-            if (!selectedTime || !selectedSkinTime) return showToast("⚠️ اختر وقتاً لكل من الحلاق وتنظيف البشرة أولاً");
+            const otherDur = getTotalDurationOf(otherServices);
+            const skinDur = getTotalDurationOf(skinServices);
+            const autoSkin = computeAutoZuhairSkinSchedule(selectedDateObj.iso, selectedTime, otherDur, skinDur);
             const primaryBarberName = getBarberName(selectedBarberId);
             const txt =
-                `حجز موعدين منفصلين في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${selectedDateObj.label}\n` +
+                `حجز موعدين في صالون ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n📅 اليوم: ${selectedDateObj.label}\n` +
                 `1️⃣ ${primaryBarberName}: ${selectedTime} — ${otherServices.map(getServiceDisplayLabel).join(" + ")}\n` +
-                `2️⃣ زهير: ${selectedSkinTime} — ${skinServices.map(getServiceDisplayLabel).join(" + ")}\n` +
+                `2️⃣ زهير (تلقائي): ${autoSkin ? autoSkin.slot : "غير متاح"} — ${skinServices.map(getServiceDisplayLabel).join(" + ")}\n` +
                 `💰 المجموع الكلي: ${computeServicesTotals(chosen).text}` + (notes ? `\n📝 ملاحظات: ${notes}` : "");
             navigator.clipboard.writeText(txt).then(() => showToast("📋 تم نسخ تفاصيل الحجزين!"));
             return;
         }
 
-        if (!selectedTime) return showToast("⚠️ اختر الوقت أولاً");
         const span = getSpanSlotsForBarber(selectedTime, getTotalDurationOf(chosen), selectedDateObj.iso, selectedBarberId) || [selectedTime];
         const totals = computeServicesTotals(chosen);
         navigator.clipboard.writeText(buildBookingMessage(name, phone, notes, getBarberName(selectedBarberId), selectedDateObj.label, selectedTime, chosen.map(getServiceDisplayLabel), totals.text, span)).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
@@ -3366,21 +3210,15 @@
             document.getElementById(`admin${cap}Tab`).style.display = activeTab === t ? "block" : "none";
             document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
         });
-        if (activeTab === "bookings" || activeTab === "orders" || activeTab === "payments") {
-            markAdminSectionSeen(activeTab);
-        }
+        if (activeTab === "bookings" || activeTab === "orders" || activeTab === "payments") markAdminSectionSeen(activeTab);
     };
 
     function syncBookingFilterButtonsUI() {
-        document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.filter === currentBookingFilter);
-        });
+        document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.filter === currentBookingFilter));
     }
 
     function syncBookingBarberFilterButtonsUI() {
-        document.querySelectorAll("#bookingsBarberFilterBar .booking-filter-pill").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.barber === currentBookingBarberFilter);
-        });
+        document.querySelectorAll("#bookingsBarberFilterBar .booking-filter-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.barber === currentBookingBarberFilter));
     }
 
     window.setBookingFilter = function(filterKey, btnEl) {
@@ -3389,9 +3227,7 @@
         if (btnEl) {
             document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(b => b.classList.remove("active"));
             btnEl.classList.add("active");
-        } else {
-            syncBookingFilterButtonsUI();
-        }
+        } else syncBookingFilterButtonsUI();
         renderAdminBookings();
     };
 
@@ -3401,9 +3237,7 @@
         if (btnEl) {
             document.querySelectorAll("#bookingsBarberFilterBar .booking-filter-pill").forEach(b => b.classList.remove("active"));
             btnEl.classList.add("active");
-        } else {
-            syncBookingBarberFilterButtonsUI();
-        }
+        } else syncBookingBarberFilterButtonsUI();
         renderAdminBookings();
     };
 
@@ -3414,8 +3248,7 @@
         if (!phone) return showToast("⚠️ لا يوجد رقم موبايل مسجل للزبون");
         const servicesTxt = Array.isArray(b.services) ? b.services.join(" + ") : "";
         const barberName = b.barberName || getBarberName(b.barberId);
-        const msg = `مرحباً ${b.customerName}، نود تأكيد موعدك في صالون ${appConfig.shopName} مع الحلاق ${barberName} يوم ${b.dateLabel} الساعة ${b.time} (${servicesTxt}).`;
-        openExternalWhatsapp(msg, phone);
+        openExternalWhatsapp(`مرحباً ${b.customerName}، نود تأكيد موعدك في صالون ${appConfig.shopName} مع الحلاق ${barberName} يوم ${b.dateLabel} الساعة ${b.time} (${servicesTxt}).`, phone);
     };
 
     function renderAdminBookings() {
@@ -3425,10 +3258,7 @@
 
         let currentAndFutureBookings = allBookings.filter(b => !b.dateIso || b.dateIso >= todayIso);
         if (currentBookingBarberFilter !== "all") {
-            currentAndFutureBookings = currentAndFutureBookings.filter(b => {
-                const bId = b.barberId || (b.isSkincare ? "zuhair" : "nabil");
-                return bId === currentBookingBarberFilter;
-            });
+            currentAndFutureBookings = currentAndFutureBookings.filter(b => (b.barberId || (b.isSkincare ? "zuhair" : "nabil")) === currentBookingBarberFilter);
         }
 
         const todayActive = currentAndFutureBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
@@ -3447,25 +3277,16 @@
                 const uStr = Number.isInteger(todayUsd) ? todayUsd.toLocaleString() : todayUsd.toFixed(2).replace(/\.?0+$/, "");
                 usdEl.textContent = `+ ${uStr} $`;
                 usdEl.style.display = "block";
-            } else {
-                usdEl.style.display = "none";
-            }
+            } else usdEl.style.display = "none";
         }
 
         let filtered = currentAndFutureBookings;
-        if (currentBookingFilter === "today") {
-            filtered = currentAndFutureBookings.filter(b => b.dateIso === todayIso);
-        } else if (currentBookingFilter === "upcoming") {
-            filtered = currentAndFutureBookings.filter(b => b.dateIso > todayIso && b.status !== "cancelled");
-        } else if (currentBookingFilter === "pending") {
-            filtered = currentAndFutureBookings.filter(b => b.status === "pending");
-        } else if (currentBookingFilter === "cancelled") {
-            filtered = currentAndFutureBookings.filter(b => b.status === "cancelled");
-        }
+        if (currentBookingFilter === "today") filtered = currentAndFutureBookings.filter(b => b.dateIso === todayIso);
+        else if (currentBookingFilter === "upcoming") filtered = currentAndFutureBookings.filter(b => b.dateIso > todayIso && b.status !== "cancelled");
+        else if (currentBookingFilter === "pending") filtered = currentAndFutureBookings.filter(b => b.status === "pending");
+        else if (currentBookingFilter === "cancelled") filtered = currentAndFutureBookings.filter(b => b.status === "cancelled");
 
-        if (!filtered.length) {
-            return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات ضمن هذا الفلتر.</p>`;
-        }
+        if (!filtered.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات ضمن هذا الفلتر.</p>`;
 
         container.innerHTML = filtered.map(b => {
             const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
@@ -3531,9 +3352,7 @@
         const overrides = normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides);
         container.innerHTML = ZUHAIR_EVENING_DAYS.map(item => {
             const isOpenTemp = Boolean(overrides[item.dayIndex]);
-            const statusText = isOpenTemp
-                ? "مفتوح حالياً (أنت متواجد)"
-                : "مغلق تلقائياً بعد 8:30 م";
+            const statusText = isOpenTemp ? "مفتوح حالياً (أنت متواجد)" : "مغلق تلقائياً بعد 8:30 م";
             const btnLabel = isOpenTemp ? "🔒 إغلاق بعد 8:30" : "🔓 فتح اليوم";
             return `
                 <div class="zuhair-evening-row">
@@ -3552,16 +3371,12 @@
         overrides[dayIndex] = !overrides[dayIndex];
         appConfig.zuhairEveningOpenOverrides = overrides;
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        renderZuhairEveningOverridesUI();
-        renderAdminBreakSlots();
-        renderTimes();
+        renderZuhairEveningOverridesUI(); renderAdminBreakSlots(); renderTimes(); updateBookingSummary();
         const dayLabel = ZUHAIR_EVENING_DAYS.find(d => d.dayIndex === dayIndex)?.label || "";
         try {
             await setDoc(configDocRef, { zuhairEveningOpenOverrides: overrides }, { merge: true });
             showToast(overrides[dayIndex] ? `🔓 تم فتح مواعيد زهير بعد 8:30 م يوم ${dayLabel}` : `🔒 تم إغلاق مواعيد زهير بعد 8:30 م يوم ${dayLabel}`);
-        } catch (e) {
-            showToast("⚠️ تعذر مزامنة التعديل مع السحابة");
-        }
+        } catch (e) { showToast("⚠️ تعذر مزامنة التعديل مع السحابة"); }
     };
 
     function populateBreakDatesSelect() {
@@ -3585,37 +3400,28 @@
     };
 
     window.toggleBreakSlot = async function(dateIso, slot, barberId = "nabil") {
-        if (isSlotBlockedByZuhairEveningRule(dateIso, barberId, slot)) {
-            return showToast("🌙 هذا الوقت مغلق بقاعدة 8:30 م لزهير — افتح اليوم من الأعلى أولاً");
-        }
+        if (isSlotBlockedByZuhairEveningRule(dateIso, barberId, slot)) return showToast("🌙 هذا الوقت مغلق بقاعدة 8:30 م لزهير — افتح اليوم من الأعلى أولاً");
         if (!appConfig.barberBlockedSlots) appConfig.barberBlockedSlots = { nabil: {}, haitham: {}, zuhair: {} };
         if (!appConfig.barberBlockedSlots[barberId]) appConfig.barberBlockedSlots[barberId] = {};
         const current = appConfig.barberBlockedSlots[barberId][dateIso] || [];
-        appConfig.barberBlockedSlots[barberId][dateIso] = current.includes(slot)
-            ? current.filter(s => s !== slot)
-            : [...current, slot];
+        appConfig.barberBlockedSlots[barberId][dateIso] = current.includes(slot) ? current.filter(s => s !== slot) : [...current, slot];
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        renderAdminBreakSlots(); renderTimes();
+        renderAdminBreakSlots(); renderTimes(); updateBookingSummary();
         try {
             await setDoc(configDocRef, { barberBlockedSlots: appConfig.barberBlockedSlots }, { merge: true });
             showToast(`⏸️ تم تحديث وقت ${getBarberName(barberId)} بنجاح`);
-        } catch (e) {
-            showToast("⚠️ تعذر مزامنة القفل مع السحابة");
-        }
+        } catch (e) { showToast("⚠️ تعذر مزامنة القفل مع السحابة"); }
     };
 
     window.toggleMondayClosed = async function() {
         appConfig.closeMondays = document.getElementById("closeMondaysCheck").checked;
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        initDates(); renderTimes();
+        initDates(); renderTimes(); updateBookingSummary();
         try { await setDoc(configDocRef, { closeMondays: appConfig.closeMondays }, { merge: true }); showToast("✅ تم تحديث إعداد عطلة يوم الإثنين"); } catch (e) { showToast("⚠️ تعذر مزامنة الإعداد"); }
     };
 
     window.handleProductImageUpload = function(event) {
-        resizeImageToBase64(event.target.files[0], 512, 0.72, (dataUrl) => {
-            uploadedProductBase64 = dataUrl;
-            showToast("🖼️ تم تجهيز الصورة بنجاح");
-        });
+        resizeImageToBase64(event.target.files[0], 512, 0.72, (dataUrl) => { uploadedProductBase64 = dataUrl; showToast("🖼️ تم تجهيز الصورة بنجاح"); });
     };
 
     window.saveProductItem = async function() {
@@ -3713,22 +3519,14 @@
             const nameVal = block.querySelector(".srv-name")?.value.trim() || "خدمة";
             const priceVal = Number(block.querySelector(".srv-price")?.value) || 0;
             const durationVal = Number(block.querySelector(".srv-duration")?.value) || 30;
-            const item = {
-                ...base,
-                name: nameVal,
-                price: priceVal,
-                duration: durationVal,
-                icon: base.icon || inferServiceIconFromName(nameVal)
-            };
+            const item = { ...base, name: nameVal, price: priceVal, duration: durationVal, icon: base.icon || inferServiceIconFromName(nameVal) };
             if (isUsd) item.currency = "USD";
 
             const optRows = block.querySelectorAll(".admin-suboption-row");
             if (optRows.length && Array.isArray(base.options)) {
                 item.options = base.options.map((opt, oIdx) => {
                     const row = optRows[oIdx];
-                    const lbl = row?.querySelector(".subopt-label")?.value.trim() || opt.label;
-                    const pr = Number(row?.querySelector(".subopt-price")?.value) || 0;
-                    return { id: opt.id, label: lbl, price: pr };
+                    return { id: opt.id, label: row?.querySelector(".subopt-label")?.value.trim() || opt.label, price: Number(row?.querySelector(".subopt-price")?.value) || 0 };
                 });
                 item.price = item.options[0]?.price ?? priceVal;
             }
@@ -3738,42 +3536,39 @@
     }
 
     function clearDragVisuals() {
-        document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => {
-            el.classList.remove("drag-armed", "drag-over-target");
-        });
-        document.querySelectorAll("#adminServicesList .drag-handle-btn").forEach(btn => {
-            btn.classList.remove("armed");
-        });
+        document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => el.classList.remove("drag-armed", "drag-over-target"));
+        document.querySelectorAll("#adminServicesList .drag-handle-btn").forEach(btn => btn.classList.remove("armed"));
     }
 
     function reorderDraftServices(fromIdx, toIdx) {
         if (fromIdx === null || toIdx === null || fromIdx === toIdx) return;
         if (fromIdx < 0 || toIdx < 0 || fromIdx >= adminDraftServices.length || toIdx >= adminDraftServices.length) return;
+        syncDraftServicesFromDom();
         const [moved] = adminDraftServices.splice(fromIdx, 1);
         adminDraftServices.splice(toIdx, 0, moved);
         renderAdminServicesList();
     }
 
     function renderAdminServicesList() {
+        adminDraftServices = normalizeServicesList(appConfig.services);
         const container = document.getElementById("adminServicesList");
-        if (!adminDraftServices.length) adminDraftServices = cloneConfig(appConfig.services);
         container.innerHTML = "";
+
         adminDraftServices.forEach((srv, idx) => {
             const isUsd = isUsdService(srv);
-            const priceLabel = isUsd ? "السعر ($)" : "السعر (ل.س)";
+            const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
+            const unitLabel = isUsd ? "$" : "ل.س";
+
             const block = document.createElement("div");
             block.className = "admin-service-block";
             block.dataset.index = String(idx);
             block.draggable = true;
 
             block.addEventListener("dragstart", (e) => {
-                syncDraftServicesFromDom();
                 draggedServiceIndex = idx;
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", String(idx));
                 block.classList.add("drag-armed");
-                if (e.dataTransfer) {
-                    e.dataTransfer.effectAllowed = "move";
-                    e.dataTransfer.setData("text/plain", String(idx));
-                }
             });
             block.addEventListener("dragover", (e) => {
                 e.preventDefault();
@@ -3781,55 +3576,47 @@
                 document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => el.classList.remove("drag-over-target"));
                 block.classList.add("drag-over-target");
             });
-            block.addEventListener("dragleave", () => {
-                block.classList.remove("drag-over-target");
-            });
             block.addEventListener("drop", (e) => {
                 e.preventDefault();
-                const fromIdx = draggedServiceIndex !== null ? draggedServiceIndex : Number(e.dataTransfer?.getData("text/plain"));
-                draggedServiceIndex = null;
+                const fromIdx = draggedServiceIndex !== null ? draggedServiceIndex : parseInt(e.dataTransfer.getData("text/plain"), 10);
                 clearDragVisuals();
-                if (!Number.isNaN(fromIdx) && fromIdx !== idx) {
-                    reorderDraftServices(fromIdx, idx);
-                    showToast("↕️ تم تغيير ترتيب الخدمات");
-                }
-            });
-            block.addEventListener("dragend", () => {
                 draggedServiceIndex = null;
-                clearDragVisuals();
+                reorderDraftServices(fromIdx, idx);
             });
+            block.addEventListener("dragend", () => { clearDragVisuals(); draggedServiceIndex = null; });
 
             const row = document.createElement("div");
             row.className = "admin-service-row";
             row.innerHTML = `
                 <input type="text" class="srv-name" value="${escapeAttr(srv.name)}" placeholder="اسم الخدمة">
-                <input type="number" class="srv-price" value="${escapeAttr(srv.price)}" placeholder="${escapeAttr(priceLabel)}">
-                <input type="number" class="srv-duration" value="${escapeAttr(srv.duration)}" placeholder="الدقائق">
-                <button type="button" class="drag-handle-btn" title="اضغط مطولاً واسحب لتغيير الترتيب" aria-label="إعادة ترتيب الخدمة">☰</button>
+                <input type="number" class="srv-price" value="${Number(srv.price)}" placeholder="السعر (${unitLabel})">
+                <input type="number" class="srv-duration" value="${Number(srv.duration)}" placeholder="دقيقة">
+                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="سحب لإعادة الترتيب">☰</button>
                 <button type="button" class="del-btn" onclick="removeAdminServiceRow(${idx})">✕</button>
             `;
 
             const handleBtn = row.querySelector(".drag-handle-btn");
             handleBtn.addEventListener("touchstart", (e) => {
-                const touch = e.touches && e.touches[0];
-                if (!touch) return;
+                if (e.touches.length !== 1) return;
+                const touch = e.touches[0];
                 touchStartY = touch.clientY;
+                activeTouchDragIndex = idx;
                 touchDragStarted = false;
+
                 clearTimeout(longPressTimer);
                 longPressTimer = setTimeout(() => {
-                    syncDraftServicesFromDom();
-                    activeTouchDragIndex = idx;
                     touchDragStarted = true;
+                    clearDragVisuals();
                     block.classList.add("drag-armed");
                     handleBtn.classList.add("armed");
-                    if (navigator.vibrate) navigator.vibrate(25);
-                    showToast("↕️ اسحب للأعلى أو الأسفل لإعادة الترتيب");
+                    if (navigator.vibrate) { try { navigator.vibrate(25); } catch (err) {} }
+                    showToast("↕️ اسحب للأعلى أو الأسفل لتغيير الترتيب");
                 }, 260);
             }, { passive: true });
 
             handleBtn.addEventListener("touchmove", (e) => {
-                const touch = e.touches && e.touches[0];
-                if (!touch) return;
+                if (activeTouchDragIndex === null) return;
+                const touch = e.touches[0];
                 if (!touchDragStarted) {
                     if (Math.abs(touch.clientY - touchStartY) > 10) clearTimeout(longPressTimer);
                     return;
@@ -3842,28 +3629,22 @@
 
             const finishTouchDrag = (e) => {
                 clearTimeout(longPressTimer);
-                if (!touchDragStarted || activeTouchDragIndex === null) {
+                if (activeTouchDragIndex === null) return;
+                if (touchDragStarted) {
+                    const touch = (e.changedTouches && e.changedTouches[0]) || null;
+                    let dropIdx = null;
+                    if (touch) {
+                        const targetEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".admin-service-block");
+                        if (targetEl) dropIdx = parseInt(targetEl.dataset.index, 10);
+                    }
+                    const fromIdx = activeTouchDragIndex;
+                    clearDragVisuals();
                     activeTouchDragIndex = null;
                     touchDragStarted = false;
-                    clearDragVisuals();
-                    return;
-                }
-                const touch = e.changedTouches && e.changedTouches[0];
-                let targetIdx = idx;
-                if (touch) {
-                    const targetEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".admin-service-block");
-                    if (targetEl) {
-                        const parsed = Number(targetEl.dataset.index);
-                        if (!Number.isNaN(parsed)) targetIdx = parsed;
-                    }
-                }
-                const fromIdx = activeTouchDragIndex;
-                activeTouchDragIndex = null;
-                touchDragStarted = false;
-                clearDragVisuals();
-                if (fromIdx !== targetIdx) {
-                    reorderDraftServices(fromIdx, targetIdx);
-                    showToast("↕️ تم تحديث ترتيب الخدمات");
+                    if (dropIdx !== null && !Number.isNaN(dropIdx) && dropIdx !== fromIdx) reorderDraftServices(fromIdx, dropIdx);
+                } else {
+                    activeTouchDragIndex = null;
+                    touchDragStarted = false;
                 }
             };
             handleBtn.addEventListener("touchend", finishTouchDrag);
@@ -3871,116 +3652,88 @@
 
             block.appendChild(row);
 
-            if (Array.isArray(srv.options) && srv.options.length) {
-                const unitLabel = isUsd ? "$" : "ل.س";
-                const subBox = document.createElement("div");
-                subBox.className = "admin-suboptions-editor";
-                subBox.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">خيارات ${escapeAttr(srv.name)} (${unitLabel}):</div>`;
-                srv.options.forEach(opt => {
-                    const optRow = document.createElement("div");
-                    optRow.className = "admin-suboption-row";
-                    optRow.innerHTML = `
+            if (hasOptions) {
+                const subEditor = document.createElement("div");
+                subEditor.className = "admin-suboptions-editor";
+                subEditor.innerHTML = `<div style="font-size: 0.8rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px;">خيارات «${escapeAttr(srv.name)}» (${unitLabel}):</div>` + srv.options.map(opt => `
+                    <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
                         <input type="text" class="subopt-label" value="${escapeAttr(opt.label)}" placeholder="اسم الخيار">
-                        <input type="number" class="subopt-price" value="${escapeAttr(opt.price)}" placeholder="السعر (${unitLabel})">
-                    `;
-                    subBox.appendChild(optRow);
-                });
-                block.appendChild(subBox);
+                        <input type="number" class="subopt-price" value="${Number(opt.price || 0)}" placeholder="السعر (${unitLabel})">
+                    </div>
+                `).join("");
+                block.appendChild(subEditor);
             }
-
             container.appendChild(block);
         });
     }
 
     window.addAdminServiceRow = function() {
         syncDraftServicesFromDom();
-        adminDraftServices.push({ id: "s_" + Date.now(), name: "", price: 30000, duration: 30, icon: "scissors" });
+        adminDraftServices.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 40000, duration: 30, icon: "scissors" });
+        appConfig.services = cloneConfig(adminDraftServices);
         renderAdminServicesList();
     };
+
     window.removeAdminServiceRow = function(idx) {
         syncDraftServicesFromDom();
         adminDraftServices.splice(idx, 1);
+        appConfig.services = cloneConfig(adminDraftServices);
         renderAdminServicesList();
     };
 
     window.saveAdminSettings = async function() {
-        syncDraftServicesFromDom();
         const saveBtn = document.getElementById("saveAdminSettingsBtn");
-        saveBtn.disabled = true;
-        const shopName = document.getElementById("editShopName").value.trim() || "Picasso";
-        const shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
-        const workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
-        const rawWa = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "");
-        const whatsappNumber = (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa;
-        const rawHaithamWa = document.getElementById("editWhatsappHaitham").value.replace(/\D/g, "");
-        const barberWhatsapps = normalizeBarberWhatsapps({ haitham: rawHaithamWa || whatsappNumber }, whatsappNumber);
-        const shamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
-        const qrUrl = document.getElementById("editShamcashQrUrl").value.trim();
-        const shamcashQrImage = uploadedShamcashQrBase64 || qrUrl || appConfig.shamcashQrImage || "";
-
-        const services = adminDraftServices
-            .filter(s => s.name && s.name.trim())
-            .map(s => {
-                const isUsd = isUsdService(s);
-                const clean = {
-                    id: s.id || "s_" + Date.now(),
-                    name: s.name.trim(),
-                    price: Math.max(0, Number(s.price) || 0),
-                    duration: Math.max(5, Number(s.duration) || 30),
-                    icon: (s.id === "s_skin_deep" || s.id === "s_skin_steam") ? "steam" : (s.icon || inferServiceIconFromName(s.name))
-                };
-                if (isUsd) clean.currency = "USD";
-                if (Array.isArray(s.options) && s.options.length) {
-                    clean.options = s.options.map(opt => ({
-                        id: opt.id,
-                        label: String(opt.label || "").trim() || "خيار",
-                        price: Math.max(0, Number(opt.price) || 0)
-                    }));
-                    clean.price = clean.options[0]?.price ?? clean.price;
-                }
-                return clean;
-            });
-
-        const updatedConfig = {
-            ...appConfig,
-            shopName,
-            shopSubtitle,
-            workingHours,
-            whatsappNumber,
-            barberWhatsapps,
-            shamcashAccount,
-            shamcashQrImage,
-            closeMondays: document.getElementById("closeMondaysCheck").checked,
-            zuhairEveningOpenOverrides: normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides),
-            services: services.length ? services : cloneConfig(DEFAULT_SERVICES)
-        };
-
+        if (saveBtn) saveBtn.disabled = true;
         try {
+            syncDraftServicesFromDom();
+            const shopName = document.getElementById("editShopName").value.trim() || "Picasso";
+            const shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
+            const workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
+            const salonWa = (document.getElementById("editWhatsappNumber").value || "").replace(/\D/g, "") || SALON_WHATSAPP_DEFAULT;
+            const haithamWaRaw = (document.getElementById("editWhatsappHaitham").value || "").replace(/\D/g, "");
+            const barberWhatsapps = normalizeBarberWhatsapps({ nabil: salonWa, haitham: haithamWaRaw || salonWa, zuhair: salonWa }, salonWa);
+            const shamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
+            const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
+            const shamcashQrImage = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
+            const closeMondays = document.getElementById("closeMondaysCheck").checked;
+            const zuhairEveningOpenOverrides = normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides);
+
+            const services = normalizeServicesList(adminDraftServices);
+            const updatedConfig = {
+                ...appConfig, shopName, shopSubtitle, workingHours,
+                whatsappNumber: salonWa, barberWhatsapps, shamcashAccount, shamcashQrImage,
+                closeMondays, zuhairEveningOpenOverrides, services
+            };
+
             await setDoc(configDocRef, updatedConfig, { merge: true });
             appConfig = updatedConfig;
-            adminDraftServices = cloneConfig(appConfig.services);
             uploadedShamcashQrBase64 = "";
-            window.__picassoWaNumber = whatsappNumber;
+            window.__picassoWaNumber = getSalonWhatsappNumber();
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
-            renderZuhairEveningOverridesUI();
-            showToast("✅ تم حفظ الإعدادات ومزامنتها مع الجميع!");
-        } catch (e) { showToast("❌ حدث خطأ أثناء حفظ الإعدادات"); } finally { saveBtn.disabled = false; }
+            showToast("✅ تم حفظ الإعدادات والترتيب بنجاح!");
+        } catch (e) { showToast("❌ تعذر حفظ الإعدادات في قاعدة البيانات"); } finally { if (saveBtn) saveBtn.disabled = false; }
     };
 
     function showToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg; el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 3200);
+        const t = document.getElementById("toast");
+        t.textContent = msg; t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3200);
     }
 
+    initDates(); renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
+    renderProducts(); updateCartSummary(); applySavedCustomerProfileToInputs(); bindCustomerProfileAutoSave();
     initMessagingAndBanner();
-    applyConfigToUI();
-    renderRecentShamcashPayments();
+    openWelcomeGuideModal(false);
+
     if (isAdminFullOpen) {
-        openAdminFullView(savedAdminTab || "config");
-    } else {
-        setTimeout(() => openWelcomeGuideModal(false), 450);
+        const restoreAdminWhenReady = setInterval(() => {
+            if (typeof openAdminFullView === "function") {
+                clearInterval(restoreAdminWhenReady);
+                openAdminFullView(savedAdminTab || "config");
+            }
+        }, 50);
+        setTimeout(() => clearInterval(restoreAdminWhenReady), 2000);
     }
 </script>
 </body>
