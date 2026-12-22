@@ -691,7 +691,7 @@
                 <button type="button" class="admin-btn" id="openAdminBtn" onclick="openPasswordModal()" title="إعدادات الصالون">
                     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
                     <span class="admin-alert-dot" id="adminGearAlertDot"></span>
                 </button>
@@ -2090,18 +2090,12 @@
         return span;
     }
 
-    /**
-     * يحسب موعد البشرة التلقائي مع زهير بعد انتهاء الحلاقة:
-     * 1) يبدأ البحث من نهاية الحلاقة (startMins + otherDurationMins).
-     * 2) إن لم يتوفر وقت بعد نهاية الحلاقة، يبحث عن آخر موعد متاح في جدول زهير ضمن حدود اليوم.
-     */
     function computeAutoZuhairSkinSchedule(dateIso, primaryStartSlot, otherDurationMins, skinDurationMins) {
         const primaryStartMins = parseSlotToMinutes(primaryStartSlot);
         if (primaryStartMins === null) return null;
 
         const earliestSkinMins = primaryStartMins + Math.max(0, Number(otherDurationMins || 0));
 
-        // 1) أقرب موعد متاح بعد انتهاء الحلاقة مباشرة
         for (let i = 0; i < TIME_SLOTS.length; i++) {
             const slot = TIME_SLOTS[i];
             const slotMins = parseSlotToMinutes(slot);
@@ -2116,7 +2110,6 @@
             }
         }
 
-        // 2) بديل متأخر: آخر موعد متاح في قائمة زهير لنفس اليوم (بدون إغلاق مواعيد الحلاق الأول)
         for (let i = TIME_SLOTS.length - 1; i >= 0; i--) {
             const slot = TIME_SLOTS[i];
             const span = getSpanSlotsForBarber(slot, skinDurationMins, dateIso, "zuhair");
@@ -3578,12 +3571,15 @@
             });
             block.addEventListener("drop", (e) => {
                 e.preventDefault();
-                const fromIdx = draggedServiceIndex !== null ? draggedServiceIndex : parseInt(e.dataTransfer.getData("text/plain"), 10);
-                clearDragVisuals();
+                const fromIdx = draggedServiceIndex !== null ? draggedServiceIndex : Number(e.dataTransfer.getData("text/plain"));
                 draggedServiceIndex = null;
+                clearDragVisuals();
                 reorderDraftServices(fromIdx, idx);
             });
-            block.addEventListener("dragend", () => { clearDragVisuals(); draggedServiceIndex = null; });
+            block.addEventListener("dragend", () => {
+                draggedServiceIndex = null;
+                clearDragVisuals();
+            });
 
             const row = document.createElement("div");
             row.className = "admin-service-row";
@@ -3598,27 +3594,27 @@
             const handleBtn = row.querySelector(".drag-handle-btn");
             handleBtn.addEventListener("touchstart", (e) => {
                 if (e.touches.length !== 1) return;
-                const touch = e.touches[0];
-                touchStartY = touch.clientY;
+                touchStartY = e.touches[0].clientY;
                 activeTouchDragIndex = idx;
                 touchDragStarted = false;
-
                 clearTimeout(longPressTimer);
                 longPressTimer = setTimeout(() => {
                     touchDragStarted = true;
                     clearDragVisuals();
                     block.classList.add("drag-armed");
                     handleBtn.classList.add("armed");
-                    if (navigator.vibrate) { try { navigator.vibrate(25); } catch (err) {} }
                     showToast("↕️ اسحب للأعلى أو الأسفل لتغيير الترتيب");
                 }, 260);
             }, { passive: true });
 
             handleBtn.addEventListener("touchmove", (e) => {
-                if (activeTouchDragIndex === null) return;
                 const touch = e.touches[0];
+                if (!touch) return;
                 if (!touchDragStarted) {
-                    if (Math.abs(touch.clientY - touchStartY) > 10) clearTimeout(longPressTimer);
+                    if (Math.abs(touch.clientY - touchStartY) > 12) {
+                        clearTimeout(longPressTimer);
+                        activeTouchDragIndex = null;
+                    }
                     return;
                 }
                 e.preventDefault();
@@ -3629,39 +3625,39 @@
 
             const finishTouchDrag = (e) => {
                 clearTimeout(longPressTimer);
-                if (activeTouchDragIndex === null) return;
-                if (touchDragStarted) {
-                    const touch = (e.changedTouches && e.changedTouches[0]) || null;
-                    let dropIdx = null;
-                    if (touch) {
-                        const targetEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".admin-service-block");
-                        if (targetEl) dropIdx = parseInt(targetEl.dataset.index, 10);
-                    }
-                    const fromIdx = activeTouchDragIndex;
-                    clearDragVisuals();
+                if (!touchDragStarted || activeTouchDragIndex === null) {
                     activeTouchDragIndex = null;
                     touchDragStarted = false;
-                    if (dropIdx !== null && !Number.isNaN(dropIdx) && dropIdx !== fromIdx) reorderDraftServices(fromIdx, dropIdx);
-                } else {
-                    activeTouchDragIndex = null;
-                    touchDragStarted = false;
+                    return;
+                }
+                const touch = e.changedTouches?.[0];
+                const targetEl = touch ? document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".admin-service-block") : null;
+                const fromIdx = activeTouchDragIndex;
+                activeTouchDragIndex = null;
+                touchDragStarted = false;
+                clearDragVisuals();
+                if (targetEl) {
+                    const toIdx = Number(targetEl.dataset.index);
+                    if (!Number.isNaN(toIdx) && toIdx !== fromIdx) reorderDraftServices(fromIdx, toIdx);
                 }
             };
+
             handleBtn.addEventListener("touchend", finishTouchDrag);
             handleBtn.addEventListener("touchcancel", finishTouchDrag);
 
             block.appendChild(row);
 
             if (hasOptions) {
-                const subEditor = document.createElement("div");
-                subEditor.className = "admin-suboptions-editor";
-                subEditor.innerHTML = `<div style="font-size: 0.8rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px;">خيارات «${escapeAttr(srv.name)}» (${unitLabel}):</div>` + srv.options.map(opt => `
-                    <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
-                        <input type="text" class="subopt-label" value="${escapeAttr(opt.label)}" placeholder="اسم الخيار">
-                        <input type="number" class="subopt-price" value="${Number(opt.price || 0)}" placeholder="السعر (${unitLabel})">
-                    </div>
-                `).join("");
-                block.appendChild(subEditor);
+                const drawerEditor = document.createElement("div");
+                drawerEditor.className = "admin-suboptions-editor";
+                drawerEditor.innerHTML = `<div style="font-size:0.8rem; font-weight:800; color:var(--gold-bright); margin-bottom:8px;">خيارات ${escapeAttr(srv.name)} (تظهر عند الضغط عليها بالواجهة — العملة: ${unitLabel}):</div>`;
+                srv.options.forEach(opt => {
+                    const optRow = document.createElement("div");
+                    optRow.className = "admin-suboption-row";
+                    optRow.innerHTML = `<input type="text" class="subopt-label" value="${escapeAttr(opt.label)}" placeholder="اسم الخيار"><input type="number" class="subopt-price" value="${Number(opt.price || 0)}" placeholder="السعر (${unitLabel})">`;
+                    drawerEditor.appendChild(optRow);
+                });
+                block.appendChild(drawerEditor);
             }
             container.appendChild(block);
         });
@@ -3669,11 +3665,10 @@
 
     window.addAdminServiceRow = function() {
         syncDraftServicesFromDom();
-        adminDraftServices.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 40000, duration: 30, icon: "scissors" });
+        adminDraftServices.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 30, icon: "scissors" });
         appConfig.services = cloneConfig(adminDraftServices);
         renderAdminServicesList();
     };
-
     window.removeAdminServiceRow = function(idx) {
         syncDraftServicesFromDom();
         adminDraftServices.splice(idx, 1);
@@ -3682,59 +3677,67 @@
     };
 
     window.saveAdminSettings = async function() {
+        syncDraftServicesFromDom();
         const saveBtn = document.getElementById("saveAdminSettingsBtn");
-        if (saveBtn) saveBtn.disabled = true;
+        saveBtn.disabled = true;
+
+        const shopName = document.getElementById("editShopName").value.trim() || "Picasso";
+        const shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
+        const workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
+        const salonWaRaw = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "");
+        const whatsappNumber = (!salonWaRaw || salonWaRaw === "963900000000") ? SALON_WHATSAPP_DEFAULT : salonWaRaw;
+        const haithamWaRaw = document.getElementById("editWhatsappHaitham").value.replace(/\D/g, "");
+        const barberWhatsapps = normalizeBarberWhatsapps({ nabil: whatsappNumber, haitham: haithamWaRaw || whatsappNumber, zuhair: whatsappNumber }, whatsappNumber);
+
+        const shamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
+        const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
+        const shamcashQrImage = uploadedShamcashQrBase64 || qrUrlInput || (qrUrlInput === "" && appConfig.shamcashQrImage && appConfig.shamcashQrImage.startsWith("data:") ? appConfig.shamcashQrImage : "");
+
+        const services = normalizeServicesList(adminDraftServices.length ? adminDraftServices : appConfig.services);
+        const closeMondays = document.getElementById("closeMondaysCheck").checked;
+        const zuhairEveningOpenOverrides = normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides);
+
+        const newConfig = {
+            ...appConfig, shopName, shopSubtitle, workingHours, whatsappNumber, barberWhatsapps,
+            shamcashAccount, shamcashQrImage, closeMondays, zuhairEveningOpenOverrides, services,
+            barberBlockedSlots: appConfig.barberBlockedSlots || { nabil: {}, haitham: {}, zuhair: {} },
+            products: appConfig.products || []
+        };
+
         try {
-            syncDraftServicesFromDom();
-            const shopName = document.getElementById("editShopName").value.trim() || "Picasso";
-            const shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
-            const workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
-            const salonWa = (document.getElementById("editWhatsappNumber").value || "").replace(/\D/g, "") || SALON_WHATSAPP_DEFAULT;
-            const haithamWaRaw = (document.getElementById("editWhatsappHaitham").value || "").replace(/\D/g, "");
-            const barberWhatsapps = normalizeBarberWhatsapps({ nabil: salonWa, haitham: haithamWaRaw || salonWa, zuhair: salonWa }, salonWa);
-            const shamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
-            const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
-            const shamcashQrImage = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
-            const closeMondays = document.getElementById("closeMondaysCheck").checked;
-            const zuhairEveningOpenOverrides = normalizeZuhairEveningOverrides(appConfig.zuhairEveningOpenOverrides);
-
-            const services = normalizeServicesList(adminDraftServices);
-            const updatedConfig = {
-                ...appConfig, shopName, shopSubtitle, workingHours,
-                whatsappNumber: salonWa, barberWhatsapps, shamcashAccount, shamcashQrImage,
-                closeMondays, zuhairEveningOpenOverrides, services
-            };
-
-            await setDoc(configDocRef, updatedConfig, { merge: true });
-            appConfig = updatedConfig;
+            await setDoc(configDocRef, newConfig, { merge: true });
+            appConfig = newConfig;
             uploadedShamcashQrBase64 = "";
-            window.__picassoWaNumber = getSalonWhatsappNumber();
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
-            showToast("✅ تم حفظ الإعدادات والترتيب بنجاح!");
-        } catch (e) { showToast("❌ تعذر حفظ الإعدادات في قاعدة البيانات"); } finally { if (saveBtn) saveBtn.disabled = false; }
+            renderZuhairEveningOverridesUI();
+            renderAdminBreakSlots();
+            showToast("✅ تم حفظ الإعدادات والخدمات بنجاح!");
+        } catch (e) { showToast("❌ تعذر حفظ الإعدادات في قاعدة البيانات"); } finally { saveBtn.disabled = false; }
     };
 
     function showToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg; t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 3200);
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    initDates(); renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
-    renderProducts(); updateCartSummary(); applySavedCustomerProfileToInputs(); bindCustomerProfileAutoSave();
+    initDates();
+    renderServices();
+    renderBarbers();
+    renderTimes();
+    updateBookingSummary();
+    renderProducts();
+    updateCartSummary();
+    applySavedCustomerProfileToInputs();
+    bindCustomerProfileAutoSave();
     initMessagingAndBanner();
-    openWelcomeGuideModal(false);
 
-    if (isAdminFullOpen) {
-        const restoreAdminWhenReady = setInterval(() => {
-            if (typeof openAdminFullView === "function") {
-                clearInterval(restoreAdminWhenReady);
-                openAdminFullView(savedAdminTab || "config");
-            }
-        }, 50);
-        setTimeout(() => clearInterval(restoreAdminWhenReady), 2000);
-    }
+    if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
+    else switchBottomPage("home");
+
+    setTimeout(() => { if (!isAdminFullOpen) openWelcomeGuideModal(false); }, 450);
 </script>
 </body>
 </html>
