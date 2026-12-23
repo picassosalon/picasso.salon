@@ -324,30 +324,114 @@
         .service-icon-box { width: 56px; height: 56px; border-radius: 16px; background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(7, 8, 12, 0.98) 76%); border: 1px solid var(--border-gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; }
         .service-icon-box svg { width: 28px; height: 28px; }
 
-        /* Barber Selection Grid */
+        /* Minimalist Glass Barber Cards (Borderless + Neon Glow) */
         .barbers-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            gap: 12px;
         }
         .barber-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 16px 10px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 22px;
+            padding: 16px 10px 14px;
             text-align: center;
-            font-size: 1.05rem;
-            font-weight: 900;
             color: var(--text-main);
             cursor: pointer;
-            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
         }
-        .barber-card:hover { border-color: var(--gold-bright); background: rgba(234, 179, 8, 0.08); }
+        .barber-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(250, 204, 21, 0.28);
+            transform: translateY(-2px);
+        }
         .barber-card.selected {
-            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
-            border-color: var(--gold-royal);
-            color: #030406;
-            box-shadow: var(--gold-glow-strong);
+            background: linear-gradient(165deg, rgba(250, 204, 21, 0.16), rgba(14, 16, 22, 0.92));
+            border-color: rgba(253, 224, 71, 0.72);
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.28), inset 0 0 12px rgba(253, 224, 71, 0.12);
+            transform: scale(1.03);
+        }
+        .barber-card.selected::after {
+            opacity: 0.45;
+        }
+        .barber-avatar-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(253, 224, 71, 0.65), rgba(234, 179, 8, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: box-shadow 0.24s ease, transform 0.24s ease;
+        }
+        .barber-card.selected .barber-avatar-ring {
+            background: linear-gradient(135deg, #fffbeb, #facc15 55%, #eab308);
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+            transform: scale(1.05);
+        }
+        .barber-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, #231f14, #090b10 80%);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            overflow: hidden;
+        }
+        .barber-avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .barber-name {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+        .barber-card.selected .barber-name {
+            color: var(--gold-royal);
+        }
+        .barber-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+        .barber-status-badge.available {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+        }
+        .barber-status-badge.busy {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+        .barber-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
         }
 
         .service-options-drawer {
@@ -1616,9 +1700,9 @@
     };
 
     const DEFAULT_BARBERS = [
-        { id: "nabil", name: "نبيل", whatsapp: "" },
-        { id: "haitham", name: "هيثم", whatsapp: "" },
-        { id: "zuhair", name: "زهير", whatsapp: SALON_WHATSAPP_DEFAULT }
+        { id: "nabil", name: "نبيل", whatsapp: "", avatar: "" },
+        { id: "haitham", name: "هيثم", whatsapp: "", avatar: "" },
+        { id: "zuhair", name: "زهير", whatsapp: SALON_WHATSAPP_DEFAULT, avatar: "" }
     ];
 
     function normalizeBarbersList(rawBarbers) {
@@ -1629,7 +1713,8 @@
             return {
                 id: def.id,
                 name: (found && String(found.name || "").trim()) ? String(found.name).trim() : def.name,
-                whatsapp: found && typeof found.whatsapp === "string" ? found.whatsapp.replace(/\D/g, "") : def.whatsapp
+                whatsapp: found && typeof found.whatsapp === "string" ? found.whatsapp.replace(/\D/g, "") : def.whatsapp,
+                avatar: found && typeof found.avatar === "string" ? found.avatar : ""
             };
         });
     }
@@ -2143,8 +2228,7 @@
         bookingsSnapshotReady = true;
         if (isAdminFullOpen && savedAdminTab === "bookings") markAdminSectionSeen("bookings"); else syncAdminGearAlertDot();
         syncMyLocalBookingsWithFirestore();
-        renderTimes();
-        renderAdminBookings();
+        renderBarbers(); renderTimes(); renderAdminBookings();
     }, () => renderTimes());
 
     onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
@@ -2180,15 +2264,37 @@
         if (activeBottomPage === "payment") renderShamcashPaymentPage();
     }
 
+    function isBarberAvailableForCurrentDate(barberId) {
+        const dateIso = selectedDateObj?.iso || getLocalIsoDate(new Date());
+        const skinMode = isSkincareBookingMode();
+        const pool = skinMode ? SKINCARE_TIME_SLOTS : HAIRCUT_TIME_SLOTS;
+        const neededCount = getRequiredSlotsCount();
+        const totalDurationMins = getSelectedTotalDuration();
+        const unavailableSet = getUnavailableSlotsSet(dateIso, pool, skinMode, barberId);
+        return pool.some(slot => {
+            const span = getSpanSlotsForStart(slot, neededCount, pool, unavailableSet, skinMode, totalDurationMins, dateIso);
+            if (!span) return false;
+            if (hasMixedServicesSelected() && !canBookMixedServicesAtSlot(slot, dateIso, totalDurationMins, barberId)) return false;
+            return true;
+        });
+    }
+
     function renderBarbers() {
         const grid = document.getElementById("barbersGrid");
         if (!grid) return;
         grid.innerHTML = "";
         (appConfig.barbers || DEFAULT_BARBERS).forEach(barber => {
+            const isSelected = selectedBarberId === barber.id;
+            const isAvailable = isBarberAvailableForCurrentDate(barber.id);
+            const safeAvatar = sanitizeMediaSrc(barber.avatar || "");
+            const initial = escapeAttr(String(barber.name || "?").trim().charAt(0));
+            const avatarInner = safeAvatar
+                ? `<img src="${escapeAttr(safeAvatar)}" alt="${escapeAttr(barber.name)}">`
+                : initial;
+
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = `barber-card sparkle-host ${selectedBarberId === barber.id ? "selected" : ""}`;
-            btn.textContent = barber.name;
+            btn.className = `barber-card ${isSelected ? "selected" : ""}`;
             btn.onclick = () => {
                 selectedBarberId = barber.id;
                 selectedTime = null;
@@ -2196,6 +2302,16 @@
                 renderTimes();
                 updateBookingSummary();
             };
+            btn.innerHTML = `
+                <div class="barber-avatar-ring">
+                    <div class="barber-avatar-inner">${avatarInner}</div>
+                </div>
+                <div class="barber-name">${escapeAttr(barber.name)}</div>
+                <span class="barber-status-badge ${isAvailable ? "available" : "busy"}">
+                    <span class="barber-status-dot"></span>
+                    <span>${isAvailable ? "متاح" : "مشغول"}</span>
+                </span>
+            `;
             grid.appendChild(btn);
         });
     }
@@ -2441,7 +2557,7 @@
         if (!selectedServiceIds.includes(serviceId)) selectedServiceIds = [...selectedServiceIds, serviceId];
         expandedDrawerServiceIds[serviceId] = true;
         if (prevSkinMode !== isSkincareBookingMode()) selectedTime = null;
-        renderServices(); renderTimes(); updateBookingSummary();
+        renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
     }
 
     function toggleService(id) {
@@ -2463,7 +2579,7 @@
             selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(item => item !== id) : [...selectedServiceIds, id];
         }
         if (prevSkinMode !== isSkincareBookingMode()) selectedTime = null;
-        renderServices(); renderTimes(); updateBookingSummary();
+        renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
     }
 
     function getUpcomingDaysList() {
@@ -2496,7 +2612,7 @@
                 if (d.isClosed) return showToast("⚠️ يوم الإثنين عطلة الصالون");
                 selectedDateObj = { iso: d.iso, label: d.label };
                 selectedTime = null;
-                initDates(); renderTimes(); updateBookingSummary();
+                initDates(); renderBarbers(); renderTimes(); updateBookingSummary();
             };
             card.innerHTML = `<div class="date-day">${d.isToday ? "اليوم" : d.dayName}</div><div class="date-num">${d.dayNum}</div><div class="date-month">${d.isClosed ? "مغلق" : d.monthName}</div>`;
             container.appendChild(card);
@@ -2614,7 +2730,7 @@
         const skinMode = isSkincareBookingMode();
         const totalDurationMins = getSelectedTotalDuration();
         const consumedSlots = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso);
-        if (!consumedSlots) { renderTimes(); return showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة"); }
+        if (!consumedSlots) { renderBarbers(); renderTimes(); return showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة"); }
 
         const chosen = getSelectedServices();
         const servicesNames = chosen.map(getServiceDisplayLabel);
@@ -2671,7 +2787,7 @@
             document.getElementById("customerNotes").value = "";
             applySavedCustomerProfileToInputs();
             selectedTime = null;
-            renderTimes(); updateBookingSummary();
+            renderBarbers(); renderTimes(); updateBookingSummary();
         } catch (e) {
             showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
         } finally {
@@ -2722,7 +2838,7 @@
         try {
             await updateDoc(doc(db, "bookings", id), { status: "cancelled" });
             myLocalBookings[idx].status = "cancelled";
-            persistMyLocalBookings(); renderCustomerMyBookings(); renderTimes();
+            persistMyLocalBookings(); renderCustomerMyBookings(); renderBarbers(); renderTimes();
             showToast("✅ تم إلغاء موعدك وفتح الوقت في الجدول");
         } catch (e) { showToast("❌ تعذر إلغاء الموعد، تحقق من الاتصال"); }
     };
@@ -3005,7 +3121,6 @@
         const todayIso = getLocalIsoDate(new Date());
         const currentAndFutureBookings = allBookings.filter(b => !b.dateIso || b.dateIso >= todayIso);
 
-        // بطاقات دخل كل حلاق اليوم
         const breakdownEl = document.getElementById("barberRevenueBreakdown");
         if (breakdownEl) {
             breakdownEl.innerHTML = (appConfig.barbers || DEFAULT_BARBERS).map(barber => {
@@ -3024,7 +3139,6 @@
             }).join("");
         }
 
-        // فلترة حسب الحلاق للإحصائيات والقائمة
         const barberScoped = currentAdminBarberFilter === "all"
             ? currentAndFutureBookings
             : currentAndFutureBookings.filter(b => b.barberId === currentAdminBarberFilter);
@@ -3138,7 +3252,7 @@
         const current = Array.isArray(appConfig[mapKey][barberId][dateIso]) ? appConfig[mapKey][barberId][dateIso] : [];
         appConfig[mapKey][barberId][dateIso] = current.includes(slot) ? current.filter(s => s !== slot) : [...current, slot];
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        renderAdminBreakSlots(); renderTimes();
+        renderAdminBreakSlots(); renderBarbers(); renderTimes();
         try {
             await setDoc(configDocRef, { [mapKey]: appConfig[mapKey] }, { merge: true });
             showToast("⏸️ تم تحديث جدول الحلاق بنجاح");
@@ -3148,7 +3262,7 @@
     window.toggleMondayClosed = async function() {
         appConfig.closeMondays = document.getElementById("closeMondaysCheck").checked;
         localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        initDates(); renderTimes();
+        initDates(); renderBarbers(); renderTimes();
         try { await setDoc(configDocRef, { closeMondays: appConfig.closeMondays }, { merge: true }); showToast("✅ تم تحديث إعداد عطلة يوم الإثنين"); } catch (e) { showToast("⚠️ تعذر مزامنة الإعداد"); }
     };
 
@@ -3401,15 +3515,15 @@
             await setDoc(configDocRef, updated, { merge: true });
             appConfig = { ...cloneConfig(DEFAULT_CONFIG), ...updated };
             uploadedShamcashQrBase64 = "";
+            document.getElementById("editShamcashQrFile").value = "";
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
-            closeAdminFullView();
-            showToast("✅ تم حفظ إعدادات صالون Picasso وأرقام الحلاقين بنجاح!");
-        } catch (err) {
-            showToast(`❌ فشل الحفظ السحابي: ${err?.code || "تحقق من الاتصال أو قواعد Firestore"}`);
-        } finally {
-            if (saveBtn) saveBtn.disabled = false;
-        }
+            renderAdminServicesList();
+            renderAdminBarbersWhatsappInputs();
+            populateBreakBarberSelect();
+            renderAdminBarberFilterBar();
+            showToast("✅ تم حفظ الإعدادات ومزامنتها لجميع الزبائن!");
+        } catch (e) { showToast("❌ تعذر حفظ الإعدادات، تحقق من الاتصال"); } finally { if (saveBtn) saveBtn.disabled = false; }
     };
 
     function showToast(msg) {
@@ -3418,12 +3532,22 @@
         setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    bindCustomerProfileAutoSave();
     initDates();
-    applyConfigToUI();
+    renderServices();
+    renderBarbers();
+    renderTimes();
+    updateBookingSummary();
+    renderProducts();
+    updateCartSummary();
+    renderAdminProductsList();
+    syncAdminGearAlertDot();
+    setMyBookingsUnread(hasUnreadMyBookingsBadge);
+    bindCustomerProfileAutoSave();
+    applySavedCustomerProfileToInputs();
     initMessagingAndBanner();
-    openWelcomeGuideModal(false);
-    if (isAdminFullOpen) openAdminFullView(savedAdminTab);
+
+    if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
+    else setTimeout(() => window.openWelcomeGuideModal(false), 380);
 </script>
 </body>
 </html>
