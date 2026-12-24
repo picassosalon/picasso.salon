@@ -18,7 +18,6 @@ messaging.onBackgroundMessage((payload) => {
 
   self.registration.showNotification(title, {
     body,
-    icon: "./icon-192.png",
     dir: "rtl",
     lang: "ar"
   });
