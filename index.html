@@ -336,14 +336,15 @@
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 22px;
-            padding: 16px 10px 14px;
+            padding: 18px 10px 16px;
             text-align: center;
             color: var(--text-main);
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 10px;
             transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
         }
         .barber-card:hover {
@@ -358,8 +359,8 @@
             transform: scale(1.03);
         }
         .barber-avatar-ring {
-            width: 56px;
-            height: 56px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             padding: 2px;
             background: linear-gradient(135deg, rgba(253, 224, 71, 0.65), rgba(234, 179, 8, 0.15));
@@ -394,7 +395,7 @@
             display: block;
         }
         .barber-name {
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             font-weight: 900;
             color: var(--text-main);
             line-height: 1.2;
@@ -403,31 +404,6 @@
         }
         .barber-card.selected .barber-name {
             color: var(--gold-royal);
-        }
-        .barber-status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            position: relative;
-            z-index: 1;
-        }
-        .barber-status-badge.available {
-            background: rgba(34, 197, 94, 0.14);
-            color: #4ade80;
-        }
-        .barber-status-badge.busy {
-            background: rgba(239, 68, 68, 0.15);
-            color: #fca5a5;
-        }
-        .barber-status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
         }
 
         .service-options-drawer {
@@ -2220,22 +2196,12 @@
         if (activeBottomPage === "payment") renderShamcashPaymentPage();
     }
 
-    function isBarberAvailableForCurrentDate(barberId) {
-        const dateIso = selectedDateObj?.iso || getLocalIsoDate(new Date());
-        const pool = getActiveSlotPool();
-        const neededCount = getRequiredSlotsCount();
-        const totalDurationMins = getSelectedTotalDuration();
-        const unavailableSet = getUnavailableSlotsSet(dateIso, pool, barberId);
-        return pool.some(slot => Boolean(getSpanSlotsForStart(slot, neededCount, pool, unavailableSet, totalDurationMins, dateIso)));
-    }
-
     function renderBarbers() {
         const grid = document.getElementById("barbersGrid");
         if (!grid) return;
         grid.innerHTML = "";
         (appConfig.barbers || DEFAULT_BARBERS).forEach(barber => {
             const isSelected = selectedBarberId === barber.id;
-            const isAvailable = isBarberAvailableForCurrentDate(barber.id);
             const safeAvatar = sanitizeMediaSrc(barber.avatar || "");
             const initial = escapeAttr(String(barber.name || "?").trim().charAt(0));
             const avatarInner = safeAvatar
@@ -2257,10 +2223,6 @@
                     <div class="barber-avatar-inner">${avatarInner}</div>
                 </div>
                 <div class="barber-name">${escapeAttr(barber.name)}</div>
-                <span class="barber-status-badge ${isAvailable ? "available" : "busy"}">
-                    <span class="barber-status-dot"></span>
-                    <span>${isAvailable ? "متاح" : "مشغول"}</span>
-                </span>
             `;
             grid.appendChild(btn);
         });
