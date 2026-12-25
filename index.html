@@ -22,7 +22,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #030406;
@@ -548,6 +548,16 @@
         .tab-btn { flex: 1; background: transparent; border: none; border-bottom: 2.5px solid transparent; color: var(--text-muted); font-weight: 800; font-size: 0.92rem; padding: 9px 6px; cursor: pointer; white-space: nowrap; }
         .tab-btn.active { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
 
+        .fids-launch-bar {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 480px) {
+            .fids-launch-bar { grid-template-columns: 1fr; }
+        }
+
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
         .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 14px 10px; text-align: center; }
         .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); }
@@ -671,8 +681,153 @@
         .ticket-badge { display: inline-block; background: rgba(34, 197, 94, 0.15); color: var(--whatsapp); border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px; }
         .ticket-divider { border-top: 1.5px dashed var(--border-gold); margin: 14px 0; }
 
-        .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg-card); color: #fff; border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; z-index: 2000; opacity: 0; transition: all 0.3s ease; text-align: center; max-width: 92%; }
+        .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg-card); color: #fff; border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; z-index: 3000; opacity: 0; transition: all 0.3s ease; text-align: center; max-width: 92%; }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* تنبيه منبثق صغير في الزاوية عندما تكون شاشة المطار مغلقة */
+        .floating-alert-card {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            width: min(350px, calc(100vw - 32px));
+            z-index: 2200;
+            background: linear-gradient(150deg, rgba(16, 18, 26, 0.98), rgba(29, 23, 8, 0.96));
+            border: 1.5px solid var(--gold-bright);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), var(--gold-glow-strong);
+            border-radius: 16px;
+            padding: 13px 14px;
+            transform: translateY(-28px) scale(0.96);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        .floating-alert-card.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .floating-alert-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-bottom: 5px;
+        }
+        .floating-alert-badge {
+            font-size: 0.78rem; font-weight: 900; color: #030406;
+            background: linear-gradient(135deg, #fef08a, #facc15);
+            padding: 2px 9px; border-radius: 999px;
+        }
+        .floating-alert-close {
+            background: transparent; border: none; color: var(--text-muted);
+            font-size: 1rem; font-weight: 900; cursor: pointer; line-height: 1; padding: 2px 6px;
+        }
+        .floating-alert-title { font-size: 0.96rem; font-weight: 900; color: var(--text-main); }
+        .floating-alert-meta { font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; margin-top: 2px; }
+        .floating-alert-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .floating-alert-btn {
+            flex: 1; border: none; border-radius: 10px; padding: 7px 10px;
+            font-size: 0.82rem; font-weight: 900; cursor: pointer;
+        }
+        .floating-alert-btn.open { background: linear-gradient(135deg, #fef08a, #facc15); color: #030406; }
+        .floating-alert-btn.dismiss { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
+
+        /* شاشة المطار التفاعلية (FIDS) */
+        #airportBoardView {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            background:
+                radial-gradient(ellipse 80% 35% at 50% 0%, rgba(250, 204, 21, 0.12), transparent 70%),
+                #030406;
+            color: var(--text-main);
+            padding: 18px 22px 26px;
+            overflow-y: auto;
+        }
+        #airportBoardView.active { display: block; }
+
+        .fids-header {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+            padding-bottom: 14px; margin-bottom: 16px;
+            border-bottom: 1.5px solid rgba(250, 204, 21, 0.35);
+        }
+        .fids-live-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+            background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); color: #4ade80;
+        }
+        .fids-live-dot {
+            width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
+            box-shadow: 0 0 10px #22c55e; animation: pulseDot 1.4s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.55; }
+        }
+        .fids-clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem; font-weight: 800; color: var(--gold-bright);
+            background: rgba(12, 15, 22, 0.95); border: 1px solid var(--border-gold);
+            padding: 6px 14px; border-radius: 12px;
+        }
+        .fids-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .fids-controls .btn { width: auto; padding: 9px 14px; font-size: 0.88rem; border-radius: 12px; }
+
+        .fids-alert-banner {
+            display: none; align-items: center; justify-content: space-between; gap: 12px;
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.22), rgba(234, 179, 8, 0.08));
+            border: 1px solid var(--gold-bright); box-shadow: var(--gold-glow);
+            border-radius: 14px; padding: 11px 16px; margin-bottom: 14px; font-weight: 800;
+        }
+        .fids-alert-banner.show { display: flex; }
+
+        .fids-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .fids-chip {
+            background: rgba(12, 15, 22, 0.95); border: 1px solid var(--border-color);
+            color: var(--text-muted); border-radius: 999px; padding: 7px 14px;
+            font-size: 0.86rem; font-weight: 800; cursor: pointer;
+        }
+        .fids-chip.active {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #030406; border-color: var(--gold-royal);
+        }
+
+        .fids-table-wrap {
+            border: 1px solid var(--border-gold); border-radius: 18px;
+            overflow-x: auto; background: rgba(7, 9, 13, 0.96); box-shadow: var(--gold-glow);
+        }
+        table.fids-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+        table.fids-table th {
+            text-align: right; padding: 13px 14px; font-size: 0.86rem; color: var(--gold-bright);
+            background: rgba(234, 179, 8, 0.09); border-bottom: 1px solid rgba(234, 179, 8, 0.28);
+        }
+        table.fids-table td {
+            padding: 13px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 0.95rem; vertical-align: middle;
+        }
+        .fids-time { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--gold-royal); font-size: 1.05rem; }
+        .fids-countdown { font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+        .fids-row-new { animation: newBookingFlash 2.6s ease-out; }
+        @keyframes newBookingFlash {
+            0% { background: rgba(250, 204, 21, 0.34); }
+            100% { background: transparent; }
+        }
+        .fids-row-imminent { background: rgba(34, 197, 94, 0.08); }
+
+        .status-tag {
+            display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
+        }
+        .st-imminent { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+        .st-confirmed { background: rgba(250, 204, 21, 0.18); color: var(--gold-bright); border: 1px solid rgba(250, 204, 21, 0.4); }
+        .st-pending { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+        .st-cancelled { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+        .fids-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .fids-mini-btn {
+            padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border-gold);
+            background: rgba(15, 18, 26, 0.95); color: var(--gold-bright); font-size: 0.8rem; font-weight: 800; cursor: pointer;
+        }
+        .fids-mini-btn.ok { border-color: rgba(34, 197, 94, 0.5); color: #4ade80; }
+        .fids-mini-btn.no { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
     </style>
 </head>
 <body>
@@ -1118,6 +1273,15 @@
         </div>
 
         <div id="adminBookingsTab" style="display: none;">
+            <div class="fids-launch-bar">
+                <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px;" onclick="openAirportBoard(true)">
+                    <span>✈️ شاشة المطار (LIVE)</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="soundToggleBtnMain" style="padding: 12px;" onclick="toggleAlertSound()">
+                    <span>🔊 الصوت مفعّل</span>
+                </button>
+            </div>
+
             <div class="stats-grid">
                 <div class="stat-box"><div class="stat-num" id="statTodayCount">0</div><div class="stat-label">حجوزات اليوم</div></div>
                 <div class="stat-box"><div class="stat-num" id="statConfirmedCount">0</div><div class="stat-label">حجوزات مؤكدة</div></div>
@@ -1195,6 +1359,72 @@
         <span id="footerShopName">Picasso</span> © — جميع الحقوق محفوظة
     </footer>
 </div>
+
+<!-- تنبيه منبثق صغير عند إغلاق شاشة المطار -->
+<aside class="floating-alert-card" id="floatingBookingAlert" role="status" aria-live="polite">
+    <div class="floating-alert-top">
+        <span class="floating-alert-badge">🔔 حجز جديد</span>
+        <button type="button" class="floating-alert-close" onclick="hideFloatingAlert()" aria-label="إغلاق التنبيه">✕</button>
+    </div>
+    <div class="floating-alert-title" id="floatingAlertTitle">-</div>
+    <div class="floating-alert-meta" id="floatingAlertMeta">-</div>
+    <div class="floating-alert-actions">
+        <button type="button" class="floating-alert-btn open" onclick="openAlertBookingInBoard()">فتح شاشة المطار</button>
+        <button type="button" class="floating-alert-btn dismiss" onclick="hideFloatingAlert()">تجاهل</button>
+    </div>
+</aside>
+
+<!-- شاشة المطار التفاعلية (FIDS) -->
+<section id="airportBoardView" aria-label="شاشة المطار للحجوزات">
+    <div class="fids-header">
+        <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h1 style="font-size: 1.55rem; font-weight: 900; color: var(--gold-bright);">✈️ Picasso FIDS — لوحة المواعيد</h1>
+                <span class="fids-live-pill"><span class="fids-live-dot"></span> متصل لحظياً</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">عرض مباشر لحجوزات الصالون مع تنبيه صوتي ومرئي فوري</div>
+        </div>
+
+        <div class="fids-controls">
+            <div class="fids-clock" id="fidsClock">--:--:--</div>
+            <button type="button" class="btn btn-secondary" id="fidsSoundBtn" onclick="toggleAlertSound()"><span>🔊 الصوت مفعّل</span></button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAirportFullscreen()"><span>⛶ ملء الشاشة</span></button>
+            <button type="button" class="btn btn-gold" onclick="closeAirportBoard()"><span>→ إغلاق</span></button>
+        </div>
+    </div>
+
+    <div class="fids-alert-banner" id="fidsAlertBanner">
+        <span id="fidsAlertText">🔔 وصل حجز جديد!</span>
+        <button type="button" class="fids-mini-btn" onclick="dismissAlertBanner()">إخفاء</button>
+    </div>
+
+    <div class="fids-filters" id="fidsFilters">
+        <button type="button" class="fids-chip active" data-barber="all" onclick="setFidsBarber('all', this)">الكل</button>
+        <button type="button" class="fids-chip" data-barber="nabil" onclick="setFidsBarber('nabil', this)">نبيل</button>
+        <button type="button" class="fids-chip" data-barber="haitham" onclick="setFidsBarber('haitham', this)">هيثم</button>
+        <button type="button" class="fids-chip" data-barber="zuhair" onclick="setFidsBarber('zuhair', this)">زهير</button>
+        <button type="button" class="fids-chip active" id="fidsTodayOnlyBtn" onclick="toggleFidsTodayOnly(this)">اليوم فقط</button>
+    </div>
+
+    <div class="fids-table-wrap">
+        <table class="fids-table">
+            <thead>
+                <tr>
+                    <th>الوقت</th>
+                    <th>الزبون</th>
+                    <th>الحلاق</th>
+                    <th>الخدمات</th>
+                    <th>المجموع</th>
+                    <th>الحالة</th>
+                    <th>إجراء سريع</th>
+                </tr>
+            </thead>
+            <tbody id="fidsTableBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:26px;">بانتظار الحجوزات...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
 
 <nav class="bottom-nav-bar" id="customerBottomNav" aria-label="التنقل الرئيسي">
     <button type="button" class="bottom-nav-btn active" id="navHomeBtn" onclick="switchBottomPage('home')">
@@ -1905,6 +2135,231 @@
     let myShamcashPayments = JSON.parse(localStorage.getItem("picasso_shamcash_payments") || "[]");
     if (!Array.isArray(myShamcashPayments)) myShamcashPayments = [];
 
+    /* --- متغيرات شاشة المطار والتنبيه المنبثق --- */
+    let knownBookingIds = new Set();
+    let initialSnapshotLoaded = false;
+    let highlightedIds = new Set();
+    let soundEnabled = localStorage.getItem("picasso_fids_sound") !== "0";
+    let audioCtx = null;
+    let fidsBarberFilter = "all";
+    let fidsTodayOnly = true;
+    let floatingAlertTimer = null;
+    let lastAlertBooking = null;
+
+    function isAirportBoardOpen() {
+        return document.getElementById("airportBoardView").classList.contains("active");
+    }
+
+    function playChime() {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [660, 880, 1174.66].forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.36);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + idx * 0.11);
+                osc.stop(now + idx * 0.11 + 0.4);
+            });
+        } catch (_) {}
+    }
+
+    function triggerBrowserNotification(booking) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+            new Notification(`حجز جديد — ${booking.barberName || "Picasso"}`, {
+                body: `${booking.customerName || "زبون"} • ${booking.dateLabel || ""} ${booking.time || ""}`,
+                tag: `picasso-booking-${booking.id}`
+            });
+        } catch (_) {}
+    }
+
+    function showFloatingAlert(booking) {
+        lastAlertBooking = booking;
+        const card = document.getElementById("floatingBookingAlert");
+        document.getElementById("floatingAlertTitle").textContent = booking.customerName || "زبون جديد";
+        const services = Array.isArray(booking.services) ? booking.services.join(" + ") : "";
+        document.getElementById("floatingAlertMeta").textContent =
+            `${booking.barberName || "حلاق"} • ${booking.dateLabel || ""} ${booking.time || ""}${services ? ` • ${services}` : ""}`;
+
+        card.classList.add("show");
+        if (floatingAlertTimer) clearTimeout(floatingAlertTimer);
+        floatingAlertTimer = setTimeout(window.hideFloatingAlert, 9000);
+    }
+
+    window.hideFloatingAlert = function () {
+        document.getElementById("floatingBookingAlert").classList.remove("show");
+        if (floatingAlertTimer) {
+            clearTimeout(floatingAlertTimer);
+            floatingAlertTimer = null;
+        }
+    };
+
+    window.openAlertBookingInBoard = function () {
+        window.hideFloatingAlert();
+        window.openAirportBoard(true);
+        if (lastAlertBooking?.barberId) {
+            const chip = document.querySelector(`#fidsFilters .fids-chip[data-barber="${lastAlertBooking.barberId}"]`);
+            if (chip) window.setFidsBarber(lastAlertBooking.barberId, chip);
+        }
+    };
+
+    function syncSoundButtons() {
+        const label = soundEnabled ? "🔊 الصوت مفعّل" : "🔇 الصوت مكتوم";
+        const fidsBtn = document.getElementById("fidsSoundBtn");
+        const mainBtn = document.getElementById("soundToggleBtnMain");
+        if (fidsBtn) fidsBtn.innerHTML = `<span>${label}</span>`;
+        if (mainBtn) mainBtn.innerHTML = `<span>${label}</span>`;
+    }
+
+    window.toggleAlertSound = function () {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("picasso_fids_sound", soundEnabled ? "1" : "0");
+        syncSoundButtons();
+        if (soundEnabled) playChime();
+        if (soundEnabled && "Notification" in window && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+        }
+    };
+
+    window.openAirportBoard = function (requestSoundUnlock = false) {
+        window.hideFloatingAlert();
+        document.getElementById("airportBoardView").classList.add("active");
+        if (requestSoundUnlock && soundEnabled) playChime();
+        renderFidsTable();
+    };
+
+    window.closeAirportBoard = function () {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        document.getElementById("airportBoardView").classList.remove("active");
+    };
+
+    window.toggleAirportFullscreen = function () {
+        const el = document.getElementById("airportBoardView");
+        if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+    };
+
+    window.dismissAlertBanner = function () {
+        document.getElementById("fidsAlertBanner").classList.remove("show");
+    };
+
+    window.setFidsBarber = function (barberId, btn) {
+        fidsBarberFilter = barberId;
+        document.querySelectorAll("#fidsFilters .fids-chip[data-barber]").forEach(b => b.classList.remove("active"));
+        btn?.classList.add("active");
+        renderFidsTable();
+    };
+
+    window.toggleFidsTodayOnly = function (btn) {
+        fidsTodayOnly = !fidsTodayOnly;
+        btn.classList.toggle("active", fidsTodayOnly);
+        renderFidsTable();
+    };
+
+    window.fidsSetStatus = async function (id, status) {
+        try {
+            await updateDoc(doc(db, "bookings", id), { status });
+            showToast(status === "confirmed" ? "✓ تم تأكيد الموعد" : "✕ تم إلغاء الموعد");
+        } catch (_) {
+            showToast("❌ تعذر تحديث الحالة");
+        }
+    };
+
+    window.fidsWhatsapp = function (id) {
+        window.contactBookingCustomerWhatsapp(id);
+    };
+
+    function getCountdownText(booking) {
+        const todayIso = getLocalIsoDate();
+        if (booking.dateIso !== todayIso) return booking.dateLabel || booking.dateIso || "";
+        const slotMins = parseSlotToMinutes(booking.time);
+        if (slotMins === null) return "اليوم";
+        const now = new Date();
+        const diff = slotMins - (now.getHours() * 60 + now.getMinutes());
+        if (diff <= 0 && diff >= -30) return "الآن";
+        if (diff > 0 && diff <= 30) return `بعد ${diff} دقيقة`;
+        if (diff > 30) return `بعد ${Math.floor(diff / 60)}س ${diff % 60}د`;
+        return "مضى";
+    }
+
+    function renderFidsTable() {
+        const tbody = document.getElementById("fidsTableBody");
+        if (!tbody) return;
+        const todayIso = getLocalIsoDate();
+
+        const rows = allBookings
+            .filter(b => {
+                if (fidsTodayOnly && b.dateIso && b.dateIso !== todayIso) return false;
+                if (fidsBarberFilter !== "all" && b.barberId !== fidsBarberFilter) return false;
+                return true;
+            })
+            .sort((a, b) => {
+                const dCmp = String(a.dateIso || "").localeCompare(String(b.dateIso || ""));
+                if (dCmp !== 0) return dCmp;
+                return (parseSlotToMinutes(a.time) ?? 9999) - (parseSlotToMinutes(b.time) ?? 9999);
+            });
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:26px;">لا توجد حجوزات مطابقة للفلتر الحالي.</td></tr>`;
+            return;
+        }
+
+        const now = new Date();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        tbody.innerHTML = rows.map(b => {
+            const slotMins = parseSlotToMinutes(b.time);
+            const isImminent = b.dateIso === todayIso && b.status !== "cancelled" && slotMins !== null && (slotMins - nowMins) <= 20 && (slotMins - nowMins) >= -20;
+            const isNew = highlightedIds.has(b.id);
+
+            let statusHtml = `<span class="status-tag st-pending">⏳ قيد الانتظار</span>`;
+            if (b.status === "cancelled") statusHtml = `<span class="status-tag st-cancelled">✕ ملغي</span>`;
+            else if (isImminent) statusHtml = `<span class="status-tag st-imminent">🛫 قادم الآن</span>`;
+            else if (b.status === "confirmed") statusHtml = `<span class="status-tag st-confirmed">✓ مؤكد</span>`;
+
+            const servicesText = Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : "";
+            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+
+            return `
+                <tr class="${isNew ? "fids-row-new" : ""} ${isImminent ? "fids-row-imminent" : ""}">
+                    <td>
+                        <span class="fids-time">${escapeAttr(b.time || "-")}</span>
+                        <span class="fids-countdown">${escapeAttr(getCountdownText(b))}</span>
+                    </td>
+                    <td><strong>${escapeAttr(b.customerName || "-")}</strong><div style="font-size:0.78rem; color:var(--text-muted);" dir="ltr">${escapeAttr(b.customerPhone || "")}</div></td>
+                    <td style="color:var(--gold-bright); font-weight:800;">${escapeAttr(b.barberName || "-")}</td>
+                    <td>${servicesText}</td>
+                    <td style="color:var(--gold-bright); font-weight:800;">${escapeAttr(totalText)}</td>
+                    <td>${statusHtml}</td>
+                    <td>
+                        <div class="fids-actions">
+                            <button type="button" class="fids-mini-btn ok" onclick="fidsSetStatus('${escapeAttr(b.id)}','confirmed')">تأكيد</button>
+                            <button type="button" class="fids-mini-btn no" onclick="fidsSetStatus('${escapeAttr(b.id)}','cancelled')">إلغاء</button>
+                            <button type="button" class="fids-mini-btn" onclick="fidsWhatsapp('${escapeAttr(b.id)}')">واتساب</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function updateFidsClock() {
+        const el = document.getElementById("fidsClock");
+        if (!el) return;
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+    /* --- نهاية دوال شاشة المطار والتنبيه المنبثق --- */
+
     const CUSTOMER_PROFILE_KEY = "picasso_customer_profile";
     function loadCustomerProfile() {
         try {
@@ -2155,12 +2610,43 @@
         applyConfigToUI();
     }, () => applyConfigToUI());
 
+    // مستمع واحد للحجوزات يحدّث الواجهة العادية + شاشة المطار + التنبيه المنبثق
     onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
-        allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        const nextBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        const newArrivals = [];
+
+        if (initialSnapshotLoaded) {
+            snapshot.docChanges().forEach(chg => {
+                if (chg.type === "added" && !knownBookingIds.has(chg.doc.id)) {
+                    newArrivals.push({ id: chg.doc.id, ...chg.doc.data() });
+                    highlightedIds.add(chg.doc.id);
+                    setTimeout(() => { highlightedIds.delete(chg.doc.id); renderFidsTable(); }, 6000);
+                }
+            });
+        }
+
+        knownBookingIds = new Set(nextBookings.map(b => b.id));
+        initialSnapshotLoaded = true;
+        allBookings = nextBookings;
         bookingsSnapshotReady = true;
+
+        if (newArrivals.length) {
+            const first = newArrivals[0];
+            playChime();
+            triggerBrowserNotification(first);
+
+            if (isAirportBoardOpen()) {
+                document.getElementById("fidsAlertText").textContent =
+                    `🔔 حجز جديد: ${first.customerName || "زبون"} عند ${first.barberName || "الحلاق"} — ${first.dateLabel || ""} (${first.time || ""})`;
+                document.getElementById("fidsAlertBanner").classList.add("show");
+            } else {
+                showFloatingAlert(first);
+            }
+        }
+
         if (isAdminFullOpen && savedAdminTab === "bookings") markAdminSectionSeen("bookings"); else syncAdminGearAlertDot();
         syncMyLocalBookingsWithFirestore();
-        renderBarbers(); renderTimes(); renderAdminBookings();
+        renderBarbers(); renderTimes(); renderAdminBookings(); renderFidsTable();
     }, () => renderTimes());
 
     onSnapshot(query(ordersColRef, orderBy("createdAt", "desc")), (snapshot) => {
@@ -3105,63 +3591,52 @@
     function renderAdminOrders() {
         const container = document.getElementById("ordersListContainer");
         if (!container) return;
-        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات مسجلة حالياً.</p>`;
-        container.innerHTML = allProductOrders.map(o => {
-            const statusText = o.status === "delivered" ? "تم التسليم" : o.status === "cancelled" ? "ملغي" : "قيد التجهيز";
-            const badgeClass = o.status === "delivered" ? "badge-confirmed" : o.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span class="booking-badge ${badgeClass}">${statusText}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">📦 ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")} (${Number(o.totalPrice || 0).toLocaleString()} ل.س)</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateOrderStatus('${escapeAttr(o.id)}', 'delivered')">✓ تم التسليم</button><button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateOrderStatus('${escapeAttr(o.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${escapeAttr(o.id)}')">🗑 حذف</button></div></div>`;
-        }).join("");
+        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات حالياً.</p>`;
+        container.innerHTML = allProductOrders.map(o => `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span style="color:var(--gold-bright); font-weight:800;">${Number(o.totalPrice || 0).toLocaleString()} ل.س</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:#f8fafc; margin-bottom:4px;">🛍️ ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")}</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${escapeAttr(o.id)}')">🗑 حذف الطلب</button></div></div>`).join("");
     }
-
-    window.updateOrderStatus = async function(id, status) {
-        try { await updateDoc(doc(db, "product_orders", id), { status }); showToast("✅ تم تحديث حالة الطلب"); } catch (e) { showToast("❌ تعذر تحديث الطلب"); }
-    };
     window.deleteOrderItem = async function(id) {
-        if (!confirm("هل أنت متأكد من حذف هذا الطلب نهائياً؟")) return;
-        try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر حذف الطلب"); }
-    };
-
-    function populateBreakDatesSelect() {
-        const sel = document.getElementById("adminBreakDateSelect");
-        if (sel) sel.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label} ${d.isToday ? "(اليوم)" : ""}</option>`).join("");
-    }
-
-    window.renderAdminBreakSlots = function() {
-        const sel = document.getElementById("adminBreakDateSelect");
-        const barberSel = document.getElementById("adminBreakBarberSelect");
-        const grid = document.getElementById("adminBreakSlotsGrid");
-        if (!sel || !grid) return;
-        const barberId = barberSel?.value || DEFAULT_BARBERS[0].id;
-        const pool = HAIRCUT_TIME_SLOTS;
-        const blocked = getManualBlockedForBarber(barberId, sel.value);
-        grid.innerHTML = pool.map(slot => `<button type="button" class="admin-slot-btn ${blocked.includes(slot) ? "blocked" : ""}" onclick="toggleBreakSlot('${escapeAttr(barberId)}', '${escapeAttr(sel.value)}', '${escapeAttr(slot)}')">${slot}</button>`).join("");
-    };
-
-    window.toggleBreakSlot = async function(barberId, dateIso, slot) {
-        const mapKey = "barberBlockedSlots";
-        if (!appConfig[mapKey] || typeof appConfig[mapKey] !== "object") appConfig[mapKey] = {};
-        if (!appConfig[mapKey][barberId] || typeof appConfig[mapKey][barberId] !== "object") appConfig[mapKey][barberId] = {};
-        const current = Array.isArray(appConfig[mapKey][barberId][dateIso]) ? appConfig[mapKey][barberId][dateIso] : [];
-        appConfig[mapKey][barberId][dateIso] = current.includes(slot) ? current.filter(s => s !== slot) : [...current, slot];
-        localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        renderAdminBreakSlots(); renderBarbers(); renderTimes();
-        try {
-            await setDoc(configDocRef, { [mapKey]: appConfig[mapKey] }, { merge: true });
-            showToast("⏸️ تم تحديث جدول الحلاق بنجاح");
-        } catch (e) { showToast("⚠️ تعذر مزامنة القفل مع السحابة"); }
+        if (!confirm("حذف طلب المنتجات؟")) return;
+        try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر الحذف"); }
     };
 
     window.toggleMondayClosed = async function() {
         appConfig.closeMondays = document.getElementById("closeMondaysCheck").checked;
-        localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-        initDates(); renderBarbers(); renderTimes();
-        try { await setDoc(configDocRef, { closeMondays: appConfig.closeMondays }, { merge: true }); showToast("✅ تم تحديث إعداد عطلة يوم الإثنين"); } catch (e) { showToast("⚠️ تعذر مزامنة الإعداد"); }
+        try { await setDoc(configDocRef, appConfig); showToast(appConfig.closeMondays ? "✓ تم إغلاق يوم الإثنين" : "✓ تم فتح يوم الإثنين"); } catch (e) { showToast("❌ تعذر الحفظ"); }
+    };
+
+    function populateBreakDatesSelect() {
+        const select = document.getElementById("adminBreakDateSelect");
+        select.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label}${d.isClosed ? " (إجازة)" : ""}</option>`).join("");
+    }
+
+    window.renderAdminBreakSlots = function() {
+        const barberId = document.getElementById("adminBreakBarberSelect")?.value || "nabil";
+        const dateIso = document.getElementById("adminBreakDateSelect").value;
+        const grid = document.getElementById("adminBreakSlotsGrid");
+        const barberBlocked = (appConfig.barberBlockedSlots && appConfig.barberBlockedSlots[barberId] && appConfig.barberBlockedSlots[barberId][dateIso]) || [];
+        grid.innerHTML = HAIRCUT_TIME_SLOTS.map(slot => {
+            const isBlocked = barberBlocked.includes(slot);
+            return `<button type="button" class="admin-slot-btn ${isBlocked ? "blocked" : ""}" onclick="toggleBlockedSlot('${escapeAttr(barberId)}', '${dateIso}', '${slot}')">${slot}${isBlocked ? " ✕" : ""}</button>`;
+        }).join("");
+    };
+
+    window.toggleBlockedSlot = async function(barberId, dateIso, slot) {
+        if (!appConfig.barberBlockedSlots) appConfig.barberBlockedSlots = {};
+        if (!appConfig.barberBlockedSlots[barberId]) appConfig.barberBlockedSlots[barberId] = {};
+        const list = appConfig.barberBlockedSlots[barberId][dateIso] || [];
+        appConfig.barberBlockedSlots[barberId][dateIso] = list.includes(slot) ? list.filter(s => s !== slot) : [...list, slot];
+        try {
+            await setDoc(configDocRef, appConfig);
+            renderAdminBreakSlots();
+            renderTimes();
+            showToast("✓ تم تحديث وقت الحلاق");
+        } catch (e) { showToast("❌ تعذر حفظ الوقت"); }
     };
 
     window.handleProductImageUpload = function(event) {
-        resizeImageToBase64(event.target.files[0], 512, 0.72, (dataUrl) => {
+        resizeImageToBase64(event.target.files[0], 720, 0.78, (dataUrl) => {
             uploadedProductBase64 = dataUrl;
-            showToast("🖼️ تم تجهيز الصورة بنجاح");
+            showToast("🖼️ تم تجهيز صورة المنتج بنجاح");
         });
     };
 
@@ -3170,274 +3645,276 @@
         const category = document.getElementById("prodCategoryInput").value;
         const name = document.getElementById("prodNameInput").value.trim();
         const description = document.getElementById("prodDescInput").value.trim();
-        const price = Number(document.getElementById("prodPriceInput").value) || 0;
-        const urlInput = document.getElementById("prodImageUrl").value.trim();
-        if (!name || price <= 0) return showToast("⚠️ أدخل اسم المنتج وسعره بشكل صحيح");
+        const price = Number(document.getElementById("prodPriceInput").value);
+        const imageUrlInput = document.getElementById("prodImageUrl").value.trim();
+        if (!name || price <= 0) return showToast("⚠️ أدخل اسم المنتج وسعره");
 
-        const finalImage = uploadedProductBase64 || urlInput;
-        let updatedProducts = [...(appConfig.products || [])];
-        if (editId) updatedProducts = updatedProducts.map(p => p.id === editId ? { ...p, category, name, description, price, image: finalImage || p.image || "" } : p);
-        else updatedProducts.push({ id: "prod_" + Date.now(), category, name, description, price, image: finalImage });
+        const existing = editId ? appConfig.products.find(p => p.id === editId) : null;
+        const finalImage = uploadedProductBase64 || imageUrlInput || (existing ? existing.image : "");
+        const updatedProducts = [...(appConfig.products || [])];
+        if (existing) {
+            const idx = updatedProducts.findIndex(p => p.id === editId);
+            updatedProducts[idx] = { id: editId, category, name, description, price, image: finalImage };
+        } else updatedProducts.push({ id: "p_" + Date.now(), category, name, description, price, image: finalImage });
 
         try {
-            await setDoc(configDocRef, { products: updatedProducts }, { merge: true });
-            appConfig.products = updatedProducts;
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            renderProducts(); renderAdminProductsList(); resetProductForm();
-            showToast("✅ تم حفظ المنتج بنجاح!");
-        } catch (e) { showToast("❌ تعذر حفظ المنتج في قاعدة البيانات"); }
+            await setDoc(configDocRef, { ...appConfig, products: updatedProducts });
+            resetProductForm(); showToast(existing ? "✅ تم تعديل المنتج" : "✅ تمت إضافة المنتج");
+        } catch (e) { showToast("❌ خطأ أثناء الحفظ: تأكد أن حجم الصورة مناسب"); }
     };
 
     window.editProductItem = function(id) {
         const prod = (appConfig.products || []).find(p => p.id === id);
         if (!prod) return;
-        document.getElementById("productFormTitle").textContent = "✏️ تعديل المنتج";
         document.getElementById("editProductId").value = prod.id;
         document.getElementById("prodCategoryInput").value = prod.category;
         document.getElementById("prodNameInput").value = prod.name;
         document.getElementById("prodDescInput").value = prod.description || "";
         document.getElementById("prodPriceInput").value = prod.price;
-        document.getElementById("prodImageUrl").value = prod.image && prod.image.startsWith("http") ? prod.image : "";
+        document.getElementById("prodImageUrl").value = (prod.image && prod.image.startsWith("http")) ? prod.image : "";
+        document.getElementById("prodImageFile").value = "";
         uploadedProductBase64 = "";
+        document.getElementById("productFormTitle").textContent = "✏️ تعديل المنتج";
         document.getElementById("cancelEditProductBtn").style.display = "block";
     };
 
     window.resetProductForm = function() {
-        document.getElementById("productFormTitle").textContent = "➕ إضافة منتج جديد";
         document.getElementById("editProductId").value = "";
         document.getElementById("prodCategoryInput").value = "hair";
         document.getElementById("prodNameInput").value = "";
         document.getElementById("prodDescInput").value = "";
         document.getElementById("prodPriceInput").value = "";
-        document.getElementById("prodImageFile").value = "";
         document.getElementById("prodImageUrl").value = "";
+        document.getElementById("prodImageFile").value = "";
         uploadedProductBase64 = "";
+        document.getElementById("productFormTitle").textContent = "➕ إضافة منتج جديد";
         document.getElementById("cancelEditProductBtn").style.display = "none";
     };
 
     window.deleteProductItem = async function(id) {
-        if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
-        const nextProducts = (appConfig.products || []).filter(p => p.id !== id);
+        if (!confirm("هل تريد حذف هذا المنتج؟")) return;
         try {
-            await setDoc(configDocRef, { products: nextProducts }, { merge: true });
-            appConfig.products = nextProducts;
-            delete productCart[id];
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            renderProducts(); updateCartSummary(); renderAdminProductsList();
+            await setDoc(configDocRef, { ...appConfig, products: (appConfig.products || []).filter(p => p.id !== id) });
             showToast("🗑️ تم حذف المنتج");
-        } catch (e) { showToast("❌ تعذر حذف المنتج"); }
+        } catch (e) { showToast("❌ تعذر الحذف"); }
     };
 
     function renderAdminProductsList() {
-        const container = document.getElementById("adminProductsList");
-        if (!container) return;
-        const list = appConfig.products || [];
-        if (!list.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
-        container.innerHTML = list.map(p => {
+        const list = document.getElementById("adminProductsList");
+        if (!list) return;
+        const prods = appConfig.products || [];
+        if (!prods.length) return list.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
+        list.innerHTML = prods.map(p => {
             const safeImg = sanitizeMediaSrc(p.image || "");
-            const thumb = safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb" alt="${escapeAttr(p.name)}">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0;">${thumb}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.name)}</div>${p.description ? `<div style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeAttr(p.description)}</div>` : ""}<div style="font-size:0.8rem; color:var(--gold-bright);">${Number(p.price).toLocaleString()} ل.س • <span style="color:var(--text-muted);">${CATEGORY_LABELS[p.category] || ""}</span></div></div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(p.id)}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(p.id)}')">حذف</button></div></div>`;
+            const thumb = safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb" alt="">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
+            return `<div class="admin-product-row">${thumb}<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:0.95rem;">${escapeAttr(p.name)}</div><div style="font-size:0.82rem; color:var(--gold-bright);">${CATEGORY_LABELS[p.category] || ""} • ${Number(p.price).toLocaleString()} ل.س</div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(p.id)}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(p.id)}')">حذف</button></div></div>`;
         }).join("");
     }
 
-    function snapshotAdminServiceInputs() {
-        const nextServices = appConfig.services.map(s => {
-            const cleanItem = { id: String(s.id), name: String(s.name || ""), price: Math.max(0, Number(s.price) || 0), duration: Math.max(5, Number(s.duration) || 15), icon: String(s.icon || inferServiceIconFromName(s.name)) };
-            if (isUsdService(s)) cleanItem.currency = "USD";
-            if (Array.isArray(s.options) && s.options.length) cleanItem.options = s.options.map(o => ({ id: String(o.id), label: String(o.label || ""), price: Math.max(0, Number(o.price) || 0) }));
-            return cleanItem;
-        });
-        const serviceMap = new Map(nextServices.map(s => [s.id, s]));
-        document.querySelectorAll("#adminServicesList input[data-service-id][data-field]").forEach(inp => {
-            const item = serviceMap.get(inp.dataset.serviceId);
-            const field = inp.dataset.field;
-            if (!item) return;
-            item[field] = field === "name" ? inp.value.trim() : Math.max(0, Number(inp.value) || 0);
-            if (field === "name") {
-                if (item.id === "s_skin_deep" || item.id === "s_skin_steam") item.icon = "steam";
-                else if (item.id === "s3") item.icon = "car";
-                else if (item.id === "s_wax") item.icon = "wax";
-                else if (item.id === "s_wash_blow") item.icon = "dryer";
-                else item.icon = inferServiceIconFromName(item.name);
-            }
-        });
-        document.querySelectorAll("#adminServicesList input[data-service-id][data-option-id]").forEach(inp => {
-            const item = serviceMap.get(inp.dataset.serviceId);
-            if (!item || !Array.isArray(item.options)) return;
-            const opt = item.options.find(o => o.id === inp.dataset.optionId);
-            if (!opt) return;
-            const field = inp.dataset.optField;
-            opt[field] = field === "label" ? (inp.value.trim() || opt.label) : Math.max(0, Number(inp.value) || 0);
-        });
-        return nextServices;
-    }
+    function bindServiceDragAndDrop(listEl) {
+        let dragEl = null;
+        let holdTimer = null;
+        let isDragging = false;
 
-    let longPressDragState = null;
-    function clearDragVisuals() {
-        document.querySelectorAll("#adminServicesList .admin-service-block").forEach(el => el.classList.remove("drag-armed", "drag-over-target"));
-        document.querySelectorAll("#adminServicesList .drag-handle-btn").forEach(btn => btn.classList.remove("armed"));
-    }
-    function moveAdminService(fromIdx, toIdx) {
-        if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= appConfig.services.length || toIdx >= appConfig.services.length) return;
-        const snapshot = snapshotAdminServiceInputs();
-        const [moved] = snapshot.splice(fromIdx, 1);
-        snapshot.splice(toIdx, 0, moved);
-        appConfig.services = snapshot;
-        renderAdminServicesList(); renderServices();
-    }
-    function attachLongPressDrag(handleBtn, blockEl, index) {
-        let pressTimer = null, armed = false, startY = 0;
-        const cancelTimer = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-        const armDrag = () => {
-            armed = true; longPressDragState = { activeIndex: index, targetIndex: index };
-            clearDragVisuals(); blockEl.classList.add("drag-armed"); handleBtn.classList.add("armed");
-            if (navigator.vibrate) navigator.vibrate(25);
-            showToast("↕️ اسحب للأعلى أو الأسفل لتغيير الترتيب");
-        };
-        const updateTargetFromY = (clientY) => {
-            if (!armed) return;
-            const blocks = Array.from(document.querySelectorAll("#adminServicesList .admin-service-block"));
-            blocks.forEach(b => b.classList.remove("drag-over-target"));
-            let newTarget = index;
-            for (let i = 0; i < blocks.length; i++) {
-                const rect = blocks[i].getBoundingClientRect();
-                if (clientY > rect.top + rect.height / 2) newTarget = i;
+        function clearDragState() {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+            if (dragEl) dragEl.classList.remove("drag-armed");
+            listEl.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
+            listEl.querySelectorAll(".drag-handle-btn.armed").forEach(el => el.classList.remove("armed"));
+            dragEl = null;
+            isDragging = false;
+        }
+
+        function handleMove(clientY) {
+            if (!isDragging || !dragEl) return;
+            listEl.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
+            const blocks = [...listEl.querySelectorAll(".admin-service-block")];
+            const target = blocks.find(b => {
+                if (b === dragEl) return false;
+                const r = b.getBoundingClientRect();
+                return clientY >= r.top && clientY <= r.bottom;
+            });
+            if (target) {
+                const r = target.getBoundingClientRect();
+                if (clientY < r.top + r.height / 2) {
+                    listEl.insertBefore(dragEl, target);
+                } else {
+                    listEl.insertBefore(dragEl, target.nextSibling);
+                }
+                target.classList.add("drag-over-target");
             }
-            if (blocks[newTarget] && newTarget !== index) blocks[newTarget].classList.add("drag-over-target");
-            longPressDragState = { activeIndex: index, targetIndex: newTarget };
-        };
-        const finishDrag = () => {
-            cancelTimer();
-            if (armed && longPressDragState) {
-                const { activeIndex, targetIndex } = longPressDragState;
-                armed = false; longPressDragState = null; clearDragVisuals();
-                if (activeIndex !== targetIndex) moveAdminService(activeIndex, targetIndex);
-            } else { armed = false; longPressDragState = null; clearDragVisuals(); }
-        };
-        handleBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); startY = e.clientY; cancelTimer(); pressTimer = setTimeout(armDrag, 260); });
-        handleBtn.addEventListener("pointermove", (e) => { if (!armed) { if (Math.abs(e.clientY - startY) > 12) cancelTimer(); return; } e.preventDefault(); updateTargetFromY(e.clientY); });
-        handleBtn.addEventListener("pointerup", finishDrag);
-        handleBtn.addEventListener("pointercancel", finishDrag);
-        handleBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+        }
+
+        listEl.querySelectorAll(".drag-handle-btn").forEach(handle => {
+            const block = handle.closest(".admin-service-block");
+            if (!block) return;
+
+            handle.addEventListener("pointerdown", (e) => {
+                if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+                clearDragState();
+                dragEl = block;
+                const startY = e.clientY;
+                holdTimer = setTimeout(() => {
+                    isDragging = true;
+                    dragEl.classList.add("drag-armed");
+                    handle.classList.add("armed");
+                    if (navigator.vibrate) navigator.vibrate(25);
+                    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+                }, 260);
+
+                const onMove = (ev) => {
+                    if (!isDragging) {
+                        if (Math.abs(ev.clientY - startY) > 12) clearDragState();
+                        return;
+                    }
+                    ev.preventDefault();
+                    handleMove(ev.clientY);
+                };
+
+                const onUp = () => {
+                    window.removeEventListener("pointermove", onMove);
+                    window.removeEventListener("pointerup", onUp);
+                    window.removeEventListener("pointercancel", onUp);
+                    clearDragState();
+                };
+
+                window.addEventListener("pointermove", onMove, { passive: false });
+                window.addEventListener("pointerup", onUp);
+                window.addEventListener("pointercancel", onUp);
+            });
+        });
     }
 
     function renderAdminServicesList() {
         const list = document.getElementById("adminServicesList");
         list.innerHTML = "";
-        appConfig.services.forEach((srv, index) => {
-            const usd = isUsdService(srv);
-            const priceStep = usd ? "0.5" : "1";
-            const priceUnit = usd ? "($)" : "(ل.س)";
+        appConfig.services.forEach(srv => {
+            const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
+            const isUsd = isUsdService(srv);
             const block = document.createElement("div");
-            block.className = "admin-service-block"; block.style.marginBottom = "12px";
+            block.className = "admin-service-block";
+            block.dataset.id = srv.id;
+            block.dataset.icon = srv.icon || inferServiceIconFromName(srv.name);
+            block.dataset.currency = isUsd ? "USD" : "SYP";
+
             const row = document.createElement("div");
             row.className = "admin-service-row";
-            row.style.marginBottom = Array.isArray(srv.options) && srv.options.length ? "6px" : "10px";
-            row.innerHTML = `<input type="text" value="${escapeAttr(srv.name)}" data-service-id="${escapeAttr(srv.id)}" data-field="name" placeholder="اسم الخدمة"><input type="number" step="${priceStep}" value="${srv.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-field="price" placeholder="السعر ${priceUnit}"><input type="number" value="${srv.duration}" min="5" data-service-id="${escapeAttr(srv.id)}" data-field="duration" placeholder="الدقائق"><button type="button" class="del-btn" onclick="removeAdminServiceRow('${escapeAttr(srv.id)}')">✕</button><button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="إعادة ترتيب الخدمة">☰</button>`;
+            row.innerHTML = `
+                <input type="text" class="srv-name" value="${escapeAttr(srv.name)}" placeholder="اسم الخدمة">
+                <input type="number" class="srv-price" value="${Number(srv.price)}" placeholder="${isUsd ? "السعر ($)" : "السعر (ل.س)"}" ${hasOptions ? 'title="يتحدث تلقائياً من أول خيار فرعي"' : ""}>
+                <input type="number" class="srv-dur" value="${Number(srv.duration)}" placeholder="دقيقة">
+                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="سحب لإعادة الترتيب">☰</button>
+                <button type="button" class="del-btn" onclick="this.closest('.admin-service-block').remove()" title="حذف الخدمة">✕</button>
+            `;
             block.appendChild(row);
-            attachLongPressDrag(row.querySelector(".drag-handle-btn"), block, index);
-            if (Array.isArray(srv.options) && srv.options.length) {
+
+            if (hasOptions) {
                 const subEditor = document.createElement("div");
                 subEditor.className = "admin-suboptions-editor";
-                subEditor.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">أسعار خيارات (${escapeAttr(srv.name)}) ${priceUnit}:</div>` + srv.options.map(opt => `<div class="admin-suboption-row"><input type="text" value="${escapeAttr(opt.label)}" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="label" placeholder="اسم الخيار"><input type="number" step="${priceStep}" value="${opt.price}" min="0" data-service-id="${escapeAttr(srv.id)}" data-option-id="${escapeAttr(opt.id)}" data-opt-field="price" placeholder="السعر ${priceUnit}"></div>`).join("");
+                subEditor.innerHTML = `<div style="font-size: 0.82rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px;">أنواع وأسعار ${escapeAttr(srv.name)} ${isUsd ? "(بالدولار $)" : "(ل.س)"}:</div>` +
+                    srv.options.map(opt => `
+                        <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
+                            <input type="text" class="sub-opt-label" value="${escapeAttr(opt.label)}" placeholder="اسم النوع">
+                            <input type="number" class="sub-opt-price" value="${Number(opt.price || 0)}" placeholder="${isUsd ? "السعر ($)" : "السعر (ل.س)"}">
+                        </div>
+                    `).join("");
                 block.appendChild(subEditor);
             }
             list.appendChild(block);
         });
+        bindServiceDragAndDrop(list);
     }
 
     window.addAdminServiceRow = function() {
-        appConfig.services = snapshotAdminServiceInputs();
-        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 30000, duration: 20, icon: "scissors" });
-        renderAdminServicesList();
-    };
-    window.removeAdminServiceRow = function(serviceId) {
-        if (!confirm("هل أنت متأكد من إزالة هذه الخدمة؟")) return;
-        appConfig.services = snapshotAdminServiceInputs().filter(s => s.id !== serviceId);
-        renderAdminServicesList();
+        const list = document.getElementById("adminServicesList");
+        const block = document.createElement("div");
+        block.className = "admin-service-block";
+        block.dataset.id = "s_" + Date.now();
+        block.dataset.icon = "scissors";
+        block.dataset.currency = "SYP";
+        block.innerHTML = `<div class="admin-service-row"><input type="text" class="srv-name" placeholder="اسم الخدمة الجديدة"><input type="number" class="srv-price" placeholder="السعر"><input type="number" class="srv-dur" placeholder="دقيقة" value="30"><button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب">☰</button><button type="button" class="del-btn" onclick="this.closest('.admin-service-block').remove()">✕</button></div>`;
+        list.appendChild(block);
+        bindServiceDragAndDrop(list);
     };
 
     window.saveAdminSettings = async function() {
         const saveBtn = document.getElementById("saveAdminSettingsBtn");
-        if (saveBtn) saveBtn.disabled = true;
+        const blocks = document.querySelectorAll("#adminServicesList .admin-service-block");
+        const updatedServices = [];
+        blocks.forEach(block => {
+            const name = block.querySelector(".srv-name").value.trim();
+            const price = Number(block.querySelector(".srv-price").value) || 0;
+            const duration = Number(block.querySelector(".srv-dur").value) || 30;
+            const icon = inferServiceIconFromName(name) !== "scissors" ? inferServiceIconFromName(name) : (block.dataset.icon || "scissors");
+            const currency = block.dataset.currency || "SYP";
+            if (!name) return;
 
-        const nextServices = snapshotAdminServiceInputs();
-        const cleanedServices = nextServices.filter(s => s.name.length > 0).map(s => {
-            if (s.id === "s_skin_deep" || s.id === "s_skin_steam") s.icon = "steam";
-            else if (s.id === "s3") s.icon = "car";
-            else if (s.id === "s_wax") s.icon = "wax";
-            else if (s.id === "s_wash_blow") s.icon = "dryer";
-            else s.icon = inferServiceIconFromName(s.name);
-            if (Array.isArray(s.options) && s.options.length) s.price = Number(s.options[0].price ?? s.price ?? 0);
-            return s;
+            const serviceObj = { id: block.dataset.id, name, price, duration, icon, currency };
+            const subRows = block.querySelectorAll(".admin-suboption-row");
+            if (subRows.length > 0) {
+                serviceObj.options = Array.from(subRows).map(sr => ({
+                    id: sr.dataset.optId,
+                    label: sr.querySelector(".sub-opt-label").value.trim() || "خيار",
+                    price: Math.max(0, Number(sr.querySelector(".sub-opt-price").value) || 0)
+                }));
+                if (serviceObj.options.length) serviceObj.price = serviceObj.options[0].price;
+            }
+            updatedServices.push(serviceObj);
         });
-        if (!cleanedServices.length) {
-            if (saveBtn) saveBtn.disabled = false;
-            return showToast("⚠️ يجب الإبقاء على خدمة واحدة على الأقل باسم واضح");
-        }
+        if (!updatedServices.length) return showToast("⚠️ يجب إبقاء خدمة واحدة على الأقل");
 
         const updatedBarbers = (appConfig.barbers || DEFAULT_BARBERS).map(b => {
-            const inp = document.querySelector(`#adminBarbersWhatsappList input[data-barber-wa-id="${b.id}"]`);
-            return { ...b, whatsapp: inp ? inp.value.trim().replace(/\D/g, "") : (b.whatsapp || "") };
+            const input = document.querySelector(`[data-barber-wa-id="${b.id}"]`);
+            const wa = input ? input.value.replace(/\D/g, "") : (b.whatsapp || "");
+            return { ...b, whatsapp: wa };
         });
 
-        const rawWa = document.getElementById("editWhatsappNumber").value.trim().replace(/\D/g, "");
-        const shamcashAccountVal = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
-        const shamcashQrUrlVal = document.getElementById("editShamcashQrUrl").value.trim();
-        const finalShamcashQr = uploadedShamcashQrBase64 || shamcashQrUrlVal || appConfig.shamcashQrImage || "";
+        const cleanWa = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "");
+        const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
+        const nextShamcashQr = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
 
-        const updated = {
+        const nextConfig = {
+            ...appConfig,
             shopName: document.getElementById("editShopName").value.trim() || "Picasso",
             shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
             workingHours: document.getElementById("editWorkingHours").value.trim(),
-            whatsappNumber: (!rawWa || rawWa === "963900000000") ? SALON_WHATSAPP_DEFAULT : rawWa,
-            shamcashAccount: shamcashAccountVal,
-            shamcashQrImage: finalShamcashQr,
-            closeMondays: Boolean(document.getElementById("closeMondaysCheck").checked),
+            whatsappNumber: cleanWa || SALON_WHATSAPP_DEFAULT,
+            shamcashAccount: document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT,
+            shamcashQrImage: nextShamcashQr,
+            closeMondays: document.getElementById("closeMondaysCheck").checked,
             barbers: updatedBarbers,
-            blockedSlots: appConfig.blockedSlots || {},
-            barberBlockedSlots: appConfig.barberBlockedSlots || {},
-            services: cleanedServices,
-            products: appConfig.products || []
+            services: updatedServices
         };
 
+        saveBtn.disabled = true;
         try {
-            await setDoc(configDocRef, updated, { merge: true });
-            appConfig = { ...cloneConfig(DEFAULT_CONFIG), ...updated };
+            await setDoc(configDocRef, nextConfig);
+            appConfig = nextConfig;
             uploadedShamcashQrBase64 = "";
-            document.getElementById("editShamcashQrFile").value = "";
             localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
             applyConfigToUI();
-            renderAdminServicesList();
-            renderAdminBarbersWhatsappInputs();
-            populateBreakBarberSelect();
-            renderAdminBarberFilterBar();
-            showToast("✅ تم حفظ الإعدادات ومزامنتها لجميع الزبائن!");
-        } catch (e) { showToast("❌ تعذر حفظ الإعدادات، تحقق من الاتصال"); } finally { if (saveBtn) saveBtn.disabled = false; }
+            showToast("💾 تم حفظ الإعدادات وترتيب الخدمات بنجاح!");
+        } catch (e) { showToast("❌ خطأ أثناء الحفظ، تحقق من الاتصال"); } finally { saveBtn.disabled = false; }
     };
 
     function showToast(msg) {
-        const t = document.getElementById("toast");
-        t.textContent = msg; t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 3200);
+        const toast = document.getElementById("toast");
+        toast.textContent = msg; toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
-    initDates();
-    renderServices();
-    renderBarbers();
-    renderTimes();
-    updateBookingSummary();
-    renderProducts();
-    updateCartSummary();
-    renderAdminProductsList();
-    syncAdminGearAlertDot();
-    setMyBookingsUnread(hasUnreadMyBookingsBadge);
-    bindCustomerProfileAutoSave();
-    applySavedCustomerProfileToInputs();
-    initMessagingAndBanner();
+    syncSoundButtons();
+    updateFidsClock();
+    setInterval(updateFidsClock, 1000);
+    setInterval(renderFidsTable, 30000);
 
+    applyConfigToUI();
+    bindCustomerProfileAutoSave();
+    initMessagingAndBanner();
     if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
-    else setTimeout(() => window.openWelcomeGuideModal(false), 380);
+    setTimeout(() => window.openWelcomeGuideModal(false), 350);
 </script>
+
 </body>
 </html>
