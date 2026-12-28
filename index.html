@@ -14,70 +14,93 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#030406">
+    <meta name="theme-color" content="#090a0f">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090a0f' stroke='%23d4af37' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23e5c76b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090a0f' stroke='%23d4af37' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23e5c76b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="manifest" id="pwaManifestLink">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #030406;
-            --bg-secondary: #07090d;
-            --bg-card: rgba(10, 12, 17, 0.94);
-            --gold: #eab308;
-            --gold-bright: #facc15;
-            --gold-royal: #fde047;
-            --gold-light: rgba(234, 179, 8, 0.14);
-            --gold-glow: 0 0 10px rgba(234, 179, 8, 0.14);
-            --gold-glow-strong: 0 0 15px rgba(250, 204, 21, 0.2);
+            /* Palette: Obsidian Luxury & Champagne Gold */
+            --bg-primary: #07080b;
+            --bg-secondary: #0f1117;
+            --bg-card: rgba(18, 20, 28, 0.72);
+            --bg-card-solid: #12141c;
+            --bg-elevated: rgba(26, 29, 39, 0.85);
+
+            --gold: #c9a227;
+            --gold-bright: #e6c667;
+            --gold-royal: #f3dc92;
+            --gold-light: rgba(212, 175, 55, 0.12);
+            --gold-glow: 0 8px 28px -6px rgba(212, 175, 55, 0.22);
+            --gold-glow-strong: 0 12px 36px -8px rgba(230, 198, 103, 0.34);
+
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(148, 163, 184, 0.14);
-            --border-gold: rgba(234, 179, 8, 0.42);
-            --whatsapp: #22c55e;
+            --text-secondary: #cbd5e1;
+            --text-muted: #8b95a7;
+
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-gold: rgba(212, 175, 55, 0.32);
+
+            --whatsapp: #16a34a;
+            --whatsapp-glow: rgba(22, 163, 74, 0.28);
             --danger: #ef4444;
+            --success: #22c55e;
+
+            --radius-sm: 12px;
             --radius: 18px;
+            --radius-lg: 24px;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
         }
 
         body {
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 84px;
+            padding-bottom: 108px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        body.admin-mode-active { padding-bottom: 36px; }
+        body.admin-mode-active { padding-bottom: 42px; }
 
+        /* Ambient Background */
         .ambient-gold-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(ellipse 75% 38% at 50% 4%, rgba(234, 179, 8, 0.09), transparent 72%),
-                radial-gradient(circle at 85% 32%, rgba(234, 179, 8, 0.05), transparent 45%),
-                radial-gradient(circle at 15% 68%, rgba(250, 204, 21, 0.04), transparent 45%),
-                linear-gradient(180deg, #040507 0%, #030406 55%, #040507 100%);
+                radial-gradient(ellipse 65% 32% at 50% -2%, rgba(212, 175, 55, 0.14), transparent 72%),
+                radial-gradient(circle at 88% 28%, rgba(212, 175, 55, 0.055), transparent 42%),
+                radial-gradient(circle at 12% 72%, rgba(148, 163, 184, 0.045), transparent 45%),
+                linear-gradient(180deg, #07080b 0%, #090b10 50%, #060709 100%);
         }
 
-        @keyframes briskGoldWave {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.68; }
-            50% { transform: translate3d(-14px, -9px, 0) scale(1.022); opacity: 0.9; }
+        @keyframes subtleDrift {
+            0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.42; }
+            50% { transform: translate3d(-10px, -6px, 0); opacity: 0.58; }
         }
 
         .ambient-gold-lines {
@@ -87,138 +110,162 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.78;
-            animation: briskGoldWave 6.5s ease-in-out infinite;
+            opacity: 0.45;
+            animation: subtleDrift 12s ease-in-out infinite;
             will-change: transform, opacity;
         }
 
-        @keyframes royalSparkleSweep {
-            0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-            20% { opacity: 0.75; }
-            48% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
-            100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+        /* Subtle Luxury Sheen */
+        @keyframes luxurySheen {
+            0% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
+            18% { opacity: 0.35; }
+            42% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+            100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
         }
 
         .sparkle-host { position: relative; overflow: hidden; }
-
         .sparkle-host::after {
             content: "";
             position: absolute;
-            top: -20%;
-            left: -45%;
-            width: 38%;
-            height: 140%;
-            background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.14) 30%, rgba(253, 224, 71, 0.52) 50%, rgba(255, 251, 235, 0.14) 70%, transparent);
+            top: -15%;
+            left: -40%;
+            width: 32%;
+            height: 130%;
+            background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.14) 50%, transparent);
             pointer-events: none;
-            animation: royalSparkleSweep 4.6s ease-in-out infinite;
+            animation: luxurySheen 6.2s ease-in-out infinite;
         }
 
         @keyframes doubleSnipBladeA {
             0%, 100% { transform: rotate(0deg); }
-            7% { transform: rotate(15deg); }
-            14% { transform: rotate(0deg); }
-            21% { transform: rotate(15deg); }
-            28% { transform: rotate(0deg); }
+            6% { transform: rotate(14deg); }
+            12% { transform: rotate(0deg); }
+            18% { transform: rotate(14deg); }
+            24% { transform: rotate(0deg); }
         }
-
         @keyframes doubleSnipBladeB {
             0%, 100% { transform: rotate(0deg); }
-            7% { transform: rotate(-15deg); }
-            14% { transform: rotate(0deg); }
-            21% { transform: rotate(-15deg); }
-            28% { transform: rotate(0deg); }
+            6% { transform: rotate(-14deg); }
+            12% { transform: rotate(0deg); }
+            18% { transform: rotate(-14deg); }
+            24% { transform: rotate(0deg); }
         }
-
-        .sharp-scissor-svg .blade-upper { transform-origin: 12.2px 11.8px; animation: doubleSnipBladeA 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-        .sharp-scissor-svg .blade-lower { transform-origin: 12.2px 11.8px; animation: doubleSnipBladeB 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .sharp-scissor-svg .blade-upper { transform-origin: 12.2px 11.8px; animation: doubleSnipBladeA 5s var(--ease-out) infinite; }
+        .sharp-scissor-svg .blade-lower { transform-origin: 12.2px 11.8px; animation: doubleSnipBladeB 5s var(--ease-out) infinite; }
 
         @media (prefers-reduced-motion: reduce) {
             .ambient-gold-lines, .sparkle-host::after, .sharp-scissor-svg .blade-upper, .sharp-scissor-svg .blade-lower { animation: none; }
         }
 
-        .container { max-width: 680px; margin: 0 auto; padding: 16px; position: relative; z-index: 1; }
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 16px 16px 24px;
+            position: relative;
+            z-index: 1;
+        }
 
+        /* Push Banner */
         .push-banner {
             display: none;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            background: rgba(11, 13, 19, 0.96);
+            gap: 12px;
+            background: rgba(18, 20, 28, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-gold);
-            box-shadow: var(--gold-glow);
-            border-radius: 16px;
-            padding: 11px 14px;
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius);
+            padding: 12px 15px;
             margin-bottom: 14px;
         }
         .push-banner.show { display: flex; }
-        .push-banner-text { font-size: 0.84rem; font-weight: 700; color: #f8fafc; }
-        .push-banner-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+        .push-banner-text { font-size: 0.86rem; font-weight: 800; color: var(--text-main); }
+        .push-banner-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; }
 
         .push-enable-btn {
-            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 52%, var(--gold) 100%);
-            color: #030406;
+            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+            color: #090a0f;
             border: none;
             border-radius: 11px;
-            padding: 8px 12px;
+            padding: 8px 14px;
             font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
             white-space: nowrap;
             flex-shrink: 0;
+            transition: transform 0.16s var(--ease-out);
         }
+        .push-enable-btn:active { transform: scale(0.96); }
 
-        header { padding: 6px 8px 18px; text-align: center; position: relative; margin-bottom: 14px; }
-        .top-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        /* Header */
+        header {
+            padding: 8px 4px 20px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .top-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
         .top-right-actions { display: flex; align-items: center; gap: 8px; }
 
         .guide-chip-btn {
             height: 38px;
-            padding: 0 12px;
+            padding: 0 13px;
             border-radius: 999px;
-            background: rgba(12, 15, 22, 0.94);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
             font-size: 0.78rem;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
-            transition: 0.18s ease;
+            transition: all 0.2s var(--ease-out);
             flex-shrink: 0;
         }
-        .guide-chip-btn:hover { background: rgba(234, 179, 8, 0.14); }
+        .guide-chip-btn:hover { border-color: var(--border-gold); color: var(--gold-bright); background: var(--gold-light); }
 
         .admin-btn {
             position: relative;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(10, 12, 18, 0.92);
-            border: 1px solid var(--border-gold);
-            box-shadow: var(--gold-glow);
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s var(--ease-out);
             flex-shrink: 0;
         }
-        .admin-btn:hover { border-color: var(--gold-bright); background: rgba(234, 179, 8, 0.12); }
+        .admin-btn:hover { border-color: var(--border-gold); background: var(--gold-light); }
+        .admin-btn:active { transform: scale(0.94); }
 
         .admin-alert-dot {
             display: none;
             position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 9px;
-            height: 9px;
+            top: 4px;
+            right: 4px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #ef4444;
-            border: 1.5px solid #0a0c12;
-            box-shadow: 0 0 6px rgba(239, 68, 68, 0.75);
+            background: var(--danger);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
         }
         .admin-alert-dot.show { display: block; }
 
@@ -226,117 +273,302 @@
             height: 38px;
             padding: 0 14px;
             border-radius: 999px;
-            background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-            border: 1px solid rgba(254, 240, 138, 0.85);
-            box-shadow: 0 2px 12px rgba(234, 179, 8, 0.24);
-            color: #030406;
+            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 55%, var(--gold) 100%);
+            border: 1px solid rgba(255, 248, 220, 0.45);
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.22);
+            color: #090a0f;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 0.8rem;
-            font-weight: 900;
+            font-size: 0.78rem;
+            font-weight: 800;
             cursor: pointer;
-            transition: transform 0.18s ease, filter 0.18s ease;
+            transition: all 0.2s var(--ease-out);
             flex-shrink: 0;
         }
-        .install-app-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-        .install-app-btn.installed { background: rgba(12, 15, 22, 0.94); color: var(--gold-bright); border-color: var(--border-gold); box-shadow: none; }
+        .install-app-btn:active { transform: scale(0.96); }
+        .install-app-btn.installed {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--gold-bright);
+            border-color: var(--border-gold);
+            box-shadow: none;
+        }
 
         .logo-badge {
-            width: 86px;
-            height: 86px;
-            border-radius: 24px;
-            background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(6, 7, 10, 0.98) 76%);
-            border: 1.5px solid var(--border-gold);
-            box-shadow: var(--gold-glow-strong), inset 0 0 10px rgba(234, 179, 8, 0.1);
+            width: 82px;
+            height: 82px;
+            border-radius: 26px;
+            background: linear-gradient(145deg, rgba(28, 30, 42, 0.95), rgba(10, 12, 17, 0.98));
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 4px auto 12px;
+            margin: 0 auto 14px;
         }
-        .logo-badge svg { width: 46px; height: 46px; color: var(--gold-bright); }
+        .logo-badge svg { width: 42px; height: 42px; color: var(--gold-bright); }
 
         .gold-royal-word {
-            font-style: italic;
             font-weight: 900;
-            background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #eab308 100%);
+            background: linear-gradient(180deg, #fffdf2 0%, #f0d78c 55%, #c9a227 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             -webkit-text-fill-color: transparent;
         }
 
-        h1#shopNameDisplay { font-size: 2.35rem; letter-spacing: 1px; line-height: 1.15; margin-bottom: 4px; }
-        .brand-tagline { font-size: 0.72rem; letter-spacing: 3.2px; color: var(--gold-bright); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-        p#shopSubtitleDisplay { color: #e2e8f0; font-size: 0.94rem; font-weight: 600; margin-bottom: 12px; }
+        h1#shopNameDisplay {
+            font-size: 2.35rem;
+            letter-spacing: 0.8px;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+        .brand-tagline {
+            font-size: 0.7rem;
+            letter-spacing: 3.8px;
+            color: var(--gold-bright);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            opacity: 0.88;
+        }
+        p#shopSubtitleDisplay {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
 
-        .gold-diamond-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 14px; max-width: 280px; }
-        .gold-diamond-divider span.line { flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.65), transparent); }
-        .gold-diamond-divider span.gem { color: var(--gold-bright); font-size: 0.85rem; }
+        .gold-diamond-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 16px;
+            max-width: 240px;
+        }
+        .gold-diamond-divider span.line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+        }
+        .gold-diamond-divider span.gem { color: var(--gold-bright); font-size: 0.78rem; }
 
         .hours-banner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            background: linear-gradient(90deg, rgba(234, 179, 8, 0.09), rgba(9, 11, 16, 0.96) 35%, rgba(9, 11, 16, 0.96) 100%);
-            border: 1px solid var(--border-gold);
-            box-shadow: var(--gold-glow);
-            border-radius: 20px;
-            padding: 12px 16px;
-        }
-        .hours-bolt { color: var(--gold-bright); font-size: 1.15rem; flex-shrink: 0; }
-        .hours-text-wrap { flex: 1; font-size: 0.88rem; font-weight: 700; color: #f8fafc; text-align: center; line-height: 1.55; }
-        .hours-main-line { display: block; }
-        .hours-sub-line { display: block; color: #e2e8f0; font-size: 0.84rem; margin-top: 2px; }
-        .hours-clock-circle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-gold); background: rgba(234, 179, 8, 0.1); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-        .mode-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-        .mode-btn { background: rgba(9, 11, 16, 0.95); border: 1px solid var(--border-gold); color: var(--text-main); border-radius: 18px; padding: 14px; font-size: 1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: 0.2s; }
-        .mode-btn-left { display: flex; align-items: center; gap: 9px; position: relative; z-index: 1; }
-        .mode-btn svg { width: 21px; height: 21px; color: var(--gold-bright); flex-shrink: 0; }
-        .mode-arrow { color: var(--gold-bright); font-size: 1.05rem; font-weight: 800; position: relative; z-index: 1; }
-        .mode-btn.active { background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%); color: #030406; border-color: rgba(254, 240, 138, 0.9); box-shadow: var(--gold-glow); }
-        .mode-btn.active svg, .mode-btn.active .mode-arrow { color: #030406; }
-
-        .section { margin-bottom: 22px; }
-        .section-header-luxury { text-align: center; margin-bottom: 14px; }
-        .section-title-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.2rem; font-weight: 800; color: var(--text-main); }
-        .section-title-row .crown-icon { color: var(--gold-bright); font-size: 1.15rem; }
-        .section-sub-hint { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
-        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-        .step-num { width: 28px; height: 28px; background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #030406; font-weight: 900; font-size: 0.9rem; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
-        .section-title { font-size: 1.12rem; font-weight: 800; }
-
-        .services-list { display: flex; flex-direction: column; gap: 12px; }
-        .service-group-wrap { display: flex; flex-direction: column; gap: 8px; }
-        .service-card { background: linear-gradient(90deg, rgba(9, 11, 16, 0.96), rgba(20, 17, 10, 0.9)); border: 1px solid var(--border-gold); border-radius: 20px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: all 0.2s ease; }
-        .service-card.selected { border-color: var(--gold-bright); background: linear-gradient(90deg, rgba(16, 19, 25, 0.98), rgba(38, 31, 9, 0.65)); box-shadow: var(--gold-glow); }
-        .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; position: relative; z-index: 1; }
-        .check-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(148, 163, 184, 0.5); background: rgba(3, 4, 6, 0.8); display: flex; align-items: center; justify-content: center; transition: 0.2s; flex-shrink: 0; font-size: 0.85rem; font-weight: 900; }
-        .service-card.selected .check-circle { background: var(--gold-bright); border-color: var(--gold-royal); color: #030406; }
-        .service-info-col { min-width: 0; }
-        .service-name { font-weight: 800; font-size: 1.05rem; color: var(--text-main); margin-bottom: 3px; }
-        .service-meta { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; flex-wrap: wrap; }
-        .service-price { color: var(--gold-bright); font-weight: 800; }
-        .service-duration { color: #cbd5e1; font-weight: 600; font-size: 0.82rem; }
-        .service-icon-box { width: 56px; height: 56px; border-radius: 16px; background: radial-gradient(circle at 50% 35%, rgba(234, 179, 8, 0.14), rgba(7, 8, 12, 0.98) 76%); border: 1px solid var(--border-gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; }
-        .service-icon-box svg { width: 28px; height: 28px; }
-
-        .barbers-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: 18px;
+            padding: 12px 15px;
         }
-        .barber-card {
-            position: relative;
-            background: rgba(255, 255, 255, 0.035);
+        .hours-bolt { color: var(--gold-bright); font-size: 1rem; flex-shrink: 0; }
+        .hours-text-wrap { flex: 1; font-size: 0.86rem; font-weight: 700; color: var(--text-main); text-align: center; line-height: 1.5; }
+        .hours-main-line { display: block; }
+        .hours-sub-line { display: block; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; margin-top: 1px; }
+        .hours-clock-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            border: 1px solid var(--border-gold);
+            background: var(--gold-light);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Segmented Mode Switcher */
+        .mode-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 5px;
+            background: rgba(18, 20, 28, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-card);
+        }
+        .mode-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 13px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.24s var(--ease-out);
+        }
+        .mode-btn-left { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+        .mode-btn svg { width: 19px; height: 19px; color: var(--text-muted); flex-shrink: 0; transition: color 0.2s; }
+        .mode-arrow { display: none; }
+        .mode-btn.active {
+            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 52%, var(--gold) 100%);
+            color: #090a0f;
+            box-shadow: 0 6px 18px -4px rgba(212, 175, 55, 0.35);
+        }
+        .mode-btn.active svg { color: #090a0f; }
+
+        /* Sections */
+        .section { margin-bottom: 26px; }
+        .section-header-luxury { text-align: center; margin-bottom: 16px; }
+        .section-title-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .section-title-row .crown-icon { color: var(--gold-bright); font-size: 1.05rem; }
+        .section-sub-hint { font-size: 0.82rem; color: var(--text-muted); margin-top: 3px; }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; flex-wrap: wrap; }
+        .step-num {
+            width: 28px;
+            height: 28px;
+            background: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-weight: 900;
+            font-size: 0.86rem;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section-title { font-size: 1.08rem; font-weight: 800; color: var(--text-main); }
+
+        /* Service Cards */
+        .services-list { display: flex; flex-direction: column; gap: 10px; }
+        .service-group-wrap { display: flex; flex-direction: column; gap: 8px; }
+        .service-card {
+            background: var(--bg-card);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 22px;
-            padding: 18px 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            transition: all 0.22s var(--ease-out);
+        }
+        .service-card:hover { border-color: rgba(212, 175, 55, 0.25); background: rgba(24, 27, 37, 0.82); }
+        .service-card:active { transform: scale(0.985); }
+        .service-card.selected {
+            border-color: var(--border-gold);
+            background: linear-gradient(110deg, rgba(212, 175, 55, 0.12) 0%, rgba(18, 20, 28, 0.92) 70%);
+            box-shadow: var(--gold-glow), inset 0 1px 0 rgba(243, 220, 146, 0.18);
+        }
+        .service-left-check { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; position: relative; z-index: 1; }
+        .check-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.8px solid rgba(148, 163, 184, 0.45);
+            background: rgba(7, 8, 11, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s var(--ease-out);
+            flex-shrink: 0;
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+        .service-card.selected .check-circle {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #090a0f;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+        .service-info-col { min-width: 0; }
+        .service-name { font-weight: 800; font-size: 0.98rem; color: var(--text-main); margin-bottom: 2px; }
+        .service-meta { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; flex-wrap: wrap; }
+        .service-price { color: var(--gold-bright); font-weight: 800; }
+        .service-duration { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; }
+        .service-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: all 0.2s ease;
+        }
+        .service-card.selected .service-icon-box {
+            background: var(--gold-light);
+            border-color: var(--border-gold);
+        }
+        .service-icon-box svg { width: 24px; height: 24px; }
+
+        .service-options-drawer {
+            background: rgba(14, 16, 22, 0.92);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 10px;
+            margin-right: 12px;
+            margin-left: 2px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 480px) { .service-options-drawer { grid-template-columns: 1fr; } }
+        .service-option-chip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.18s var(--ease-out);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .service-option-chip:hover { border-color: var(--border-gold); }
+        .service-option-chip.selected {
+            background: var(--gold-light);
+            border-color: var(--gold-bright);
+        }
+        .service-option-title { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
+        .service-option-price { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
+
+        /* Barbers Grid */
+        .barbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .barber-card {
+            position: relative;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 18px 10px 15px;
             text-align: center;
             color: var(--text-main);
             cursor: pointer;
@@ -345,489 +577,671 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+            box-shadow: var(--shadow-card);
+            transition: all 0.24s var(--ease-out);
         }
-        .barber-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(250, 204, 21, 0.28);
-            transform: translateY(-2px);
-        }
+        .barber-card:hover { border-color: rgba(212, 175, 55, 0.3); transform: translateY(-2px); }
+        .barber-card:active { transform: scale(0.97); }
         .barber-card.selected {
-            background: linear-gradient(165deg, rgba(250, 204, 21, 0.16), rgba(14, 16, 22, 0.92));
-            border-color: rgba(253, 224, 71, 0.72);
-            box-shadow: 0 0 22px rgba(250, 204, 21, 0.28), inset 0 0 12px rgba(253, 224, 71, 0.12);
-            transform: scale(1.03);
+            background: linear-gradient(160deg, rgba(212, 175, 55, 0.16), rgba(18, 20, 28, 0.94));
+            border-color: var(--gold-bright);
+            box-shadow: var(--gold-glow-strong);
         }
         .barber-avatar-ring {
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             padding: 2px;
-            background: linear-gradient(135deg, rgba(253, 224, 71, 0.65), rgba(234, 179, 8, 0.15));
+            background: linear-gradient(135deg, rgba(230, 198, 103, 0.45), rgba(255, 255, 255, 0.08));
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            transition: box-shadow 0.24s ease, transform 0.24s ease;
+            transition: all 0.24s var(--ease-out);
         }
         .barber-card.selected .barber-avatar-ring {
-            background: linear-gradient(135deg, #fffbeb, #facc15 55%, #eab308);
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
-            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
         }
         .barber-avatar-inner {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 25%, #231f14, #090b10 80%);
+            background: radial-gradient(circle at 35% 25%, #232634, #0c0e14 85%);
             color: var(--gold-bright);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 900;
             overflow: hidden;
         }
-        .barber-avatar-inner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .barber-avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .barber-name { font-size: 0.96rem; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+        .barber-card.selected .barber-name { color: var(--gold-royal); }
+
+        /* Dates Scroll */
+        .dates-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+        .dates-scroll::-webkit-scrollbar { display: none; }
+        .date-card {
+            min-width: 78px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s var(--ease-out);
+            flex-shrink: 0;
         }
-        .barber-name {
-            font-size: 1.04rem;
-            font-weight: 900;
+        .date-card:hover { border-color: var(--border-gold); }
+        .date-card.selected {
+            background: linear-gradient(145deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #090a0f;
+            box-shadow: 0 8px 20px -6px rgba(212, 175, 55, 0.45);
+        }
+        .date-card.closed-day { opacity: 0.32; cursor: not-allowed; background: rgba(12, 14, 20, 0.5); }
+        .date-day { font-size: 0.76rem; font-weight: 700; opacity: 0.85; }
+        .date-num { font-size: 1.28rem; font-weight: 900; margin: 1px 0; font-family: 'JetBrains Mono', 'Cairo', sans-serif; }
+        .date-month { font-size: 0.74rem; font-weight: 600; opacity: 0.85; }
+
+        /* Time Slots */
+        .times-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .time-slot {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px 6px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.18s var(--ease-out);
             color: var(--text-main);
-            line-height: 1.2;
-            position: relative;
-            z-index: 1;
         }
-        .barber-card.selected .barber-name {
-            color: var(--gold-royal);
+        .time-slot:hover:not(.booked) { border-color: var(--border-gold); background: rgba(212, 175, 55, 0.08); }
+        .time-slot.selected {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #090a0f;
+            font-weight: 800;
+            box-shadow: 0 6px 16px -4px rgba(212, 175, 55, 0.4);
+        }
+        .time-slot.booked { opacity: 0.28; text-decoration: line-through; cursor: not-allowed; background: rgba(10, 12, 17, 0.5); }
+        .times-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+
+        /* Forms & Inputs */
+        .form-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow-card);
+        }
+        .input-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            background: rgba(7, 8, 11, 0.75);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-group input::placeholder, .input-group textarea::placeholder { color: rgba(139, 149, 167, 0.55); }
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
         }
 
-        .service-options-drawer {
-            background: rgba(11, 14, 21, 0.96);
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            border-radius: 16px;
-            padding: 12px;
-            margin-right: 10px;
-            margin-left: 4px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(155deg, rgba(22, 24, 34, 0.92), rgba(12, 14, 20, 0.96));
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card), var(--gold-glow);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 16px;
         }
-        @media (max-width: 480px) {
-            .service-options-drawer { grid-template-columns: 1fr; }
+        .summary-title { color: var(--gold-bright); font-weight: 800; font-size: 0.98rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 7px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .service-option-chip {
-            background: rgba(5, 7, 11, 0.95);
-            border: 1px solid var(--border-color);
-            border-radius: 13px;
-            padding: 10px 12px;
-            text-align: right;
+        .summary-row:last-of-type { border-bottom: none; }
+        .summary-label { color: var(--text-muted); flex-shrink: 0; font-weight: 600; }
+        .summary-value { font-weight: 700; text-align: left; color: var(--text-main); }
+        .summary-total {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-price { font-size: 1.32rem; font-weight: 900; color: var(--gold-royal); }
+
+        /* Buttons */
+        .actions-stack { display: flex; flex-direction: column; gap: 10px; }
+        .btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 0.96rem;
+            font-weight: 800;
             cursor: pointer;
-            transition: 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: all 0.2s var(--ease-out);
+        }
+        .btn span { position: relative; z-index: 1; }
+        .btn:active:not(:disabled) { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 52%, var(--gold) 100%);
+            color: #090a0f;
+            box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.42);
+        }
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #ffffff;
+            box-shadow: 0 8px 22px -6px var(--whatsapp-glow);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.045);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { border-color: var(--border-gold); background: var(--gold-light); }
+
+        /* Category Pills & Products */
+        .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+        .category-tabs::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s var(--ease-out);
+        }
+        .cat-pill.active {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            border-color: var(--gold-royal);
+            color: #090a0f;
+            font-weight: 800;
+        }
+
+        .products-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+        .product-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: all 0.22s var(--ease-out);
+        }
+        .product-card.in-cart { border-color: var(--border-gold); box-shadow: var(--gold-glow); }
+        .product-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.1), #0b0d13 78%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .product-gold-icon-badge {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-cat-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(9, 10, 15, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+        .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
+        .product-title { font-size: 1.02rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; color: var(--text-main); }
+        .product-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
+        .product-price { color: var(--gold-bright); font-size: 1.08rem; font-weight: 900; }
+
+        .add-cart-btn {
+            width: 100%;
+            background: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            padding: 11px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .add-cart-btn:hover { background: rgba(212, 175, 55, 0.22); }
+        .qty-controls {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            background: rgba(7, 8, 11, 0.85);
+            border: 1px solid var(--gold-bright);
+            border-radius: 12px;
+            padding: 4px;
         }
-        .service-option-chip:hover { border-color: var(--border-gold); }
-        .service-option-chip.selected {
-            background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(234, 179, 8, 0.08));
-            border-color: var(--gold-bright);
-            box-shadow: var(--gold-glow);
-        }
-        .service-option-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
-        .service-option-price { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
-
-        .dates-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-        .dates-scroll::-webkit-scrollbar { display: none; }
-        .date-card { min-width: 82px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; transition: 0.2s; flex-shrink: 0; }
-        .date-card.selected { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
-        .date-card.closed-day { opacity: 0.35; cursor: not-allowed; background: #050608; }
-        .date-day { font-size: 0.8rem; font-weight: 600; opacity: 0.85; }
-        .date-num { font-size: 1.25rem; font-weight: 800; margin: 2px 0; }
-        .date-month { font-size: 0.78rem; opacity: 0.85; }
-
-        .times-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-        .time-slot { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 6px; text-align: center; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; color: var(--text-main); }
-        .time-slot.selected { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
-        .time-slot.booked { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; background: #050608; }
-        .times-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
-
-        .form-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-        .input-group label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
-        .input-group input, .input-group textarea, .input-group select { width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; color: var(--text-main); font-size: 0.95rem; outline: none; transition: 0.2s; }
-        .input-group input:focus, .input-group textarea:focus, .input-group select:focus { border-color: var(--gold-bright); }
-
-        .summary-box { background: var(--bg-card); border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
-        .summary-title { color: var(--gold-bright); font-weight: 800; font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-        .summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 6px 0; font-size: 0.92rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .summary-row:last-of-type { border-bottom: none; }
-        .summary-label { color: var(--text-muted); flex-shrink: 0; }
-        .summary-value { font-weight: 700; text-align: left; }
-        .summary-total { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-gold); display: flex; justify-content: space-between; align-items: center; }
-        .total-price { font-size: 1.35rem; font-weight: 800; color: var(--gold-bright); }
-        .actions-stack { display: flex; flex-direction: column; gap: 10px; }
-
-        .btn { width: 100%; border: none; border-radius: 14px; padding: 15px; font-size: 1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s; }
-        .btn span { position: relative; z-index: 1; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-gold { background: linear-gradient(135deg, #fef08a 0%, #facc15 52%, #eab308 100%); color: #030406; border: 1px solid rgba(254, 240, 138, 0.8); box-shadow: var(--gold-glow); }
-        .btn-whatsapp { background: var(--whatsapp); color: #ffffff; }
-        .btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-gold); }
-
-        .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
-        .category-tabs::-webkit-scrollbar { display: none; }
-        .cat-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 9px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-        .cat-pill.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
-
-        .products-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
-        .product-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-        .product-card.in-cart { border-color: var(--gold-bright); box-shadow: var(--gold-glow); }
-        .product-img-wrap { width: 100%; aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 50%, rgba(234, 179, 8, 0.09), var(--bg-primary) 76%); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .product-gold-icon-badge { width: 72px; height: 72px; border-radius: 18px; background: radial-gradient(circle at 30% 30%, rgba(234, 179, 8, 0.14), var(--bg-secondary) 76%); border: 1px solid var(--border-gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; }
-        .product-cat-badge { position: absolute; top: 10px; right: 10px; background: rgba(7, 9, 13, 0.92); border: 1px solid var(--border-gold); color: var(--gold-bright); font-size: 0.78rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; }
-        .product-body { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
-        .product-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; margin-bottom: 4px; }
-        .product-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 8px; }
-        .product-price { color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; }
-
-        .add-cart-btn { width: 100%; background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
-        .qty-controls { display: flex; align-items: center; justify-content: space-between; background: var(--bg-primary); border: 1px solid var(--gold-bright); border-radius: 10px; padding: 4px; }
-        .qty-btn { width: 32px; height: 32px; border: none; border-radius: 8px; background: var(--gold-bright); color: #030406; font-weight: 800; font-size: 1.1rem; cursor: pointer; }
-        .qty-val { font-weight: 800; font-size: 1rem; }
-
-        .full-subpage-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 16px; margin-bottom: 10px; border-bottom: 1px solid rgba(234, 179, 8, 0.22); }
-        .subpage-back-btn { background: rgba(12, 15, 22, 0.94); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 12px; padding: 7px 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-        .subpage-title-centered { flex: 1; text-align: center; font-size: 1.25rem; font-weight: 900; color: var(--gold-bright); }
-
-        .my-booking-card { background: linear-gradient(145deg, rgba(12, 15, 22, 0.98), rgba(20, 17, 10, 0.92)); border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-        .my-booking-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(234, 179, 8, 0.3); }
-        .my-booking-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-        .my-booking-actions button { padding: 10px 8px; border-radius: 12px; font-size: 0.84rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; gap: 6px; }
-
-        .shamcash-card { background: linear-gradient(155deg, rgba(13, 16, 24, 0.98), rgba(24, 20, 10, 0.94)); border: 1px solid var(--border-gold); box-shadow: var(--gold-glow-strong); border-radius: 22px; padding: 18px; margin-bottom: 16px; }
-        .shamcash-header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(234, 179, 8, 0.32); }
-        .shamcash-pill { background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%); color: #030406; font-size: 0.78rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; }
-
-        .qr-showcase-box { background: rgba(5, 7, 11, 0.96); border: 1px solid rgba(234, 179, 8, 0.32); border-radius: 18px; padding: 16px; text-align: center; margin-bottom: 14px; }
-        .qr-frame { width: 196px; height: 196px; margin: 0 auto 12px; border-radius: 18px; background: #ffffff; padding: 10px; border: 2px solid var(--gold-bright); box-shadow: var(--gold-glow); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
-        .qr-placeholder-note { color: #0f172a; font-size: 0.82rem; font-weight: 800; line-height: 1.5; padding: 8px; }
-
-        .account-copy-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(3, 4, 6, 0.95); border: 1px solid var(--border-gold); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; }
-        .account-number-text { font-size: 1rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.5px; word-break: break-all; }
-        .copy-inline-btn { background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 10px; padding: 7px 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-
-        .quick-amount-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-        .amount-pill-btn { background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.35); color: var(--gold-bright); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-
-        .empty-state-box { background: var(--bg-card); border: 1px dashed var(--border-gold); border-radius: 20px; padding: 32px 18px; text-align: center; }
-
-        .bottom-nav-bar { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background: rgba(7, 9, 13, 0.98); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border-gold); box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.75); padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; z-index: 900; }
-        .bottom-nav-btn { position: relative; background: transparent; border: none; border-radius: 12px; color: var(--text-muted); padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: color 0.18s ease, background-color 0.18s ease; }
-        .bottom-nav-btn svg { width: 21px; height: 21px; transition: transform 0.18s ease; }
-        .bottom-nav-btn.active { color: var(--gold-bright); background: rgba(234, 179, 8, 0.08); }
-        .bottom-nav-btn.active svg { color: var(--gold-bright); transform: translateY(-1px); }
-
-        .nav-alert-dot { display: none; position: absolute; top: 4px; right: calc(50% - 16px); width: 9px; height: 9px; border-radius: 50%; background: #ef4444; border: 1.5px solid #07090d; box-shadow: 0 0 8px rgba(239, 68, 68, 0.9); }
-        .nav-alert-dot.show { display: block; }
-
-        #adminFullView { display: none; }
-        .admin-clean-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 16px; margin-bottom: 8px; }
-        .admin-back-arrow-btn { background: transparent; border: none; color: var(--gold-bright); font-size: 1.5rem; font-weight: 900; line-height: 1; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-        .admin-centered-title { flex: 1; text-align: center; font-size: 1.32rem; font-weight: 900; color: var(--gold-bright); }
-        .admin-header-spacer { width: 38px; flex-shrink: 0; }
-
-        .admin-tabs { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
-        .admin-tabs::-webkit-scrollbar { display: none; }
-        .tab-btn { flex: 1; background: transparent; border: none; border-bottom: 2.5px solid transparent; color: var(--text-muted); font-weight: 800; font-size: 0.92rem; padding: 9px 6px; cursor: pointer; white-space: nowrap; }
-        .tab-btn.active { color: var(--gold-bright); border-bottom-color: var(--gold-bright); }
-
-        .fids-launch-bar {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        @media (max-width: 480px) {
-            .fids-launch-bar { grid-template-columns: 1fr; }
-        }
-
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-        .stat-box { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 16px; padding: 14px 10px; text-align: center; }
-        .stat-num { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); }
-        .stat-sub { font-size: 0.8rem; font-weight: 800; color: #fde047; margin-top: 2px; }
-        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-
-        .barber-revenue-breakdown {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .barber-rev-card {
-            background: rgba(12, 15, 22, 0.96);
-            border: 1px solid rgba(234, 179, 8, 0.28);
-            border-radius: 14px;
-            padding: 10px 8px;
-            text-align: center;
-        }
-        .barber-rev-name { font-size: 0.85rem; font-weight: 900; color: var(--text-main); margin-bottom: 2px; }
-        .barber-rev-amount { font-size: 0.86rem; font-weight: 800; color: var(--gold-bright); }
-        .barber-rev-usd { font-size: 0.75rem; font-weight: 700; color: #fde047; }
-        .barber-rev-count { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-
-        .bookings-filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-        .bookings-filter-bar::-webkit-scrollbar { display: none; }
-        .booking-filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-        .booking-filter-pill.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #030406; }
-
-        .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-        .admin-service-block { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; border-radius: 14px; }
-        .admin-service-block.drag-armed {
-            outline: 1.5px dashed var(--gold-bright);
-            background: rgba(234, 179, 8, 0.08);
-            box-shadow: var(--gold-glow-strong);
-            transform: scale(1.015);
-            z-index: 20;
-            position: relative;
-        }
-        .admin-service-block.drag-over-target {
-            border-top: 3px solid var(--gold-bright);
-            padding-top: 6px;
-        }
-        .admin-service-row { display: grid; grid-template-columns: 1fr 96px 76px 36px 36px; gap: 6px; align-items: center; margin-bottom: 10px; }
-        .admin-service-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.88rem; width: 100%; }
-        .drag-handle-btn {
-            background: rgba(234, 179, 8, 0.14);
-            color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            height: 38px;
-            width: 36px;
-            cursor: grab;
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #090a0f;
             font-weight: 900;
-            font-size: 1rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .qty-val { font-weight: 800; font-size: 1rem; font-family: 'JetBrains Mono', sans-serif; }
+
+        /* Subpages */
+        .full-subpage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 6px 2px 16px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .subpage-back-btn {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid var(--border-color);
+            color: var(--gold-bright);
+            border-radius: 12px;
+            padding: 7px 13px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
+            gap: 6px;
+        }
+        .subpage-title-centered { flex: 1; text-align: center; font-size: 1.18rem; font-weight: 900; color: var(--gold-bright); }
+
+        .my-booking-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .my-booking-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(212, 175, 55, 0.28); }
+        .my-booking-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .my-booking-actions button { padding: 10px 8px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        /* ShamCash Card */
+        .shamcash-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card), var(--gold-glow);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .shamcash-header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(212, 175, 55, 0.28); }
+        .shamcash-pill { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #090a0f; font-size: 0.74rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; }
+
+        .qr-showcase-box {
+            background: rgba(7, 8, 11, 0.78);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .qr-frame {
+            width: 192px;
+            height: 192px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: #ffffff;
+            padding: 10px;
+            border: 2px solid var(--gold-bright);
+            box-shadow: var(--gold-glow);
+            display: flex;
+            align-items: center;
             justify-content: center;
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
+            overflow: hidden;
         }
-        .drag-handle-btn:active, .drag-handle-btn.armed {
-            cursor: grabbing;
-            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
-            color: #030406;
-            border-color: var(--gold-royal);
+        .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
+        .qr-placeholder-note { color: #0f172a; font-size: 0.8rem; font-weight: 800; line-height: 1.5; padding: 8px; }
+
+        .account-copy-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(18, 20, 28, 0.9);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 11px 14px;
         }
-        .admin-suboptions-editor { background: rgba(5, 7, 11, 0.92); border: 1px dashed rgba(234, 179, 8, 0.35); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .account-number-text { font-family: 'JetBrains Mono', monospace; font-size: 0.98rem; font-weight: 800; color: var(--gold-royal); letter-spacing: 0.5px; word-break: break-all; }
+        .copy-inline-btn { background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 10px; padding: 7px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+
+        .quick-amount-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+        .amount-pill-btn { background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
+        .empty-state-box { background: var(--bg-card); border: 1px dashed var(--border-gold); border-radius: var(--radius-lg); padding: 34px 18px; text-align: center; }
+
+        /* Floating Glass Dock Navigation */
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(calc(100% - 28px), 440px);
+            background: rgba(18, 20, 28, 0.86);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            z-index: 900;
+        }
+        .bottom-nav-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            border-radius: 18px;
+            color: var(--text-muted);
+            padding: 8px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s var(--ease-out);
+        }
+        .bottom-nav-btn svg { width: 20px; height: 20px; transition: transform 0.2s var(--ease-out); }
+        .bottom-nav-btn.active {
+            color: var(--gold-royal);
+            background: var(--gold-light);
+            font-weight: 800;
+        }
+        .bottom-nav-btn.active svg { color: var(--gold-royal); transform: translateY(-1px); }
+
+        .nav-alert-dot {
+            display: none;
+            position: absolute;
+            top: 6px;
+            right: calc(50% - 16px);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+            border: 1.5px solid #12141c;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.9);
+        }
+        .nav-alert-dot.show { display: block; }
+
+        /* Admin Dashboard */
+        #adminFullView { display: none; }
+        .admin-clean-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 2px 16px; margin-bottom: 8px; }
+        .admin-back-arrow-btn { background: rgba(255, 255, 255, 0.045); border: 1px solid var(--border-color); border-radius: 12px; color: var(--gold-bright); font-size: 1.25rem; font-weight: 900; line-height: 1; width: 40px; height: 40px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .admin-centered-title { flex: 1; text-align: center; font-size: 1.22rem; font-weight: 900; color: var(--gold-bright); }
+        .admin-header-spacer { width: 40px; flex-shrink: 0; }
+
+        .admin-tabs { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; overflow-x: auto; scrollbar-width: none; }
+        .admin-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { flex: 1; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); font-weight: 700; font-size: 0.88rem; padding: 8px 8px; cursor: pointer; white-space: nowrap; transition: color 0.18s; }
+        .tab-btn.active { color: var(--gold-bright); border-bottom-color: var(--gold-bright); font-weight: 800; }
+
+        .fids-launch-bar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 14px; }
+        @media (max-width: 480px) { .fids-launch-bar { grid-template-columns: 1fr; } }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: var(--shadow-card); }
+        .stat-num { font-size: 1.25rem; font-weight: 900; color: var(--gold-royal); font-family: 'JetBrains Mono', 'Cairo', sans-serif; }
+        .stat-sub { font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); margin-top: 2px; }
+        .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+        .barber-revenue-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .barber-rev-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 8px; text-align: center; }
+        .barber-rev-name { font-size: 0.84rem; font-weight: 800; color: var(--text-main); margin-bottom: 2px; }
+        .barber-rev-amount { font-size: 0.84rem; font-weight: 800; color: var(--gold-bright); }
+        .barber-rev-usd { font-size: 0.74rem; font-weight: 700; color: var(--gold-royal); }
+        .barber-rev-count { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+        .bookings-filter-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+        .bookings-filter-bar::-webkit-scrollbar { display: none; }
+        .booking-filter-pill { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .booking-filter-pill.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); border-color: var(--gold-royal); color: #090a0f; font-weight: 800; }
+
+        .admin-item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow-card); }
+        .admin-service-block { transition: transform 0.16s ease, box-shadow 0.16s ease; border-radius: 14px; }
+        .admin-service-block.drag-armed { outline: 1.5px dashed var(--gold-bright); background: var(--gold-light); transform: scale(1.015); z-index: 20; position: relative; }
+        .admin-service-block.drag-over-target { border-top: 2.5px solid var(--gold-bright); padding-top: 6px; }
+        .admin-service-row { display: grid; grid-template-columns: 1fr 96px 76px 36px 36px; gap: 6px; align-items: center; margin-bottom: 10px; }
+        .admin-service-row input { background: rgba(7, 8, 11, 0.75); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 10px; color: var(--text-main); font-size: 0.86rem; width: 100%; }
+        .drag-handle-btn { background: var(--gold-light); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 10px; height: 38px; width: 36px; cursor: grab; font-weight: 900; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .drag-handle-btn:active, .drag-handle-btn.armed { cursor: grabbing; background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #090a0f; }
+        .admin-suboptions-editor { background: rgba(7, 8, 11, 0.65); border: 1px dashed var(--border-gold); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
         .admin-suboption-row { display: grid; grid-template-columns: 1fr 125px; gap: 8px; align-items: center; margin-bottom: 8px; }
         .admin-suboption-row:last-child { margin-bottom: 0; }
-        .admin-suboption-row input { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.86rem; width: 100%; }
+        .admin-suboption-row input { background: rgba(18, 20, 28, 0.9); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 10px; color: var(--text-main); font-size: 0.84rem; width: 100%; }
         .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-        .admin-product-thumb { width: 68px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
-        .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; height: 38px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
-        .edit-btn { background: rgba(234, 179, 8, 0.14); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 10px; height: 38px; padding: 0 11px; cursor: pointer; font-weight: 700; font-size: 0.84rem; }
+        .admin-product-thumb { width: 64px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--bg-primary); border: 1px solid var(--border-gold); color: var(--gold-bright); flex-shrink: 0; }
+        .del-btn { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; height: 38px; padding: 0 10px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+        .edit-btn { background: var(--gold-light); color: var(--gold-bright); border: 1px solid var(--border-gold); border-radius: 10px; height: 38px; padding: 0 11px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
 
-        .booking-badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-        .badge-pending { background: rgba(234, 179, 8, 0.16); color: var(--gold-bright); }
-        .badge-confirmed { background: rgba(34, 197, 94, 0.18); color: var(--whatsapp); }
-        .badge-cancelled { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+        .booking-badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+        .badge-pending { background: var(--gold-light); color: var(--gold-bright); }
+        .badge-confirmed { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+        .badge-cancelled { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+        .barber-tag { display: inline-block; background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 999px; padding: 1px 9px; font-size: 0.73rem; font-weight: 800; margin-right: 6px; }
 
-        .barber-tag {
-            display: inline-block;
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            color: var(--gold-bright);
-            border-radius: 999px;
-            padding: 1px 9px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            margin-right: 6px;
-        }
-
-        .booking-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-        .booking-actions button { flex: 1; min-width: 76px; padding: 8px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+        .booking-actions { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+        .booking-actions button { flex: 1; min-width: 74px; padding: 8px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
         .admin-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-        .admin-slot-btn { background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 9px 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
-        .admin-slot-btn.blocked { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; text-decoration: line-through; }
+        .admin-slot-btn { background: rgba(7, 8, 11, 0.75); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 9px 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+        .admin-slot-btn.blocked { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; text-decoration: line-through; }
 
-        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 28px; }
+        footer { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 32px; opacity: 0.8; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 4, 7, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
         .modal-overlay.active { display: flex; }
-
-        .modal-box { background: var(--bg-secondary); border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); border-radius: 20px; width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; padding: 20px; }
+        .modal-box {
+            background: #12141c;
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.9), var(--gold-glow);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+        }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
-        .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--gold-bright); display: flex; align-items: center; gap: 8px; }
-        .modal-title-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); display: inline-flex; align-items: center; justify-content: center; }
-        .close-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 1.1rem; }
+        .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--gold-bright); display: flex; align-items: center; gap: 9px; }
+        .modal-title-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--gold-light); border: 1px solid var(--border-gold); color: var(--gold-bright); display: inline-flex; align-items: center; justify-content: center; }
+        .close-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 1rem; }
 
-        .guide-version-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--gold-bright); background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
-        .guide-step-item { background: rgba(10, 12, 18, 0.95); border: 1px solid rgba(234, 179, 8, 0.25); border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
-        .guide-step-badge { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #030406; font-weight: 900; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-        .guide-step-title { font-size: 0.94rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 3px; }
-        .guide-step-desc { font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; }
+        .guide-version-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--gold-bright); background: var(--gold-light); border: 1px solid var(--border-gold); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+        .guide-step-item { background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 11px; }
+        .guide-step-badge { width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #090a0f; font-weight: 900; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+        .guide-step-title { font-size: 0.92rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 2px; }
+        .guide-step-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
 
-        .ticket-card { background: var(--bg-card); border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
-        .ticket-badge { display: inline-block; background: rgba(34, 197, 94, 0.15); color: var(--whatsapp); border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px; }
-        .ticket-divider { border-top: 1.5px dashed var(--border-gold); margin: 14px 0; }
+        .ticket-card { background: rgba(7, 8, 11, 0.65); border: 1px solid var(--border-gold); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+        .ticket-badge { display: inline-block; background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; }
+        .ticket-divider { border-top: 1px dashed rgba(212, 175, 55, 0.32); margin: 12px 0; }
 
-        .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--bg-card); color: #fff; border: 1px solid var(--border-gold); box-shadow: var(--gold-glow); padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; z-index: 3000; opacity: 0; transition: all 0.3s ease; text-align: center; max-width: 92%; }
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 92px;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            background: rgba(18, 20, 28, 0.95);
+            backdrop-filter: blur(16px);
+            color: var(--text-main);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s var(--ease-out);
+            text-align: center;
+            max-width: 92%;
+        }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        /* تنبيه منبثق صغير في الزاوية عندما تكون شاشة المطار مغلقة */
+        /* Floating Alert Card */
         .floating-alert-card {
             position: fixed;
             top: 16px;
             left: 16px;
             width: min(350px, calc(100vw - 32px));
             z-index: 2200;
-            background: linear-gradient(150deg, rgba(16, 18, 26, 0.98), rgba(29, 23, 8, 0.96));
-            border: 1.5px solid var(--gold-bright);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), var(--gold-glow-strong);
-            border-radius: 16px;
-            padding: 13px 14px;
+            background: rgba(18, 20, 28, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--gold-bright);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), var(--gold-glow);
+            border-radius: 18px;
+            padding: 14px 15px;
             transform: translateY(-28px) scale(0.96);
             opacity: 0;
             pointer-events: none;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
         }
-        .floating-alert-card.show {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .floating-alert-top {
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            margin-bottom: 5px;
-        }
-        .floating-alert-badge {
-            font-size: 0.78rem; font-weight: 900; color: #030406;
-            background: linear-gradient(135deg, #fef08a, #facc15);
-            padding: 2px 9px; border-radius: 999px;
-        }
-        .floating-alert-close {
-            background: transparent; border: none; color: var(--text-muted);
-            font-size: 1rem; font-weight: 900; cursor: pointer; line-height: 1; padding: 2px 6px;
-        }
-        .floating-alert-title { font-size: 0.96rem; font-weight: 900; color: var(--text-main); }
-        .floating-alert-meta { font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; margin-top: 2px; }
+        .floating-alert-card.show { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .floating-alert-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+        .floating-alert-badge { font-size: 0.74rem; font-weight: 900; color: #090a0f; background: linear-gradient(135deg, var(--gold-royal), var(--gold)); padding: 2px 10px; border-radius: 999px; }
+        .floating-alert-close { background: transparent; border: none; color: var(--text-muted); font-size: 1rem; font-weight: 900; cursor: pointer; line-height: 1; padding: 2px 6px; }
+        .floating-alert-title { font-size: 0.95rem; font-weight: 800; color: var(--text-main); }
+        .floating-alert-meta { font-size: 0.8rem; color: var(--gold-bright); font-weight: 700; margin-top: 2px; }
         .floating-alert-actions { display: flex; gap: 8px; margin-top: 10px; }
-        .floating-alert-btn {
-            flex: 1; border: none; border-radius: 10px; padding: 7px 10px;
-            font-size: 0.82rem; font-weight: 900; cursor: pointer;
-        }
-        .floating-alert-btn.open { background: linear-gradient(135deg, #fef08a, #facc15); color: #030406; }
+        .floating-alert-btn { flex: 1; border: none; border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+        .floating-alert-btn.open { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #090a0f; }
         .floating-alert-btn.dismiss { background: rgba(255, 255, 255, 0.08); color: var(--text-main); }
 
-        /* شاشة المطار التفاعلية (FIDS) */
+        /* FIDS Airport Board */
         #airportBoardView {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 2500;
             background:
-                radial-gradient(ellipse 80% 35% at 50% 0%, rgba(250, 204, 21, 0.12), transparent 70%),
-                #030406;
+                radial-gradient(ellipse 75% 32% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 70%),
+                #07080b;
             color: var(--text-main);
-            padding: 18px 22px 26px;
+            padding: 20px 22px 28px;
             overflow-y: auto;
         }
         #airportBoardView.active { display: block; }
-
-        .fids-header {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-            padding-bottom: 14px; margin-bottom: 16px;
-            border-bottom: 1.5px solid rgba(250, 204, 21, 0.35);
-        }
-        .fids-live-pill {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
-            background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); color: #4ade80;
-        }
-        .fids-live-dot {
-            width: 9px; height: 9px; border-radius: 50%; background: #22c55e;
-            box-shadow: 0 0 10px #22c55e; animation: pulseDot 1.4s infinite;
-        }
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.55; }
-        }
-        .fids-clock {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.35rem; font-weight: 800; color: var(--gold-bright);
-            background: rgba(12, 15, 22, 0.95); border: 1px solid var(--border-gold);
-            padding: 6px 14px; border-radius: 12px;
-        }
+        .fids-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border-gold); }
+        .fids-live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; }
+        .fids-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: pulseDot 1.5s infinite; }
+        @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.55; } }
+        .fids-clock { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 800; color: var(--gold-royal); background: var(--bg-card); border: 1px solid var(--border-gold); padding: 6px 14px; border-radius: 12px; }
         .fids-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .fids-controls .btn { width: auto; padding: 9px 14px; font-size: 0.88rem; border-radius: 12px; }
+        .fids-controls .btn { width: auto; padding: 9px 14px; font-size: 0.86rem; border-radius: 12px; }
 
-        .fids-alert-banner {
-            display: none; align-items: center; justify-content: space-between; gap: 12px;
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.22), rgba(234, 179, 8, 0.08));
-            border: 1px solid var(--gold-bright); box-shadow: var(--gold-glow);
-            border-radius: 14px; padding: 11px 16px; margin-bottom: 14px; font-weight: 800;
-        }
+        .fids-alert-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.06)); border: 1px solid var(--gold-bright); border-radius: 14px; padding: 11px 16px; margin-bottom: 14px; font-weight: 800; }
         .fids-alert-banner.show { display: flex; }
 
         .fids-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-        .fids-chip {
-            background: rgba(12, 15, 22, 0.95); border: 1px solid var(--border-color);
-            color: var(--text-muted); border-radius: 999px; padding: 7px 14px;
-            font-size: 0.86rem; font-weight: 800; cursor: pointer;
-        }
-        .fids-chip.active {
-            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
-            color: #030406; border-color: var(--gold-royal);
-        }
+        .fids-chip { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+        .fids-chip.active { background: linear-gradient(135deg, var(--gold-royal), var(--gold)); color: #090a0f; border-color: var(--gold-royal); font-weight: 800; }
 
-        .fids-table-wrap {
-            border: 1px solid var(--border-gold); border-radius: 18px;
-            overflow-x: auto; background: rgba(7, 9, 13, 0.96); box-shadow: var(--gold-glow);
-        }
+        .fids-table-wrap { border: 1px solid var(--border-color); border-radius: var(--radius); overflow-x: auto; background: rgba(14, 16, 22, 0.92); box-shadow: var(--shadow-card); }
         table.fids-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-        table.fids-table th {
-            text-align: right; padding: 13px 14px; font-size: 0.86rem; color: var(--gold-bright);
-            background: rgba(234, 179, 8, 0.09); border-bottom: 1px solid rgba(234, 179, 8, 0.28);
-        }
-        table.fids-table td {
-            padding: 13px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-            font-size: 0.95rem; vertical-align: middle;
-        }
-        .fids-time { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--gold-royal); font-size: 1.05rem; }
-        .fids-countdown { font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 2px; }
-
+        table.fids-table th { text-align: right; padding: 13px 14px; font-size: 0.82rem; color: var(--gold-bright); background: rgba(212, 175, 55, 0.08); border-bottom: 1px solid var(--border-gold); }
+        table.fids-table td { padding: 13px 14px; border-bottom: 1px solid var(--border-subtle); font-size: 0.92rem; vertical-align: middle; }
+        .fids-time { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--gold-royal); font-size: 1rem; }
+        .fids-countdown { font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 2px; }
         .fids-row-new { animation: newBookingFlash 2.6s ease-out; }
-        @keyframes newBookingFlash {
-            0% { background: rgba(250, 204, 21, 0.34); }
-            100% { background: transparent; }
-        }
-        .fids-row-imminent { background: rgba(34, 197, 94, 0.08); }
+        @keyframes newBookingFlash { 0% { background: rgba(212, 175, 55, 0.3); } 100% { background: transparent; } }
+        .fids-row-imminent { background: rgba(34, 197, 94, 0.07); }
 
-        .status-tag {
-            display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 900;
-        }
-        .st-imminent { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
-        .st-confirmed { background: rgba(250, 204, 21, 0.18); color: var(--gold-bright); border: 1px solid rgba(250, 204, 21, 0.4); }
-        .st-pending { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
-        .st-cancelled { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .status-tag { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+        .st-imminent { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+        .st-confirmed { background: var(--gold-light); color: var(--gold-bright); border: 1px solid var(--border-gold); }
+        .st-pending { background: rgba(148, 163, 184, 0.14); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.3); }
+        .st-cancelled { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
 
         .fids-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-        .fids-mini-btn {
-            padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border-gold);
-            background: rgba(15, 18, 26, 0.95); color: var(--gold-bright); font-size: 0.8rem; font-weight: 800; cursor: pointer;
-        }
-        .fids-mini-btn.ok { border-color: rgba(34, 197, 94, 0.5); color: #4ade80; }
-        .fids-mini-btn.no { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+        .fids-mini-btn { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border-gold); background: rgba(18, 20, 28, 0.95); color: var(--gold-bright); font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+        .fids-mini-btn.ok { border-color: rgba(34, 197, 94, 0.45); color: #4ade80; }
+        .fids-mini-btn.no { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     </style>
 </head>
 <body>
@@ -836,22 +1250,22 @@
 <svg class="ambient-gold-lines" viewBox="0 0 800 1400" preserveAspectRatio="none">
     <defs>
         <linearGradient id="goldWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#eab308" stop-opacity="0"/>
-            <stop offset="35%" stop-color="#facc15" stop-opacity="0.34"/>
-            <stop offset="70%" stop-color="#eab308" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#c9a227" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#e6c667" stop-opacity="0.28"/>
+            <stop offset="70%" stop-color="#c9a227" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="goldWave2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#facc15" stop-opacity="0.24"/>
-            <stop offset="60%" stop-color="#eab308" stop-opacity="0.1"/>
-            <stop offset="100%" stop-color="#030406" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#e6c667" stop-opacity="0.2"/>
+            <stop offset="60%" stop-color="#c9a227" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#07080b" stop-opacity="0"/>
         </linearGradient>
     </defs>
-    <path d="M-40 160 C 160 70, 320 260, 560 130 C 680 65, 760 110, 840 85" fill="none" stroke="url(#goldWave1)" stroke-width="1.8"/>
-    <path d="M-60 220 C 180 140, 360 310, 600 175 C 710 115, 770 155, 840 140" fill="none" stroke="url(#goldWave1)" stroke-width="1.1"/>
-    <path d="M840 360 C 620 430, 440 290, 210 430 C 90 500, 20 450, -40 480" fill="none" stroke="url(#goldWave2)" stroke-width="1.4"/>
-    <path d="M-40 980 C 180 910, 380 1090, 620 940 C 720 880, 780 920, 840 900" fill="none" stroke="url(#goldWave1)" stroke-width="1.6"/>
-    <path d="M840 1180 C 600 1250, 390 1120, 150 1240 C 40 1290, -10 1250, -50 1270" fill="none" stroke="url(#goldWave2)" stroke-width="1.3"/>
+    <path d="M-40 160 C 160 70, 320 260, 560 130 C 680 65, 760 110, 840 85" fill="none" stroke="url(#goldWave1)" stroke-width="1.4"/>
+    <path d="M-60 220 C 180 140, 360 310, 600 175 C 710 115, 770 155, 840 140" fill="none" stroke="url(#goldWave1)" stroke-width="0.9"/>
+    <path d="M840 360 C 620 430, 440 290, 210 430 C 90 500, 20 450, -40 480" fill="none" stroke="url(#goldWave2)" stroke-width="1.1"/>
+    <path d="M-40 980 C 180 910, 380 1090, 620 940 C 720 880, 780 920, 840 900" fill="none" stroke="url(#goldWave1)" stroke-width="1.2"/>
+    <path d="M840 1180 C 600 1250, 390 1120, 150 1240 C 40 1290, -10 1250, -50 1270" fill="none" stroke="url(#goldWave2)" stroke-width="1"/>
 </svg>
 
 <div class="container">
@@ -867,7 +1281,7 @@
         <header id="mainStoreHeader">
             <div class="top-controls-row">
                 <button type="button" class="admin-btn" id="openAdminBtn" onclick="openPasswordModal()" title="إعدادات الصالون">
-                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
@@ -886,7 +1300,7 @@
             </div>
 
             <div class="logo-badge sparkle-host">
-                <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <g class="blade-upper">
                         <circle cx="6" cy="5.5" r="2.5"></circle>
                         <path d="M21.5 2.5L8.2 16"></path>
@@ -916,7 +1330,7 @@
                     <span class="hours-sub-line">( عدا يوم الاثنين )</span>
                 </div>
                 <div class="hours-clock-circle">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
@@ -1132,15 +1546,15 @@
         <div class="shamcash-card">
             <div class="shamcash-header-row">
                 <div>
-                    <div style="font-size: 1.12rem; font-weight: 900; color: var(--gold-bright);">الدفع الإلكتروني عبر شام كاش</div>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);">امسح الباركود أو انسخ الحساب ثم أرسل إشعار التحويل</div>
+                    <div style="font-size: 1.08rem; font-weight: 900; color: var(--gold-bright);">الدفع الإلكتروني عبر شام كاش</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">امسح الباركود أو انسخ الحساب ثم أرسل إشعار التحويل</div>
                 </div>
                 <span class="shamcash-pill">ShamCash</span>
             </div>
 
             <div class="qr-showcase-box">
                 <div class="qr-frame" id="shamcashQrFrame"></div>
-                <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
                     استخدم رقم الحساب أدناه للتحويل عبر شام كاش:
                 </div>
                 <div class="account-copy-bar">
@@ -1149,7 +1563,7 @@
                 </div>
             </div>
 
-            <div class="form-card" style="padding: 14px;">
+            <div class="form-card" style="padding: 15px;">
                 <div class="input-group" id="linkedBookingSelectWrap" style="display: none;">
                     <label for="payLinkedBookingSelect">ربط الدفع بحجز مسجّل على جهازك (اختياري)</label>
                     <select id="payLinkedBookingSelect" onchange="onLinkedBookingSelected()"></select>
@@ -1213,8 +1627,8 @@
 
         <div id="adminConfigTab">
             <div class="admin-item-card">
-                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 1rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
-                <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:12px; cursor:pointer;">
+                <h4 style="color: var(--gold-bright); margin-bottom: 10px; font-size: 0.98rem;">⏸️ قفل ساعات الاستراحة والإجازة</h4>
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:12px; cursor:pointer;">
                     <input type="checkbox" id="closeMondaysCheck" onchange="toggleMondayClosed()" style="width:18px; height:18px; accent-color:var(--gold-bright);">
                     <span>إغلاق يوم الإثنين تلقائياً (عطلة الصالون)</span>
                 </label>
@@ -1243,12 +1657,12 @@
                     <input type="text" id="editWorkingHours">
                 </div>
 
-                <div style="border-top: 1px dashed rgba(234, 179, 8, 0.35); padding-top: 12px; margin-top: 4px;">
-                    <h4 style="color: var(--gold-bright); font-size: 0.96rem; margin-bottom: 10px;">📱 أرقام واتساب الحلاقين (تصل حجوزات كل حلاق لرقمه مباشرة)</h4>
+                <div style="border-top: 1px dashed rgba(212, 175, 55, 0.3); padding-top: 12px; margin-top: 4px;">
+                    <h4 style="color: var(--gold-bright); font-size: 0.94rem; margin-bottom: 10px;">📱 أرقام واتساب الحلاقين (تصل حجوزات كل حلاق لرقمه مباشرة)</h4>
                     <div id="adminBarbersWhatsappList" style="display: flex; flex-direction: column; gap: 10px;"></div>
                 </div>
 
-                <div class="input-group" style="border-top: 1px dashed rgba(234, 179, 8, 0.25); padding-top: 12px;">
+                <div class="input-group" style="border-top: 1px dashed rgba(212, 175, 55, 0.25); padding-top: 12px;">
                     <label for="editWhatsappNumber">رقم واتساب المنتجات وشام كاش (مع رمز الدولة بدون +)</label>
                     <input type="text" id="editWhatsappNumber" dir="ltr" placeholder="963947374842">
                 </div>
@@ -1264,7 +1678,7 @@
             </div>
 
             <div class="admin-item-card">
-                <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--gold-bright);">الخدمات والأسعار والمدد (تسبيل الشعر بالدولار $)</h3>
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--gold-bright);">الخدمات والأسعار والمدد (تسبيل الشعر بالدولار $)</h3>
                 <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">اضغط مطوّلاً على زر <strong style="color:var(--gold-bright);">☰</strong> واسحب للأعلى أو الأسفل لتغيير ترتيب الخدمات.</div>
                 <div id="adminServicesList"></div>
                 <button type="button" class="btn btn-secondary" style="margin: 12px 0 16px; padding: 11px;" onclick="addAdminServiceRow()"><span>+ إضافة خدمة جديدة</span></button>
@@ -1309,7 +1723,7 @@
 
         <div id="adminProductsTab" style="display: none;">
             <div class="admin-item-card">
-                <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 1rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
+                <h4 style="color: var(--gold-bright); margin-bottom: 12px; font-size: 0.98rem;" id="productFormTitle">➕ إضافة منتج جديد</h4>
                 <input type="hidden" id="editProductId">
                 <div class="input-group" style="margin-bottom: 10px;">
                     <label for="prodCategoryInput">القسم</label>
@@ -1338,11 +1752,11 @@
                     <input type="text" id="prodImageUrl" placeholder="أو الصق رابط صورة مباشر (اختياري)">
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px; font-size: 0.95rem;" onclick="saveProductItem()"><span>💾 حفظ المنتج</span></button>
-                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 12px; font-size: 0.95rem; display: none;" onclick="resetProductForm()"><span>إلغاء التعديل</span></button>
+                    <button type="button" class="btn btn-gold sparkle-host" style="padding: 12px; font-size: 0.94rem;" onclick="saveProductItem()"><span>💾 حفظ المنتج</span></button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditProductBtn" style="padding: 12px; font-size: 0.94rem; display: none;" onclick="resetProductForm()"><span>إلغاء التعديل</span></button>
                 </div>
             </div>
-            <h4 style="margin: 16px 0 10px; color: var(--text-main); font-size: 1rem;">المنتجات المضافة حالياً:</h4>
+            <h4 style="margin: 16px 0 10px; color: var(--text-main); font-size: 0.98rem;">المنتجات المضافة حالياً:</h4>
             <div id="adminProductsList"></div>
         </div>
 
@@ -1379,10 +1793,10 @@
     <div class="fids-header">
         <div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <h1 style="font-size: 1.55rem; font-weight: 900; color: var(--gold-bright);">✈️ Picasso FIDS — لوحة المواعيد</h1>
+                <h1 style="font-size: 1.48rem; font-weight: 900; color: var(--gold-bright);">✈️ Picasso FIDS — لوحة المواعيد</h1>
                 <span class="fids-live-pill"><span class="fids-live-dot"></span> متصل لحظياً</span>
             </div>
-            <div style="font-size: 0.85rem; color: var(--text-muted);">عرض مباشر لحجوزات الصالون مع تنبيه صوتي ومرئي فوري</div>
+            <div style="font-size: 0.84rem; color: var(--text-muted);">عرض مباشر لحجوزات الصالون مع تنبيه صوتي ومرئي فوري</div>
         </div>
 
         <div class="fids-controls">
@@ -1566,7 +1980,7 @@
         <div class="ticket-card" id="ticketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تثبيت حجزك بنجاح</span>
-                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row"><span class="summary-label">الزبون:</span><span class="summary-value" id="ticketCustomerName">-</span></div>
@@ -1577,7 +1991,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketTotal">0 ل.س</span>
+                <span style="color: var(--gold-royal); font-size: 1.22rem; font-weight: 900;" id="ticketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1601,7 +2015,7 @@
         <div class="ticket-card" id="orderTicketContent">
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
-                <h3 style="color: var(--gold-bright); font-size: 1.3rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
+                <h3 style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
             </div>
             <div class="ticket-divider"></div>
             <div class="summary-row"><span class="summary-label">الزبون:</span><span class="summary-value" id="orderTicketCustomerName">-</span></div>
@@ -1611,7 +2025,7 @@
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
-                <span style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketTotal">0 ل.س</span>
+                <span style="color: var(--gold-royal); font-size: 1.22rem; font-weight: 900;" id="orderTicketTotal">0 ل.س</span>
             </div>
         </div>
 
@@ -1677,14 +2091,14 @@
     };
 
     (function setupPwaManifest() {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23050608' stroke='%23eab308' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23facc15' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E";
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2307080b' stroke='%23c9a227' stroke-width='4.5'/%3E%3Cg transform='translate(24,24) scale(3.33)' fill='none' stroke='%23e6c667' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='18.5' r='2.5'/%3E%3Cpath d='M21 3L8.2 16.5'/%3E%3Cpath d='M13.5 13.5L21 21'/%3E%3Cpath d='M8.2 7.5L11.5 11'/%3E%3C/g%3E%3C/svg%3E";
         const manifestObj = {
             name: "Picasso | حجز موعد ومتجر المنتجات",
             short_name: "Picasso",
             start_url: window.location.pathname || "./",
             display: "standalone",
-            background_color: "#030406",
-            theme_color: "#030406",
+            background_color: "#07080b",
+            theme_color: "#07080b",
             dir: "rtl",
             lang: "ar",
             icons: [
@@ -2135,7 +2549,6 @@
     let myShamcashPayments = JSON.parse(localStorage.getItem("picasso_shamcash_payments") || "[]");
     if (!Array.isArray(myShamcashPayments)) myShamcashPayments = [];
 
-    /* --- متغيرات شاشة المطار والتنبيه المنبثق --- */
     let knownBookingIds = new Set();
     let initialSnapshotLoaded = false;
     let highlightedIds = new Set();
@@ -2358,7 +2771,6 @@
         const now = new Date();
         el.textContent = now.toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     }
-    /* --- نهاية دوال شاشة المطار والتنبيه المنبثق --- */
 
     const CUSTOMER_PROFILE_KEY = "picasso_customer_profile";
     function loadCustomerProfile() {
@@ -2610,7 +3022,6 @@
         applyConfigToUI();
     }, () => applyConfigToUI());
 
-    // مستمع واحد للحجوزات يحدّث الواجهة العادية + شاشة المطار + التنبيه المنبثق
     onSnapshot(query(bookingsColRef, orderBy("createdAt", "desc")), (snapshot) => {
         const nextBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         const newArrivals = [];
@@ -2882,14 +3293,14 @@
         if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
         if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15.5h5"/></svg>`;
         if (type === "straighten") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M5 19h14"/></svg>`;
-        return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
+        return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
     function getProductGoldIconSvg(cat) {
-        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
-        if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
-        if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
-        return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
+        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
+        if (cat === "beard") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
+        if (cat === "skin") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
+        return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
     }
 
     function renderServices() {
@@ -2912,7 +3323,7 @@
             card.onclick = () => toggleService(srv.id);
 
             const subHint = hasOptions
-                ? `<span style="color: var(--gold-bright); font-size: 0.8rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
+                ? `<span style="color: var(--gold-bright); font-size: 0.78rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
                 : "";
 
             card.innerHTML = `
@@ -3030,7 +3441,7 @@
 
         if (!selectedBarberId) {
             if (titleEl) titleEl.textContent = "اختر الوقت";
-            grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:16px; border:1px dashed var(--border-gold); border-radius:14px; color:var(--gold-bright); font-size:0.9rem; font-weight:700;">👆 يرجى اختيار حلاقك أولاً لعرض مواعيده المتاحة</div>`;
+            grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:16px; border:1px dashed var(--border-gold); border-radius:14px; color:var(--gold-bright); font-size:0.88rem; font-weight:700;">👆 يرجى اختيار حلاقك أولاً لعرض مواعيده المتاحة</div>`;
             return;
         }
 
@@ -3179,7 +3590,7 @@
         const container = document.getElementById("customerMyBookingsList");
         if (!container) return;
         if (!myLocalBookings.length) {
-            container.innerHTML = `<div class="empty-state-box"><div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div><h3 style="color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3><p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد سيظهر هنا تلقائياً.</p><button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')"><span>✂️ احجز موعدك الآن</span></button></div>`;
+            container.innerHTML = `<div class="empty-state-box"><div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div><h3 style="color: var(--gold-bright); font-size: 1.08rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3><p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد سيظهر هنا تلقائياً.</p><button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')"><span>✂️ احجز موعدك الآن</span></button></div>`;
             return;
         }
         container.innerHTML = myLocalBookings.map(b => {
@@ -3189,7 +3600,7 @@
             const servicesText = Array.isArray(b.services) ? b.services.join(" + ") : "";
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
             const isCancelled = b.status === "cancelled";
-            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.78rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.05rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong></div><span class="booking-badge ${badgeClass}">${statusText}</span></div>${b.barberName ? `<div class="summary-row"><span class="summary-label">الحلاق:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.barberName)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-bright); font-size: 1.05rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.38); color: #22c55e;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الحلاق</span></button><button type="button" style="background: rgba(234, 179, 8, 0.14); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: rgba(234, 179, 8, 0.16); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
+            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.76rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.02rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong></div><span class="booking-badge ${badgeClass}">${statusText}</span></div>${b.barberName ? `<div class="summary-row"><span class="summary-label">الحلاق:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.barberName)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-royal); font-size: 1.02rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #4ade80;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الحلاق</span></button><button type="button" style="background: var(--gold-light); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.32); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.22); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: var(--gold-light); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.32); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
         }).join("");
     }
 
@@ -3532,155 +3943,290 @@
         document.getElementById("statTodayCount").textContent = todayActive.length;
         document.getElementById("statConfirmedCount").textContent = confirmedAll.length;
         document.getElementById("statTodayRevenue").textContent = todaySyp.toLocaleString();
-
-        const selectedBarberObj = getBarberById(currentAdminBarberFilter);
         const revLabel = document.getElementById("statRevenueLabel");
-        if (revLabel) revLabel.textContent = selectedBarberObj ? `دخل ${selectedBarberObj.name} اليوم` : "دخل الصالون اليوم";
-
+        if (revLabel) {
+            const b = currentAdminBarberFilter !== "all" ? getBarberById(currentAdminBarberFilter) : null;
+            revLabel.textContent = b ? `دخل ${b.name} اليوم (ل.س)` : "دخل اليوم (ل.س)";
+        }
         const usdEl = document.getElementById("statTodayRevenueUsd");
         if (usdEl) {
             if (todayUsd > 0) {
                 const uStr = Number.isInteger(todayUsd) ? todayUsd.toLocaleString() : todayUsd.toFixed(2).replace(/\.?0+$/, "");
-                usdEl.textContent = `+ ${uStr} $`;
-                usdEl.style.display = "block";
+                usdEl.textContent = `+ ${uStr} $`; usdEl.style.display = "block";
             } else usdEl.style.display = "none";
         }
 
-        let filtered = barberScoped;
-        if (currentBookingFilter === "today") filtered = barberScoped.filter(b => b.dateIso === todayIso);
-        else if (currentBookingFilter === "upcoming") filtered = barberScoped.filter(b => b.dateIso > todayIso && b.status !== "cancelled");
-        else if (currentBookingFilter === "pending") filtered = barberScoped.filter(b => b.status === "pending");
-        else if (currentBookingFilter === "cancelled") filtered = barberScoped.filter(b => b.status === "cancelled");
+        const filteredBookings = barberScoped.filter(b => {
+            if (currentBookingFilter === "today") return b.dateIso === todayIso;
+            if (currentBookingFilter === "upcoming") return b.dateIso > todayIso && b.status !== "cancelled";
+            if (currentBookingFilter === "pending") return b.status === "pending";
+            if (currentBookingFilter === "cancelled") return b.status === "cancelled";
+            return true;
+        });
 
-        if (!filtered.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات ضمن هذا الفلتر.</p>`;
-
-        container.innerHTML = filtered.map(b => {
-            const statusText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
+        if (!filteredBookings.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات مطابقة للفلتر المحدد حالياً.</p>`;
+        container.innerHTML = filteredBookings.map(b => {
             const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            const slotsInfo = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` [${b.blockedSlots.join(" - ")}]` : "";
+            const badgeText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
+            const slotsText = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` (${b.blockedSlots.join(" - ")})` : "";
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const barberBadge = b.barberName ? `<span class="barber-tag">💈 ${escapeAttr(b.barberName)}</span>` : "";
-            return `
-                <div class="admin-item-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <strong style="font-size:1rem;">${escapeAttr(b.customerName)} ${barberBadge}</strong>
-                        <span class="booking-badge ${badgeClass}">${statusText}</span>
-                    </div>
-                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)}${escapeAttr(slotsInfo)})</div>
-                    <div style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px;">✂️ ${(b.services || []).map(s => escapeAttr(s)).join(" + ")} (${escapeAttr(totalText)})</div>
-                    ${b.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📝 ${escapeAttr(b.notes)}</div>` : ""}
-                    <div class="booking-actions">
-                        <button type="button" style="background:rgba(34,197,94,0.2); color:#22c55e;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button>
-                        <button type="button" style="background:rgba(234,179,8,0.18); color:#facc15;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button>
-                        <button type="button" style="background:rgba(34,197,94,0.14); color:#4ade80;" onclick="contactBookingCustomerWhatsapp('${escapeAttr(b.id)}')">💬 واتساب</button>
-                        <button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteBookingItem('${escapeAttr(b.id)}')">🗑 حذف</button>
-                    </div>
-                </div>
-            `;
+            const barberBadge = b.barberName ? `<span class="barber-tag">${escapeAttr(b.barberName)}</span>` : "";
+            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;"><div><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong>${barberBadge}</div><span class="booking-badge ${badgeClass}">${badgeText}</span></div><div style="font-size:0.86rem; color: var(--text-muted);">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} • 🕒 ${escapeAttr(b.time)}${escapeAttr(slotsText)}</div><div style="font-size:0.88rem; margin-top:4px; color: var(--gold-bright);">✂️ ${Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : ""} — ${escapeAttr(totalText)}</div>${b.notes ? `<div style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background: rgba(34,197,94,0.2); color: #4ade80;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button><button type="button" style="background: rgba(239,68,68,0.18); color: #fca5a5;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac;" onclick="contactBookingCustomerWhatsapp('${escapeAttr(b.id)}')">💬 واتساب</button><button type="button" style="background: rgba(148,163,184,0.14); color: #e2e8f0;" onclick="deleteBookingDoc('${escapeAttr(b.id)}')">🗑 حذف</button></div></div>`;
         }).join("");
     }
 
-    window.updateBookingStatus = async function(id, status) {
-        try { await updateDoc(doc(db, "bookings", id), { status }); showToast("✅ تم تحديث حالة الحجز"); } catch (e) { showToast("❌ تعذر تحديث الحجز"); }
-    };
-    window.deleteBookingItem = async function(id) {
-        if (!confirm("هل أنت متأكد من حذف هذا الحجز نهائياً؟")) return;
-        try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر حذف الحجز"); }
-    };
-
-    function renderAdminOrders() {
-        const container = document.getElementById("ordersListContainer");
-        if (!container) return;
-        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات حالياً.</p>`;
-        container.innerHTML = allProductOrders.map(o => `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span style="color:var(--gold-bright); font-weight:800;">${Number(o.totalPrice || 0).toLocaleString()} ل.س</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.85rem; color:#f8fafc; margin-bottom:4px;">🛍️ ${(o.items || []).map(i => escapeAttr(i)).join(" ، ")}</div>${o.notes ? `<div style="font-size:0.82rem; color:#cbd5e1;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background:rgba(239,68,68,0.2); color:#ef4444;" onclick="deleteOrderItem('${escapeAttr(o.id)}')">🗑 حذف الطلب</button></div></div>`).join("");
-    }
-    window.deleteOrderItem = async function(id) {
-        if (!confirm("حذف طلب المنتجات؟")) return;
-        try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر الحذف"); }
-    };
-
-    window.toggleMondayClosed = async function() {
-        appConfig.closeMondays = document.getElementById("closeMondaysCheck").checked;
-        try { await setDoc(configDocRef, appConfig); showToast(appConfig.closeMondays ? "✓ تم إغلاق يوم الإثنين" : "✓ تم فتح يوم الإثنين"); } catch (e) { showToast("❌ تعذر الحفظ"); }
-    };
-
     function populateBreakDatesSelect() {
-        const select = document.getElementById("adminBreakDateSelect");
-        select.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label}${d.isClosed ? " (إجازة)" : ""}</option>`).join("");
+        const sel = document.getElementById("adminBreakDateSelect");
+        const prev = sel.value;
+        sel.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label}${d.isClosed ? " (مغلق)" : ""}</option>`).join("");
+        if (prev) sel.value = prev;
     }
 
     window.renderAdminBreakSlots = function() {
         const barberId = document.getElementById("adminBreakBarberSelect")?.value || "nabil";
         const dateIso = document.getElementById("adminBreakDateSelect").value;
         const grid = document.getElementById("adminBreakSlotsGrid");
-        const barberBlocked = (appConfig.barberBlockedSlots && appConfig.barberBlockedSlots[barberId] && appConfig.barberBlockedSlots[barberId][dateIso]) || [];
+        const blockedList = getManualBlockedForBarber(barberId, dateIso);
         grid.innerHTML = HAIRCUT_TIME_SLOTS.map(slot => {
-            const isBlocked = barberBlocked.includes(slot);
-            return `<button type="button" class="admin-slot-btn ${isBlocked ? "blocked" : ""}" onclick="toggleBlockedSlot('${escapeAttr(barberId)}', '${dateIso}', '${slot}')">${slot}${isBlocked ? " ✕" : ""}</button>`;
+            const isBlocked = blockedList.includes(slot);
+            return `<button type="button" class="admin-slot-btn ${isBlocked ? "blocked" : ""}" onclick="toggleBlockedSlot('${escapeAttr(barberId)}', '${escapeAttr(dateIso)}', '${escapeAttr(slot)}')">${escapeAttr(slot)}</button>`;
         }).join("");
     };
 
     window.toggleBlockedSlot = async function(barberId, dateIso, slot) {
-        if (!appConfig.barberBlockedSlots) appConfig.barberBlockedSlots = {};
-        if (!appConfig.barberBlockedSlots[barberId]) appConfig.barberBlockedSlots[barberId] = {};
-        const list = appConfig.barberBlockedSlots[barberId][dateIso] || [];
-        appConfig.barberBlockedSlots[barberId][dateIso] = list.includes(slot) ? list.filter(s => s !== slot) : [...list, slot];
+        const nextMap = { ...(appConfig.barberBlockedSlots || {}) };
+        const barberMap = { ...(nextMap[barberId] || {}) };
+        const list = Array.isArray(barberMap[dateIso]) ? [...barberMap[dateIso]] : [];
+        const idx = list.indexOf(slot);
+        if (idx >= 0) list.splice(idx, 1); else list.push(slot);
+        barberMap[dateIso] = list;
+        nextMap[barberId] = barberMap;
+        appConfig.barberBlockedSlots = nextMap;
+        renderAdminBreakSlots(); renderBarbers(); renderTimes();
+        try { await setDoc(configDocRef, { barberBlockedSlots: nextMap }, { merge: true }); showToast("✓ تم تحديث وقت الحلاق"); } catch (e) { showToast("❌ تعذر حفظ التغيير"); }
+    };
+
+    window.toggleMondayClosed = async function() {
+        const isClosed = document.getElementById("closeMondaysCheck").checked;
+        appConfig.closeMondays = isClosed; initDates(); populateBreakDatesSelect();
+        try { await setDoc(configDocRef, { closeMondays: isClosed }, { merge: true }); showToast(isClosed ? "✓ تم إغلاق الإثنين" : "✓ تم فتح الإثنين"); } catch (e) { showToast("❌ تعذر التحديث"); }
+    };
+
+    function collectServicesFromAdminDom() {
+        const blocks = [...document.querySelectorAll("#adminServicesList .admin-service-block")];
+        const rows = [];
+        blocks.forEach((block, i) => {
+            const row = block.querySelector(".admin-service-row");
+            if (!row) return;
+            const id = row.dataset.srvId || ("s" + Date.now() + i);
+            const name = row.querySelector(".srv-name-in").value.trim();
+            const price = Math.max(0, Number(row.querySelector(".srv-price-in").value) || 0);
+            const duration = Math.max(10, Number(row.querySelector(".srv-dur-in").value) || 30);
+            const existing = appConfig.services.find(s => s.id === id);
+            if (!name) return;
+            const isUsd = existing ? isUsdService(existing) : (id === "s_straighten");
+            const serviceObj = { id, name, price, duration, icon: existing?.icon || inferServiceIconFromName(name) };
+            if (isUsd) serviceObj.currency = "USD";
+            const subOptRows = [...block.querySelectorAll(".admin-suboption-row")];
+            if (subOptRows.length > 0) {
+                serviceObj.options = subOptRows.map(sr => ({
+                    id: sr.dataset.optId,
+                    label: sr.querySelector(".subopt-label-in").value.trim() || "خيار",
+                    price: Math.max(0, Number(sr.querySelector(".subopt-price-in").value) || 0)
+                }));
+                serviceObj.price = serviceObj.options[0]?.price ?? price;
+            }
+            rows.push(serviceObj);
+        });
+        return rows;
+    }
+
+    function renderAdminServicesList() {
+        const container = document.getElementById("adminServicesList");
+        container.innerHTML = appConfig.services.map(srv => {
+            const hasOpts = Array.isArray(srv.options) && srv.options.length > 0;
+            const currency = isUsdService(srv) ? "USD" : "SYP";
+            const unitLabel = currency === "USD" ? "$" : "ل.س";
+            const subEditorHtml = hasOpts ? `
+                <div class="admin-suboptions-editor">
+                    <div style="font-size:0.78rem; font-weight:800; color:var(--gold-bright); margin-bottom:8px;">⚙️ أسعار خيارات ${escapeAttr(srv.name)} (${unitLabel}):</div>
+                    ${srv.options.map(opt => `
+                        <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
+                            <input type="text" class="subopt-label-in" value="${escapeAttr(opt.label)}" placeholder="اسم الخيار">
+                            <input type="number" class="subopt-price-in" value="${Number(opt.price || 0)}" placeholder="السعر (${unitLabel})">
+                        </div>
+                    `).join("")}
+                </div>
+            ` : "";
+            return `
+                <div class="admin-service-block" data-srv-id="${escapeAttr(srv.id)}">
+                    <div class="admin-service-row" data-srv-id="${escapeAttr(srv.id)}">
+                        <input type="text" class="srv-name-in" value="${escapeAttr(srv.name)}" placeholder="اسم الخدمة">
+                        <input type="number" class="srv-price-in" value="${Number(srv.price || 0)}" placeholder="السعر (${unitLabel})" ${hasOpts ? 'title="يتحدث تلقائياً من أول خيار فرعي"' : ""}>
+                        <input type="number" class="srv-dur-in" value="${Number(srv.duration || 30)}" placeholder="دقيقة">
+                        <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="سحب لإعادة ترتيب الخدمة">☰</button>
+                        <button type="button" class="del-btn" style="padding:0;" onclick="this.closest('.admin-service-block').remove()" ${hasOpts ? 'title="حذف الخدمة"' : ""}>✕</button>
+                    </div>
+                    ${subEditorHtml}
+                </div>
+            `;
+        }).join("");
+        bindLongPressServiceReorder();
+    }
+
+    function bindLongPressServiceReorder() {
+        const container = document.getElementById("adminServicesList");
+        if (!container) return;
+        let holdTimer = null, draggingBlock = null, activeHandle = null, currentTargetBlock = null, activePointerId = null, startX = 0, startY = 0;
+        const clearTargets = () => container.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
+        const cleanup = () => {
+            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+            if (draggingBlock) { draggingBlock.classList.remove("drag-armed"); draggingBlock = null; }
+            if (activeHandle) { activeHandle.classList.remove("armed"); activeHandle = null; }
+            clearTargets(); currentTargetBlock = null; activePointerId = null;
+        };
+        const handles = container.querySelectorAll(".drag-handle-btn");
+        handles.forEach(handle => {
+            handle.addEventListener("pointerdown", (e) => {
+                if (e.button !== undefined && e.button !== 0) return;
+                const block = handle.closest(".admin-service-block");
+                if (!block) return;
+                cleanup(); activePointerId = e.pointerId; startX = e.clientX; startY = e.clientY;
+                holdTimer = setTimeout(() => {
+                    draggingBlock = block; activeHandle = handle;
+                    block.classList.add("drag-armed"); handle.classList.add("armed");
+                    try { handle.setPointerCapture(activePointerId); } catch (_) {}
+                    if (navigator.vibrate) navigator.vibrate(25);
+                    showToast("↕️ اسحب الخدمة للأعلى أو الأسفل ثم أفلتها");
+                }, 260);
+            });
+            handle.addEventListener("pointermove", (e) => {
+                if (activePointerId !== e.pointerId) return;
+                if (!draggingBlock) { if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) cleanup(); return; }
+                e.preventDefault();
+                const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+                const targetBlock = elUnder ? elUnder.closest(".admin-service-block") : null;
+                clearTargets();
+                if (targetBlock && targetBlock !== draggingBlock && container.contains(targetBlock)) {
+                    targetBlock.classList.add("drag-over-target"); currentTargetBlock = targetBlock;
+                } else currentTargetBlock = null;
+            });
+            const finishDrag = async (e) => {
+                if (activePointerId !== e.pointerId) return;
+                if (draggingBlock && currentTargetBlock && currentTargetBlock !== draggingBlock) {
+                    const rect = currentTargetBlock.getBoundingClientRect();
+                    if (e.clientY > rect.top + rect.height / 2) currentTargetBlock.after(draggingBlock);
+                    else currentTargetBlock.before(draggingBlock);
+                    appConfig.services = collectServicesFromAdminDom();
+                    cleanup(); renderServices(); renderAdminServicesList();
+                    showToast("✓ تم تغيير الترتيب — اضغط «حفظ التغييرات» لتثبيته");
+                    return;
+                }
+                cleanup();
+            };
+            handle.addEventListener("pointerup", finishDrag);
+            handle.addEventListener("pointercancel", cleanup);
+        });
+    }
+
+    window.addAdminServiceRow = function() {
+        const container = document.getElementById("adminServicesList");
+        const block = document.createElement("div");
+        block.className = "admin-service-block";
+        const newId = "s" + Date.now();
+        block.dataset.srvId = newId;
+        block.innerHTML = `<div class="admin-service-row" data-srv-id="${newId}"><input type="text" class="srv-name-in" placeholder="اسم الخدمة الجديدة"><input type="number" class="srv-price-in" placeholder="السعر"><input type="number" class="srv-dur-in" value="30" placeholder="دقيقة"><button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب">☰</button><button type="button" class="del-btn" style="padding:0;" onclick="this.closest('.admin-service-block').remove()">✕</button></div>`;
+        container.appendChild(block);
+        bindLongPressServiceReorder();
+    };
+
+    window.saveAdminSettings = async function() {
+        const updatedShopName = document.getElementById("editShopName").value.trim() || "Picasso";
+        const updatedSubtitle = document.getElementById("editShopSubtitle").value.trim();
+        const updatedHours = document.getElementById("editWorkingHours").value.trim();
+        const updatedWhatsapp = (document.getElementById("editWhatsappNumber").value.replace(/\D/g, "")) || SALON_WHATSAPP_DEFAULT;
+        const updatedShamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
+        const qrUrlVal = document.getElementById("editShamcashQrUrl").value.trim();
+        const updatedShamcashQrImage = uploadedShamcashQrBase64 || qrUrlVal || (appConfig.shamcashQrImage || "");
+
+        const updatedBarbers = (appConfig.barbers || DEFAULT_BARBERS).map(b => {
+            const inp = document.querySelector(`[data-barber-wa-id="${b.id}"]`);
+            const wa = inp ? inp.value.replace(/\D/g, "") : (b.whatsapp || "");
+            return { ...b, whatsapp: wa };
+        });
+
+        const updatedServices = collectServicesFromAdminDom();
+        if (!updatedServices.length) return showToast("⚠️ أبقِ خدمة واحدة على الأقل");
+
+        const btn = document.getElementById("saveAdminSettingsBtn");
+        btn.disabled = true;
         try {
-            await setDoc(configDocRef, appConfig);
-            renderAdminBreakSlots();
-            renderTimes();
-            showToast("✓ تم تحديث وقت الحلاق");
-        } catch (e) { showToast("❌ تعذر حفظ الوقت"); }
+            const nextConfig = {
+                ...appConfig,
+                shopName: updatedShopName, shopSubtitle: updatedSubtitle, workingHours: updatedHours,
+                whatsappNumber: updatedWhatsapp, shamcashAccount: updatedShamcashAccount,
+                shamcashQrImage: updatedShamcashQrImage, barbers: updatedBarbers, services: updatedServices
+            };
+            await setDoc(configDocRef, nextConfig, { merge: true });
+            appConfig = nextConfig; uploadedShamcashQrBase64 = "";
+            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+            applyConfigToUI(); renderAdminServicesList(); renderAdminBarbersWhatsappInputs();
+            showToast("✅ تم حفظ الإعدادات وأرقام واتساب الحلاقين بنجاح!");
+        } catch (e) { showToast("❌ تعذر الحفظ (تأكد من حجم صورة الباركود)"); } finally { btn.disabled = false; }
     };
 
     window.handleProductImageUpload = function(event) {
-        resizeImageToBase64(event.target.files[0], 720, 0.78, (dataUrl) => {
+        resizeImageToBase64(event.target.files[0], 600, 0.7, (dataUrl) => {
             uploadedProductBase64 = dataUrl;
-            showToast("🖼️ تم تجهيز صورة المنتج بنجاح");
+            showToast("🖼️ تم تجهيز الصورة بنجاح");
         });
     };
 
     window.saveProductItem = async function() {
-        const editId = document.getElementById("editProductId").value;
+        const editId = document.getElementById("editProductId").value.trim();
         const category = document.getElementById("prodCategoryInput").value;
         const name = document.getElementById("prodNameInput").value.trim();
         const description = document.getElementById("prodDescInput").value.trim();
-        const price = Number(document.getElementById("prodPriceInput").value);
-        const imageUrlInput = document.getElementById("prodImageUrl").value.trim();
-        if (!name || price <= 0) return showToast("⚠️ أدخل اسم المنتج وسعره");
+        const price = Math.max(0, Number(document.getElementById("prodPriceInput").value) || 0);
+        const urlVal = document.getElementById("prodImageUrl").value.trim();
+        if (!name || price <= 0) return showToast("⚠️ يرجى إدخال اسم المنتج وسعره");
 
-        const existing = editId ? appConfig.products.find(p => p.id === editId) : null;
-        const finalImage = uploadedProductBase64 || imageUrlInput || (existing ? existing.image : "");
-        const updatedProducts = [...(appConfig.products || [])];
-        if (existing) {
-            const idx = updatedProducts.findIndex(p => p.id === editId);
-            updatedProducts[idx] = { id: editId, category, name, description, price, image: finalImage };
-        } else updatedProducts.push({ id: "p_" + Date.now(), category, name, description, price, image: finalImage });
+        let finalImage = uploadedProductBase64 || urlVal;
+        if (!finalImage && editId) finalImage = (appConfig.products || []).find(p => p.id === editId)?.image || "";
 
+        const nextProducts = [...(appConfig.products || [])];
+        if (editId) {
+            const idx = nextProducts.findIndex(p => p.id === editId);
+            if (idx >= 0) nextProducts[idx] = { id: editId, category, name, description, price, image: finalImage };
+        } else {
+            nextProducts.push({ id: "p" + Date.now(), category, name, description, price, image: finalImage });
+        }
         try {
-            await setDoc(configDocRef, { ...appConfig, products: updatedProducts });
-            resetProductForm(); showToast(existing ? "✅ تم تعديل المنتج" : "✅ تمت إضافة المنتج");
-        } catch (e) { showToast("❌ خطأ أثناء الحفظ: تأكد أن حجم الصورة مناسب"); }
+            await setDoc(configDocRef, { products: nextProducts }, { merge: true });
+            appConfig.products = nextProducts;
+            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+            resetProductForm(); renderProducts(); renderAdminProductsList();
+            showToast(editId ? "✅ تم تعديل المنتج!" : "✅ تم نشر المنتج!");
+        } catch (e) { showToast("❌ تعذر حفظ المنتج"); }
     };
 
-    window.editProductItem = function(id) {
-        const prod = (appConfig.products || []).find(p => p.id === id);
+    window.editProductItem = function(prodId) {
+        const prod = (appConfig.products || []).find(p => p.id === prodId);
         if (!prod) return;
         document.getElementById("editProductId").value = prod.id;
-        document.getElementById("prodCategoryInput").value = prod.category;
-        document.getElementById("prodNameInput").value = prod.name;
+        document.getElementById("prodCategoryInput").value = prod.category || "hair";
+        document.getElementById("prodNameInput").value = prod.name || "";
         document.getElementById("prodDescInput").value = prod.description || "";
-        document.getElementById("prodPriceInput").value = prod.price;
+        document.getElementById("prodPriceInput").value = Number(prod.price || 0);
         document.getElementById("prodImageUrl").value = (prod.image && prod.image.startsWith("http")) ? prod.image : "";
         document.getElementById("prodImageFile").value = "";
         uploadedProductBase64 = "";
-        document.getElementById("productFormTitle").textContent = "✏️ تعديل المنتج";
-        document.getElementById("cancelEditProductBtn").style.display = "block";
+        document.getElementById("productFormTitle").textContent = "✏️ تعديل بيانات المنتج";
+        document.getElementById("cancelEditProductBtn").style.display = "flex";
     };
 
     window.resetProductForm = function() {
         document.getElementById("editProductId").value = "";
-        document.getElementById("prodCategoryInput").value = "hair";
         document.getElementById("prodNameInput").value = "";
         document.getElementById("prodDescInput").value = "";
         document.getElementById("prodPriceInput").value = "";
@@ -3691,230 +4237,68 @@
         document.getElementById("cancelEditProductBtn").style.display = "none";
     };
 
-    window.deleteProductItem = async function(id) {
+    window.deleteProductItem = async function(prodId) {
         if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+        const nextProducts = (appConfig.products || []).filter(p => p.id !== prodId);
         try {
-            await setDoc(configDocRef, { ...appConfig, products: (appConfig.products || []).filter(p => p.id !== id) });
+            await setDoc(configDocRef, { products: nextProducts }, { merge: true });
+            appConfig.products = nextProducts;
+            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+            delete productCart[prodId];
+            renderProducts(); updateCartSummary(); renderAdminProductsList();
             showToast("🗑️ تم حذف المنتج");
         } catch (e) { showToast("❌ تعذر الحذف"); }
     };
 
     function renderAdminProductsList() {
-        const list = document.getElementById("adminProductsList");
-        if (!list) return;
-        const prods = appConfig.products || [];
-        if (!prods.length) return list.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
-        list.innerHTML = prods.map(p => {
-            const safeImg = sanitizeMediaSrc(p.image || "");
-            const thumb = safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb" alt="">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(p.category)}</div>`;
-            return `<div class="admin-product-row">${thumb}<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:0.95rem;">${escapeAttr(p.name)}</div><div style="font-size:0.82rem; color:var(--gold-bright);">${CATEGORY_LABELS[p.category] || ""} • ${Number(p.price).toLocaleString()} ل.س</div></div><div style="display:flex; gap:6px; flex-shrink:0;"><button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(p.id)}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(p.id)}')">حذف</button></div></div>`;
+        const container = document.getElementById("adminProductsList");
+        if (!container) return;
+        const list = appConfig.products || [];
+        if (!list.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
+        container.innerHTML = list.map(prod => {
+            const safeImg = sanitizeMediaSrc(prod.image || "");
+            const thumbHtml = safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb" alt="">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(prod.category)}</div>`;
+            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">${thumbHtml}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem;">${escapeAttr(prod.name)}</div><div style="font-size:0.78rem; color: var(--text-muted);">${CATEGORY_LABELS[prod.category] || "منتج"} • <span style="color: var(--gold-bright); font-weight:700;">${Number(prod.price).toLocaleString()} ل.س</span></div></div></div><div style="display:flex; gap:6px;"><button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(prod.id)}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(prod.id)}')">حذف</button></div></div>`;
         }).join("");
     }
 
-    function bindServiceDragAndDrop(listEl) {
-        let dragEl = null;
-        let holdTimer = null;
-        let isDragging = false;
-
-        function clearDragState() {
-            clearTimeout(holdTimer);
-            holdTimer = null;
-            if (dragEl) dragEl.classList.remove("drag-armed");
-            listEl.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
-            listEl.querySelectorAll(".drag-handle-btn.armed").forEach(el => el.classList.remove("armed"));
-            dragEl = null;
-            isDragging = false;
-        }
-
-        function handleMove(clientY) {
-            if (!isDragging || !dragEl) return;
-            listEl.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
-            const blocks = [...listEl.querySelectorAll(".admin-service-block")];
-            const target = blocks.find(b => {
-                if (b === dragEl) return false;
-                const r = b.getBoundingClientRect();
-                return clientY >= r.top && clientY <= r.bottom;
-            });
-            if (target) {
-                const r = target.getBoundingClientRect();
-                if (clientY < r.top + r.height / 2) {
-                    listEl.insertBefore(dragEl, target);
-                } else {
-                    listEl.insertBefore(dragEl, target.nextSibling);
-                }
-                target.classList.add("drag-over-target");
-            }
-        }
-
-        listEl.querySelectorAll(".drag-handle-btn").forEach(handle => {
-            const block = handle.closest(".admin-service-block");
-            if (!block) return;
-
-            handle.addEventListener("pointerdown", (e) => {
-                if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-                clearDragState();
-                dragEl = block;
-                const startY = e.clientY;
-                holdTimer = setTimeout(() => {
-                    isDragging = true;
-                    dragEl.classList.add("drag-armed");
-                    handle.classList.add("armed");
-                    if (navigator.vibrate) navigator.vibrate(25);
-                    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
-                }, 260);
-
-                const onMove = (ev) => {
-                    if (!isDragging) {
-                        if (Math.abs(ev.clientY - startY) > 12) clearDragState();
-                        return;
-                    }
-                    ev.preventDefault();
-                    handleMove(ev.clientY);
-                };
-
-                const onUp = () => {
-                    window.removeEventListener("pointermove", onMove);
-                    window.removeEventListener("pointerup", onUp);
-                    window.removeEventListener("pointercancel", onUp);
-                    clearDragState();
-                };
-
-                window.addEventListener("pointermove", onMove, { passive: false });
-                window.addEventListener("pointerup", onUp);
-                window.addEventListener("pointercancel", onUp);
-            });
-        });
+    function renderAdminOrders() {
+        const container = document.getElementById("ordersListContainer");
+        if (!container) return;
+        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات مسجلة حالياً.</p>`;
+        container.innerHTML = allProductOrders.map(o => `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span style="color: var(--gold-bright); font-weight:800;">${Number(o.totalPrice || 0).toLocaleString()} ل.س</span></div><div style="font-size:0.84rem; color: var(--text-muted);">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.86rem; margin-top:4px; color: #f8fafc;">🛍️ ${Array.isArray(o.items) ? o.items.map(i => escapeAttr(i)).join(" ، ") : ""}</div>${o.notes ? `<div style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background: rgba(239,68,68,0.18); color: #fca5a5;" onclick="deleteOrderDoc('${escapeAttr(o.id)}')">🗑 حذف الطلب</button></div></div>`).join("");
     }
 
-    function renderAdminServicesList() {
-        const list = document.getElementById("adminServicesList");
-        list.innerHTML = "";
-        appConfig.services.forEach(srv => {
-            const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
-            const isUsd = isUsdService(srv);
-            const block = document.createElement("div");
-            block.className = "admin-service-block";
-            block.dataset.id = srv.id;
-            block.dataset.icon = srv.icon || inferServiceIconFromName(srv.name);
-            block.dataset.currency = isUsd ? "USD" : "SYP";
-
-            const row = document.createElement("div");
-            row.className = "admin-service-row";
-            row.innerHTML = `
-                <input type="text" class="srv-name" value="${escapeAttr(srv.name)}" placeholder="اسم الخدمة">
-                <input type="number" class="srv-price" value="${Number(srv.price)}" placeholder="${isUsd ? "السعر ($)" : "السعر (ل.س)"}" ${hasOptions ? 'title="يتحدث تلقائياً من أول خيار فرعي"' : ""}>
-                <input type="number" class="srv-dur" value="${Number(srv.duration)}" placeholder="دقيقة">
-                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="سحب لإعادة الترتيب">☰</button>
-                <button type="button" class="del-btn" onclick="this.closest('.admin-service-block').remove()" title="حذف الخدمة">✕</button>
-            `;
-            block.appendChild(row);
-
-            if (hasOptions) {
-                const subEditor = document.createElement("div");
-                subEditor.className = "admin-suboptions-editor";
-                subEditor.innerHTML = `<div style="font-size: 0.82rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px;">أنواع وأسعار ${escapeAttr(srv.name)} ${isUsd ? "(بالدولار $)" : "(ل.س)"}:</div>` +
-                    srv.options.map(opt => `
-                        <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
-                            <input type="text" class="sub-opt-label" value="${escapeAttr(opt.label)}" placeholder="اسم النوع">
-                            <input type="number" class="sub-opt-price" value="${Number(opt.price || 0)}" placeholder="${isUsd ? "السعر ($)" : "السعر (ل.س)"}">
-                        </div>
-                    `).join("");
-                block.appendChild(subEditor);
-            }
-            list.appendChild(block);
-        });
-        bindServiceDragAndDrop(list);
-    }
-
-    window.addAdminServiceRow = function() {
-        const list = document.getElementById("adminServicesList");
-        const block = document.createElement("div");
-        block.className = "admin-service-block";
-        block.dataset.id = "s_" + Date.now();
-        block.dataset.icon = "scissors";
-        block.dataset.currency = "SYP";
-        block.innerHTML = `<div class="admin-service-row"><input type="text" class="srv-name" placeholder="اسم الخدمة الجديدة"><input type="number" class="srv-price" placeholder="السعر"><input type="number" class="srv-dur" placeholder="دقيقة" value="30"><button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب">☰</button><button type="button" class="del-btn" onclick="this.closest('.admin-service-block').remove()">✕</button></div>`;
-        list.appendChild(block);
-        bindServiceDragAndDrop(list);
+    window.updateBookingStatus = async function(id, status) {
+        try { await updateDoc(doc(db, "bookings", id), { status }); showToast(status === "confirmed" ? "✓ تم تأكيد الموعد" : "✕ تم إلغاء الموعد"); } catch (e) { showToast("❌ تعذر تحديث الحالة"); }
     };
 
-    window.saveAdminSettings = async function() {
-        const saveBtn = document.getElementById("saveAdminSettingsBtn");
-        const blocks = document.querySelectorAll("#adminServicesList .admin-service-block");
-        const updatedServices = [];
-        blocks.forEach(block => {
-            const name = block.querySelector(".srv-name").value.trim();
-            const price = Number(block.querySelector(".srv-price").value) || 0;
-            const duration = Number(block.querySelector(".srv-dur").value) || 30;
-            const icon = inferServiceIconFromName(name) !== "scissors" ? inferServiceIconFromName(name) : (block.dataset.icon || "scissors");
-            const currency = block.dataset.currency || "SYP";
-            if (!name) return;
+    window.deleteBookingDoc = async function(id) {
+        if (confirm("هل أنت متأكد من حذف هذا الحجز نهائياً؟")) {
+            try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر الحذف"); }
+        }
+    };
 
-            const serviceObj = { id: block.dataset.id, name, price, duration, icon, currency };
-            const subRows = block.querySelectorAll(".admin-suboption-row");
-            if (subRows.length > 0) {
-                serviceObj.options = Array.from(subRows).map(sr => ({
-                    id: sr.dataset.optId,
-                    label: sr.querySelector(".sub-opt-label").value.trim() || "خيار",
-                    price: Math.max(0, Number(sr.querySelector(".sub-opt-price").value) || 0)
-                }));
-                if (serviceObj.options.length) serviceObj.price = serviceObj.options[0].price;
-            }
-            updatedServices.push(serviceObj);
-        });
-        if (!updatedServices.length) return showToast("⚠️ يجب إبقاء خدمة واحدة على الأقل");
-
-        const updatedBarbers = (appConfig.barbers || DEFAULT_BARBERS).map(b => {
-            const input = document.querySelector(`[data-barber-wa-id="${b.id}"]`);
-            const wa = input ? input.value.replace(/\D/g, "") : (b.whatsapp || "");
-            return { ...b, whatsapp: wa };
-        });
-
-        const cleanWa = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "");
-        const qrUrlInput = document.getElementById("editShamcashQrUrl").value.trim();
-        const nextShamcashQr = uploadedShamcashQrBase64 || qrUrlInput || appConfig.shamcashQrImage || "";
-
-        const nextConfig = {
-            ...appConfig,
-            shopName: document.getElementById("editShopName").value.trim() || "Picasso",
-            shopSubtitle: document.getElementById("editShopSubtitle").value.trim(),
-            workingHours: document.getElementById("editWorkingHours").value.trim(),
-            whatsappNumber: cleanWa || SALON_WHATSAPP_DEFAULT,
-            shamcashAccount: document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT,
-            shamcashQrImage: nextShamcashQr,
-            closeMondays: document.getElementById("closeMondaysCheck").checked,
-            barbers: updatedBarbers,
-            services: updatedServices
-        };
-
-        saveBtn.disabled = true;
-        try {
-            await setDoc(configDocRef, nextConfig);
-            appConfig = nextConfig;
-            uploadedShamcashQrBase64 = "";
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            applyConfigToUI();
-            showToast("💾 تم حفظ الإعدادات وترتيب الخدمات بنجاح!");
-        } catch (e) { showToast("❌ خطأ أثناء الحفظ، تحقق من الاتصال"); } finally { saveBtn.disabled = false; }
+    window.deleteOrderDoc = async function(id) {
+        if (confirm("هل أنت متأكد من حذف طلب المنتجات؟")) {
+            try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر الحذف"); }
+        }
     };
 
     function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg; toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3200);
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    bindCustomerProfileAutoSave();
+    applyConfigToUI();
     syncSoundButtons();
     updateFidsClock();
-    setInterval(updateFidsClock, 1000);
-    setInterval(renderFidsTable, 30000);
-
-    applyConfigToUI();
-    bindCustomerProfileAutoSave();
+    setInterval(() => { updateFidsClock(); if (isAirportBoardOpen()) renderFidsTable(); }, 1000);
+    if (isAdminFullOpen) openAdminFullView(savedAdminTab);
     initMessagingAndBanner();
-    if (isAdminFullOpen) openAdminFullView(savedAdminTab || "config");
-    setTimeout(() => window.openWelcomeGuideModal(false), 350);
+    setTimeout(() => window.openWelcomeGuideModal(false), 380);
 </script>
-
 </body>
 </html>
