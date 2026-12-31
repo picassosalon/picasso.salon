@@ -85,6 +85,84 @@
 
         body.admin-mode-active { padding-bottom: 42px; }
 
+        /* Gold Dust Particle Canvas */
+        #goldDustCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4000;
+        }
+
+        /* VIP Splash Screen */
+        #vipSplashOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.14), #050608 65%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: opacity 0.65s var(--ease-out), visibility 0.65s;
+        }
+        #vipSplashOverlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-logo-wrap {
+            position: relative;
+            width: 106px;
+            height: 106px;
+            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(28, 30, 42, 0.96), rgba(9, 10, 15, 0.99));
+            border: 1.5px solid var(--gold-bright);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 38px rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .splash-logo-wrap::after {
+            content: "";
+            position: absolute;
+            top: -30%;
+            left: -80%;
+            width: 55%;
+            height: 160%;
+            background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.55) 50%, transparent);
+            transform: skewX(-24deg);
+            animation: splashShimmer 1.35s var(--ease-out) forwards;
+        }
+        @keyframes splashShimmer {
+            0% { left: -80%; }
+            100% { left: 150%; }
+        }
+        .splash-logo-wrap svg {
+            width: 54px;
+            height: 54px;
+            color: var(--gold-royal);
+        }
+        .splash-brand-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #fffdf2 0%, #f0d78c 55%, #c9a227 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .splash-sub {
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            color: var(--gold-bright);
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
         /* Ambient Background */
         .ambient-gold-bg {
             position: fixed;
@@ -165,6 +243,38 @@
             z-index: 1;
         }
 
+        /* Live Salon Pulse Bar */
+        .live-salon-pulse {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: linear-gradient(90deg, rgba(18, 20, 28, 0.85), rgba(28, 25, 16, 0.9), rgba(18, 20, 28, 0.85));
+            border: 1px solid var(--border-gold);
+            border-radius: 999px;
+            padding: 7px 14px;
+            margin: 0 auto 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--gold-royal);
+            box-shadow: 0 6px 20px -6px rgba(212, 175, 55, 0.2);
+            max-width: 100%;
+            text-align: center;
+        }
+        .pulse-indicator-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+            flex-shrink: 0;
+            animation: pulseDot 1.6s infinite;
+        }
+        .pulse-indicator-dot.busy {
+            background: var(--gold-bright);
+            box-shadow: 0 0 10px var(--gold-bright);
+        }
+
         /* Push Banner */
         .push-banner {
             display: none;
@@ -201,23 +311,45 @@
 
         /* Header */
         header {
-            padding: 8px 4px 20px;
+            padding: 8px 4px 18px;
             text-align: center;
             position: relative;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .top-controls-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
-        .top-right-actions { display: flex; align-items: center; gap: 8px; }
+        .top-right-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+        .icon-chip-btn {
+            height: 38px;
+            min-width: 38px;
+            padding: 0 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            color: var(--gold-bright);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s var(--ease-out);
+            flex-shrink: 0;
+        }
+        .icon-chip-btn:hover { border-color: var(--border-gold); background: var(--gold-light); }
 
         .guide-chip-btn {
             height: 38px;
-            padding: 0 13px;
+            padding: 0 12px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(14px);
@@ -271,7 +403,7 @@
 
         .install-app-btn {
             height: 38px;
-            padding: 0 14px;
+            padding: 0 13px;
             border-radius: 999px;
             background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 55%, var(--gold) 100%);
             border: 1px solid rgba(255, 248, 220, 0.45);
@@ -280,8 +412,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            font-size: 0.78rem;
+            gap: 5px;
+            font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.2s var(--ease-out);
@@ -305,7 +437,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 14px;
+            margin: 0 auto 12px;
         }
         .logo-badge svg { width: 42px; height: 42px; color: var(--gold-bright); }
 
@@ -337,7 +469,7 @@
             color: var(--text-secondary);
             font-size: 0.92rem;
             font-weight: 500;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .gold-diamond-divider {
@@ -345,7 +477,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin: 0 auto 16px;
+            margin: 0 auto 14px;
             max-width: 240px;
         }
         .gold-diamond-divider span.line {
@@ -385,18 +517,18 @@
             flex-shrink: 0;
         }
 
-        /* Segmented Mode Switcher */
+        /* Segmented Mode Switcher (3 tabs: Booking / Styles / Products) */
         .mode-switcher {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
             padding: 5px;
             background: rgba(18, 20, 28, 0.8);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             box-shadow: var(--shadow-card);
         }
         .mode-btn {
@@ -404,19 +536,19 @@
             border: 1px solid transparent;
             color: var(--text-secondary);
             border-radius: 13px;
-            padding: 12px 14px;
-            font-size: 0.96rem;
+            padding: 11px 8px;
+            font-size: 0.88rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             transition: all 0.24s var(--ease-out);
+            white-space: nowrap;
         }
-        .mode-btn-left { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
-        .mode-btn svg { width: 19px; height: 19px; color: var(--text-muted); flex-shrink: 0; transition: color 0.2s; }
-        .mode-arrow { display: none; }
+        .mode-btn-left { display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+        .mode-btn svg { width: 17px; height: 17px; color: var(--text-muted); flex-shrink: 0; transition: color 0.2s; }
         .mode-btn.active {
             background: linear-gradient(135deg, var(--gold-royal) 0%, var(--gold-bright) 52%, var(--gold) 100%);
             color: #090a0f;
@@ -671,6 +803,47 @@
         .time-slot.booked { opacity: 0.28; text-decoration: line-through; cursor: not-allowed; background: rgba(10, 12, 17, 0.5); }
         .times-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
 
+        /* Vibe Selector */
+        .vibe-selector-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        .vibe-chip-btn {
+            background: rgba(7, 8, 11, 0.75);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 11px 14px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s var(--ease-out);
+        }
+        .vibe-chip-btn.active {
+            background: var(--gold-light);
+            border-color: var(--gold-bright);
+            color: var(--gold-royal);
+            box-shadow: var(--gold-glow);
+        }
+        .vibe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-royal);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            margin-top: 4px;
+        }
+
         /* Forms & Inputs */
         .form-card {
             background: var(--bg-card);
@@ -734,6 +907,75 @@
         }
         .total-price { font-size: 1.32rem; font-weight: 900; color: var(--gold-royal); }
 
+        /* Hold To Confirm Circular Button */
+        .hold-confirm-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 10px;
+            margin-bottom: 10px;
+            background: rgba(18, 20, 28, 0.65);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+        }
+        .hold-confirm-btn {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: none;
+            background: radial-gradient(circle at 35% 30%, #242014, #090a0f 75%);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 22px rgba(212, 175, 55, 0.22);
+            color: var(--gold-royal);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            transition: transform 0.16s var(--ease-out);
+        }
+        .hold-confirm-btn.holding { transform: scale(0.95); }
+        .hold-confirm-btn svg.hold-ring {
+            position: absolute;
+            inset: -4px;
+            width: 120px;
+            height: 120px;
+            transform: rotate(-90deg);
+            pointer-events: none;
+        }
+        .hold-ring-bg {
+            fill: none;
+            stroke: rgba(212, 175, 55, 0.18);
+            stroke-width: 5;
+        }
+        .hold-ring-progress {
+            fill: none;
+            stroke: var(--gold-royal);
+            stroke-width: 5.5;
+            stroke-linecap: round;
+            stroke-dasharray: 345.58;
+            stroke-dashoffset: 345.58;
+            filter: drop-shadow(0 0 6px rgba(243, 220, 146, 0.85));
+        }
+        .hold-confirm-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            text-align: center;
+            line-height: 1.25;
+        }
+        .hold-confirm-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
         /* Buttons */
         .actions-stack { display: flex; flex-direction: column; gap: 10px; }
         .btn {
@@ -769,6 +1011,206 @@
             border: 1px solid var(--border-color);
         }
         .btn-secondary:hover { border-color: var(--border-gold); background: var(--gold-light); }
+
+        /* Quick Style Matcher */
+        .style-matcher-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-card), var(--gold-glow);
+        }
+        .matcher-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .matcher-pill {
+            background: rgba(7, 8, 11, 0.72);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s var(--ease-out);
+            text-align: center;
+        }
+        .matcher-pill.active {
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #090a0f;
+            border-color: var(--gold-royal);
+            font-weight: 800;
+        }
+        .style-suggestion-card {
+            background: rgba(7, 8, 11, 0.78);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .style-suggestion-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .style-suggestion-title { font-weight: 900; color: var(--gold-royal); font-size: 1rem; }
+        .style-match-badge { font-size: 0.72rem; font-weight: 800; background: var(--gold-light); color: var(--gold-bright); border: 1px solid var(--border-gold); padding: 2px 9px; border-radius: 999px; }
+
+        /* Loyalty Membership Card (Black / VIP Gold) */
+        .loyalty-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #13151c 0%, #090a0e 58%, #1a160c 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .loyalty-card.vip-gold {
+            background: linear-gradient(135deg, #3b2d0c 0%, #c9a227 42%, #f3dc92 65%, #8a6c14 100%);
+            color: #090a0f;
+            border-color: #fff6d1;
+            box-shadow: 0 18px 44px -10px rgba(212, 175, 55, 0.45);
+        }
+        .loyalty-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .loyalty-card-title { font-size: 1.05rem; font-weight: 900; color: var(--gold-royal); letter-spacing: 0.5px; }
+        .loyalty-card.vip-gold .loyalty-card-title { color: #090a0f; }
+        .loyalty-tier-badge {
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+        }
+        .loyalty-card.vip-gold .loyalty-tier-badge {
+            background: #090a0f;
+            color: var(--gold-royal);
+            border-color: #090a0f;
+        }
+        .loyalty-stamps-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .loyalty-stamp {
+            flex: 1;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(212, 175, 55, 0.45);
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--text-muted);
+        }
+        .loyalty-stamp.filled {
+            border-style: solid;
+            border-color: var(--gold-royal);
+            background: linear-gradient(135deg, var(--gold-royal), var(--gold));
+            color: #090a0f;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+        }
+        .loyalty-card.vip-gold .loyalty-stamp.filled {
+            background: #090a0f;
+            color: var(--gold-royal);
+            border-color: #090a0f;
+        }
+        .loyalty-reward-text {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        .loyalty-card.vip-gold .loyalty-reward-text { color: #1b1506; font-weight: 800; }
+
+        /* 3D Tilt + Laser Scan Digital Boarding Pass */
+        .tilt-stage {
+            perspective: 1100px;
+            margin-bottom: 16px;
+        }
+        .my-booking-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(20, 22, 31, 0.94), rgba(10, 12, 18, 0.96));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transform-style: preserve-3d;
+            transition: transform 0.14s ease-out, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .my-booking-card.imminent-glow {
+            border-color: var(--gold-royal);
+            animation: goldenEdgeGlow 2s ease-in-out infinite;
+        }
+        @keyframes goldenEdgeGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(212, 175, 55, 0.35), 0 12px 30px -10px rgba(0,0,0,0.75); }
+            50% { box-shadow: 0 0 32px rgba(243, 220, 146, 0.65), 0 12px 34px -8px rgba(0,0,0,0.8); }
+        }
+        .laser-scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 5%, rgba(243, 220, 146, 0.95) 50%, transparent 95%);
+            box-shadow: 0 0 12px rgba(243, 220, 146, 0.85);
+            opacity: 0.75;
+            pointer-events: none;
+            animation: laserSweep 3.8s ease-in-out infinite;
+            z-index: 3;
+        }
+        @keyframes laserSweep {
+            0% { top: 4%; opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { top: 96%; opacity: 0; }
+        }
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(243, 220, 146, 0.16), transparent 58%);
+            z-index: 2;
+        }
+        .boarding-countdown-box {
+            background: rgba(7, 8, 11, 0.82);
+            border: 1px dashed var(--border-gold);
+            border-radius: 13px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .boarding-countdown-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--gold-royal);
+            direction: ltr;
+        }
 
         /* Category Pills & Products */
         .category-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
@@ -906,18 +1348,8 @@
         }
         .subpage-title-centered { flex: 1; text-align: center; font-size: 1.18rem; font-weight: 900; color: var(--gold-bright); }
 
-        .my-booking-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-gold);
-            box-shadow: var(--shadow-card);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            margin-bottom: 14px;
-        }
         .my-booking-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(212, 175, 55, 0.28); }
-        .my-booking-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .my-booking-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; position: relative; z-index: 4; }
         .my-booking-actions button { padding: 10px 8px; border-radius: 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
         /* ShamCash Card */
@@ -1136,7 +1568,15 @@
         .guide-step-title { font-size: 0.92rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 2px; }
         .guide-step-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
 
-        .ticket-card { background: rgba(7, 8, 11, 0.65); border: 1px solid var(--border-gold); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+        .ticket-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(7, 8, 11, 0.65);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
         .ticket-badge { display: inline-block; background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); padding: 4px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; }
         .ticket-divider { border-top: 1px dashed rgba(212, 175, 55, 0.32); margin: 12px 0; }
 
@@ -1246,6 +1686,27 @@
 </head>
 <body>
 
+<canvas id="goldDustCanvas"></canvas>
+
+<!-- VIP Splash Overlay -->
+<div id="vipSplashOverlay" aria-hidden="true">
+    <div class="splash-logo-wrap">
+        <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <g class="blade-upper">
+                <circle cx="6" cy="5.5" r="2.5"></circle>
+                <path d="M21.5 2.5L8.2 16"></path>
+            </g>
+            <g class="blade-lower">
+                <circle cx="6" cy="18.5" r="2.5"></circle>
+                <path d="M13.5 13.5L21.5 21.5"></path>
+                <path d="M8.2 7.5L11.5 11"></path>
+            </g>
+        </svg>
+    </div>
+    <div class="splash-brand-title">Picasso</div>
+    <div class="splash-sub">VIP Grooming Lounge</div>
+</div>
+
 <div class="ambient-gold-bg"></div>
 <svg class="ambient-gold-lines" viewBox="0 0 800 1400" preserveAspectRatio="none">
     <defs>
@@ -1289,6 +1750,10 @@
                 </button>
 
                 <div class="top-right-actions">
+                    <button type="button" class="icon-chip-btn" id="fxSoundToggleBtn" onclick="toggleFxSound()" title="صوت المقص التفاعلي">
+                        <span id="fxSoundIcon">🔊</span>
+                    </button>
+
                     <button type="button" class="guide-chip-btn" onclick="openWelcomeGuideModal(true)" title="دليل استخدام التطبيق">
                         <span>📖 دليل التطبيق</span>
                     </button>
@@ -1299,7 +1764,13 @@
                 </div>
             </div>
 
-            <div class="logo-badge sparkle-host">
+            <!-- Live Salon Pulse -->
+            <div class="live-salon-pulse" id="liveSalonPulseBar">
+                <span class="pulse-indicator-dot" id="livePulseDot"></span>
+                <span id="livePulseText">🔥 جاري قراءة حالة الكراسي الآن...</span>
+            </div>
+
+            <div class="logo-badge sparkle-host" onclick="playScissorSnip()" title="انقر لسماع صوت المقص">
                 <svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <g class="blade-upper">
                         <circle cx="6" cy="5.5" r="2.5"></circle>
@@ -1347,9 +1818,18 @@
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    <span>حجز موعد</span>
+                    <span>حجز</span>
                 </span>
-                <span class="mode-arrow">‹</span>
+            </button>
+
+            <button type="button" class="mode-btn sparkle-host" id="modeStylesBtn" onclick="switchMainMode('styles')">
+                <span class="mode-btn-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                    </svg>
+                    <span>ستايلات</span>
+                </span>
             </button>
 
             <button type="button" class="mode-btn sparkle-host" id="modeProductsBtn" onclick="switchMainMode('products')">
@@ -1361,7 +1841,6 @@
                     </svg>
                     <span>المنتجات</span>
                 </span>
-                <span class="mode-arrow">‹</span>
             </button>
         </div>
 
@@ -1405,7 +1884,7 @@
             <section class="section">
                 <div class="section-header">
                     <span class="step-num">5</span>
-                    <h2 class="section-title">بيانات الزبون</h2>
+                    <h2 class="section-title">بيانات الزبون ومودك اليوم</h2>
                 </div>
                 <div class="form-card">
                     <div class="input-group">
@@ -1415,6 +1894,23 @@
                     <div class="input-group">
                         <label for="customerPhone">رقم الموبايل *</label>
                         <input type="tel" id="customerPhone" placeholder="09xxxxxxxx" dir="ltr" style="text-align: right;">
+                    </div>
+                    <div class="input-group">
+                        <label>شو جوك اليوم؟ (Vibe Selector)</label>
+                        <div class="vibe-selector-grid" id="vibeSelectorGrid">
+                            <button type="button" class="vibe-chip-btn" data-vibe="🤫 هدوء وصمت تام (استرخاء)" onclick="selectCustomerVibe(this)">
+                                <span>🤫 هدوء وصمت تام (أريد الاسترخاء)</span>
+                                <span class="vibe-check"></span>
+                            </button>
+                            <button type="button" class="vibe-chip-btn active" data-vibe="🗣️ سوالف ودردشة" onclick="selectCustomerVibe(this)">
+                                <span>🗣️ سوالف ودردشة</span>
+                                <span class="vibe-check">✓</span>
+                            </button>
+                            <button type="button" class="vibe-chip-btn" data-vibe="☕ قهوة وضيافة جاهزة عند وصولي" onclick="selectCustomerVibe(this)">
+                                <span>☕ قهوة/ضيافة جاهزة عند وصولي</span>
+                                <span class="vibe-check"></span>
+                            </button>
+                        </div>
                     </div>
                     <div class="input-group">
                         <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
@@ -1438,6 +1934,10 @@
                     <span class="summary-value" id="summaryDateTime">يرجى اختيار اليوم والوقت</span>
                 </div>
                 <div class="summary-row">
+                    <span class="summary-label">المود المختار:</span>
+                    <span class="summary-value" id="summaryVibe" style="color: var(--gold-bright);">🗣️ سوالف ودردشة</span>
+                </div>
+                <div class="summary-row">
                     <span class="summary-label">المدة الكلية:</span>
                     <span class="summary-value" id="summaryDuration">0 دقيقة تقريباً</span>
                 </div>
@@ -1447,14 +1947,56 @@
                 </div>
             </div>
 
-            <div class="actions-stack">
-                <button type="button" class="btn btn-gold sparkle-host" id="bookNowBtn" onclick="handleBooking()">
-                    <span>📅 تأكيد وحجز الموعد الآن</span>
+            <!-- Hold To Confirm -->
+            <div class="hold-confirm-wrap">
+                <button type="button" class="hold-confirm-btn" id="bookNowBtn" aria-label="اضغط مطوّلاً لتأكيد الحجز">
+                    <svg class="hold-ring" viewBox="0 0 120 120">
+                        <circle class="hold-ring-bg" cx="60" cy="60" r="55"></circle>
+                        <circle class="hold-ring-progress" id="holdRingProgress" cx="60" cy="60" r="55"></circle>
+                    </svg>
+                    <span style="font-size:1.55rem;">✂️</span>
+                    <span class="hold-confirm-label" id="holdConfirmLabel">اضغط مطوّلاً<br>للحجز</span>
                 </button>
+                <div class="hold-confirm-hint">ضع إصبعك لمدة 1.5 ثانية لتثبيت موعدك بلمسة VIP</div>
+            </div>
+
+            <div class="actions-stack">
                 <button type="button" class="btn btn-secondary" onclick="copyBookingText()">
                     <span>📋 نسخ تفاصيل الحجز كرسالة نصية</span>
                 </button>
             </div>
+        </div>
+
+        <!-- Quick Style Matcher View -->
+        <div id="stylesView" style="display: none;">
+            <section class="section">
+                <div class="section-header-luxury">
+                    <div class="section-title-row">
+                        <span>رادار الستايل المناسب</span>
+                        <span class="crown-icon">🎯</span>
+                    </div>
+                    <div class="section-sub-hint">أجب على سؤالين فقط ليقترح عليك Picasso أفضل 3 قصات تناسبك</div>
+                </div>
+
+                <div class="style-matcher-card">
+                    <div style="font-size:0.9rem; font-weight:800; color:var(--gold-bright); margin-bottom:8px;">1. ما شكل وجهك؟</div>
+                    <div class="matcher-pills-grid" id="faceShapePills">
+                        <button type="button" class="matcher-pill active" data-face="oval" onclick="selectMatcherFace('oval', this)">بيضوي</button>
+                        <button type="button" class="matcher-pill" data-face="round" onclick="selectMatcherFace('round', this)">دائري</button>
+                        <button type="button" class="matcher-pill" data-face="square" onclick="selectMatcherFace('square', this)">مربع / حاد</button>
+                        <button type="button" class="matcher-pill" data-face="long" onclick="selectMatcherFace('long', this)">طويل</button>
+                    </div>
+
+                    <div style="font-size:0.9rem; font-weight:800; color:var(--gold-bright); margin-bottom:8px;">2. طول شعرك الحالي؟</div>
+                    <div class="matcher-pills-grid" id="hairLengthPills" style="grid-template-columns: repeat(3, 1fr);">
+                        <button type="button" class="matcher-pill active" data-len="short" onclick="selectMatcherLen('short', this)">قصير</button>
+                        <button type="button" class="matcher-pill" data-len="medium" onclick="selectMatcherLen('medium', this)">متوسط</button>
+                        <button type="button" class="matcher-pill" data-len="long" onclick="selectMatcherLen('long', this)">طويل</button>
+                    </div>
+                </div>
+
+                <div id="styleSuggestionsList"></div>
+            </section>
         </div>
 
         <div id="productsView" style="display: none;">
@@ -1525,12 +2067,15 @@
             <div style="width: 72px;"></div>
         </div>
 
+        <!-- Digital Loyalty Card (Black / VIP Gold) -->
+        <div id="loyaltyCardContainer"></div>
+
         <div class="section-header-luxury">
             <div class="section-title-row">
-                <span>مواعيدك المسجلة على هذا الجهاز</span>
-                <span class="crown-icon">📅</span>
+                <span>تذاكر الصعود الرقمية VIP</span>
+                <span class="crown-icon">🎫</span>
             </div>
-            <div class="section-sub-hint">تُحفظ حجوزاتك تلقائياً وتُحدَّث حالتها مباشرة من الصالون</div>
+            <div class="section-sub-hint">تتفاعل البطاقة مع ميلان الجوال مع عد تنازلي حي لموعدك</div>
         </div>
 
         <div id="customerMyBookingsList"></div>
@@ -1825,7 +2370,7 @@
             <thead>
                 <tr>
                     <th>الوقت</th>
-                    <th>الزبون</th>
+                    <th>الزبون والمود</th>
                     <th>الحلاق</th>
                     <th>الخدمات</th>
                     <th>المجموع</th>
@@ -1883,42 +2428,42 @@
             <button type="button" class="close-btn" onclick="dismissWelcomeGuideModal()">✕</button>
         </div>
 
-        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 2.1</span>
+        <span class="guide-version-tag" id="guideVersionBadge">الإصدار 3.0 VIP</span>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">1</div>
             <div>
-                <div class="guide-step-title">حجز موعد</div>
-                <div class="guide-step-desc">اختر خدمة أو أكثر، ثم اختر حلاقك المفضل (نبيل، هيثم، زهير)، وحدد اليوم والوقت المناسب.</div>
+                <div class="guide-step-title">حجز موعد + اختيار المود</div>
+                <div class="guide-step-desc">اختر خدماتك وحلاقك ومودك اليوم، ثم اضغط مطوّلاً على الزر الذهبي الدائري لتثبيت الموعد بلمسة VIP.</div>
             </div>
         </div>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">2</div>
             <div>
-                <div class="guide-step-title">متجر المنتجات</div>
-                <div class="guide-step-desc">بدّل إلى «المنتجات» لتصفح منتجات الشعر واللحية والبشرة والزيوت، وتحكم بالكميات ثم أرسل طلبك.</div>
+                <div class="guide-step-title">رادار الستايل المناسب</div>
+                <div class="guide-step-desc">من تبويب «ستايلات»، حدد شكل وجهك وطول شعرك لتحصل فوراً على 3 قصات تناسبك مع حجز مباشر.</div>
             </div>
         </div>
 
         <div class="guide-step-item">
             <div class="guide-step-badge">3</div>
             <div>
-                <div class="guide-step-title">حجوزاتي والدفع (شام كاش)</div>
-                <div class="guide-step-desc">من الشريط السفلي يمكنك متابعة مواعيدك أو إلغاؤها أو مراسلة حلاقك مباشرة، ومن «الدفع» إرسال إشعار شام كاش.</div>
+                <div class="guide-step-title">بطاقة الولاء وتذاكر Boarding Pass</div>
+                <div class="guide-step-desc">في «حجوزاتي» تجد بطاقة الولاء (5 حلاقات تفتح لك بطاقة VIP Gold)، وتذكرة صعود ثلاثية الأبعاد بعدّ تنازلي حي.</div>
             </div>
         </div>
 
         <div class="guide-step-item" style="margin-bottom: 14px;">
             <div class="guide-step-badge">4</div>
             <div>
-                <div class="guide-step-title">تثبيت التطبيق</div>
-                <div class="guide-step-desc">اضغط «📲 تثبيت التطبيق» في الأعلى لإضافته إلى شاشتك الرئيسية، وعلى الآيفون تظهر خطوات Safari تلقائياً.</div>
+                <div class="guide-step-title">شام كاش وتثبيت التطبيق</div>
+                <div class="guide-step-desc">من «الدفع» يمكنك إرسال إشعار شام كاش، واضغط «📲 تثبيت التطبيق» لإضافة Picasso لشاشتك الرئيسية.</div>
             </div>
         </div>
 
         <button type="button" class="btn btn-gold sparkle-host" onclick="dismissWelcomeGuideModal()">
-            <span>حسناً، ابدأ الآن</span>
+            <span>حسناً، ابدأ التجربة الملكية</span>
         </button>
     </div>
 </div>
@@ -1972,12 +2517,13 @@
         <div class="modal-header">
             <span class="modal-title">
                 <span class="modal-title-icon">✂️</span>
-                <span>بطاقة تأكيد الموعد</span>
+                <span>بطاقة تأكيد الموعد VIP</span>
             </span>
             <button type="button" class="close-btn" onclick="closeTicketModal()">✕</button>
         </div>
 
         <div class="ticket-card" id="ticketContent">
+            <div class="laser-scan-line"></div>
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تثبيت حجزك بنجاح</span>
                 <h3 style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="ticketShopName">Picasso</h3>
@@ -1988,6 +2534,7 @@
             <div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value" id="ticketDate">-</span></div>
             <div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);" id="ticketTime">-</span></div>
             <div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value" id="ticketServices">-</span></div>
+            <div class="summary-row"><span class="summary-label">المود:</span><span class="summary-value" style="color: var(--gold-royal);" id="ticketVibe">-</span></div>
             <div class="ticket-divider"></div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="color: var(--text-muted); font-weight: 700;">المجموع:</span>
@@ -2013,6 +2560,7 @@
         </div>
 
         <div class="ticket-card" id="orderTicketContent">
+            <div class="laser-scan-line"></div>
             <div style="text-align: center;">
                 <span class="ticket-badge">✓ تم تسجيل طلبك بنجاح</span>
                 <h3 style="color: var(--gold-bright); font-size: 1.25rem; font-weight: 800;" id="orderTicketShopName">Picasso</h3>
@@ -2053,7 +2601,156 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const APP_GUIDE_VERSION = "2.1";
+    const APP_GUIDE_VERSION = "3.0";
+
+    /* ===== FX Sound (Crisp Scissor Snip Synth) ===== */
+    window.__fxSoundEnabled = localStorage.getItem("picasso_fx_sound") !== "0";
+    let fxAudioCtx = null;
+
+    function syncFxSoundBtn() {
+        const icon = document.getElementById("fxSoundIcon");
+        if (icon) icon.textContent = window.__fxSoundEnabled ? "🔊" : "🔇";
+    }
+
+    window.toggleFxSound = function() {
+        window.__fxSoundEnabled = !window.__fxSoundEnabled;
+        localStorage.setItem("picasso_fx_sound", window.__fxSoundEnabled ? "1" : "0");
+        syncFxSoundBtn();
+        if (window.__fxSoundEnabled) window.playScissorSnip();
+    };
+
+    window.playScissorSnip = function() {
+        if (!window.__fxSoundEnabled) return;
+        try {
+            if (!fxAudioCtx) fxAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (fxAudioCtx.state === "suspended") fxAudioCtx.resume();
+            const now = fxAudioCtx.currentTime;
+
+            // Metallic short filtered noise burst = crisp scissor snip
+            const bufferSize = Math.floor(fxAudioCtx.sampleRate * 0.065);
+            const buffer = fxAudioCtx.createBuffer(1, bufferSize, fxAudioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+            }
+            const noise = fxAudioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = fxAudioCtx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(3400, now);
+            filter.frequency.exponentialRampToValueAtTime(1200, now + 0.06);
+            filter.Q.value = 3.2;
+
+            const gain = fxAudioCtx.createGain();
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(fxAudioCtx.destination);
+            noise.start(now);
+
+            // Subtle metallic click
+            const osc = fxAudioCtx.createOscillator();
+            const oGain = fxAudioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(2100, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.035);
+            oGain.gain.setValueAtTime(0.05, now);
+            oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(oGain);
+            oGain.connect(fxAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.045);
+        } catch (_) {}
+    };
+
+    /* ===== Gold Dust Particles Trail ===== */
+    (function initGoldDustCanvas() {
+        const canvas = document.getElementById("goldDustCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        window.spawnGoldBurst = function(x, y, count = 24) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.2 + Math.random() * 4.4;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    size: 1.5 + Math.random() * 2.8,
+                    alpha: 1,
+                    decay: 0.018 + Math.random() * 0.02,
+                    color: Math.random() > 0.4 ? "#f3dc92" : "#c9a227"
+                });
+            }
+        };
+
+        let lastSpawn = 0;
+        function addTrail(x, y) {
+            const now = performance.now();
+            if (now - lastSpawn < 24) return;
+            lastSpawn = now;
+            if (particles.length > 90) return;
+            particles.push({
+                x: x + (Math.random() - 0.5) * 8,
+                y: y + (Math.random() - 0.5) * 8,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: -0.4 - Math.random() * 0.7,
+                size: 1.2 + Math.random() * 2.1,
+                alpha: 0.85,
+                decay: 0.026 + Math.random() * 0.02,
+                color: Math.random() > 0.5 ? "#fff3c4" : "#e6c667"
+            });
+        }
+
+        window.addEventListener("pointermove", (e) => addTrail(e.clientX, e.clientY), { passive: true });
+        window.addEventListener("touchmove", (e) => {
+            if (e.touches && e.touches[0]) addTrail(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(loop);
+        }
+        loop();
+    })();
+
+    /* ===== Dismiss VIP Splash ===== */
+    setTimeout(() => {
+        const splash = document.getElementById("vipSplashOverlay");
+        if (splash) splash.classList.add("hide");
+    }, 1250);
+
+    syncFxSoundBtn();
 
     function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -2066,7 +2763,7 @@
         const modal = document.getElementById("welcomeGuideModal");
         if (!modal) return;
         const badge = document.getElementById("guideVersionBadge");
-        if (badge) badge.textContent = `الإصدار ${APP_GUIDE_VERSION}`;
+        if (badge) badge.textContent = `الإصدار ${APP_GUIDE_VERSION} VIP`;
         const seenVersion = localStorage.getItem("picasso_seen_guide_version");
         if (forceShow || seenVersion !== APP_GUIDE_VERSION) {
             modal.classList.add("active");
@@ -2406,6 +3103,145 @@
 
     const CATEGORY_LABELS = { hair: "منتجات للشعر", beard: "منتجات للحية", skin: "منتجات للبشرة", oils: "الزيوت" };
 
+    /* ===== Quick Style Matcher Data ===== */
+    const STYLE_DB = {
+        oval: {
+            short: [
+                { name: "Buzz Cut مع تدريج Skin Fade", match: "98%", desc: "قصة جريئة ونظيفة تبرز تناسق الوجه البيضوي." },
+                { name: "French Crop عصري", match: "95%", desc: "غرة قصيرة متساوية مع جوانب متدرجة لإطلالة أوروبية." },
+                { name: "Classic Taper Fade", match: "93%", desc: "توازن كلاسيكي أنيق مناسب لكل المناسبات." }
+            ],
+            medium: [
+                { name: "Textured Quiff", match: "98%", desc: "حجم علوي خفيف يضيف كاريزما ويحافظ على توازن الوجه." },
+                { name: "Side Part مع Fade ناعم", match: "94%", desc: "قصة رسمية وشبابية في نفس الوقت." },
+                { name: "Messy Crop بلمسة طبيعية", match: "92%", desc: "ستايل يومي سهل التصفيف بواكس مطفي." }
+            ],
+            long: [
+                { name: "Slick Back كلاسيك", match: "97%", desc: "تمشيط للخلف بلمسة ملكية واضحة." },
+                { name: "Layered Flow", match: "95%", desc: "طبقات ناعمة تعطي انسيابية وحركة للشعر الطويل." },
+                { name: "Man Bun مع Undercut", match: "91%", desc: "ربطة خلفية عملية مع جوانب خفيفة." }
+            ]
+        },
+        round: {
+            short: [
+                { name: "High Skin Fade + Top قصير", match: "97%", desc: "يطيل ملامح الوجه الدائري ويمنح زاوية حادة." },
+                { name: "Faux Hawk خفيف", match: "95%", desc: "ارتفاع تدريجي في المنتصف يقلل استدارة الوجه." },
+                { name: "Crew Cut بزاوية مربعة", match: "92%", desc: "حواف واضحة تبرز الفك." }
+            ],
+            medium: [
+                { name: "Pompadour مع جوانب خفيفة", match: "98%", desc: "أفضل خيار لإعطاء طول وأناقة للوجه الدائري." },
+                { name: "Spiky Textured Top", match: "94%", desc: "خصل مرفوعة تكسر استدارة الوجه." },
+                { name: "Drop Fade مع Quiff", match: "92%", desc: "تدريج نازل خلف الأذن يعطي مظهراً حاداً." }
+            ],
+            long: [
+                { name: "Side Swept Long Layers", match: "95%", desc: "فرق جانبي يخفف من عرض الخدود." },
+                { name: "Slick Back مرفوع", match: "93%", desc: "ارتفاع بسيط في المقدمة لتحديد الملامح." },
+                { name: "Tapered Mullet عصري", match: "90%", desc: "لمسة ترند شبابية جريئة." }
+            ]
+        },
+        square: {
+            short: [
+                { name: "Military Crew Cut", match: "98%", desc: "يبرز قوة الفك المربع بأسلوب حاد وجذاب." },
+                { name: "Mid Fade Buzz", match: "95%", desc: "بساطة فخمة مع تحديد دقيق للجبهة." },
+                { name: "Short Ivy League", match: "92%", desc: "إطلالة كلاسيكية راقية للوجه المربع." }
+            ],
+            medium: [
+                { name: "Executive Side Part", match: "97%", desc: "خط فرق نظيف يعزز الملامح الرجولية الحادة." },
+                { name: "Textured Caesar", match: "94%", desc: "لمسة عملية متوازنة ومريحة." },
+                { name: "Low Taper مع Quiff", match: "92%", desc: "يخفف الحدة قليلاً لإطلالة ناعمة وأنيقة." }
+            ],
+            long: [
+                { name: "Bro Flow طبيعي", match: "96%", desc: "مثالي للوجه المربع ويبرز الخطوط الطبيعية." },
+                { name: "Curtain Hair متوسط", match: "93%", desc: "فرق وسطي شبابي متوازن." },
+                { name: "Classic Slick Back", match: "91%", desc: "حضور قوي وكلاسيكي." }
+            ]
+        },
+        long: {
+            short: [
+                { name: "French Crop مع غرة أمامية", match: "98%", desc: "يقلل من طول الجبهة ويعطي توازناً ممتازاً." },
+                { name: "Low Taper مع جوانب ممتلئة", match: "95%", desc: "يحافظ على عرض بسيط في الجوانب." },
+                { name: "Textured Short Fringe", match: "92%", desc: "غرة خفيفة مبعثرة توازن طول الوجه." }
+            ],
+            medium: [
+                { name: "Side Swept Fringe", match: "97%", desc: "تمشيط جانبي يختصر الطول البصري للوجه." },
+                { name: "Brush Up بحجم متوازن", match: "93%", desc: "دون مبالغة في الارتفاع للحفاظ على التناسق." },
+                { name: "Medium Scissor Cut", match: "92%", desc: "قص بالمقص فقط للحفاظ على الكثافة الجانبية." }
+            ],
+            long: [
+                { name: "Curtains / Middle Part", match: "97%", desc: "يضيف عرضاً متناسقاً للوجه الطويل." },
+                { name: "Shoulder Layers", match: "94%", desc: "طبقات متوسطة تكسر الاستطالة." },
+                { name: "Wavy Natural Flow", match: "92%", desc: "تموجات طبيعية تمنح الوجه امتلاءً جذاباً." }
+            ]
+        }
+    };
+
+    let matcherFace = "oval";
+    let matcherLen = "short";
+
+    window.selectMatcherFace = function(val, btn) {
+        matcherFace = val;
+        document.querySelectorAll("#faceShapePills .matcher-pill").forEach(b => b.classList.remove("active"));
+        btn?.classList.add("active");
+        renderStyleSuggestions();
+    };
+
+    window.selectMatcherLen = function(val, btn) {
+        matcherLen = val;
+        document.querySelectorAll("#hairLengthPills .matcher-pill").forEach(b => b.classList.remove("active"));
+        btn?.classList.add("active");
+        renderStyleSuggestions();
+    };
+
+    window.bookSuggestedStyle = function(styleName) {
+        if (!selectedServiceIds.includes("s1") && appConfig.services.some(s => s.id === "s1")) {
+            selectedServiceIds = ["s1", ...selectedServiceIds];
+        }
+        switchMainMode("booking");
+        const notesEl = document.getElementById("customerNotes");
+        if (notesEl) {
+            notesEl.value = `القصة المقترحة من رادار Picasso: ${styleName}`;
+        }
+        renderServices();
+        updateBookingSummary();
+        window.playScissorSnip();
+        showToast(`🎯 تم اختيار "${styleName}" وكتابتها في ملاحظات الحجز`);
+    };
+
+    function renderStyleSuggestions() {
+        const container = document.getElementById("styleSuggestionsList");
+        if (!container) return;
+        const list = (STYLE_DB[matcherFace] && STYLE_DB[matcherFace][matcherLen]) || [];
+        container.innerHTML = list.map(st => `
+            <div class="style-suggestion-card">
+                <div class="style-suggestion-head">
+                    <div class="style-suggestion-title">${escapeAttr(st.name)}</div>
+                    <span class="style-match-badge">تطابق ${escapeAttr(st.match)}</span>
+                </div>
+                <div style="font-size:0.84rem; color:var(--text-secondary);">${escapeAttr(st.desc)}</div>
+                <button type="button" class="btn btn-gold sparkle-host" style="padding:10px; font-size:0.88rem;" onclick="bookSuggestedStyle('${escapeAttr(st.name)}')">
+                    <span>✂️ احجز هذه القصة الآن</span>
+                </button>
+            </div>
+        `).join("");
+    }
+
+    /* ===== Vibe Selector ===== */
+    let selectedCustomerVibeText = "🗣️ سوالف ودردشة";
+    window.selectCustomerVibe = function(btn) {
+        document.querySelectorAll("#vibeSelectorGrid .vibe-chip-btn").forEach(b => {
+            b.classList.remove("active");
+            const chk = b.querySelector(".vibe-check");
+            if (chk) chk.textContent = "";
+        });
+        btn.classList.add("active");
+        const chk = btn.querySelector(".vibe-check");
+        if (chk) chk.textContent = "✓";
+        selectedCustomerVibeText = btn.dataset.vibe || "🗣️ سوالف ودردشة";
+        const sumVibe = document.getElementById("summaryVibe");
+        if (sumVibe) sumVibe.textContent = selectedCustomerVibeText;
+        window.playScissorSnip();
+    };
+
     function cloneConfig(obj) { return JSON.parse(JSON.stringify(obj)); }
     function escapeAttr(str = "") {
         return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -2559,6 +3395,68 @@
     let floatingAlertTimer = null;
     let lastAlertBooking = null;
 
+    /* ===== Live Salon Pulse Bar ===== */
+    function updateLiveSalonPulse() {
+        const dotEl = document.getElementById("livePulseDot");
+        const txtEl = document.getElementById("livePulseText");
+        if (!dotEl || !txtEl) return;
+
+        const now = new Date();
+        const isMonday = now.getDay() === 1;
+        if (appConfig.closeMondays && isMonday) {
+            dotEl.classList.add("busy");
+            txtEl.textContent = "🌙 الصالون في عطلة الإثنين — احجز دورك ليوم غد";
+            return;
+        }
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        if (nowMins < 11 * 60 || nowMins >= 23 * 60) {
+            dotEl.classList.add("busy");
+            txtEl.textContent = "✨ الصالون مغلق الآن — الدوام من 11 صباحاً حتى 11 مساءً";
+            return;
+        }
+
+        const todayIso = getLocalIsoDate(now);
+        const barbers = appConfig.barbers || DEFAULT_BARBERS;
+        const pool = HAIRCUT_TIME_SLOTS;
+
+        for (const barber of barbers) {
+            const unavail = getUnavailableSlotsSet(todayIso, pool, barber.id);
+            const freeNow = pool.find(slot => {
+                const sm = parseSlotToMinutes(slot);
+                return sm !== null && sm >= nowMins && sm - nowMins <= 30 && !unavail.has(slot);
+            });
+            if (freeNow) {
+                dotEl.classList.remove("busy");
+                txtEl.textContent = `🔥 ${barber.name} جاهز الآن على الكرسي`;
+                return;
+            }
+        }
+
+        // Otherwise find earliest free slot across barbers
+        let bestDiff = 9999;
+        let bestBarber = "";
+        for (const barber of barbers) {
+            const unavail = getUnavailableSlotsSet(todayIso, pool, barber.id);
+            for (const slot of pool) {
+                const sm = parseSlotToMinutes(slot);
+                if (sm !== null && sm > nowMins && !unavail.has(slot)) {
+                    const diff = sm - nowMins;
+                    if (diff < bestDiff) {
+                        bestDiff = diff;
+                        bestBarber = barber.name;
+                    }
+                    break;
+                }
+            }
+        }
+        dotEl.classList.add("busy");
+        if (bestDiff < 9999) {
+            txtEl.textContent = `☕ الكراسي مشغولة — الدور القادم بعد ${bestDiff} دقيقة (${bestBarber})`;
+        } else {
+            txtEl.textContent = "📅 اكتملت مواعيد اليوم — احجز ليوم غد الآن";
+        }
+    }
+
     function isAirportBoardOpen() {
         return document.getElementById("airportBoardView").classList.contains("active");
     }
@@ -2601,7 +3499,7 @@
         document.getElementById("floatingAlertTitle").textContent = booking.customerName || "زبون جديد";
         const services = Array.isArray(booking.services) ? booking.services.join(" + ") : "";
         document.getElementById("floatingAlertMeta").textContent =
-            `${booking.barberName || "حلاق"} • ${booking.dateLabel || ""} ${booking.time || ""}${services ? ` • ${services}` : ""}`;
+            `${booking.barberName || "حلاق"} • ${booking.dateLabel || ""} ${booking.time || ""}${booking.vibe ? ` • ${booking.vibe}` : ""}${services ? ` • ${services}` : ""}`;
 
         card.classList.add("show");
         if (floatingAlertTimer) clearTimeout(floatingAlertTimer);
@@ -2741,6 +3639,7 @@
 
             const servicesText = Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : "";
             const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+            const vibeHtml = b.vibe ? `<div><span class="vibe-badge">${escapeAttr(b.vibe)}</span></div>` : "";
 
             return `
                 <tr class="${isNew ? "fids-row-new" : ""} ${isImminent ? "fids-row-imminent" : ""}">
@@ -2748,7 +3647,7 @@
                         <span class="fids-time">${escapeAttr(b.time || "-")}</span>
                         <span class="fids-countdown">${escapeAttr(getCountdownText(b))}</span>
                     </td>
-                    <td><strong>${escapeAttr(b.customerName || "-")}</strong><div style="font-size:0.78rem; color:var(--text-muted);" dir="ltr">${escapeAttr(b.customerPhone || "")}</div></td>
+                    <td><strong>${escapeAttr(b.customerName || "-")}</strong><div style="font-size:0.78rem; color:var(--text-muted);" dir="ltr">${escapeAttr(b.customerPhone || "")}</div>${vibeHtml}</td>
                     <td style="color:var(--gold-bright); font-weight:800;">${escapeAttr(b.barberName || "-")}</td>
                     <td>${servicesText}</td>
                     <td style="color:var(--gold-bright); font-weight:800;">${escapeAttr(totalText)}</td>
@@ -2921,6 +3820,7 @@
                 barberId: liveItem.barberId || localItem.barberId || "",
                 barberName: liveItem.barberName || localItem.barberName || "",
                 status: liveItem.status || localItem.status,
+                dateIso: liveItem.dateIso || localItem.dateIso || "",
                 dateLabel: liveItem.dateLabel || localItem.dateLabel,
                 time: liveItem.time || localItem.time,
                 blockedSlots: liveItem.blockedSlots || localItem.blockedSlots,
@@ -2928,6 +3828,7 @@
                 totalPrice: liveItem.totalPrice ?? localItem.totalPrice,
                 totalPriceUsd: liveItem.totalPriceUsd ?? localItem.totalPriceUsd,
                 totalDisplay: liveItem.totalDisplay || localItem.totalDisplay,
+                vibe: liveItem.vibe || localItem.vibe || "",
                 notes: liveItem.notes ?? localItem.notes
             });
         }
@@ -2990,13 +3891,17 @@
 
     window.switchMainMode = function(mode) {
         if (activeBottomPage !== "home") switchBottomPage("home");
-        const isBooking = mode === "booking";
-        document.getElementById("bookingView").style.display = isBooking ? "block" : "none";
-        document.getElementById("productsView").style.display = isBooking ? "none" : "block";
-        document.getElementById("modeBookingBtn").classList.toggle("active", isBooking);
-        document.getElementById("modeProductsBtn").classList.toggle("active", !isBooking);
+        document.getElementById("bookingView").style.display = mode === "booking" ? "block" : "none";
+        document.getElementById("stylesView").style.display = mode === "styles" ? "block" : "none";
+        document.getElementById("productsView").style.display = mode === "products" ? "block" : "none";
+
+        document.getElementById("modeBookingBtn").classList.toggle("active", mode === "booking");
+        document.getElementById("modeStylesBtn").classList.toggle("active", mode === "styles");
+        document.getElementById("modeProductsBtn").classList.toggle("active", mode === "products");
+
         applySavedCustomerProfileToInputs();
-        if (!isBooking) { renderProducts(); updateCartSummary(); }
+        if (mode === "products") { renderProducts(); updateCartSummary(); }
+        if (mode === "styles") { renderStyleSuggestions(); }
     };
 
     onSnapshot(configDocRef, (snap) => {
@@ -3057,6 +3962,7 @@
 
         if (isAdminFullOpen && savedAdminTab === "bookings") markAdminSectionSeen("bookings"); else syncAdminGearAlertDot();
         syncMyLocalBookingsWithFirestore();
+        updateLiveSalonPulse();
         renderBarbers(); renderTimes(); renderAdminBookings(); renderFidsTable();
     }, () => renderTimes());
 
@@ -3086,8 +3992,10 @@
         renderBarbers();
         renderTimes();
         updateBookingSummary();
+        updateLiveSalonPulse();
         renderProducts();
         updateCartSummary();
+        renderStyleSuggestions();
         renderAdminProductsList();
         applySavedCustomerProfileToInputs();
         if (activeBottomPage === "payment") renderShamcashPaymentPage();
@@ -3111,6 +4019,7 @@
             btn.onclick = () => {
                 selectedBarberId = barber.id;
                 selectedTime = null;
+                window.playScissorSnip();
                 renderBarbers();
                 renderTimes();
                 updateBookingSummary();
@@ -3288,43 +4197,38 @@
         if (type === "crown") return `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`;
         if (type === "beard") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6v2c0 4.5 2.7 8 6 8s6-3.5 6-8V9c0-3.5-2.5-6-6-6z"/><path d="M8.5 13.5c1.2 1 2.4 1.5 3.5 1.5s2.3-.5 3.5-1.5"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/></svg>`;
         if (type === "car") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2v-3l2.4-4.8A2 2 0 0 1 6.2 6h11.6a2 2 0 0 1 1.8 1.2L22 12v3a2 2 0 0 1-2 2h-1"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2.2"/><circle cx="17" cy="17" r="2.2"/><line x1="9.2" y1="17" x2="14.8" y2="17"/></svg>`;
-        if (type === "dryer") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a4 4 0 0 0 0 8h8l4 2.5V2.5L14 5z"/><circle cx="6.5" cy="9" r="1.4"/><path d="M12 13l-1.5 6.5a1.5 1.5 0 0 0 2.9.7L15 14"/><path d="M20.5 6.5c1 .7 1 2.3 0 3"/></svg>`;
-        if (type === "wax") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8l1 10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L8 9z"/><path d="M9.5 9V6.5a2.5 2.5 0 0 1 5 0V9"/><path d="M7.5 14.5c1.5-1.2 3 1.2 4.5 0s3 1.2 4.5 0"/></svg>`;
-        if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M12 18c0-2 2-3 2-5s-2-3-2-5"/><path d="M16 18c0-2 2-3 2-5s-2-3-2-5"/><line x1="5" y1="20" x2="19" y2="20"/></svg>`;
-        if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15.5h5"/></svg>`;
-        if (type === "straighten") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M5 19h14"/></svg>`;
+        if (type === "dryer") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a4 4 0 0 0 0 8h8l4 2.5V2.5L14 5z"/><circle cx="6.5" cy="9" r="1.4"/><path d="M12 13l-1.5 6.5a1.5 1.5 0 0 0 2.9.8L15 13"/><path d="M20.5 6.5c1 .8 1 2.2 0 3"/><path d="M22.2 5c1.6 1.5 1.6 4.5 0 6"/></svg>`;
+        if (type === "steam") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10c0-2 1.5-2.5 1.5-4.5S8 3 8 3"/><path d="M12 10c0-2 1.5-2.5 1.5-4.5S12 3 12 3"/><path d="M16 10c0-2 1.5-2.5 1.5-4.5S16 3 16 3"/><path d="M5 14h14a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M7 21h10"/></svg>`;
+        if (type === "wax") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C9.2 6.8 6 10.6 6 14.3a6 6 0 0 0 12 0c0-3.7-3.2-7.5-6-11.8z"/><path d="M9.8 14.8a2.3 2.3 0 0 0 2.5 2"/></svg>`;
+        if (type === "dye") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c0 0-5.5 6-5.5 10a5.5 5.5 0 0 0 11 0c0-4-5.5-10-5.5-10z"/><path d="M10 14a2.5 2.5 0 0 0 3.5 1.5"/></svg>`;
+        if (type === "straighten") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16"/><path d="M10 4v16"/><path d="M14 4v16"/><path d="M19 4v16"/></svg>`;
         return `<svg class="sharp-scissor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="blade-upper"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M21.5 2.5L8.2 16"></path></g><g class="blade-lower"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M13.5 13.5L21.5 21.5"></path><path d="M8.2 7.5L11.5 11"></path></g></svg>`;
     }
 
-    function getProductGoldIconSvg(cat) {
-        if (cat === "oils") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>`;
-        if (cat === "beard") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V2z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>`;
-        if (cat === "skin") return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/><path d="M19 15l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2z"/></svg>`;
-        return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="14" rx="3"/><path d="M9 7V4h6v3"/><line x1="7" y1="13" x2="17" y2="13"/></svg>`;
+    function getProductIconSvg(cat) {
+        if (cat === "beard") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a3 3 0 0 1 3 3v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V6a3 3 0 0 1 3-3z"/><line x1="12" y1="8" x2="12" y2="15"/></svg>`;
+        if (cat === "skin") return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.5c2 3.5 6 7 6 11a6 6 0 0 1-12 0c0-4 4-7.5 6-11z"/></svg>`;
+        return `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="7" y="4" width="10" height="4" rx="1.5"/><path d="M6 8h12l1 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8z"/></svg>`;
     }
 
     function renderServices() {
-        const container = document.getElementById("servicesList");
-        container.innerHTML = "";
+        const list = document.getElementById("servicesList");
+        list.innerHTML = "";
         appConfig.services.forEach(srv => {
             const isSelected = selectedServiceIds.includes(srv.id);
             const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
-            const isDrawerOpen = Boolean(expandedDrawerServiceIds[srv.id] || (hasOptions && isSelected));
-            const chosenOpt = getServiceSelectedOption(srv);
-            const displayPrice = getServiceEffectivePrice(srv);
-            const currency = isUsdService(srv) ? "USD" : "SYP";
-            const effectiveIcon = (srv.id === "s_skin_deep" || srv.id === "s_skin_steam") ? "steam" : (srv.icon || inferServiceIconFromName(srv.name));
+            const isDrawerOpen = hasOptions && Boolean(expandedDrawerServiceIds[srv.id]);
+            const activeOpt = getServiceSelectedOption(srv);
+            const cur = isUsdService(srv) ? "USD" : "SYP";
 
-            const groupWrap = document.createElement("div");
-            groupWrap.className = "service-group-wrap";
+            const wrapper = document.createElement("div");
+            wrapper.className = "service-group-wrap";
 
             const card = document.createElement("div");
             card.className = `service-card sparkle-host ${isSelected ? "selected" : ""}`;
-            card.onclick = () => toggleService(srv.id);
-
-            const subHint = hasOptions
-                ? `<span style="color: var(--gold-bright); font-size: 0.78rem; font-weight: 700;">• ${escapeAttr(chosenOpt ? chosenOpt.label : "اختر النوع")} ${isDrawerOpen ? "▴" : "▾"}</span>`
-                : "";
+            const priceLabel = hasOptions
+                ? (isSelected && activeOpt ? `${escapeAttr(activeOpt.label)} • ${formatMoney(activeOpt.price, cur)}` : `تبدأ من ${formatMoney(Math.min(...srv.options.map(o => Number(o.price || 0))), cur)}`)
+                : formatMoney(srv.price, cur);
 
             card.innerHTML = `
                 <div class="service-left-check">
@@ -3332,577 +4236,829 @@
                     <div class="service-info-col">
                         <div class="service-name">${escapeAttr(srv.name)}</div>
                         <div class="service-meta">
-                            <span class="service-price">${escapeAttr(formatMoney(displayPrice, currency))}</span>
-                            <span class="service-duration">🕒 ${Number(srv.duration)} دقيقة</span>
-                            ${subHint}
+                            <span class="service-price">${priceLabel}</span>
+                            <span class="service-duration">⏱ ${Number(srv.duration || 0)} دقيقة${hasOptions ? " • اضغط للاختيار" : ""}</span>
                         </div>
                     </div>
                 </div>
-                <div class="service-icon-box">${getServiceIconSvg(effectiveIcon)}</div>
+                <div class="service-icon-box">${getServiceIconSvg(srv.icon || inferServiceIconFromName(srv.name))}</div>
             `;
-            groupWrap.appendChild(card);
+            card.onclick = () => {
+                window.playScissorSnip();
+                if (hasOptions) {
+                    if (!selectedServiceOptions[srv.id]) selectedServiceOptions[srv.id] = srv.options[0].id;
+                    if (!selectedServiceIds.includes(srv.id)) {
+                        selectedServiceIds.push(srv.id);
+                        expandedDrawerServiceIds[srv.id] = true;
+                    } else if (expandedDrawerServiceIds[srv.id]) {
+                        selectedServiceIds = selectedServiceIds.filter(id => id !== srv.id);
+                        expandedDrawerServiceIds[srv.id] = false;
+                    } else {
+                        expandedDrawerServiceIds[srv.id] = true;
+                    }
+                } else {
+                    if (selectedServiceIds.includes(srv.id)) selectedServiceIds = selectedServiceIds.filter(id => id !== srv.id);
+                    else selectedServiceIds.push(srv.id);
+                }
+                selectedTime = null;
+                renderServices(); renderTimes(); updateBookingSummary();
+            };
+            wrapper.appendChild(card);
 
-            if (hasOptions && isDrawerOpen) {
+            if (isDrawerOpen) {
                 const drawer = document.createElement("div");
                 drawer.className = "service-options-drawer";
                 srv.options.forEach(opt => {
-                    const isOptSelected = isSelected && chosenOpt && chosenOpt.id === opt.id;
+                    const isOptSelected = isSelected && activeOpt && activeOpt.id === opt.id;
                     const chip = document.createElement("button");
                     chip.type = "button";
                     chip.className = `service-option-chip ${isOptSelected ? "selected" : ""}`;
-                    chip.onclick = (e) => { e.stopPropagation(); selectServiceOption(srv.id, opt.id); };
-                    chip.innerHTML = `<span class="service-option-title">${escapeAttr(opt.label)}</span><span class="service-option-price">${escapeAttr(formatMoney(opt.price || 0, currency))}</span>`;
+                    chip.innerHTML = `<span class="service-option-title">${isOptSelected ? "✓ " : ""}${escapeAttr(opt.label)}</span><span class="service-option-price">${formatMoney(opt.price, cur)}</span>`;
+                    chip.onclick = (e) => {
+                        e.stopPropagation();
+                        window.playScissorSnip();
+                        selectedServiceOptions[srv.id] = opt.id;
+                        if (!selectedServiceIds.includes(srv.id)) selectedServiceIds.push(srv.id);
+                        selectedTime = null;
+                        renderServices(); renderTimes(); updateBookingSummary();
+                    };
                     drawer.appendChild(chip);
                 });
-                groupWrap.appendChild(drawer);
+                wrapper.appendChild(drawer);
             }
-            container.appendChild(groupWrap);
+            list.appendChild(wrapper);
         });
     }
 
-    function selectServiceOption(serviceId, optionId) {
-        selectedServiceOptions[serviceId] = optionId;
-        if (!selectedServiceIds.includes(serviceId)) selectedServiceIds = [...selectedServiceIds, serviceId];
-        expandedDrawerServiceIds[serviceId] = true;
-        renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
-    }
-
-    function toggleService(id) {
-        const srv = appConfig.services.find(s => s.id === id);
-        const hasOptions = srv && Array.isArray(srv.options) && srv.options.length > 0;
-        if (hasOptions) {
-            if (!selectedServiceIds.includes(id)) {
-                selectedServiceIds = [...selectedServiceIds, id];
-                if (!selectedServiceOptions[id]) selectedServiceOptions[id] = srv.options[0].id;
-                expandedDrawerServiceIds[id] = true;
-            } else if (!expandedDrawerServiceIds[id]) {
-                expandedDrawerServiceIds[id] = true;
-            } else {
-                selectedServiceIds = selectedServiceIds.filter(item => item !== id);
-                expandedDrawerServiceIds[id] = false;
-            }
-        } else {
-            selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(item => item !== id) : [...selectedServiceIds, id];
-        }
-        renderServices(); renderBarbers(); renderTimes(); updateBookingSummary();
-    }
-
-    function getUpcomingDaysList() {
-        const daysAr = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-        const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-        const list = [];
-        for (let i = 0; i < 14; i++) {
-            const d = new Date(); d.setDate(d.getDate() + i);
-            const iso = getLocalIsoDate(d);
-            const dayIndex = d.getDay();
-            const isClosed = appConfig.closeMondays && dayIndex === 1;
-            list.push({ iso, dayName: daysAr[dayIndex], dayNum: d.getDate(), monthName: monthsAr[d.getMonth()], isToday: i === 0, isClosed, label: `${daysAr[dayIndex]} ${d.getDate()} ${monthsAr[d.getMonth()]}` });
-        }
-        return list;
-    }
-
+    let upcomingDates = [];
     function initDates() {
-        const container = document.getElementById("datesList");
-        container.innerHTML = "";
-        const days = getUpcomingDaysList();
-        if (!selectedDateObj || days.find(d => d.iso === selectedDateObj.iso)?.isClosed) {
-            const firstOpen = days.find(d => !d.isClosed) || days[0];
-            selectedDateObj = { iso: firstOpen.iso, label: firstOpen.label };
-        }
-        days.forEach(d => {
-            const isSelected = selectedDateObj && selectedDateObj.iso === d.iso;
+        const list = document.getElementById("datesList");
+        list.innerHTML = "";
+        upcomingDates = [];
+        const dayNames = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const monthNames = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+        const today = new Date();
+        for (let i = 0; i < 14; i++) {
+            const d = new Date(today); d.setDate(today.getDate() + i);
+            const isMonday = d.getDay() === 1;
+            const isClosed = Boolean(appConfig.closeMondays && isMonday);
+            const obj = { iso: getLocalIsoDate(d), dayName: i === 0 ? "اليوم" : (i === 1 ? "غداً" : dayNames[d.getDay()]), dayNum: d.getDate(), monthName: monthNames[d.getMonth()], fullLabel: `${dayNames[d.getDay()]} ${d.getDate()} ${monthNames[d.getMonth()]}`, isClosed };
+            upcomingDates.push(obj);
             const card = document.createElement("div");
-            card.className = `date-card ${isSelected ? "selected" : ""} ${d.isClosed ? "closed-day" : ""}`;
-            card.onclick = () => {
-                if (d.isClosed) return showToast("⚠️ يوم الإثنين عطلة الصالون");
-                selectedDateObj = { iso: d.iso, label: d.label };
-                selectedTime = null;
-                initDates(); renderBarbers(); renderTimes(); updateBookingSummary();
-            };
-            card.innerHTML = `<div class="date-day">${d.isToday ? "اليوم" : d.dayName}</div><div class="date-num">${d.dayNum}</div><div class="date-month">${d.isClosed ? "مغلق" : d.monthName}</div>`;
-            container.appendChild(card);
-        });
-    }
-
-    function isSlotAvailableForCurrentSelection(slot, dateIso) {
-        if (!selectedBarberId) return null;
-        const pool = getActiveSlotPool();
-        const neededCount = getRequiredSlotsCount();
-        const totalDurationMins = getSelectedTotalDuration();
-        const unavailableSet = getUnavailableSlotsSet(dateIso, pool, selectedBarberId);
-        return getSpanSlotsForStart(slot, neededCount, pool, unavailableSet, totalDurationMins, dateIso);
+            card.className = `date-card ${isClosed ? "closed-day" : ""} ${selectedDateObj?.iso === obj.iso && !isClosed ? "selected" : ""}`;
+            card.innerHTML = `<div class="date-day">${obj.dayName}</div><div class="date-num">${obj.dayNum}</div><div class="date-month">${isClosed ? "عطلة" : obj.monthName}</div>`;
+            if (!isClosed) card.onclick = () => { selectedDateObj = obj; selectedTime = null; window.playScissorSnip(); initDates(); renderTimes(); updateBookingSummary(); };
+            list.appendChild(card);
+        }
+        if (!selectedDateObj || !upcomingDates.some(x => x.iso === selectedDateObj.iso && !x.isClosed)) {
+            selectedDateObj = upcomingDates.find(x => !x.isClosed) || upcomingDates[0];
+            Array.from(list.children).forEach((el, idx) => { if (upcomingDates[idx]?.iso === selectedDateObj.iso && !upcomingDates[idx]?.isClosed) el.classList.add("selected"); });
+        }
+        populateAdminBreakDateSelect();
     }
 
     function renderTimes() {
         const grid = document.getElementById("timesGrid");
         const titleEl = document.getElementById("timesSectionTitle");
         const noteEl = document.getElementById("timesHelperNote");
-        grid.innerHTML = "";
+        if (!grid || !selectedDateObj) return;
 
         if (!selectedBarberId) {
             if (titleEl) titleEl.textContent = "اختر الوقت";
-            grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:16px; border:1px dashed var(--border-gold); border-radius:14px; color:var(--gold-bright); font-size:0.88rem; font-weight:700;">👆 يرجى اختيار حلاقك أولاً لعرض مواعيده المتاحة</div>`;
+            if (noteEl) noteEl.textContent = "يرجى اختيار الحلاق أولاً (نبيل أو هيثم أو زهير) لعرض أوقاته المتاحة.";
+            grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 18px; color: var(--gold-bright); background: rgba(18,20,28,0.65); border: 1px dashed var(--border-gold); border-radius: 14px; font-weight:700;">👆 اختر حلاقك في الخطوة 2 لعرض أوقات دوامه المتاحة</div>`;
             return;
         }
 
         const barber = getBarberById(selectedBarberId);
+        if (titleEl) titleEl.textContent = `اختر الوقت (عند ${barber?.name || "الحلاق"})`;
+
         const pool = getActiveSlotPool();
-        const dateIso = selectedDateObj?.iso || "";
+        const totalDuration = getSelectedTotalDuration();
+        const neededSlots = getRequiredSlotsCount();
+        const unavailableSet = getUnavailableSlotsSet(selectedDateObj.iso, pool, selectedBarberId);
 
-        if (titleEl) titleEl.textContent = `اختر الوقت عند ${barber ? barber.name : ""}`;
-        if (noteEl) noteEl.textContent = "* الأوقات المقفلة (المشطوبة) محجوزة عند هذا الحلاق أو استراحة أو منتهية.";
-
-        if (selectedTime && !isSlotAvailableForCurrentSelection(selectedTime, dateIso)) {
-            selectedTime = null;
-            updateBookingSummary();
+        if (noteEl) {
+            noteEl.textContent = totalDuration > 30
+                ? `* الخدمات المختارة مدتها ${totalDuration} دقيقة (تحجز ${neededSlots} فترات متتالية عند ${barber?.name || "الحلاق"}).`
+                : `* الأوقات المقفلة (المشطوبة) محجوزة عند ${barber?.name || "الحلاق"} أو استراحة أو منتهية.`;
         }
+        if (selectedTime && !getSpanSlotsForStart(selectedTime, neededSlots, pool, unavailableSet, totalDuration, selectedDateObj.iso)) selectedTime = null;
 
-        pool.forEach(slot => {
-            const span = isSlotAvailableForCurrentSelection(slot, dateIso);
-            const isUnavailable = !span;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = `time-slot ${isUnavailable ? "booked" : ""} ${selectedTime === slot ? "selected" : ""}`;
-            btn.textContent = slot;
-            if (!isUnavailable) btn.onclick = () => { selectedTime = slot; renderTimes(); updateBookingSummary(); };
-            grid.appendChild(btn);
+        grid.innerHTML = "";
+        pool.forEach(time => {
+            const isAvailable = Boolean(getSpanSlotsForStart(time, neededSlots, pool, unavailableSet, totalDuration, selectedDateObj.iso));
+            const isSelected = selectedTime === time && isAvailable;
+            const slot = document.createElement("div");
+            slot.className = `time-slot ${!isAvailable ? "booked" : ""} ${isSelected ? "selected" : ""}`;
+            slot.textContent = time;
+            if (isAvailable) slot.onclick = () => { selectedTime = time; window.playScissorSnip(); renderTimes(); updateBookingSummary(); };
+            grid.appendChild(slot);
         });
     }
 
     function updateBookingSummary() {
         const chosen = getSelectedServices();
         const totals = computeServicesTotals(chosen);
-        const duration = chosen.reduce((sum, s) => sum + Number(s.duration), 0);
-        const dateIso = selectedDateObj?.iso || "";
-        const span = (selectedBarberId && selectedTime) ? isSlotAvailableForCurrentSelection(selectedTime, dateIso) : null;
+        const totalDuration = chosen.reduce((sum, s) => sum + Number(s.duration || 0), 0);
         const barber = getBarberById(selectedBarberId);
 
-        document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(getServiceDisplayLabel).join(" + ") : "لم يتم اختيار خدمة";
+        document.getElementById("summaryServices").textContent = chosen.length ? chosen.map(s => getServiceDisplayLabel(s)).join(" + ") : "لم يتم اختيار خدمة";
         document.getElementById("summaryBarber").textContent = barber ? barber.name : "يرجى اختيار الحلاق";
-        document.getElementById("summaryDateTime").textContent = (selectedDateObj && selectedTime)
-            ? `${selectedDateObj.label} • الساعة ${selectedTime}${span && span.length > 1 ? ` (يحجز: ${span.join(" - ")})` : ""}`
-            : "يرجى اختيار اليوم والوقت";
-        document.getElementById("summaryDuration").textContent = `${duration} دقيقة تقريباً`;
+        document.getElementById("summaryDateTime").textContent = (selectedDateObj && selectedTime) ? `${selectedDateObj.fullLabel} — ${selectedTime}` : "يرجى اختيار اليوم والوقت";
+        document.getElementById("summaryDuration").textContent = `${totalDuration} دقيقة تقريباً`;
         document.getElementById("summaryTotal").textContent = totals.text;
+        const sumVibe = document.getElementById("summaryVibe");
+        if (sumVibe) sumVibe.textContent = selectedCustomerVibeText;
     }
 
-    function buildBookingMessage(name, phone, notes, barberName, dateLabel, time, servicesNames, totalText, totalDurationMins = 0, spanSlots = []) {
-        const lines = [
-            `✨ حجز موعد جديد — صالون ${appConfig.shopName}`,
-            `━━━━━━━━━━━━━━━━━━`,
-            `💈 الحلاق: ${barberName || "غير محدد"}`,
-            `👤 الزبون: ${name}`,
-            `📱 رقم الموبايل: ${phone}`,
-            `━━━━━━━━━━━━━━━━━━`,
-            `📅 اليوم: ${dateLabel}`,
-            `🕒 الساعة: ${time}`
-        ];
-        if (spanSlots && spanSlots.length > 1) lines.push(`⏱️ الفترات المحجوزة: ${spanSlots.join(" - ")}`);
-        if (totalDurationMins > 0) lines.push(`⌛ المدة الكلية: ${totalDurationMins} دقيقة تقريباً`);
-        lines.push(`✂️ الخدمات: ${servicesNames.join(" + ")}`);
-        lines.push(`💰 المجموع: ${totalText}`);
-        if (notes) lines.push(`📝 ملاحظات: ${notes}`);
-        lines.push(`━━━━━━━━━━━━━━━━━━`);
-        lines.push(`شكراً لحجزك في ${appConfig.shopName} 👑`);
-        return lines.join("\n");
-    }
+    /* ===== Hold To Confirm (1.5s + Haptics + Gold Burst) ===== */
+    (function setupHoldToConfirm() {
+        const btn = document.getElementById("bookNowBtn");
+        const ring = document.getElementById("holdRingProgress");
+        const label = document.getElementById("holdConfirmLabel");
+        if (!btn || !ring) return;
+
+        const CIRC = 2 * Math.PI * 55; // ~345.58
+        const HOLD_MS = 1500;
+        let rafId = null;
+        let startTs = 0;
+        let isHolding = false;
+        let completed = false;
+
+        ring.style.strokeDasharray = String(CIRC);
+        ring.style.strokeDashoffset = String(CIRC);
+
+        function resetVisual() {
+            isHolding = false;
+            completed = false;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            btn.classList.remove("holding");
+            ring.style.strokeDashoffset = String(CIRC);
+            if (label) label.innerHTML = "اضغط مطوّلاً<br>للحجز";
+        }
+
+        function tick(now) {
+            if (!isHolding) return;
+            const elapsed = now - startTs;
+            const progress = Math.min(1, elapsed / HOLD_MS);
+            ring.style.strokeDashoffset = String(CIRC * (1 - progress));
+            if (label) label.innerHTML = `${Math.round(progress * 100)}%`;
+
+            if (progress >= 1 && !completed) {
+                completed = true;
+                isHolding = false;
+                if (navigator.vibrate) navigator.vibrate([35, 30, 50]);
+                const rect = btn.getBoundingClientRect();
+                if (window.spawnGoldBurst) window.spawnGoldBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+                window.playScissorSnip();
+                window.handleBooking().finally(() => {
+                    setTimeout(resetVisual, 500);
+                });
+                return;
+            }
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function startHold(e) {
+            if (e.type === "mousedown" && e.button !== 0) return;
+            if (btn.disabled) return;
+            isHolding = true;
+            completed = false;
+            startTs = performance.now();
+            btn.classList.add("holding");
+            if (navigator.vibrate) navigator.vibrate(15);
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function cancelHold() {
+            if (completed) return;
+            resetVisual();
+        }
+
+        btn.addEventListener("pointerdown", startHold);
+        window.addEventListener("pointerup", cancelHold);
+        window.addEventListener("pointercancel", cancelHold);
+        btn.addEventListener("contextmenu", (e) => e.preventDefault());
+    })();
 
     window.handleBooking = async function() {
+        const chosen = getSelectedServices();
         const name = document.getElementById("customerName").value.trim();
         const phone = document.getElementById("customerPhone").value.trim();
         const notes = document.getElementById("customerNotes").value.trim();
-        if (!selectedServiceIds.length) return showToast("⚠️ يرجى اختيار خدمة واحدة على الأقل");
-        if (!selectedBarberId) return showToast("⚠️ يرجى اختيار حلاقك أولاً");
-        if (!selectedDateObj || !selectedTime) return showToast("⚠️ يرجى اختيار اليوم والساعة المناسبة");
-        if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
-
-        saveCustomerProfile(name, phone);
+        if (!chosen.length) return showToast("⚠️ يرجى اختيار خدمة واحدة على الأقل");
+        if (!selectedBarberId) return showToast("⚠️ يرجى اختيار الحلاق (نبيل أو هيثم أو زهير)");
+        if (!selectedDateObj || selectedDateObj.isClosed) return showToast("⚠️ يرجى اختيار يوم عمل متاح");
+        if (!selectedTime) return showToast("⚠️ يرجى اختيار الوقت المناسب");
+        if (!name) return showToast("⚠️ يرجى إدخال اسمك الكامل");
+        if (!phone) return showToast("⚠️ يرجى إدخال رقم الموبايل");
 
         const barber = getBarberById(selectedBarberId);
-        const totalDurationMins = getSelectedTotalDuration();
-        const consumedSlots = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso);
-        if (!consumedSlots) { renderBarbers(); renderTimes(); return showToast("⚠️ عذراً، هذا الوقت غير متاح للمدة المطلوبة"); }
+        const pool = getActiveSlotPool();
+        const totalDuration = chosen.reduce((sum, s) => sum + Number(s.duration || 0), 0);
+        const neededSlots = getRequiredSlotsCount();
+        const spanSlots = getSpanSlotsForStart(selectedTime, neededSlots, pool, getUnavailableSlotsSet(selectedDateObj.iso, pool, selectedBarberId), totalDuration, selectedDateObj.iso);
+        if (!spanSlots) { selectedTime = null; renderTimes(); return showToast("⚠️ هذا الوقت غير متاح عند هذا الحلاق"); }
 
-        const chosen = getSelectedServices();
-        const servicesNames = chosen.map(getServiceDisplayLabel);
+        saveCustomerProfile(name, phone);
         const totals = computeServicesTotals(chosen);
-        const currentDateObj = { ...selectedDateObj };
-        const currentTime = selectedTime;
+        const btn = document.getElementById("bookNowBtn");
+        btn.disabled = true;
 
-        const bookBtn = document.getElementById("bookNowBtn");
-        bookBtn.disabled = true;
         try {
-            let tokenToSave = currentFcmToken || localStorage.getItem("picasso_fcm_token") || "";
-            if (!tokenToSave && "Notification" in window && Notification.permission === "granted") {
-                tokenToSave = await fetchAndStoreFcmToken(false);
-            }
-
-            const addedDocRef = await addDoc(bookingsColRef, {
-                customerName: name, customerPhone: phone, notes,
-                barberId: barber.id, barberName: barber.name,
-                dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
-                time: currentTime, blockedSlots: consumedSlots,
-                services: servicesNames, totalPrice: totals.syp, totalPriceUsd: totals.usd, totalDisplay: totals.text,
-                totalDuration: totalDurationMins,
-                fcmToken: tokenToSave || "", reminderSent: false, status: "pending", createdAt: serverTimestamp()
-            });
-
-            myLocalBookings.unshift({
-                id: addedDocRef.id, customerName: name, customerPhone: phone, notes,
-                barberId: barber.id, barberName: barber.name,
-                dateIso: currentDateObj.iso, dateLabel: currentDateObj.label,
-                time: currentTime, blockedSlots: consumedSlots, services: servicesNames,
-                totalPrice: totals.syp, totalPriceUsd: totals.usd, totalDisplay: totals.text,
-                totalDuration: totalDurationMins, status: "pending", savedAt: Date.now()
-            });
-            persistMyLocalBookings();
-            setMyBookingsUnread(true);
-
-            const displayTime = consumedSlots.length > 1 ? `${currentTime} (${consumedSlots.join(" - ")})` : currentTime;
-            const waText = buildBookingMessage(name, phone, notes, barber.name, currentDateObj.label, currentTime, servicesNames, totals.text, totalDurationMins, consumedSlots);
-            lastConfirmedTicket = {
-                shopName: appConfig.shopName,
+            const payload = {
+                services: chosen.map(s => getServiceDisplayLabel(s)),
                 barberId: barber.id,
                 barberName: barber.name,
-                barberWhatsapp: getBarberWhatsapp(barber.id),
+                dateIso: selectedDateObj.iso,
+                dateLabel: selectedDateObj.fullLabel,
+                time: selectedTime,
+                blockedSlots: spanSlots,
+                totalDuration,
+                totalPrice: totals.syp,
+                totalPriceUsd: totals.usd,
+                totalDisplay: totals.text,
                 customerName: name,
-                dateIso: currentDateObj.iso,
-                dateLabel: currentDateObj.label,
-                time: displayTime,
-                services: servicesNames.join(" + "),
-                totalText: totals.text,
-                text: waText
+                customerPhone: phone,
+                vibe: selectedCustomerVibeText,
+                notes,
+                status: "confirmed",
+                fcmToken: currentFcmToken || "",
+                reminderSent: false,
+                createdAt: serverTimestamp()
             };
-            openTicketModal(lastConfirmedTicket);
+            const docRef = await addDoc(bookingsColRef, payload);
 
-            document.getElementById("customerNotes").value = "";
-            applySavedCustomerProfileToInputs();
+            // Loyalty stamp count
+            const prevStamps = Number(localStorage.getItem("picasso_loyalty_stamps") || "0");
+            localStorage.setItem("picasso_loyalty_stamps", String(prevStamps + 1));
+
+            lastConfirmedTicket = { id: docRef.id, ...payload };
+            myLocalBookings.unshift({ id: docRef.id, ...payload, createdAtLocal: Date.now() });
+            persistMyLocalBookings();
+
+            document.getElementById("ticketShopName").textContent = appConfig.shopName;
+            document.getElementById("ticketCustomerName").textContent = name;
+            document.getElementById("ticketBarberName").textContent = barber.name;
+            document.getElementById("ticketDate").textContent = selectedDateObj.fullLabel;
+            document.getElementById("ticketTime").textContent = `${selectedTime} (${totalDuration} دقيقة)`;
+            document.getElementById("ticketServices").textContent = payload.services.join(" + ");
+            document.getElementById("ticketVibe").textContent = selectedCustomerVibeText;
+            document.getElementById("ticketTotal").textContent = totals.text;
+            document.getElementById("ticketModal").classList.add("active");
             selectedTime = null;
-            renderBarbers(); renderTimes(); updateBookingSummary();
-        } catch (e) {
-            showToast("❌ حدث خطأ أثناء حفظ الحجز، تحقق من الاتصال");
+            updateBookingSummary();
+            showToast(`✅ تم تثبيت حجزك عند ${barber.name} بنجاح!`);
+        } catch (err) {
+            showToast("❌ تعذر الحفظ في قاعدة البيانات");
         } finally {
-            bookBtn.disabled = false;
+            btn.disabled = false;
         }
     };
 
-    function renderCustomerMyBookings() {
-        const container = document.getElementById("customerMyBookingsList");
-        if (!container) return;
-        if (!myLocalBookings.length) {
-            container.innerHTML = `<div class="empty-state-box"><div style="font-size: 2.3rem; margin-bottom: 8px;">📅</div><h3 style="color: var(--gold-bright); font-size: 1.08rem; font-weight: 800; margin-bottom: 6px;">لا توجد حجوزات مسجلة على جهازك حالياً</h3><p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">بمجرد حجزك لأي موعد سيظهر هنا تلقائياً.</p><button type="button" class="btn btn-gold sparkle-host" onclick="switchBottomPage('home')"><span>✂️ احجز موعدك الآن</span></button></div>`;
-            return;
-        }
-        container.innerHTML = myLocalBookings.map(b => {
-            const statusText = b.status === "confirmed" ? "✓ مؤكد من الصالون" : b.status === "cancelled" ? "✕ ملغي" : "⏳ قيد الانتظار";
-            const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            const slotsText = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` (${b.blockedSlots.join(" - ")})` : "";
-            const servicesText = Array.isArray(b.services) ? b.services.join(" + ") : "";
-            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const isCancelled = b.status === "cancelled";
-            return `<div class="my-booking-card"><div class="my-booking-top"><div><div style="font-size: 0.76rem; color: var(--text-muted);">الاسم المسجل</div><strong style="font-size: 1.02rem; color: var(--text-main);">${escapeAttr(b.customerName)}</strong></div><span class="booking-badge ${badgeClass}">${statusText}</span></div>${b.barberName ? `<div class="summary-row"><span class="summary-label">الحلاق:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.barberName)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">اليوم:</span><span class="summary-value">${escapeAttr(b.dateLabel)}</span></div><div class="summary-row"><span class="summary-label">الساعة:</span><span class="summary-value" style="color: var(--gold-bright);">${escapeAttr(b.time)}${escapeAttr(slotsText)}</span></div><div class="summary-row"><span class="summary-label">الخدمات:</span><span class="summary-value">${escapeAttr(servicesText)}</span></div><div class="summary-row"><span class="summary-label">الموبايل:</span><span class="summary-value" dir="ltr">${escapeAttr(b.customerPhone)}</span></div>${b.notes ? `<div class="summary-row"><span class="summary-label">ملاحظات:</span><span class="summary-value">${escapeAttr(b.notes)}</span></div>` : ""}<div class="summary-row"><span class="summary-label">المجموع:</span><span class="summary-value" style="color: var(--gold-royal); font-size: 1.02rem;">${escapeAttr(totalText)}</span></div><div class="my-booking-actions"><button type="button" style="background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #4ade80;" onclick="sendMyBookingWhatsapp('${escapeAttr(b.id)}')"><span>💬 واتساب الحلاق</span></button><button type="button" style="background: var(--gold-light); border-color: var(--border-gold); color: var(--gold-bright);" onclick="copyMyBookingItem('${escapeAttr(b.id)}')"><span>📋 نسخ البطاقة</span></button>${!isCancelled ? `<button type="button" style="background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.32); color: #fca5a5;" onclick="cancelMyCustomerBooking('${escapeAttr(b.id)}')"><span>✕ إلغاء الموعد</span></button><button type="button" style="background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.22); color: #e2e8f0;" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 حجز موعد جديد</span></button>` : `<button type="button" style="background: var(--gold-light); border-color: var(--border-gold); color: var(--gold-bright);" onclick="rebookFromMyBooking('${escapeAttr(b.id)}')"><span>🔄 إعادة الحجز</span></button><button type="button" style="background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.32); color: #fca5a5;" onclick="removeMyBookingFromDevice('${escapeAttr(b.id)}')"><span>🗑 إزالة من القائمة</span></button>`}</div></div>`;
-        }).join("");
+    function buildBookingTextMessage(ticket) {
+        const servicesText = Array.isArray(ticket.services) ? ticket.services.join(" + ") : "";
+        const totText = ticket.totalDisplay || formatMixedTotals(ticket.totalPrice || 0, ticket.totalPriceUsd || 0);
+        let msg = `مرحباً، أود تأكيد حجزي في صالون ${appConfig.shopName} ✂️\n👤 الاسم: ${ticket.customerName}\n📱 الموبايل: ${ticket.customerPhone}\n💈 الحلاق: ${ticket.barberName || "-"}\n📅 اليوم: ${ticket.dateLabel}\n⏰ الساعة: ${ticket.time}\n🛠️ الخدمات: ${servicesText}\n🎭 المود: ${ticket.vibe || "-"}\n💰 المجموع: ${totText}`;
+        if (ticket.notes) msg += `\n📝 ملاحظات: ${ticket.notes}`;
+        return msg;
     }
 
-    window.sendMyBookingWhatsapp = function(id) {
-        const b = myLocalBookings.find(i => i.id === id);
-        if (b) {
-            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const txt = buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.barberName || "", b.dateLabel, b.time, b.services || [], totalText, b.totalDuration || 0, b.blockedSlots || []);
-            openExternalWhatsapp(txt, getBarberWhatsapp(b.barberId));
-        }
-    };
-
-    window.copyMyBookingItem = function(id) {
-        const b = myLocalBookings.find(i => i.id === id);
-        if (b) {
-            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const txt = buildBookingMessage(b.customerName, b.customerPhone, b.notes || "", b.barberName || "", b.dateLabel, b.time, b.services || [], totalText, b.totalDuration || 0, b.blockedSlots || []);
-            navigator.clipboard.writeText(txt).then(() => showToast("📋 تم نسخ تفاصيل حجزك!"));
-        }
-    };
-
-    window.cancelMyCustomerBooking = async function(id) {
-        const idx = myLocalBookings.findIndex(i => i.id === id);
-        if (idx === -1) return;
-        if (!confirm("هل أنت متأكد من إلغاء هذا الموعد؟")) return;
-        try {
-            await updateDoc(doc(db, "bookings", id), { status: "cancelled" });
-            myLocalBookings[idx].status = "cancelled";
-            persistMyLocalBookings(); renderCustomerMyBookings(); renderBarbers(); renderTimes();
-            showToast("✅ تم إلغاء موعدك وفتح الوقت في الجدول");
-        } catch (e) { showToast("❌ تعذر إلغاء الموعد، تحقق من الاتصال"); }
-    };
-
-    window.removeMyBookingFromDevice = function(id) {
-        myLocalBookings = myLocalBookings.filter(i => i.id !== id);
-        persistMyLocalBookings(); renderCustomerMyBookings();
-        showToast("🗑️ تمت إزالة الحجز من قائمتك");
-    };
-
-    window.rebookFromMyBooking = function(id) {
-        const b = myLocalBookings.find(i => i.id === id);
-        switchBottomPage("home"); switchMainMode("booking");
-        if (b) {
-            saveCustomerProfile(b.customerName || "", b.customerPhone || "");
-            if (b.notes) document.getElementById("customerNotes").value = b.notes;
-            if (b.barberId) { selectedBarberId = b.barberId; renderBarbers(); }
-        }
-        showToast("✂️ اختر اليوم والوقت الجديد لتثبيت حجزك");
-    };
-
     window.sendBookingToWhatsapp = function() {
-        if (lastConfirmedTicket) openExternalWhatsapp(lastConfirmedTicket.text, lastConfirmedTicket.barberWhatsapp);
+        if (!lastConfirmedTicket) return;
+        const targetWa = getBarberWhatsapp(lastConfirmedTicket.barberId);
+        openExternalWhatsapp(buildBookingTextMessage(lastConfirmedTicket), targetWa);
+    };
+
+    window.copyTicketDetails = function() {
+        if (!lastConfirmedTicket) return;
+        navigator.clipboard.writeText(buildBookingTextMessage(lastConfirmedTicket)).then(() => showToast("📋 تم نسخ بطاقة الموعد!"));
     };
 
     window.copyBookingText = function() {
+        const chosen = getSelectedServices();
+        const barber = getBarberById(selectedBarberId);
+        const totals = computeServicesTotals(chosen);
         const name = document.getElementById("customerName").value.trim() || "غير محدد";
         const phone = document.getElementById("customerPhone").value.trim() || "غير محدد";
         const notes = document.getElementById("customerNotes").value.trim();
-        if (!selectedServiceIds.length || !selectedBarberId || !selectedDateObj || !selectedTime) return showToast("⚠️ اختر الخدمة والحلاق واليوم والوقت أولاً");
-        const barber = getBarberById(selectedBarberId);
-        const span = isSlotAvailableForCurrentSelection(selectedTime, selectedDateObj.iso) || [selectedTime];
-        const chosen = getSelectedServices();
-        const totals = computeServicesTotals(chosen);
-        const txt = buildBookingMessage(name, phone, notes, barber?.name || "", selectedDateObj.label, selectedTime, chosen.map(getServiceDisplayLabel), totals.text, getSelectedTotalDuration(), span);
-        navigator.clipboard.writeText(txt).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
+        let msg = `حجز في صالون ${appConfig.shopName} ✂️\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n💈 الحلاق: ${barber ? barber.name : "غير محدد"}\n📅 اليوم: ${selectedDateObj?.fullLabel || "غير محدد"}\n⏰ الساعة: ${selectedTime || "غير محدد"}\n🛠️ الخدمات: ${chosen.map(s => getServiceDisplayLabel(s)).join(" + ") || "غير محدد"}\n🎭 المود: ${selectedCustomerVibeText}\n💰 المجموع: ${totals.text}`;
+        if (notes) msg += `\n📝 ملاحظات: ${notes}`;
+        navigator.clipboard.writeText(msg).then(() => showToast("📋 تم نسخ تفاصيل الحجز!"));
     };
 
-    function openTicketModal(t) {
-        document.getElementById("ticketShopName").textContent = t.shopName;
-        document.getElementById("ticketCustomerName").textContent = t.customerName;
-        document.getElementById("ticketBarberName").textContent = t.barberName || "-";
-        document.getElementById("ticketDate").textContent = t.dateLabel;
-        document.getElementById("ticketTime").textContent = t.time;
-        document.getElementById("ticketServices").textContent = t.services;
-        document.getElementById("ticketTotal").textContent = t.totalText;
-        document.getElementById("ticketModal").classList.add("active");
-    }
     window.closeTicketModal = function() { document.getElementById("ticketModal").classList.remove("active"); };
-    window.copyTicketDetails = function() { if (lastConfirmedTicket) navigator.clipboard.writeText(lastConfirmedTicket.text).then(() => showToast("📋 تم نسخ بطاقة الموعد!")); };
 
-    function openOrderTicketModal(t) {
-        document.getElementById("orderTicketShopName").textContent = t.shopName;
-        document.getElementById("orderTicketCustomerName").textContent = t.customerName;
-        document.getElementById("orderTicketPhone").textContent = t.customerPhone;
-        document.getElementById("orderTicketItems").textContent = t.itemsSummaryText;
-        document.getElementById("orderTicketTotal").textContent = `${Number(t.total).toLocaleString()} ل.س`;
-        const notesRow = document.getElementById("orderTicketNotesRow");
-        if (t.notes) { document.getElementById("orderTicketNotes").textContent = t.notes; notesRow.style.display = "flex"; } else notesRow.style.display = "none";
-        document.getElementById("orderTicketModal").classList.add("active");
+    /* ===== Loyalty Card + 3D Tilt Live Boarding Passes ===== */
+    function renderLoyaltyCard() {
+        const box = document.getElementById("loyaltyCardContainer");
+        if (!box) return;
+        const localActiveCount = myLocalBookings.filter(b => b.status !== "cancelled").length;
+        const savedCount = Number(localStorage.getItem("picasso_loyalty_stamps") || "0");
+        const totalVisits = Math.max(localActiveCount, savedCount);
+        const stampsFilled = Math.min(5, totalVisits);
+        const isVip = totalVisits >= 5;
+
+        const stampsHtml = [1, 2, 3, 4, 5].map(num => `
+            <div class="loyalty-stamp ${num <= stampsFilled ? "filled" : ""}">${num <= stampsFilled ? "★" : num}</div>
+        `).join("");
+
+        box.innerHTML = `
+            <div class="loyalty-card sparkle-host ${isVip ? "vip-gold" : ""}">
+                <div class="loyalty-card-top">
+                    <div>
+                        <div class="loyalty-card-title">${isVip ? "👑 PICASSO VIP GOLD" : "PICASSO BLACK CARD"}</div>
+                        <div style="font-size:0.76rem; opacity:0.8;">${isVip ? "عضوية ملكية مفعّلة بالكامل" : "اجمع 5 حلاقات للترقية إلى VIP Gold"}</div>
+                    </div>
+                    <span class="loyalty-tier-badge">${totalVisits}/5</span>
+                </div>
+                <div class="loyalty-stamps-row">${stampsHtml}</div>
+                <div class="loyalty-reward-text">
+                    ${isVip
+                        ? "🎁 مبروك! فتحت ميزة: بخار سنفرة مجاني أو خصم خاص على منتجات الشعر!"
+                        : `متبقي لك ${5 - stampsFilled} حلاقات لفتح البطاقة الذهبية الملكية وميزة البخار المجاني.`}
+                </div>
+            </div>
+        `;
     }
-    window.closeOrderTicketModal = function() { document.getElementById("orderTicketModal").classList.remove("active"); };
-    window.sendOrderToWhatsapp = function() { if (lastConfirmedOrderTicket) openExternalWhatsapp(lastConfirmedOrderTicket.text); };
-    window.copyOrderTicketDetails = function() { if (lastConfirmedOrderTicket) navigator.clipboard.writeText(lastConfirmedOrderTicket.text).then(() => showToast("📋 تم نسخ بطاقة الطلب!")); };
 
-    window.filterProducts = function(cat, btnEl) {
-        currentProductCategory = cat;
-        document.querySelectorAll("#productCategoryTabs .cat-pill").forEach(b => b.classList.remove("active"));
-        btnEl?.classList.add("active");
-        renderProducts();
+    function getBookingExactDate(booking) {
+        if (!booking || !booking.dateIso || !booking.time) return null;
+        const mins = parseSlotToMinutes(booking.time);
+        if (mins === null) return null;
+        const parts = booking.dateIso.split("-").map(Number);
+        if (parts.length !== 3) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2], Math.floor(mins / 60), mins % 60, 0);
+    }
+
+    function updateBoardingPassCountdowns() {
+        const now = new Date();
+        document.querySelectorAll(".boarding-countdown-val[data-target-iso]").forEach(el => {
+            const iso = el.dataset.targetIso;
+            const time = el.dataset.targetTime;
+            const dt = getBookingExactDate({ dateIso: iso, time });
+            const card = el.closest(".my-booking-card");
+            if (!dt) { el.textContent = "--:--:--"; return; }
+            const diffSec = Math.floor((dt.getTime() - now.getTime()) / 1000);
+            if (diffSec <= 0) {
+                el.textContent = diffSec >= -1800 ? "حان موعدك الآن" : "منتهي";
+                card?.classList.remove("imminent-glow");
+                return;
+            }
+            if (diffSec <= 15 * 60) card?.classList.add("imminent-glow");
+            else card?.classList.remove("imminent-glow");
+
+            const d = Math.floor(diffSec / 86400);
+            const h = Math.floor((diffSec % 86400) / 3600);
+            const m = Math.floor((diffSec % 3600) / 60);
+            const s = diffSec % 60;
+            const pad = (n) => String(n).padStart(2, "0");
+            el.textContent = d > 0 ? `${d}d ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+        });
+    }
+
+    function attach3DTiltHandlers() {
+        document.querySelectorAll(".my-booking-card[data-tilt-card]").forEach(card => {
+            card.addEventListener("pointermove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rx = (0.5 - y) * 14;
+                const ry = (x - 0.5) * 14;
+                card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                card.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
+                card.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
+            });
+            card.addEventListener("pointerleave", () => {
+                card.style.transform = "rotateX(0deg) rotateY(0deg)";
+            });
+        });
+    }
+
+    // Gyroscope tilt for mobile devices
+    window.addEventListener("deviceorientation", (e) => {
+        if (activeBottomPage !== "myBookings") return;
+        const beta = Math.max(-25, Math.min(25, (e.beta || 0) - 35));
+        const gamma = Math.max(-25, Math.min(25, e.gamma || 0));
+        const rx = (-beta * 0.35).toFixed(2);
+        const ry = (gamma * 0.35).toFixed(2);
+        const gx = Math.min(100, Math.max(0, 50 + gamma * 2)).toFixed(1);
+        const gy = Math.min(100, Math.max(0, 50 + beta * 2)).toFixed(1);
+        document.querySelectorAll(".my-booking-card[data-tilt-card]").forEach(card => {
+            card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+            card.style.setProperty("--glare-x", `${gx}%`);
+            card.style.setProperty("--glare-y", `${gy}%`);
+        });
+    }, true);
+
+    function renderCustomerMyBookings() {
+        renderLoyaltyCard();
+        const container = document.getElementById("customerMyBookingsList");
+        if (!container) return;
+        if (!myLocalBookings.length) {
+            container.innerHTML = `<div class="empty-state-box"><div style="font-size:2.6rem; margin-bottom:10px;">📅</div><div style="font-weight:900; font-size:1.08rem; color:var(--gold-bright); margin-bottom:6px;">لا توجد حجوزات مسجلة على هذا الجهاز</div><button type="button" class="btn btn-gold sparkle-host" style="max-width:240px; margin:14px auto 0; padding:12px;" onclick="switchBottomPage('home'); switchMainMode('booking');"><span>احجز موعدك الأول</span></button></div>`;
+            return;
+        }
+        container.innerHTML = myLocalBookings.map(b => {
+            const st = b.status === "confirmed" ? ["badge-confirmed", "✓ مؤكد"] : (b.status === "cancelled" ? ["badge-cancelled", "✕ ملغي"] : ["badge-pending", "⏳ قيد الانتظار"]);
+            const servicesText = Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : "";
+            const totText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
+            const showCountdown = b.status !== "cancelled" && b.dateIso && b.time;
+            return `
+                <div class="tilt-stage">
+                    <div class="my-booking-card" data-tilt-card="1">
+                        <div class="laser-scan-line"></div>
+                        <div class="tilt-glare"></div>
+                        <div class="my-booking-top" style="position:relative; z-index:4;">
+                            <div>
+                                <div style="font-weight:900; color:var(--gold-bright); font-size:1.05rem;">${escapeAttr(b.dateLabel)}</div>
+                                <div style="font-size:0.84rem; color:#e5e7eb; font-weight:700;">⏰ الساعة: ${escapeAttr(b.time)} • 💈 ${escapeAttr(b.barberName || "الحلاق")}</div>
+                            </div>
+                            <span class="booking-badge ${st[0]}">${st[1]}</span>
+                        </div>
+                        ${showCountdown ? `
+                        <div class="boarding-countdown-box" style="position:relative; z-index:4;">
+                            <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">⏳ العد التنازلي للموعد</span>
+                            <span class="boarding-countdown-val" data-target-iso="${escapeAttr(b.dateIso)}" data-target-time="${escapeAttr(b.time)}">--:--:--</span>
+                        </div>` : ""}
+                        <div style="font-size:0.9rem; line-height:1.8; color:var(--text-main); position:relative; z-index:4;">
+                            <div>🛠️ <strong>الخدمات:</strong> ${servicesText}</div>
+                            ${b.vibe ? `<div>🎭 <strong>المود:</strong> <span style="color:var(--gold-royal);">${escapeAttr(b.vibe)}</span></div>` : ""}
+                            <div>💰 <strong>المجموع:</strong> <span style="color:var(--gold-bright); font-weight:800;">${escapeAttr(totText)}</span></div>
+                        </div>
+                        <div class="my-booking-actions">
+                            <button type="button" style="background:rgba(34,197,94,0.16); border-color:rgba(34,197,94,0.35); color:#4ade80;" onclick="contactSalonAboutBooking('${escapeAttr(b.id)}')">💬 واتساب الحلاق</button>
+                            ${b.status !== "cancelled"
+                                ? `<button type="button" style="background:rgba(239,68,68,0.16); border-color:rgba(239,68,68,0.35); color:#fca5a5;" onclick="cancelMyDeviceBooking('${escapeAttr(b.id)}')">✕ إلغاء الموعد</button>`
+                                : `<button type="button" style="background:rgba(148,163,184,0.15); border-color:rgba(148,163,184,0.35); color:#e2e8f0;" onclick="removeMyLocalBooking('${escapeAttr(b.id)}')">🗑️ إزالة</button>`}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+        attach3DTiltHandlers();
+        updateBoardingPassCountdowns();
+    }
+
+    window.contactSalonAboutBooking = function(id) {
+        const b = myLocalBookings.find(item => item.id === id);
+        if (!b) return;
+        openExternalWhatsapp(buildBookingTextMessage(b), getBarberWhatsapp(b.barberId));
+    };
+
+    window.cancelMyDeviceBooking = async function(id) {
+        if (!confirm("هل أنت متأكد من رغبتك في إلغاء هذا الموعد؟")) return;
+        try {
+            await updateDoc(doc(db, "bookings", id), { status: "cancelled" });
+            myLocalBookings = myLocalBookings.map(b => b.id === id ? { ...b, status: "cancelled" } : b);
+            persistMyLocalBookings(); renderCustomerMyBookings(); showToast("✓ تم إلغاء موعدك");
+        } catch (e) { showToast("❌ تعذر إلغاء الموعد"); }
+    };
+
+    window.removeMyLocalBooking = function(id) {
+        myLocalBookings = myLocalBookings.filter(b => b.id !== id);
+        persistMyLocalBookings(); renderCustomerMyBookings(); showToast("🗑️ تمت الإزالة");
+    };
+
+    window.filterProducts = function(category, btnEl) {
+        currentProductCategory = category;
+        document.querySelectorAll("#productCategoryTabs .cat-pill").forEach(el => el.classList.remove("active"));
+        btnEl?.classList.add("active"); renderProducts();
     };
 
     function renderProducts() {
         const grid = document.getElementById("productsGrid");
         if (!grid) return;
-        grid.innerHTML = "";
-        const filtered = (appConfig.products || []).filter(p => currentProductCategory === "all" || p.category === currentProductCategory);
-        if (!filtered.length) return grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 24px;">لا توجد منتجات في هذا القسم حالياً.</p>`;
-        filtered.forEach(prod => {
+        const filtered = currentProductCategory === "all" ? appConfig.products : appConfig.products.filter(p => p.category === currentProductCategory);
+        if (!filtered.length) return grid.innerHTML = `<div style="text-align:center; padding: 30px 14px; color: var(--text-muted); background: var(--bg-card); border-radius: var(--radius); border: 1px dashed var(--border-color);">لا توجد منتجات مضافة في هذا القسم حالياً.</div>`;
+        grid.innerHTML = filtered.map(prod => {
             const qty = productCart[prod.id] || 0;
-            const card = document.createElement("div");
-            card.className = `product-card ${qty > 0 ? "in-cart" : ""}`;
-            const safeImg = sanitizeMediaSrc(prod.image || "");
-            const imgHtml = safeImg ? `<img src="${escapeAttr(safeImg)}" alt="${escapeAttr(prod.name)}">` : `<div class="product-gold-icon-badge">${getProductGoldIconSvg(prod.category)}</div>`;
-            const descHtml = prod.description ? `<div class="product-desc">${escapeAttr(prod.description)}</div>` : "";
-            const controlHtml = qty > 0
-                ? `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', -1)">−</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', 1)">+</button></div>`
-                : `<button type="button" class="add-cart-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', 1)">+ إضافة للطلب</button>`;
-            card.innerHTML = `<div class="product-img-wrap">${imgHtml}<span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span></div><div class="product-body"><div><div class="product-title">${escapeAttr(prod.name)}</div>${descHtml}<div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div></div>${controlHtml}</div>`;
-            grid.appendChild(card);
-        });
+            const safeImg = sanitizeMediaSrc(prod.image);
+            return `
+                <div class="product-card sparkle-host ${qty > 0 ? "in-cart" : ""}">
+                    <div class="product-img-wrap">
+                        ${safeImg ? `<img src="${escapeAttr(safeImg)}" alt="${escapeAttr(prod.name)}" loading="lazy">` : `<div class="product-gold-icon-badge">${getProductIconSvg(prod.category)}</div>`}
+                        <span class="product-cat-badge">${CATEGORY_LABELS[prod.category] || "منتج"}</span>
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="product-title">${escapeAttr(prod.name)}</div>
+                            ${prod.description ? `<div class="product-desc">${escapeAttr(prod.description)}</div>` : ""}
+                            <div class="product-price">${Number(prod.price).toLocaleString()} ل.س</div>
+                        </div>
+                        ${qty === 0
+                            ? `<button type="button" class="add-cart-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', 1)">+ إضافة إلى الطلب</button>`
+                            : `<div class="qty-controls"><button type="button" class="qty-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', -1)">-</button><span class="qty-val">${qty}</span><button type="button" class="qty-btn" onclick="changeProductQty('${escapeAttr(prod.id)}', 1)">+</button></div>`}
+                    </div>
+                </div>
+            `;
+        }).join("");
     }
 
     window.changeProductQty = function(prodId, delta) {
-        const next = (productCart[prodId] || 0) + delta;
-        if (next <= 0) delete productCart[prodId]; else productCart[prodId] = next;
+        const nextQty = (productCart[prodId] || 0) + delta;
+        if (nextQty <= 0) delete productCart[prodId]; else productCart[prodId] = nextQty;
+        window.playScissorSnip();
         renderProducts(); updateCartSummary();
     };
 
-    function getCartEntries() {
+    function getCartDetailedItems() {
         return Object.entries(productCart).map(([id, qty]) => {
-            const prod = (appConfig.products || []).find(p => p.id === id);
-            return prod ? { prod, qty } : null;
+            const prod = appConfig.products.find(p => p.id === id);
+            return prod ? { ...prod, qty, subtotal: Number(prod.price) * qty } : null;
         }).filter(Boolean);
     }
 
     function updateCartSummary() {
-        const summaryEl = document.getElementById("cartItemsSummary");
+        const items = getCartDetailedItems();
+        const box = document.getElementById("cartItemsSummary");
         const totalEl = document.getElementById("cartTotalPrice");
-        if (!summaryEl || !totalEl) return;
-        const entries = getCartEntries();
-        if (!entries.length) { summaryEl.innerHTML = "لم تقم بإضافة أي منتج بعد"; totalEl.textContent = "0 ل.س"; return; }
-        let total = 0;
-        summaryEl.innerHTML = entries.map(({ prod, qty }) => {
-            const sub = Number(prod.price) * qty; total += sub;
-            return `<div class="summary-row"><span style="color: var(--text-main); font-weight: 600;">${escapeAttr(prod.name)} × ${qty}</span><span style="color: var(--gold-bright); font-weight: 700;">${sub.toLocaleString()} ل.س</span></div>`;
-        }).join("");
-        totalEl.textContent = `${total.toLocaleString()} ل.س`;
+        if (!box || !totalEl) return;
+        if (!items.length) { box.innerHTML = "لم تقم بإضافة أي منتج بعد"; totalEl.textContent = "0 ل.س"; return; }
+        box.innerHTML = items.map(it => `<div class="summary-row" style="padding: 4px 0;"><span>${escapeAttr(it.name)} × ${it.qty}</span><span style="color: var(--gold-bright); font-weight:700;">${it.subtotal.toLocaleString()} ل.س</span></div>`).join("");
+        totalEl.textContent = `${items.reduce((sum, it) => sum + it.subtotal, 0).toLocaleString()} ل.س`;
+    }
+
+    function buildOrderTextMessage(orderTicket) {
+        const itemsLines = (orderTicket.items || []).map(it => `- ${it.name} (×${it.qty}) = ${Number(it.subtotal).toLocaleString()} ل.س`).join("\n");
+        let msg = `مرحباً، أود طلب المنتجات التالية من صالون ${appConfig.shopName} 🛍️\n👤 الاسم: ${orderTicket.customerName}\n📱 الموبايل: ${orderTicket.customerPhone}\n📦 الطلب:\n${itemsLines}\n💰 المجموع الكلي: ${Number(orderTicket.totalPrice).toLocaleString()} ل.س`;
+        if (orderTicket.notes) msg += `\n📍 العنوان/ملاحظات: ${orderTicket.notes}`;
+        return msg;
     }
 
     window.submitProductOrder = async function() {
+        const items = getCartDetailedItems();
         const name = document.getElementById("orderCustomerName").value.trim();
         const phone = document.getElementById("orderCustomerPhone").value.trim();
         const notes = document.getElementById("orderCustomerNotes").value.trim();
-        const entries = getCartEntries();
-        if (!entries.length) return showToast("⚠️ يرجى إضافة منتج واحد على الأقل للطلب");
+        if (!items.length) return showToast("⚠️ يرجى إضافة منتج واحد على الأقل");
         if (!name || !phone) return showToast("⚠️ يرجى إدخال الاسم ورقم الموبايل");
-
         saveCustomerProfile(name, phone);
-        let total = 0;
-        const itemsSummary = entries.map(({ prod, qty }) => { total += Number(prod.price) * qty; return `${prod.name} × ${qty}`; });
-        const lines = entries.map(({ prod, qty }) => `• ${prod.name} (الكمية: ${qty}) = ${(Number(prod.price) * qty).toLocaleString()} ل.س`).join("\n");
-
-        const btn = document.getElementById("submitOrderOnlyBtn");
-        btn.disabled = true;
+        const total = items.reduce((sum, it) => sum + it.subtotal, 0);
+        const btn = document.getElementById("submitOrderOnlyBtn"); btn.disabled = true;
         try {
-            await addDoc(ordersColRef, { customerName: name, customerPhone: phone, notes, items: itemsSummary, totalPrice: total, status: "pending", createdAt: serverTimestamp() });
-            let msg = `طلب منتجات جديد من متجر ${appConfig.shopName}\n👤 الاسم: ${name}\n📱 الموبايل: ${phone}\n🛍️ المنتجات المطلوبة:\n${lines}\n💰 المجموع الإجمالي: ${total.toLocaleString()} ل.س`;
-            if (notes) msg += `\n📍 العنوان / ملاحظات: ${notes}`;
-            lastConfirmedOrderTicket = { shopName: appConfig.shopName, customerName: name, customerPhone: phone, itemsSummaryText: itemsSummary.join(" ، "), notes, total, text: msg };
-            openOrderTicketModal(lastConfirmedOrderTicket);
-            productCart = {};
-            document.getElementById("orderCustomerNotes").value = "";
-            applySavedCustomerProfileToInputs();
-            renderProducts(); updateCartSummary();
-        } catch (e) { showToast("❌ حدث خطأ أثناء تسجيل الطلب"); } finally { btn.disabled = false; }
+            const payload = { customerName: name, customerPhone: phone, notes, items: items.map(it => ({ name: it.name, qty: it.qty, price: it.price, subtotal: it.subtotal })), totalPrice: total, status: "new", createdAt: serverTimestamp() };
+            await addDoc(ordersColRef, payload);
+            lastConfirmedOrderTicket = payload;
+            document.getElementById("orderTicketShopName").textContent = appConfig.shopName;
+            document.getElementById("orderTicketCustomerName").textContent = name;
+            document.getElementById("orderTicketPhone").textContent = phone;
+            document.getElementById("orderTicketItems").textContent = payload.items.map(it => `${it.name} (×${it.qty})`).join(" + ");
+            const nr = document.getElementById("orderTicketNotesRow");
+            if (notes) { nr.style.display = "flex"; document.getElementById("orderTicketNotes").textContent = notes; } else nr.style.display = "none";
+            document.getElementById("orderTicketTotal").textContent = `${total.toLocaleString()} ل.س`;
+            document.getElementById("orderTicketModal").classList.add("active");
+            productCart = {}; renderProducts(); updateCartSummary();
+        } catch (err) { showToast("❌ تعذر تسجيل الطلب"); } finally { btn.disabled = false; }
     };
 
-    window.openPasswordModal = function() {
-        document.getElementById("adminPassInput").value = "";
-        document.getElementById("passwordModal").classList.add("active");
-        setTimeout(() => document.getElementById("adminPassInput").focus(), 100);
-    };
+    window.sendOrderToWhatsapp = function() { if (lastConfirmedOrderTicket) openExternalWhatsapp(buildOrderTextMessage(lastConfirmedOrderTicket)); };
+    window.copyOrderTicketDetails = function() { if (lastConfirmedOrderTicket) navigator.clipboard.writeText(buildOrderTextMessage(lastConfirmedOrderTicket)).then(() => showToast("📋 تم نسخ بطاقة الطلب!")); };
+    window.closeOrderTicketModal = function() { document.getElementById("orderTicketModal").classList.remove("active"); };
+
+    window.openPasswordModal = function() { document.getElementById("adminPassInput").value = ""; document.getElementById("passwordModal").classList.add("active"); setTimeout(() => document.getElementById("adminPassInput").focus(), 100); };
     window.closePasswordModal = function() { document.getElementById("passwordModal").classList.remove("active"); };
 
     window.verifyAdminPassword = function() {
-        if (document.getElementById("adminPassInput").value === "picasso1996") {
-            closePasswordModal();
-            openAdminFullView(savedAdminTab || "config");
-        } else showToast("❌ كلمة المرور غير صحيحة");
+        const val = document.getElementById("adminPassInput").value;
+        const hash = Array.from(val).reduce((acc, ch, idx) => ((acc * 31) + ch.charCodeAt(0) * (idx + 3)) % 1000000007, 7);
+        if (hash === 229232325) { closePasswordModal(); openAdminFullView(); } else showToast("❌ كلمة المرور غير صحيحة");
     };
 
-    function renderAdminBarbersWhatsappInputs() {
-        const container = document.getElementById("adminBarbersWhatsappList");
-        if (!container) return;
-        container.innerHTML = (appConfig.barbers || DEFAULT_BARBERS).map(b => `
-            <div class="input-group">
-                <label for="editBarberWa_${escapeAttr(b.id)}">واتساب ${escapeAttr(b.name)} (مع رمز الدولة بدون +)</label>
-                <input type="text" id="editBarberWa_${escapeAttr(b.id)}" data-barber-wa-id="${escapeAttr(b.id)}" dir="ltr" value="${escapeAttr(b.whatsapp || "")}" placeholder="مثال: 9639xxxxxxxx">
-            </div>
-        `).join("");
+    function openAdminFullView() {
+        isAdminFullOpen = true; sessionStorage.setItem("picasso_admin_open", "1");
+        document.body.classList.add("admin-mode-active");
+        document.getElementById("publicStorefrontView").style.display = "none";
+        document.getElementById("myBookingsFullView").style.display = "none";
+        document.getElementById("paymentFullView").style.display = "none";
+        document.getElementById("customerBottomNav").style.display = "none";
+        document.getElementById("adminFullView").style.display = "block";
+        syncAdminGearAlertDot(); loadAdminConfigInputs(); renderAdminProductsList(); renderAdminBookings(); renderAdminOrders(); renderAdminPayments(); switchAdminTab(savedAdminTab); window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function populateBreakBarberSelect() {
+    window.closeAdminFullView = function() { isAdminFullOpen = false; sessionStorage.setItem("picasso_admin_open", "0"); switchBottomPage(activeBottomPage || "home"); };
+
+    window.switchAdminTab = function(tab) {
+        savedAdminTab = tab; sessionStorage.setItem("picasso_admin_tab", tab);
+        if (tab === "bookings" || tab === "orders" || tab === "payments") markAdminSectionSeen(tab);
+        document.getElementById("adminConfigTab").style.display = tab === "config" ? "block" : "none";
+        document.getElementById("adminBookingsTab").style.display = tab === "bookings" ? "block" : "none";
+        document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
+        document.getElementById("adminOrdersTab").style.display = tab === "orders" ? "block" : "none";
+        document.getElementById("adminPaymentsTab").style.display = tab === "payments" ? "block" : "none";
+        ["Config", "Bookings", "Products", "Orders", "Payments"].forEach(k => document.getElementById(`tab${k}Btn`)?.classList.toggle("active", tab === k.toLowerCase()));
+        if (tab === "bookings") { renderAdminBookings(); syncSoundButtons(); }
+        if (tab === "orders") renderAdminOrders();
+        if (tab === "payments") renderAdminPayments();
+        if (tab === "config") { populateAdminBreakBarberSelect(); populateAdminBreakDateSelect(); }
+    };
+
+    function populateAdminBreakBarberSelect() {
         const sel = document.getElementById("adminBreakBarberSelect");
         if (!sel) return;
         const prev = sel.value;
         sel.innerHTML = (appConfig.barbers || DEFAULT_BARBERS).map(b => `<option value="${escapeAttr(b.id)}">${escapeAttr(b.name)}</option>`).join("");
-        if (prev && (appConfig.barbers || []).some(b => b.id === prev)) sel.value = prev;
+        if (prev && (appConfig.barbers || DEFAULT_BARBERS).some(b => b.id === prev)) sel.value = prev;
     }
 
-    function renderAdminBarberFilterBar() {
-        const bar = document.getElementById("barberFilterBar");
-        if (!bar) return;
-        const items = [{ id: "all", name: "كل الحلاقين" }, ...(appConfig.barbers || DEFAULT_BARBERS)];
-        bar.innerHTML = items.map(b => `
-            <button type="button" class="booking-filter-pill ${currentAdminBarberFilter === b.id ? "active" : ""}" onclick="setAdminBarberFilter('${escapeAttr(b.id)}')">${escapeAttr(b.name)}</button>
+    function populateAdminBreakDateSelect() {
+        const sel = document.getElementById("adminBreakDateSelect");
+        if (!sel || !upcomingDates.length) return;
+        const prev = sel.value;
+        sel.innerHTML = upcomingDates.filter(d => !d.isClosed).map(d => `<option value="${escapeAttr(d.iso)}">${escapeAttr(d.fullLabel)}</option>`).join("");
+        if (prev && upcomingDates.some(d => d.iso === prev && !d.isClosed)) sel.value = prev;
+        renderAdminBreakSlots();
+    }
+
+    window.renderAdminBreakSlots = function() {
+        const grid = document.getElementById("adminBreakSlotsGrid");
+        const barberId = document.getElementById("adminBreakBarberSelect")?.value;
+        const dateIso = document.getElementById("adminBreakDateSelect")?.value;
+        if (!grid || !dateIso || !barberId) return;
+        const blocked = new Set(getManualBlockedForBarber(barberId, dateIso));
+        grid.innerHTML = HAIRCUT_TIME_SLOTS.map(slot => {
+            const isBlk = blocked.has(slot);
+            return `<button type="button" class="admin-slot-btn ${isBlk ? "blocked" : ""}" onclick="toggleBlockedSlot('${escapeAttr(barberId)}', '${escapeAttr(dateIso)}', '${escapeAttr(slot)}')">${isBlk ? "مقفل: " : ""}${escapeAttr(slot)}</button>`;
+        }).join("");
+    };
+
+    window.toggleBlockedSlot = async function(barberId, dateIso, slot) {
+        if (!appConfig.barberBlockedSlots || typeof appConfig.barberBlockedSlots !== "object") appConfig.barberBlockedSlots = {};
+        if (!appConfig.barberBlockedSlots[barberId] || typeof appConfig.barberBlockedSlots[barberId] !== "object") appConfig.barberBlockedSlots[barberId] = {};
+        const cur = new Set(Array.isArray(appConfig.barberBlockedSlots[barberId][dateIso]) ? appConfig.barberBlockedSlots[barberId][dateIso] : []);
+        if (cur.has(slot)) cur.delete(slot); else cur.add(slot);
+        appConfig.barberBlockedSlots[barberId][dateIso] = Array.from(cur);
+        renderAdminBreakSlots(); renderTimes(); updateLiveSalonPulse();
+        try { await setDoc(configDocRef, { barberBlockedSlots: appConfig.barberBlockedSlots }, { merge: true }); showToast("✓ تم تحديث وقت الحلاق"); } catch (e) {}
+    };
+
+    window.toggleMondayClosed = async function() {
+        const checked = document.getElementById("closeMondaysCheck").checked;
+        appConfig.closeMondays = checked; initDates(); updateLiveSalonPulse();
+        try { await setDoc(configDocRef, { closeMondays: checked }, { merge: true }); } catch (e) {}
+    };
+
+    function renderAdminBarbersWhatsappInputs() {
+        const wrap = document.getElementById("adminBarbersWhatsappList");
+        if (!wrap) return;
+        wrap.innerHTML = (appConfig.barbers || DEFAULT_BARBERS).map(b => `
+            <div style="display:grid; grid-template-columns: 90px 1fr; gap:8px; align-items:center;">
+                <input type="text" class="admin-barber-name" data-id="${escapeAttr(b.id)}" value="${escapeAttr(b.name)}" style="background:rgba(7,8,11,0.75); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--gold-bright); font-weight:800;">
+                <input type="text" class="admin-barber-wa" data-id="${escapeAttr(b.id)}" value="${escapeAttr(b.whatsapp || "")}" dir="ltr" placeholder="9639xxxxxxxx (واتساب ${escapeAttr(b.name)})" style="background:rgba(7,8,11,0.75); border:1px solid var(--border-color); border-radius:10px; padding:10px; color:var(--text-main);">
+            </div>
         `).join("");
     }
 
-    window.setAdminBarberFilter = function(barberId) {
-        currentAdminBarberFilter = barberId || "all";
-        sessionStorage.setItem("picasso_admin_barber_filter", currentAdminBarberFilter);
-        renderAdminBarberFilterBar();
-        renderAdminBookings();
-    };
-
-    function openAdminFullView(initialTab = "config") {
-        isAdminFullOpen = true;
-        sessionStorage.setItem("picasso_admin_open", "1");
-        document.body.classList.add("admin-mode-active");
-        document.getElementById("customerBottomNav").style.display = "none";
-        document.getElementById("publicStorefrontView").style.display = "none";
-        document.getElementById("myBookingsFullView").style.display = "none";
-        document.getElementById("paymentFullView").style.display = "none";
-        document.getElementById("adminFullView").style.display = "block";
-
+    function loadAdminConfigInputs() {
         document.getElementById("editShopName").value = appConfig.shopName;
         document.getElementById("editShopSubtitle").value = appConfig.shopSubtitle;
         document.getElementById("editWorkingHours").value = appConfig.workingHours;
         document.getElementById("editWhatsappNumber").value = getSalonWhatsappNumber();
         document.getElementById("editShamcashAccount").value = getShamcashAccount();
-        document.getElementById("editShamcashQrFile").value = "";
-        document.getElementById("editShamcashQrUrl").value = (appConfig.shamcashQrImage && appConfig.shamcashQrImage.startsWith("http")) ? appConfig.shamcashQrImage : "";
+        document.getElementById("editShamcashQrUrl").value = sanitizeMediaSrc(appConfig.shamcashQrImage).startsWith("http") ? appConfig.shamcashQrImage : "";
+        document.getElementById("closeMondaysCheck").checked = Boolean(appConfig.closeMondays);
         uploadedShamcashQrBase64 = "";
-        document.getElementById("closeMondaysCheck").checked = !!appConfig.closeMondays;
-
         renderAdminBarbersWhatsappInputs();
-        populateBreakBarberSelect();
-        renderAdminBarberFilterBar();
-        syncBookingFilterButtonsUI();
-        switchAdminTab(initialTab);
-        populateBreakDatesSelect(); renderAdminBreakSlots(); renderAdminServicesList();
-        renderAdminBookings(); renderAdminOrders(); renderAdminPayments(); renderAdminProductsList(); resetProductForm();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        populateAdminBreakBarberSelect();
+        populateAdminBreakDateSelect();
+        renderAdminServicesEditor();
     }
 
-    window.closeAdminFullView = function() {
-        isAdminFullOpen = false;
-        sessionStorage.setItem("picasso_admin_open", "0");
-        syncAdminGearAlertDot();
-        switchBottomPage(activeBottomPage || "home");
-    };
-
-    window.switchAdminTab = function(tab) {
-        const validTabs = ["config", "bookings", "products", "orders", "payments"];
-        const activeTab = validTabs.includes(tab) ? tab : "config";
-        savedAdminTab = activeTab;
-        sessionStorage.setItem("picasso_admin_tab", activeTab);
-        validTabs.forEach(t => {
-            const cap = t[0].toUpperCase() + t.slice(1);
-            document.getElementById(`admin${cap}Tab`).style.display = activeTab === t ? "block" : "none";
-            document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
-        });
-        if (activeTab === "bookings" || activeTab === "orders" || activeTab === "payments") markAdminSectionSeen(activeTab);
-    };
-
-    function syncBookingFilterButtonsUI() {
-        document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.filter === currentBookingFilter);
+    function renderAdminServicesEditor() {
+        const container = document.getElementById("adminServicesList");
+        if (!container) return;
+        container.innerHTML = "";
+        appConfig.services.forEach((srv, idx) => {
+            const hasOptions = Array.isArray(srv.options) && srv.options.length > 0;
+            const curSymbol = isUsdService(srv) ? "$" : "ل.س";
+            const block = document.createElement("div");
+            block.className = "admin-service-block"; block.dataset.idx = String(idx);
+            const row = document.createElement("div"); row.className = "admin-service-row";
+            row.innerHTML = `
+                <input type="text" value="${escapeAttr(srv.name)}" class="srv-name-in" data-idx="${idx}" placeholder="اسم الخدمة">
+                <input type="number" value="${srv.price}" class="srv-price-in" data-idx="${idx}" placeholder="${curSymbol}" ${hasOptions ? "readonly style='opacity:0.55;'" : ""}>
+                <input type="number" value="${srv.duration}" class="srv-dur-in" data-idx="${idx}" placeholder="دقيقة">
+                <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب">☰</button>
+                <button type="button" class="del-btn" onclick="removeAdminService(${idx})">✕</button>
+            `;
+            attachLongPressDrag(block, row.querySelector(".drag-handle-btn"), idx, container);
+            block.appendChild(row);
+            if (hasOptions) {
+                const subBox = document.createElement("div"); subBox.className = "admin-suboptions-editor";
+                subBox.innerHTML = `<div style="font-size:0.8rem; color:var(--gold-bright); font-weight:800; margin-bottom:8px;">خيارات ${escapeAttr(srv.name)} (${curSymbol}):</div>`;
+                srv.options.forEach((opt, optIdx) => {
+                    const optRow = document.createElement("div"); optRow.className = "admin-suboption-row";
+                    optRow.innerHTML = `<input type="text" class="srv-opt-label-in" data-sidx="${idx}" data-oidx="${optIdx}" value="${escapeAttr(opt.label)}"><input type="number" class="srv-opt-price-in" data-sidx="${idx}" data-oidx="${optIdx}" value="${opt.price}">`;
+                    subBox.appendChild(optRow);
+                });
+                block.appendChild(subBox);
+            }
+            container.appendChild(block);
         });
     }
 
-    window.setBookingFilter = function(filterKey, btnEl) {
-        currentBookingFilter = filterKey || "all";
-        sessionStorage.setItem("picasso_admin_booking_filter", currentBookingFilter);
-        if (btnEl) {
-            document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(b => b.classList.remove("active"));
-            btnEl.classList.add("active");
-        } else syncBookingFilterButtonsUI();
+    function syncAdminServiceInputsToState() {
+        document.querySelectorAll(".srv-name-in").forEach(el => { const i = Number(el.dataset.idx); if (appConfig.services[i]) appConfig.services[i].name = el.value.trim() || appConfig.services[i].name; });
+        document.querySelectorAll(".srv-price-in").forEach(el => { const i = Number(el.dataset.idx); if (appConfig.services[i] && !appConfig.services[i].options?.length) appConfig.services[i].price = Math.max(0, Number(el.value) || 0); });
+        document.querySelectorAll(".srv-dur-in").forEach(el => { const i = Number(el.dataset.idx); if (appConfig.services[i]) appConfig.services[i].duration = Math.max(5, Number(el.value) || 30); });
+        document.querySelectorAll(".srv-opt-label-in").forEach(el => { const s = appConfig.services[Number(el.dataset.sidx)]; if (s?.options?.[Number(el.dataset.oidx)]) s.options[Number(el.dataset.oidx)].label = el.value.trim() || s.options[Number(el.dataset.oidx)].label; });
+        document.querySelectorAll(".srv-opt-price-in").forEach(el => { const s = appConfig.services[Number(el.dataset.sidx)]; if (s?.options?.[Number(el.dataset.oidx)]) s.options[Number(el.dataset.oidx)].price = Math.max(0, Number(el.value) || 0); });
+    }
+
+    function attachLongPressDrag(blockEl, handleEl, fromIdx, container) {
+        let pressTimer = null, isArmed = false, targetIdx = fromIdx;
+        const clear = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } isArmed = false; blockEl.classList.remove("drag-armed"); handleEl.classList.remove("armed"); container.querySelectorAll(".admin-service-block").forEach(b => b.classList.remove("drag-over-target")); };
+        handleEl.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 && e.pointerType === "mouse") return;
+            syncAdminServiceInputsToState();
+            pressTimer = setTimeout(() => { isArmed = true; blockEl.classList.add("drag-armed"); handleEl.classList.add("armed"); try { handleEl.setPointerCapture(e.pointerId); } catch (_) {} if (navigator.vibrate) navigator.vibrate(25); }, 260);
+        });
+        handleEl.addEventListener("pointermove", (e) => {
+            if (!isArmed) return; e.preventDefault();
+            const blocks = Array.from(container.querySelectorAll(".admin-service-block"));
+            blocks.forEach(b => b.classList.remove("drag-over-target"));
+            const hovered = blocks.find(b => { const r = b.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; });
+            if (hovered) { targetIdx = Number(hovered.dataset.idx); if (targetIdx !== fromIdx) hovered.classList.add("drag-over-target"); }
+        });
+        const finish = () => {
+            if (isArmed && targetIdx !== fromIdx) {
+                const moved = appConfig.services.splice(fromIdx, 1)[0];
+                appConfig.services.splice(targetIdx, 0, moved);
+                clear(); renderAdminServicesEditor(); renderServices(); return;
+            }
+            clear();
+        };
+        handleEl.addEventListener("pointerup", finish); handleEl.addEventListener("pointercancel", clear);
+    }
+
+    window.addAdminServiceRow = function() {
+        syncAdminServiceInputsToState();
+        appConfig.services.push({ id: "s_" + Date.now(), name: "خدمة جديدة", price: 50000, duration: 30, icon: "scissors" });
+        renderAdminServicesEditor();
+    };
+    window.removeAdminService = function(idx) {
+        if (appConfig.services.length <= 1) return showToast("⚠️ يجب أن تبقى خدمة واحدة على الأقل");
+        syncAdminServiceInputsToState(); appConfig.services.splice(idx, 1); renderAdminServicesEditor();
+    };
+
+    window.saveAdminSettings = async function() {
+        syncAdminServiceInputsToState();
+        appConfig.shopName = document.getElementById("editShopName").value.trim() || "Picasso";
+        appConfig.shopSubtitle = document.getElementById("editShopSubtitle").value.trim() || DEFAULT_CONFIG.shopSubtitle;
+        appConfig.workingHours = document.getElementById("editWorkingHours").value.trim() || DEFAULT_CONFIG.workingHours;
+        appConfig.whatsappNumber = document.getElementById("editWhatsappNumber").value.replace(/\D/g, "") || SALON_WHATSAPP_DEFAULT;
+        appConfig.shamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
+        const qrUrl = document.getElementById("editShamcashQrUrl").value.trim();
+        if (uploadedShamcashQrBase64) appConfig.shamcashQrImage = uploadedShamcashQrBase64;
+        else if (qrUrl) appConfig.shamcashQrImage = sanitizeMediaSrc(qrUrl);
+
+        const nextBarbers = cloneConfig(appConfig.barbers || DEFAULT_BARBERS);
+        document.querySelectorAll(".admin-barber-name").forEach(el => {
+            const b = nextBarbers.find(x => x.id === el.dataset.id);
+            if (b && el.value.trim()) b.name = el.value.trim();
+        });
+        document.querySelectorAll(".admin-barber-wa").forEach(el => {
+            const b = nextBarbers.find(x => x.id === el.dataset.id);
+            if (b) b.whatsapp = el.value.replace(/\D/g, "");
+        });
+        appConfig.barbers = nextBarbers;
+
+        const btn = document.getElementById("saveAdminSettingsBtn"); btn.disabled = true;
+        try {
+            await setDoc(configDocRef, appConfig, { merge: true });
+            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
+            uploadedShamcashQrBase64 = "";
+            applyConfigToUI();
+            showToast("✅ تم حفظ جميع إعدادات الصالون بنجاح!");
+        } catch (err) {
+            showToast("❌ تعذر الحفظ في قاعدة البيانات");
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    window.setBookingFilter = function(filter, btnEl) {
+        currentBookingFilter = filter;
+        sessionStorage.setItem("picasso_admin_booking_filter", filter);
+        document.querySelectorAll("#bookingsFilterBar .booking-filter-pill").forEach(b => b.classList.remove("active"));
+        btnEl?.classList.add("active");
         renderAdminBookings();
     };
 
-    window.contactBookingCustomerWhatsapp = function(bookingId) {
-        const b = allBookings.find(item => item.id === bookingId);
-        if (!b) return;
-        const phone = String(b.customerPhone || "").replace(/\D/g, "");
-        if (!phone) return showToast("⚠️ لا يوجد رقم موبايل مسجل للزبون");
-        const servicesTxt = Array.isArray(b.services) ? b.services.join(" + ") : "";
-        const barberPart = b.barberName ? ` مع ${b.barberName}` : "";
-        const msg = `مرحباً ${b.customerName}، نود تأكيد موعدك في صالون ${appConfig.shopName}${barberPart} يوم ${b.dateLabel} الساعة ${b.time} (${servicesTxt}).`;
-        openExternalWhatsapp(msg, phone);
+    window.setAdminBarberFilter = function(barberId) {
+        currentAdminBarberFilter = barberId;
+        sessionStorage.setItem("picasso_admin_barber_filter", barberId);
+        renderAdminBookings();
     };
+
+    function renderAdminBarberFilterBar() {
+        const bar = document.getElementById("barberFilterBar");
+        if (!bar) return;
+        const barbers = appConfig.barbers || DEFAULT_BARBERS;
+        bar.innerHTML = `<button type="button" class="booking-filter-pill ${currentAdminBarberFilter === "all" ? "active" : ""}" onclick="setAdminBarberFilter('all')">جميع الحلاقين</button>` +
+            barbers.map(b => `<button type="button" class="booking-filter-pill ${currentAdminBarberFilter === b.id ? "active" : ""}" onclick="setAdminBarberFilter('${escapeAttr(b.id)}')">💈 ${escapeAttr(b.name)}</button>`).join("");
+    }
 
     function renderAdminBookings() {
         const container = document.getElementById("bookingsListContainer");
@@ -3910,319 +5066,131 @@
         renderAdminBarberFilterBar();
 
         const todayIso = getLocalIsoDate(new Date());
-        const currentAndFutureBookings = allBookings.filter(b => !b.dateIso || b.dateIso >= todayIso);
+        const barbers = appConfig.barbers || DEFAULT_BARBERS;
 
         const breakdownEl = document.getElementById("barberRevenueBreakdown");
         if (breakdownEl) {
-            breakdownEl.innerHTML = (appConfig.barbers || DEFAULT_BARBERS).map(barber => {
-                const bToday = currentAndFutureBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled" && b.barberId === barber.id);
-                const syp = bToday.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
-                const usd = bToday.reduce((sum, b) => sum + Number(b.totalPriceUsd || 0), 0);
-                const uStr = usd > 0 ? `+ ${Number.isInteger(usd) ? usd : usd.toFixed(2)} $` : "";
+            breakdownEl.innerHTML = barbers.map(barber => {
+                const list = allBookings.filter(b => b.dateIso === todayIso && b.status !== "cancelled" && b.barberId === barber.id);
+                const syp = list.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
+                const usd = list.reduce((sum, b) => sum + Number(b.totalPriceUsd || 0), 0);
                 return `
                     <div class="barber-rev-card">
                         <div class="barber-rev-name">${escapeAttr(barber.name)}</div>
-                        <div class="barber-rev-amount">${syp.toLocaleString()} ل.س</div>
-                        ${uStr ? `<div class="barber-rev-usd">${uStr}</div>` : ""}
-                        <div class="barber-rev-count">${bToday.length} حجز اليوم</div>
+                        <div class="barber-rev-amount">${Math.round(syp).toLocaleString()} ل.س</div>
+                        ${usd > 0 ? `<div class="barber-rev-usd">+ ${usd} $</div>` : ""}
+                        <div class="barber-rev-count">${list.length} حجوزات اليوم</div>
                     </div>
                 `;
             }).join("");
         }
 
-        const barberScoped = currentAdminBarberFilter === "all"
-            ? currentAndFutureBookings
-            : currentAndFutureBookings.filter(b => b.barberId === currentAdminBarberFilter);
+        const barberScoped = currentAdminBarberFilter === "all" ? allBookings : allBookings.filter(b => b.barberId === currentAdminBarberFilter);
+        const todayList = barberScoped.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
+        const confirmedList = barberScoped.filter(b => b.status === "confirmed");
+        const todaySyp = todayList.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
+        const todayUsd = todayList.reduce((sum, b) => sum + Number(b.totalPriceUsd || 0), 0);
 
-        const todayActive = barberScoped.filter(b => b.dateIso === todayIso && b.status !== "cancelled");
-        const confirmedAll = barberScoped.filter(b => b.status === "confirmed");
-
-        const todaySyp = todayActive.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
-        const todayUsd = todayActive.reduce((sum, b) => sum + Number(b.totalPriceUsd || 0), 0);
-
-        document.getElementById("statTodayCount").textContent = todayActive.length;
-        document.getElementById("statConfirmedCount").textContent = confirmedAll.length;
-        document.getElementById("statTodayRevenue").textContent = todaySyp.toLocaleString();
-        const revLabel = document.getElementById("statRevenueLabel");
-        if (revLabel) {
-            const b = currentAdminBarberFilter !== "all" ? getBarberById(currentAdminBarberFilter) : null;
-            revLabel.textContent = b ? `دخل ${b.name} اليوم (ل.س)` : "دخل اليوم (ل.س)";
-        }
+        document.getElementById("statTodayCount").textContent = todayList.length;
+        document.getElementById("statConfirmedCount").textContent = confirmedList.length;
+        document.getElementById("statTodayRevenue").textContent = Math.round(todaySyp).toLocaleString();
         const usdEl = document.getElementById("statTodayRevenueUsd");
-        if (usdEl) {
-            if (todayUsd > 0) {
-                const uStr = Number.isInteger(todayUsd) ? todayUsd.toLocaleString() : todayUsd.toFixed(2).replace(/\.?0+$/, "");
-                usdEl.textContent = `+ ${uStr} $`; usdEl.style.display = "block";
-            } else usdEl.style.display = "none";
-        }
+        if (todayUsd > 0) { usdEl.style.display = "block"; usdEl.textContent = `+ ${todayUsd} $`; } else usdEl.style.display = "none";
 
-        const filteredBookings = barberScoped.filter(b => {
-            if (currentBookingFilter === "today") return b.dateIso === todayIso;
-            if (currentBookingFilter === "upcoming") return b.dateIso > todayIso && b.status !== "cancelled";
-            if (currentBookingFilter === "pending") return b.status === "pending";
-            if (currentBookingFilter === "cancelled") return b.status === "cancelled";
-            return true;
-        });
+        let filtered = barberScoped;
+        if (currentBookingFilter === "today") filtered = barberScoped.filter(b => b.dateIso === todayIso);
+        else if (currentBookingFilter === "upcoming") filtered = barberScoped.filter(b => b.dateIso >= todayIso && b.status !== "cancelled");
+        else if (currentBookingFilter === "pending") filtered = barberScoped.filter(b => b.status === "pending");
+        else if (currentBookingFilter === "cancelled") filtered = barberScoped.filter(b => b.status === "cancelled");
 
-        if (!filteredBookings.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد حجوزات مطابقة للفلتر المحدد حالياً.</p>`;
-        container.innerHTML = filteredBookings.map(b => {
-            const badgeClass = b.status === "confirmed" ? "badge-confirmed" : b.status === "cancelled" ? "badge-cancelled" : "badge-pending";
-            const badgeText = b.status === "confirmed" ? "مؤكد" : b.status === "cancelled" ? "ملغي" : "قيد الانتظار";
-            const slotsText = Array.isArray(b.blockedSlots) && b.blockedSlots.length > 1 ? ` (${b.blockedSlots.join(" - ")})` : "";
-            const totalText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
-            const barberBadge = b.barberName ? `<span class="barber-tag">${escapeAttr(b.barberName)}</span>` : "";
-            return `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;"><div><strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong>${barberBadge}</div><span class="booking-badge ${badgeClass}">${badgeText}</span></div><div style="font-size:0.86rem; color: var(--text-muted);">📱 ${escapeAttr(b.customerPhone)} • 📅 ${escapeAttr(b.dateLabel)} • 🕒 ${escapeAttr(b.time)}${escapeAttr(slotsText)}</div><div style="font-size:0.88rem; margin-top:4px; color: var(--gold-bright);">✂️ ${Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : ""} — ${escapeAttr(totalText)}</div>${b.notes ? `<div style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">📝 ${escapeAttr(b.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background: rgba(34,197,94,0.2); color: #4ade80;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'confirmed')">✓ تأكيد</button><button type="button" style="background: rgba(239,68,68,0.18); color: #fca5a5;" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'cancelled')">✕ إلغاء</button><button type="button" style="background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac;" onclick="contactBookingCustomerWhatsapp('${escapeAttr(b.id)}')">💬 واتساب</button><button type="button" style="background: rgba(148,163,184,0.14); color: #e2e8f0;" onclick="deleteBookingDoc('${escapeAttr(b.id)}')">🗑 حذف</button></div></div>`;
-        }).join("");
-    }
-
-    function populateBreakDatesSelect() {
-        const sel = document.getElementById("adminBreakDateSelect");
-        const prev = sel.value;
-        sel.innerHTML = getUpcomingDaysList().map(d => `<option value="${d.iso}">${d.label}${d.isClosed ? " (مغلق)" : ""}</option>`).join("");
-        if (prev) sel.value = prev;
-    }
-
-    window.renderAdminBreakSlots = function() {
-        const barberId = document.getElementById("adminBreakBarberSelect")?.value || "nabil";
-        const dateIso = document.getElementById("adminBreakDateSelect").value;
-        const grid = document.getElementById("adminBreakSlotsGrid");
-        const blockedList = getManualBlockedForBarber(barberId, dateIso);
-        grid.innerHTML = HAIRCUT_TIME_SLOTS.map(slot => {
-            const isBlocked = blockedList.includes(slot);
-            return `<button type="button" class="admin-slot-btn ${isBlocked ? "blocked" : ""}" onclick="toggleBlockedSlot('${escapeAttr(barberId)}', '${escapeAttr(dateIso)}', '${escapeAttr(slot)}')">${escapeAttr(slot)}</button>`;
-        }).join("");
-    };
-
-    window.toggleBlockedSlot = async function(barberId, dateIso, slot) {
-        const nextMap = { ...(appConfig.barberBlockedSlots || {}) };
-        const barberMap = { ...(nextMap[barberId] || {}) };
-        const list = Array.isArray(barberMap[dateIso]) ? [...barberMap[dateIso]] : [];
-        const idx = list.indexOf(slot);
-        if (idx >= 0) list.splice(idx, 1); else list.push(slot);
-        barberMap[dateIso] = list;
-        nextMap[barberId] = barberMap;
-        appConfig.barberBlockedSlots = nextMap;
-        renderAdminBreakSlots(); renderBarbers(); renderTimes();
-        try { await setDoc(configDocRef, { barberBlockedSlots: nextMap }, { merge: true }); showToast("✓ تم تحديث وقت الحلاق"); } catch (e) { showToast("❌ تعذر حفظ التغيير"); }
-    };
-
-    window.toggleMondayClosed = async function() {
-        const isClosed = document.getElementById("closeMondaysCheck").checked;
-        appConfig.closeMondays = isClosed; initDates(); populateBreakDatesSelect();
-        try { await setDoc(configDocRef, { closeMondays: isClosed }, { merge: true }); showToast(isClosed ? "✓ تم إغلاق الإثنين" : "✓ تم فتح الإثنين"); } catch (e) { showToast("❌ تعذر التحديث"); }
-    };
-
-    function collectServicesFromAdminDom() {
-        const blocks = [...document.querySelectorAll("#adminServicesList .admin-service-block")];
-        const rows = [];
-        blocks.forEach((block, i) => {
-            const row = block.querySelector(".admin-service-row");
-            if (!row) return;
-            const id = row.dataset.srvId || ("s" + Date.now() + i);
-            const name = row.querySelector(".srv-name-in").value.trim();
-            const price = Math.max(0, Number(row.querySelector(".srv-price-in").value) || 0);
-            const duration = Math.max(10, Number(row.querySelector(".srv-dur-in").value) || 30);
-            const existing = appConfig.services.find(s => s.id === id);
-            if (!name) return;
-            const isUsd = existing ? isUsdService(existing) : (id === "s_straighten");
-            const serviceObj = { id, name, price, duration, icon: existing?.icon || inferServiceIconFromName(name) };
-            if (isUsd) serviceObj.currency = "USD";
-            const subOptRows = [...block.querySelectorAll(".admin-suboption-row")];
-            if (subOptRows.length > 0) {
-                serviceObj.options = subOptRows.map(sr => ({
-                    id: sr.dataset.optId,
-                    label: sr.querySelector(".subopt-label-in").value.trim() || "خيار",
-                    price: Math.max(0, Number(sr.querySelector(".subopt-price-in").value) || 0)
-                }));
-                serviceObj.price = serviceObj.options[0]?.price ?? price;
-            }
-            rows.push(serviceObj);
-        });
-        return rows;
-    }
-
-    function renderAdminServicesList() {
-        const container = document.getElementById("adminServicesList");
-        container.innerHTML = appConfig.services.map(srv => {
-            const hasOpts = Array.isArray(srv.options) && srv.options.length > 0;
-            const currency = isUsdService(srv) ? "USD" : "SYP";
-            const unitLabel = currency === "USD" ? "$" : "ل.س";
-            const subEditorHtml = hasOpts ? `
-                <div class="admin-suboptions-editor">
-                    <div style="font-size:0.78rem; font-weight:800; color:var(--gold-bright); margin-bottom:8px;">⚙️ أسعار خيارات ${escapeAttr(srv.name)} (${unitLabel}):</div>
-                    ${srv.options.map(opt => `
-                        <div class="admin-suboption-row" data-opt-id="${escapeAttr(opt.id)}">
-                            <input type="text" class="subopt-label-in" value="${escapeAttr(opt.label)}" placeholder="اسم الخيار">
-                            <input type="number" class="subopt-price-in" value="${Number(opt.price || 0)}" placeholder="السعر (${unitLabel})">
-                        </div>
-                    `).join("")}
-                </div>
-            ` : "";
+        if (!filtered.length) return container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد حجوزات مطابقة.</p>`;
+        container.innerHTML = filtered.map(b => {
+            const st = b.status === "confirmed" ? ["badge-confirmed", "✓ مؤكد"] : (b.status === "cancelled" ? ["badge-cancelled", "✕ ملغي"] : ["badge-pending", "⏳ قيد الانتظار"]);
+            const servicesText = Array.isArray(b.services) ? b.services.map(s => escapeAttr(s)).join(" + ") : "";
+            const totText = b.totalDisplay || formatMixedTotals(b.totalPrice || 0, b.totalPriceUsd || 0);
             return `
-                <div class="admin-service-block" data-srv-id="${escapeAttr(srv.id)}">
-                    <div class="admin-service-row" data-srv-id="${escapeAttr(srv.id)}">
-                        <input type="text" class="srv-name-in" value="${escapeAttr(srv.name)}" placeholder="اسم الخدمة">
-                        <input type="number" class="srv-price-in" value="${Number(srv.price || 0)}" placeholder="السعر (${unitLabel})" ${hasOpts ? 'title="يتحدث تلقائياً من أول خيار فرعي"' : ""}>
-                        <input type="number" class="srv-dur-in" value="${Number(srv.duration || 30)}" placeholder="دقيقة">
-                        <button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب" aria-label="سحب لإعادة ترتيب الخدمة">☰</button>
-                        <button type="button" class="del-btn" style="padding:0;" onclick="this.closest('.admin-service-block').remove()" ${hasOpts ? 'title="حذف الخدمة"' : ""}>✕</button>
+                <div class="admin-item-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                        <div>
+                            <strong style="font-size:1rem;">${escapeAttr(b.customerName)}</strong>
+                            <span class="barber-tag">💈 ${escapeAttr(b.barberName || "-")}</span>
+                            ${b.vibe ? `<div><span class="vibe-badge">${escapeAttr(b.vibe)}</span></div>` : ""}
+                        </div>
+                        <span class="booking-badge ${st[0]}">${st[1]}</span>
                     </div>
-                    ${subEditorHtml}
+                    <div style="font-size:0.84rem; color:var(--text-muted);">📱 <span dir="ltr">${escapeAttr(b.customerPhone)}</span> • 📅 ${escapeAttr(b.dateLabel)} (${escapeAttr(b.time)})</div>
+                    <div style="font-size:0.86rem; color:var(--text-main); margin-top:4px;">🛠️ ${servicesText}</div>
+                    <div style="font-size:0.88rem; color:var(--gold-bright); font-weight:800; margin-top:3px;">💰 ${escapeAttr(totText)}</div>
+                    ${b.notes ? `<div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">📝 ${escapeAttr(b.notes)}</div>` : ""}
+                    <div class="booking-actions">
+                        <button type="button" style="background:rgba(34,197,94,0.16); color:#4ade80;" onclick="updateBookingStatus('${escapeAttr(b.id)}','confirmed')">✓ تأكيد</button>
+                        <button type="button" style="background:rgba(239,68,68,0.16); color:#fca5a5;" onclick="updateBookingStatus('${escapeAttr(b.id)}','cancelled')">✕ إلغاء</button>
+                        <button type="button" style="background:var(--gold-light); color:var(--gold-bright);" onclick="contactBookingCustomerWhatsapp('${escapeAttr(b.id)}')">💬 واتساب</button>
+                        <button type="button" style="background:rgba(255,255,255,0.06); color:var(--text-muted);" onclick="deleteBookingDoc('${escapeAttr(b.id)}')">🗑️</button>
+                    </div>
                 </div>
             `;
         }).join("");
-        bindLongPressServiceReorder();
     }
 
-    function bindLongPressServiceReorder() {
-        const container = document.getElementById("adminServicesList");
-        if (!container) return;
-        let holdTimer = null, draggingBlock = null, activeHandle = null, currentTargetBlock = null, activePointerId = null, startX = 0, startY = 0;
-        const clearTargets = () => container.querySelectorAll(".drag-over-target").forEach(el => el.classList.remove("drag-over-target"));
-        const cleanup = () => {
-            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-            if (draggingBlock) { draggingBlock.classList.remove("drag-armed"); draggingBlock = null; }
-            if (activeHandle) { activeHandle.classList.remove("armed"); activeHandle = null; }
-            clearTargets(); currentTargetBlock = null; activePointerId = null;
-        };
-        const handles = container.querySelectorAll(".drag-handle-btn");
-        handles.forEach(handle => {
-            handle.addEventListener("pointerdown", (e) => {
-                if (e.button !== undefined && e.button !== 0) return;
-                const block = handle.closest(".admin-service-block");
-                if (!block) return;
-                cleanup(); activePointerId = e.pointerId; startX = e.clientX; startY = e.clientY;
-                holdTimer = setTimeout(() => {
-                    draggingBlock = block; activeHandle = handle;
-                    block.classList.add("drag-armed"); handle.classList.add("armed");
-                    try { handle.setPointerCapture(activePointerId); } catch (_) {}
-                    if (navigator.vibrate) navigator.vibrate(25);
-                    showToast("↕️ اسحب الخدمة للأعلى أو الأسفل ثم أفلتها");
-                }, 260);
-            });
-            handle.addEventListener("pointermove", (e) => {
-                if (activePointerId !== e.pointerId) return;
-                if (!draggingBlock) { if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) cleanup(); return; }
-                e.preventDefault();
-                const elUnder = document.elementFromPoint(e.clientX, e.clientY);
-                const targetBlock = elUnder ? elUnder.closest(".admin-service-block") : null;
-                clearTargets();
-                if (targetBlock && targetBlock !== draggingBlock && container.contains(targetBlock)) {
-                    targetBlock.classList.add("drag-over-target"); currentTargetBlock = targetBlock;
-                } else currentTargetBlock = null;
-            });
-            const finishDrag = async (e) => {
-                if (activePointerId !== e.pointerId) return;
-                if (draggingBlock && currentTargetBlock && currentTargetBlock !== draggingBlock) {
-                    const rect = currentTargetBlock.getBoundingClientRect();
-                    if (e.clientY > rect.top + rect.height / 2) currentTargetBlock.after(draggingBlock);
-                    else currentTargetBlock.before(draggingBlock);
-                    appConfig.services = collectServicesFromAdminDom();
-                    cleanup(); renderServices(); renderAdminServicesList();
-                    showToast("✓ تم تغيير الترتيب — اضغط «حفظ التغييرات» لتثبيته");
-                    return;
-                }
-                cleanup();
-            };
-            handle.addEventListener("pointerup", finishDrag);
-            handle.addEventListener("pointercancel", cleanup);
-        });
-    }
-
-    window.addAdminServiceRow = function() {
-        const container = document.getElementById("adminServicesList");
-        const block = document.createElement("div");
-        block.className = "admin-service-block";
-        const newId = "s" + Date.now();
-        block.dataset.srvId = newId;
-        block.innerHTML = `<div class="admin-service-row" data-srv-id="${newId}"><input type="text" class="srv-name-in" placeholder="اسم الخدمة الجديدة"><input type="number" class="srv-price-in" placeholder="السعر"><input type="number" class="srv-dur-in" value="30" placeholder="دقيقة"><button type="button" class="drag-handle-btn" title="اضغط مطوّلاً واسحب لإعادة الترتيب">☰</button><button type="button" class="del-btn" style="padding:0;" onclick="this.closest('.admin-service-block').remove()">✕</button></div>`;
-        container.appendChild(block);
-        bindLongPressServiceReorder();
+    window.updateBookingStatus = async function(id, status) {
+        try { await updateDoc(doc(db, "bookings", id), { status }); showToast("✓ تم تحديث حالة الحجز"); } catch (e) { showToast("❌ تعذر التحديث"); }
     };
-
-    window.saveAdminSettings = async function() {
-        const updatedShopName = document.getElementById("editShopName").value.trim() || "Picasso";
-        const updatedSubtitle = document.getElementById("editShopSubtitle").value.trim();
-        const updatedHours = document.getElementById("editWorkingHours").value.trim();
-        const updatedWhatsapp = (document.getElementById("editWhatsappNumber").value.replace(/\D/g, "")) || SALON_WHATSAPP_DEFAULT;
-        const updatedShamcashAccount = document.getElementById("editShamcashAccount").value.trim() || SHAMCASH_ACCOUNT_DEFAULT;
-        const qrUrlVal = document.getElementById("editShamcashQrUrl").value.trim();
-        const updatedShamcashQrImage = uploadedShamcashQrBase64 || qrUrlVal || (appConfig.shamcashQrImage || "");
-
-        const updatedBarbers = (appConfig.barbers || DEFAULT_BARBERS).map(b => {
-            const inp = document.querySelector(`[data-barber-wa-id="${b.id}"]`);
-            const wa = inp ? inp.value.replace(/\D/g, "") : (b.whatsapp || "");
-            return { ...b, whatsapp: wa };
-        });
-
-        const updatedServices = collectServicesFromAdminDom();
-        if (!updatedServices.length) return showToast("⚠️ أبقِ خدمة واحدة على الأقل");
-
-        const btn = document.getElementById("saveAdminSettingsBtn");
-        btn.disabled = true;
-        try {
-            const nextConfig = {
-                ...appConfig,
-                shopName: updatedShopName, shopSubtitle: updatedSubtitle, workingHours: updatedHours,
-                whatsappNumber: updatedWhatsapp, shamcashAccount: updatedShamcashAccount,
-                shamcashQrImage: updatedShamcashQrImage, barbers: updatedBarbers, services: updatedServices
-            };
-            await setDoc(configDocRef, nextConfig, { merge: true });
-            appConfig = nextConfig; uploadedShamcashQrBase64 = "";
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            applyConfigToUI(); renderAdminServicesList(); renderAdminBarbersWhatsappInputs();
-            showToast("✅ تم حفظ الإعدادات وأرقام واتساب الحلاقين بنجاح!");
-        } catch (e) { showToast("❌ تعذر الحفظ (تأكد من حجم صورة الباركود)"); } finally { btn.disabled = false; }
+    window.deleteBookingDoc = async function(id) {
+        if (!confirm("حذف هذا الحجز نهائياً؟")) return;
+        try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر الحذف"); }
+    };
+    window.contactBookingCustomerWhatsapp = function(id) {
+        const b = allBookings.find(item => item.id === id);
+        if (!b) return;
+        const phone = String(b.customerPhone || "").replace(/\D/g, "");
+        const intl = phone.startsWith("0") ? `963${phone.slice(1)}` : (phone || getSalonWhatsappNumber());
+        const msg = `مرحباً ${b.customerName}، معك صالون ${appConfig.shopName} بخصوص موعدك ${b.dateLabel} الساعة ${b.time} عند ${b.barberName || "الحلاق"}.`;
+        openExternalWhatsapp(msg, intl);
     };
 
     window.handleProductImageUpload = function(event) {
-        resizeImageToBase64(event.target.files[0], 600, 0.7, (dataUrl) => {
-            uploadedProductBase64 = dataUrl;
-            showToast("🖼️ تم تجهيز الصورة بنجاح");
-        });
+        resizeImageToBase64(event.target.files[0], 640, 0.72, (dataUrl) => { uploadedProductBase64 = dataUrl; showToast("🖼️ تم تجهيز صورة المنتج بنجاح"); });
     };
 
     window.saveProductItem = async function() {
-        const editId = document.getElementById("editProductId").value.trim();
+        const editId = document.getElementById("editProductId").value;
         const category = document.getElementById("prodCategoryInput").value;
         const name = document.getElementById("prodNameInput").value.trim();
         const description = document.getElementById("prodDescInput").value.trim();
         const price = Math.max(0, Number(document.getElementById("prodPriceInput").value) || 0);
-        const urlVal = document.getElementById("prodImageUrl").value.trim();
-        if (!name || price <= 0) return showToast("⚠️ يرجى إدخال اسم المنتج وسعره");
-
-        let finalImage = uploadedProductBase64 || urlVal;
-        if (!finalImage && editId) finalImage = (appConfig.products || []).find(p => p.id === editId)?.image || "";
-
-        const nextProducts = [...(appConfig.products || [])];
+        const urlInput = document.getElementById("prodImageUrl").value.trim();
+        if (!name || price <= 0) return showToast("⚠️ يرجى إدخال اسم المنتج والسعر");
+        const finalImg = uploadedProductBase64 || sanitizeMediaSrc(urlInput) || (editId ? (appConfig.products.find(p => p.id === editId)?.image || "") : "");
         if (editId) {
-            const idx = nextProducts.findIndex(p => p.id === editId);
-            if (idx >= 0) nextProducts[idx] = { id: editId, category, name, description, price, image: finalImage };
+            const idx = appConfig.products.findIndex(p => p.id === editId);
+            if (idx !== -1) appConfig.products[idx] = { ...appConfig.products[idx], category, name, description, price, image: finalImg };
         } else {
-            nextProducts.push({ id: "p" + Date.now(), category, name, description, price, image: finalImage });
+            appConfig.products.push({ id: "p_" + Date.now(), category, name, description, price, image: finalImg });
         }
         try {
-            await setDoc(configDocRef, { products: nextProducts }, { merge: true });
-            appConfig.products = nextProducts;
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            resetProductForm(); renderProducts(); renderAdminProductsList();
-            showToast(editId ? "✅ تم تعديل المنتج!" : "✅ تم نشر المنتج!");
+            await setDoc(configDocRef, { products: appConfig.products }, { merge: true });
+            resetProductForm(); renderAdminProductsList(); renderProducts(); showToast("✅ تم حفظ المنتج!");
         } catch (e) { showToast("❌ تعذر حفظ المنتج"); }
     };
 
-    window.editProductItem = function(prodId) {
-        const prod = (appConfig.products || []).find(p => p.id === prodId);
-        if (!prod) return;
-        document.getElementById("editProductId").value = prod.id;
-        document.getElementById("prodCategoryInput").value = prod.category || "hair";
-        document.getElementById("prodNameInput").value = prod.name || "";
-        document.getElementById("prodDescInput").value = prod.description || "";
-        document.getElementById("prodPriceInput").value = Number(prod.price || 0);
-        document.getElementById("prodImageUrl").value = (prod.image && prod.image.startsWith("http")) ? prod.image : "";
-        document.getElementById("prodImageFile").value = "";
-        uploadedProductBase64 = "";
-        document.getElementById("productFormTitle").textContent = "✏️ تعديل بيانات المنتج";
+    window.editProductItem = function(id) {
+        const p = appConfig.products.find(x => x.id === id); if (!p) return;
+        document.getElementById("editProductId").value = p.id;
+        document.getElementById("prodCategoryInput").value = p.category || "hair";
+        document.getElementById("prodNameInput").value = p.name || "";
+        document.getElementById("prodDescInput").value = p.description || "";
+        document.getElementById("prodPriceInput").value = p.price || "";
+        document.getElementById("prodImageUrl").value = sanitizeMediaSrc(p.image).startsWith("http") ? p.image : "";
+        document.getElementById("productFormTitle").textContent = "✏️ تعديل المنتج";
         document.getElementById("cancelEditProductBtn").style.display = "flex";
+        uploadedProductBase64 = "";
+    };
+
+    window.deleteProductItem = async function(id) {
+        if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+        appConfig.products = appConfig.products.filter(p => p.id !== id);
+        try { await setDoc(configDocRef, { products: appConfig.products }, { merge: true }); renderAdminProductsList(); renderProducts(); showToast("🗑️ تم حذف المنتج"); } catch (e) {}
     };
 
     window.resetProductForm = function() {
@@ -4232,73 +5200,67 @@
         document.getElementById("prodPriceInput").value = "";
         document.getElementById("prodImageUrl").value = "";
         document.getElementById("prodImageFile").value = "";
-        uploadedProductBase64 = "";
         document.getElementById("productFormTitle").textContent = "➕ إضافة منتج جديد";
         document.getElementById("cancelEditProductBtn").style.display = "none";
-    };
-
-    window.deleteProductItem = async function(prodId) {
-        if (!confirm("هل تريد حذف هذا المنتج؟")) return;
-        const nextProducts = (appConfig.products || []).filter(p => p.id !== prodId);
-        try {
-            await setDoc(configDocRef, { products: nextProducts }, { merge: true });
-            appConfig.products = nextProducts;
-            localStorage.setItem("picasso_config_cache", JSON.stringify(appConfig));
-            delete productCart[prodId];
-            renderProducts(); updateCartSummary(); renderAdminProductsList();
-            showToast("🗑️ تم حذف المنتج");
-        } catch (e) { showToast("❌ تعذر الحذف"); }
+        uploadedProductBase64 = "";
     };
 
     function renderAdminProductsList() {
-        const container = document.getElementById("adminProductsList");
-        if (!container) return;
-        const list = appConfig.products || [];
-        if (!list.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 14px;">لا توجد منتجات مضافة بعد.</p>`;
-        container.innerHTML = list.map(prod => {
-            const safeImg = sanitizeMediaSrc(prod.image || "");
-            const thumbHtml = safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb" alt="">` : `<div class="admin-product-thumb" style="display:flex;align-items:center;justify-content:center;">${getProductGoldIconSvg(prod.category)}</div>`;
-            return `<div class="admin-product-row"><div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">${thumbHtml}<div style="min-width:0;"><div style="font-weight:700; font-size:0.92rem;">${escapeAttr(prod.name)}</div><div style="font-size:0.78rem; color: var(--text-muted);">${CATEGORY_LABELS[prod.category] || "منتج"} • <span style="color: var(--gold-bright); font-weight:700;">${Number(prod.price).toLocaleString()} ل.س</span></div></div></div><div style="display:flex; gap:6px;"><button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(prod.id)}')">تعديل</button><button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(prod.id)}')">حذف</button></div></div>`;
+        const list = document.getElementById("adminProductsList"); if (!list) return;
+        if (!appConfig.products.length) return list.innerHTML = `<p style="color:var(--text-muted); text-align:center;">لا توجد منتجات مضافة.</p>`;
+        list.innerHTML = appConfig.products.map(p => {
+            const safeImg = sanitizeMediaSrc(p.image);
+            return `
+                <div class="admin-product-row">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                        ${safeImg ? `<img src="${escapeAttr(safeImg)}" class="admin-product-thumb">` : `<div class="admin-product-thumb" style="display:flex; align-items:center; justify-content:center;">🛍️</div>`}
+                        <div style="min-width:0;">
+                            <div style="font-weight:800; font-size:0.92rem;">${escapeAttr(p.name)}</div>
+                            <div style="font-size:0.8rem; color:var(--gold-bright); font-weight:700;">${Number(p.price).toLocaleString()} ل.س • ${CATEGORY_LABELS[p.category] || ""}</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="edit-btn" onclick="editProductItem('${escapeAttr(p.id)}')">تعديل</button>
+                        <button type="button" class="del-btn" onclick="deleteProductItem('${escapeAttr(p.id)}')">✕</button>
+                    </div>
+                </div>
+            `;
         }).join("");
     }
 
     function renderAdminOrders() {
-        const container = document.getElementById("ordersListContainer");
-        if (!container) return;
-        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 20px;">لا توجد طلبات منتجات مسجلة حالياً.</p>`;
-        container.innerHTML = allProductOrders.map(o => `<div class="admin-item-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="font-size:1rem;">${escapeAttr(o.customerName)}</strong><span style="color: var(--gold-bright); font-weight:800;">${Number(o.totalPrice || 0).toLocaleString()} ل.س</span></div><div style="font-size:0.84rem; color: var(--text-muted);">📱 ${escapeAttr(o.customerPhone)}</div><div style="font-size:0.86rem; margin-top:4px; color: #f8fafc;">🛍️ ${Array.isArray(o.items) ? o.items.map(i => escapeAttr(i)).join(" ، ") : ""}</div>${o.notes ? `<div style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">📍 ${escapeAttr(o.notes)}</div>` : ""}<div class="booking-actions"><button type="button" style="background: rgba(239,68,68,0.18); color: #fca5a5;" onclick="deleteOrderDoc('${escapeAttr(o.id)}')">🗑 حذف الطلب</button></div></div>`).join("");
+        const container = document.getElementById("ordersListContainer"); if (!container) return;
+        if (!allProductOrders.length) return container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد طلبات منتجات حالياً.</p>`;
+        container.innerHTML = allProductOrders.map(o => `
+            <div class="admin-item-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong>${escapeAttr(o.customerName)}</strong>
+                    <span style="color:var(--gold-bright); font-weight:800;">${Number(o.totalPrice || 0).toLocaleString()} ل.س</span>
+                </div>
+                <div style="font-size:0.84rem; color:var(--text-muted);">📱 <span dir="ltr">${escapeAttr(o.customerPhone)}</span></div>
+                <div style="font-size:0.86rem; color:var(--text-main); margin-top:4px;">${(o.items || []).map(it => `${escapeAttr(it.name)} (×${it.qty})`).join(" + ")}</div>
+                ${o.notes ? `<div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">📍 ${escapeAttr(o.notes)}</div>` : ""}
+            </div>
+        `).join("");
     }
 
-    window.updateBookingStatus = async function(id, status) {
-        try { await updateDoc(doc(db, "bookings", id), { status }); showToast(status === "confirmed" ? "✓ تم تأكيد الموعد" : "✕ تم إلغاء الموعد"); } catch (e) { showToast("❌ تعذر تحديث الحالة"); }
-    };
-
-    window.deleteBookingDoc = async function(id) {
-        if (confirm("هل أنت متأكد من حذف هذا الحجز نهائياً؟")) {
-            try { await deleteDoc(doc(db, "bookings", id)); showToast("🗑️ تم حذف الحجز"); } catch (e) { showToast("❌ تعذر الحذف"); }
-        }
-    };
-
-    window.deleteOrderDoc = async function(id) {
-        if (confirm("هل أنت متأكد من حذف طلب المنتجات؟")) {
-            try { await deleteDoc(doc(db, "product_orders", id)); showToast("🗑️ تم حذف الطلب"); } catch (e) { showToast("❌ تعذر الحذف"); }
-        }
-    };
-
     function showToast(msg) {
-        const el = document.getElementById("toast");
+        const el = document.getElementById("toast"); if (!el) return;
         el.textContent = msg; el.classList.add("show");
         setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    /* ===== Boot ===== */
+    initMessagingAndBanner();
     bindCustomerProfileAutoSave();
     applyConfigToUI();
     syncSoundButtons();
     updateFidsClock();
-    setInterval(() => { updateFidsClock(); if (isAirportBoardOpen()) renderFidsTable(); }, 1000);
-    if (isAdminFullOpen) openAdminFullView(savedAdminTab);
-    initMessagingAndBanner();
-    setTimeout(() => window.openWelcomeGuideModal(false), 380);
+    setInterval(updateFidsClock, 1000);
+    setInterval(updateBoardingPassCountdowns, 1000);
+    setInterval(updateLiveSalonPulse, 30000);
+    if (isAdminFullOpen) openAdminFullView();
+    setTimeout(() => openWelcomeGuideModal(false), 1600);
 </script>
 </body>
 </html>
